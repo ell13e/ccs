@@ -403,8 +403,15 @@ at Home, Bluebird, Visiting Angels, respite, jobs). Summary in
 
 ## 7. Order of work
 
-1. **Search phrases into every SEO box** (from section 3). Quick, and it
-   switches on the checklist for each page. I can do this.
+1. ~~**Search phrases into every SEO box**~~ Done 30 Nov 2026: 34 pages,
+   area pages and articles, through the theme's one-time update
+   `ccs_seo_phrases_2026_11` (fills empty fields only). Services have no
+   phrase field; their phrases stay in section 3. Contact, team profiles,
+   legal pages, News & Updates and Care guides have none on purpose. First
+   checklist run (preview): every page passes "only this page uses it", "not
+   overused" and "links onwards"; most show "worth a look" for the main
+   heading, opening paragraph or a section heading. Nothing fails. Those
+   notes are the to-do list for step 2.
 2. **Titles and descriptions** for the ✏️ pages, drafted for your approval.
 3. **Google Business Profile and reviews** (you, or whoever holds the login).
 4. **One new article a month** from section 4, then link it in with Link ideas.

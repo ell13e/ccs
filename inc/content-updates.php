@@ -937,6 +937,7 @@ function ccs_content_update_steps() {
 		'ccs_keelie_article_photo_2026_11b',
 		'ccs_share_images_2026_11',
 		'ccs_news_heading_2026_11',
+		'ccs_seo_phrases_2026_11',
 	);
 }
 
@@ -964,6 +965,98 @@ function ccs_news_heading_2026_11() {
 		}
 	}
 	update_option( 'ccs_news_heading_2026_11', '1', false );
+}
+
+/**
+ * Search phrases from the SEO map (docs/SEO-MAP.md, 30 Nov 2026): one main
+ * phrase per page, from Google UK autocomplete, Keyword Planner and the
+ * client's own keyword exports, so no two pages chase the same search. Goes
+ * into the CCS SEO plugin's "Search phrase" field, which turns on each page's
+ * checklist and gives Link ideas the names families use.
+ *
+ * Only fills an empty field: a phrase the client has typed is never replaced.
+ * Services have no phrase field (their SEO box is smaller); their phrases are
+ * listed in the map. Contact, team profiles and legal pages are left without
+ * one on purpose.
+ *
+ * @return void
+ */
+function ccs_seo_phrases_2026_11() {
+	if ( get_option( 'ccs_seo_phrases_2026_11' ) ) {
+		return;
+	}
+	$meta = '_ccs_seo_phrase';
+	// Pages, by their address.
+	$pages = array(
+		'about-home-care-maidstone'        => 'Continuity of Care Services',
+		'getting-started'                  => 'how to arrange home care',
+		'home-care-services-kent'          => 'home care in Kent',
+		'costs-and-funding'                => 'home care costs per hour',
+		'resources/which-care'             => 'which type of home care do I need',
+		'switch-to-us'                     => 'switching home care providers',
+		'resources/faqs'                   => 'home care questions',
+		'resources'                        => 'home care guides',
+		'resources/referral-information'   => 'home care referrals Kent',
+		'cqc-and-our-care'                 => 'CQC rated home care Maidstone',
+		'who-youll-meet'                   => 'Continuity of Care Services team',
+		'careers'                          => 'care jobs Maidstone',
+		'careers/current-vacancies'        => 'carer vacancies Maidstone',
+		'careers/professional-development' => 'paid carer training Kent',
+		'careers/working-with-us'          => 'working as a carer in Kent',
+	);
+	// Area pages and articles, by slug.
+	$by_slug = array(
+		'location' => array(
+			'maidstone'       => 'home help Maidstone',
+			'medway'          => 'home care Medway',
+			'tonbridge'       => 'care at home Tonbridge',
+			'tunbridge-wells' => 'home care Tunbridge Wells',
+			'ashford'         => 'home care Ashford Kent',
+			'whitstable'      => 'home care Whitstable',
+			'herne-bay'       => 'home care Herne Bay',
+			'thanet'          => 'home care Thanet',
+			'west-malling'    => 'care at home West Malling',
+			'aylesford'       => 'care at home Aylesford',
+			'snodland'        => 'care at home Snodland',
+			'paddock-wood'    => 'care at home Paddock Wood',
+		),
+		'post'     => array(
+			'end-of-life-care-experience'           => 'end of life care experience',
+			'proud-to-be-a-nurse-maidstone'         => 'nurse in home care',
+			'why-care-keelies-story'                => 'why work in care',
+			'the-right-person-makes-the-difference' => 'loneliness in older people',
+			'stay-safe-online-shopping-tips'        => 'online scams older people',
+		),
+	);
+	$set = static function ( $id, $phrase ) use ( $meta ) {
+		if ( $id && '' === trim( (string) get_post_meta( $id, $meta, true ) ) ) {
+			update_post_meta( $id, $meta, $phrase );
+		}
+	};
+	$set( (int) get_option( 'page_on_front' ), 'home care Maidstone' );
+	foreach ( $pages as $path => $phrase ) {
+		$page = get_page_by_path( $path );
+		if ( $page ) {
+			$set( $page->ID, $phrase );
+		}
+	}
+	foreach ( $by_slug as $type => $list ) {
+		foreach ( $list as $slug => $phrase ) {
+			$found = get_posts(
+				array(
+					'post_type'      => $type,
+					'name'           => $slug,
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+				)
+			);
+			if ( $found ) {
+				$set( (int) $found[0], $phrase );
+			}
+		}
+	}
+	update_option( 'ccs_seo_phrases_2026_11', '1', false );
 }
 
 /**
