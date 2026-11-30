@@ -162,14 +162,14 @@ those for your approval.
 
 | Page | Main phrase | Also covers | Notes |
 | --- | --- | --- | --- |
-| Our care services `/home-care-services-kent/` | home care services Kent | types of home care, care at home options | ✏️ Title "Our Care Services": "Home care services in Kent" |
+| Our care services `/home-care-services-kent/` | home care in Kent | home care services Kent, care in Kent, carers in Kent (each 100–1k UK) | ✏️ Title "Our Care Services": "Home care services in Kent" |
 | Domiciliary care | domiciliary care Kent | what is domiciliary care (1k–10k), home help, visiting carers | "Domiciliary care Maidstone" has too few searches. Answer "what is domiciliary care" in the first lines (it already does) |
 | Personal care | personal care at home | help washing and dressing, personal care for elderly | |
 | Companionship care | companionship care | companionship care meaning, carer for company, loneliness | 1k–10k. Say what it is plainly at the top |
 | Elderly care | care at home for the elderly | carers for elderly at home, elderly parents | 1k–10k |
 | Dementia care | dementia care at home | dementia care Maidstone, dementia carers Kent | 100–1k nationally; the Maidstone version has too few searches. Locally the results are care homes; "at home" is your angle |
-| Respite care | respite care Kent | respite care Maidstone, short break for carers, respite at home | Mention towns you cover for respite in a sentence (no list) |
-| Overnight care | overnight care at home | sleep-in and waking nights, overnight care cost | Your prices answer "overnight care at home cost": keep them on the page |
+| Respite care | respite care Kent | what is respite care (1k–10k UK), respite care for carers, dementia respite, short-term respite, respite care costs, NHS respite care | Open with a plain one-line definition. **Question:** do you take short-notice or emergency respite (100–1k UK, bids £13.65)? If yes, say so |
+| Overnight care | overnight care at home | overnight home care, night care for elderly, overnight carers cost (all 100–1k UK), NHS night carers | Your prices answer the cost searches: keep them on the page |
 | Continuous care | 24 hour care at home | care around the clock, care in shifts | 100–1k. Already explains shifts versus live-in (CCS doesn't offer live-in) |
 | Long-term care | long-term care at home | ongoing care, care as needs change | Close to Elderly care: keep the angle "a condition that isn't going away" |
 | Complex care | what is complex care | complex care Kent, complex care at home, PEG feeding, epilepsy care | "What is complex care" is 100–1k; "complex care Kent" too few. Open with a short plain answer, then the Kent service |
@@ -197,7 +197,7 @@ Ashford" and so on): that's the pattern Google describes.
 | --- | --- | --- |
 | Maidstone | home help Maidstone | The homepage takes "home care Maidstone", so this page takes the local wording and the villages. ✏️ Name the villages you visit |
 | Medway | home care Medway | Mention Chatham, Gillingham, Rochester (all searched) |
-| Tonbridge | home care Tonbridge | |
+| Tonbridge | care at home Tonbridge | 100–1k UK in your exports, the biggest town search after Maidstone |
 | Tunbridge Wells | home care Tunbridge Wells | Bluebird and Blossom are strong here |
 | Ashford | home care Ashford Kent | "Ashford" alone also means Ashford, Surrey and Middlesex |
 | Whitstable | home care Whitstable | |
@@ -216,7 +216,7 @@ something real to say about each, they're candidates for area pages.
 
 | Page | Main phrase | Also covers | Notes |
 | --- | --- | --- | --- |
-| Costs and funding | home care costs per hour | how much does home care cost, home care costs UK, paying for care at home (all 100–1k), continuing healthcare (1k–10k), care needs assessment Kent | Your most useful page for searchers. ✏️ No description at all |
+| Costs and funding | home care costs per hour | how much does home care cost, home care costs UK, paying for care at home (all 100–1k), continuing healthcare (1k–10k), care needs assessment Kent | Your most useful page for searchers. ✏️ No description at all. Add a short "Does the NHS pay for home care?" answer: NHS home care, NHS respite care and NHS night carers are each 100–1k UK |
 | Which care is right for us? | which type of home care do I need | | |
 | Switching your home care | switching home care providers | change care provider | ✏️ No description at all |
 | FAQs | home care questions | care needs assessment free, will I have to sell my home | Many questions families search are already answered here |
@@ -380,6 +380,26 @@ Evidence for each point is in `seo-research/NOTES.md` (third round).
 
 Monthly differences are modest (a few per cent): the calendar is about
 timing content and posts, not chasing spikes.
+
+### From your Keyword Planner exports (30 Nov 2026)
+
+Eleven exports built from competitors' sites and topics (Home Instead, Right
+at Home, Bluebird, Visiting Angels, respite, jobs). Summary in
+`seo-research/NOTES.md`, fourth round. What they add:
+
+- **"What is respite care" is a big question** (1k–10k UK), and so is
+  "domiciliary care meaning". Both pages should answer in their first line.
+- **Families ask whether the NHS pays** (NHS home care, respite, night
+  carers, dementia care: 100–1k each). One clear answer on the Costs page,
+  linking to the FAQ.
+- **Kent-level phrases** ("home care in Kent", "carers in Kent", "care in
+  Kent") are 100–1k each, and "care at home Tonbridge" is too.
+- **Local clicks are expensive for advertisers** (carers Maidstone £59, home
+  care in Maidstone £55, home help Medway £36): ranking for them on Google
+  and the map is worth a lot.
+- **Live-in care** is the most valuable category nationally (bids around
+  £18 everywhere). CCS doesn't offer it, so the honest route stays the
+  Continuous care page ("24 hour care at home", 100–1k).
 
 ## 7. Order of work
 

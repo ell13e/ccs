@@ -308,3 +308,76 @@ averages as an index where 100 = the term's own average:
 
 Relative sizes (UK average over 5 years): home care 78, care jobs 17,
 dementia care 4, respite care 2.
+
+## 30 Nov 2026 (fourth round): the client's Keyword Planner exports
+
+Eleven Google Sheets in the marketing Google Drive, "Keyword Stats
+2026-11-30 at 13_10_52" to "13_17_41", exported from Keyword Planner
+(1 Nov 2025 to 31 Oct 2026). Read in the browser, not changed. The export
+gives one number per range: **50 = 10–100, 500 = 100–1k, 5,000 = 1k–10k,
+50,000 = 10k–100k** a month. The monthly columns are empty (no running
+campaign). Location isn't stated in the export; the figures match the UK
+run (e.g. "care at home maidstone" 5,000), so they're read as **UK**.
+
+What each export was built from, judged by its contents (the sheet doesn't
+say):
+
+| Sheet (time) | Rows | Looks like |
+| --- | --- | --- |
+| 13_10_52 | 1,077 | Home Instead (brand terms, elderly care, dementia) |
+| 13_11_38 | 1,782 | Respite and elderly home care ideas |
+| 13_12_36 | 776 | Care homes and dementia homes |
+| 13_13_09 | 403 | Bluebird Care (brand, domiciliary care) |
+| 13_14_20 | 1,602 | Care agencies, live-in, dementia |
+| 13_14_52 | 1,770 | Right at Home (brand, live-in, domiciliary) |
+| 13_15_14 | 12 | Respite care phrases |
+| 13_16_01 | 1,248 | Nursing agencies and nurse at home |
+| 13_16_33 | 1,719 | Visiting Angels and home care agencies |
+| 13_17_06 | 30 | 4Life Healthcare (staffing agency) |
+| 13_17_41 | 439 | Care and nursing jobs |
+
+7,698 different phrases in all; about 4,000 left after removing care homes,
+jobs, nursing agencies, US wording ("caregiver", "senior", "home health")
+and other cities. Highest bid shown in brackets.
+
+### Home care, UK
+
+- **10k–100k:** domiciliary care; home carers; carers home; homecare carers;
+  care companies / carer company; palliative carers (looks inflated by a
+  close variant; treat with care).
+- **1k–10k:** care at home; care at home for (the) elderly (£10.14); care for
+  elderly at home; carers for elderly; home care services; home care agency /
+  agencies (£7.26); care agency near me (£7.81); care companies near me;
+  home carers near me (£9.08); private carer(s) (£7.24) and private carers
+  near me (£8.77); home help (£4.92); home help for elderly (£6.92); dementia
+  care (£6.76); carers for dementia; companionship care (£4.71); palliative
+  care at home; home care for end of life; respite care near me (£10.37);
+  **meaning / definition of respite care**; **domiciliary care meaning**;
+  care at home maidstone (merged with care home maidstone); live in carer
+  (£18.38) and live in carer cost (not offered by CCS).
+- **100–1k, services:** overnight home care (£15.79); overnight care for
+  elderly (£11.54); night care for elderly; overnight carers; overnight
+  carers cost; 24 hour care at home (£18.32) and 24 hour care at home cost;
+  short term respite; **emergency respite care** (£13.65) and urgent respite
+  care; dementia respite care; respite care for carers; respite care for the
+  elderly; private respite care; respite care costs; companionship services;
+  nurse at home services.
+- **100–1k, money and the NHS:** cost of home care (per hour, UK); cost of
+  domiciliary care UK; home help costs; private carer cost; cost of dementia
+  care; respite care costs; respite care rates and costs UK; **NHS home care,
+  NHS respite care, NHS dementia care, NHS night carers, 24 hour care at home
+  NHS**.
+- **Kent:** home care in Kent, care in Kent, carers in Kent (100–1k each);
+  **care at home Tonbridge (100–1k)**; bids for local phrases are high:
+  helping hands kent £84.41, carers maidstone £59.11, home care in maidstone
+  £54.67, home care ashford £37.42, home help medway £36.11, live in care kent
+  £24.54, home care maidstone £22.15, care agency tonbridge £13.46, care
+  agencies maidstone £12.54, care agencies tunbridge wells £12.21, respite
+  care maidstone £11.41, dementia care maidstone £11.09.
+- **Competitor brands:** Home Instead and Bluebird Care 10k–100k each;
+  Helping Hands 1k–10k with the highest bids seen (£55 to £70, incl.
+  "helping hands home care reviews" £66.97); Trinity Home Care 1k–10k.
+  Shows how much is spent on brand advertising; CCS's own name is 10–100.
+- **Jobs, UK:** home care jobs, homecare vacancies, care worker job, care
+  assistant vacancies, live in carer job (1k–10k each); companionship care
+  jobs (100–1k).
