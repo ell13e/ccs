@@ -938,6 +938,7 @@ function ccs_content_update_steps() {
 		'ccs_share_images_2026_11',
 		'ccs_news_heading_2026_11',
 		'ccs_seo_phrases_2026_11',
+		'ccs_seo_titles_2026_11',
 	);
 }
 
@@ -1057,6 +1058,72 @@ function ccs_seo_phrases_2026_11() {
 		}
 	}
 	update_option( 'ccs_seo_phrases_2026_11', '1', false );
+}
+
+/**
+ * SEO titles and descriptions approved by the client on 30 Nov 2026
+ * (docs/SEO-DRAFTS.md): written from each page's own wording and the SEO
+ * map's search phrases, replacing short titles ("About Us") and descriptions
+ * that were cut off mid-sentence.
+ *
+ * A field only changes if it's empty or still holds the wording it had when
+ * the drafts were written, so anything the client has edited since stays.
+ * Pages and area pages use the CCS SEO box's fields; services keep theirs in
+ * the Service details box.
+ *
+ * @return void
+ */
+function ccs_seo_titles_2026_11() {
+	if ( get_option( 'ccs_seo_titles_2026_11' ) ) {
+		return;
+	}
+	$same = static function ( $a, $b ) {
+		$n = static function ( $s ) {
+			return trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) ) );
+		};
+		return $n( $a ) === $n( $b );
+	};
+	$put = static function ( $id, $key, $new, $old = '' ) use ( $same ) {
+		$now = (string) get_post_meta( $id, $key, true );
+		if ( '' === trim( $now ) || ( '' !== $old && $same( $now, $old ) ) ) {
+			update_post_meta( $id, $key, $new );
+		}
+	};
+	$changes = array(
+		array( 'page', 'about-home-care-maidstone', 'About us: family-run home care in Maidstone', 'Continuity of Care Services: family-run home care in Maidstone, rated Good by the CQC, with a small, matched team for adults and children across Kent.', 'Meet Continuity of Care Services — a CQC-regulated, family-run home care provider in Maidstone and Kent. Real carers, matched to you, not a rota.' , 'About Us' ),
+		array( 'page', 'getting-started', 'How to arrange home care in Maidstone and Kent', 'How to arrange home care: a free call to our Maidstone office, a free visit at home, a care plan written with you, and your carers introduced first.', '' , 'Getting Started' ),
+		array( 'page', 'home-care-services-kent', 'Home care services in Kent', 'Home care in Kent from a small, matched team: everyday help, respite, overnight, nursing and complex care across Maidstone and Kent. Rated Good by the CQC.', 'Domiciliary, respite and complex care at home across Maidstone and Kent. CQC regulated, matched carers, transparent pricing. Book a free consultation.' , 'Our Care Services' ),
+		array( 'page', 'costs-and-funding', 'Home care costs per hour in Kent', 'Home care from £36.38 an hour, sleep-in nights from £242.49 and waking nights from £323. What affects the price, and the ways care can be paid for.', 'Our published rates, what affects them, and the ways care can be paid for.' , 'Costs and funding' ),
+		array( 'page', 'switch-to-us', 'Switching home care providers in Kent', 'Changing home care provider? Talk to our Maidstone office first, before giving notice. We plan the start date around your current care, so care carries on.', '' , 'Switching your home care' ),
+		array( 'page', 'cqc-and-our-care', 'CQC rated Good: home care in Maidstone', 'Continuity of Care Services is rated Good by the CQC (report published 6 December 2023). See our rating for each of the five questions and the full report.', '' , 'CQC and Our Care' ),
+		array( 'location', 'maidstone', 'Home help and care at home in Maidstone', 'Home help and care at home in Maidstone, Bearsted, Loose, Barming, Coxheath and Detling, from a team based in the town, with the same carers every visit.', '' , 'Home Care in Maidstone, Kent' ),
+		array( 'service', 'palliative-care', 'Palliative and end of life care at home, Kent', 'End of life and palliative care at home in Kent: help with washing, moving and staying comfortable, alongside your nurses, and support for the family.', '' , 'Palliative Care in Kent' ),
+		array( 'service', 'respite-care', '', 'Respite care at home in Maidstone and Kent, for a few hours or a few days. A carer steps in so you can rest, and meets the person you care for first.', '' , 'Respite Care in Kent' ),
+	);
+	foreach ( $changes as $c ) {
+		list( $type, $slug, $title, $desc, $old_desc, $old_title ) = $c;
+		$post = 'page' === $type ? get_page_by_path( $slug ) : null;
+		if ( 'page' !== $type ) {
+			$found = get_posts(
+				array(
+					'post_type'      => $type,
+					'name'           => $slug,
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+				)
+			);
+			$post  = $found ? $found[0] : null;
+		}
+		if ( ! $post ) {
+			continue;
+		}
+		$service = 'service' === $type;
+		if ( '' !== $title ) {
+			$put( $post->ID, $service ? 'service_seo_title' : 'ccs_seo_title', $title, $old_title );
+		}
+		$put( $post->ID, $service ? 'service_meta_description' : 'ccs_meta_description', $desc, $old_desc );
+	}
+	update_option( 'ccs_seo_titles_2026_11', '1', false );
 }
 
 /**
