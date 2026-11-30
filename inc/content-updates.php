@@ -948,6 +948,7 @@ function ccs_content_update_steps() {
 		'ccs_cost_article_2027_02',
 		'ccs_minimum_visit_2026_11',
 		'ccs_carer_article_2027_03',
+		'ccs_respite_article_2027_04',
 	);
 }
 
@@ -1910,6 +1911,129 @@ function ccs_carer_article_2027_03() {
 		}
 	}
 	update_option( 'ccs_carer_article_2027_03', '1', false );
+}
+
+/**
+ * April article (client approved 30 Nov 2026; docs/drafts/
+ * 2027-04-how-to-get-respite-care.md): how a family carer gets a break,
+ * ahead of the summer respite peak. Written for the carer, so it supports
+ * the Respite care page ("respite care Kent") rather than competing with it.
+ * Sources, read 30 Nov 2026 and linked in the article: the NHS pages on
+ * carers' breaks and carer's assessments, and Kent County Council's carers
+ * pages. Restwell Retreats at the client's suggestion, with the facts the
+ * About page gives.
+ *
+ * @return string HTML.
+ */
+function ccs_respite_article_content() {
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	$kent = 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/care-and-support/caring-for-other-people/';
+	return '<p>If you look after someone, you probably know how hard it is to stop. But time off isn’t a luxury. The NHS describes respite care as a way to take time out to look after yourself, and to stop yourself becoming exhausted and run down.</p>
+<p>Here’s how to get a break: the help you can ask for, how to pay for it, and why spring is the time to plan a summer break.</p>
+<h2>The kinds of break</h2>
+<p>The NHS lists the main kinds of respite care:</p>
+<ul>
+<li><strong>help at home from a paid carer</strong>, so the person you look after stays in their own home, with their own routine</li>
+<li><strong>a day centre</strong>, where they can socialise and take part in activities</li>
+<li><strong>a short stay in a care home</strong></li>
+<li><strong>friends and family</strong> stepping in for a while</li>
+<li><strong>a sitting service</strong>, where a trained volunteer keeps them company for a few hours, often free</li>
+<li><strong>a respite holiday</strong>, a break away for you both</li>
+</ul>
+<p>A break can be regular, like one day a week so you can work or rest, or longer, like a week so you can go on holiday.</p>
+<h2>Step one: ask for a carer’s assessment</h2>
+<p>If you look after someone regularly, you’re a carer, even if it’s your mum or dad, and even if you don’t think of yourself that way. According to the NHS:</p>
+<ul>
+<li><strong>a carer’s assessment is free</strong>, and anyone over 18 who cares for someone can ask for one</li>
+<li>it looks at how caring affects you: your health, work, free time and relationships</li>
+<li>it can recommend things like <strong>someone to take over caring so you can take a break</strong></li>
+<li>it’s separate from the needs assessment for the person you look after, but you can ask for both at the same time</li>
+<li>it usually lasts at least an hour, and it can help to have someone with you</li>
+</ul>
+<p>To prepare, the NHS suggests having your NHS number and your GP’s details ready, and giving as much detail as you can about how caring affects your life.</p>
+<p>The person you look after should also have a <strong>care needs assessment</strong>. The NHS says it’s useful even if you don’t want council funding, because it says which kind of respite care suits them best.</p>
+<p>In Kent, you can ' . $a( $kent . 'request-a-carers-assessment', 'request a carer’s assessment from Kent County Council' ) . ' online. The council also suggests telling your GP that you’re an unpaid carer, so they can note it on your records, and it runs ' . $a( $kent . 'a-break-from-caring', 'short breaks for adults' ) . ' for people who are eligible.</p>
+<h2>Paying for respite care</h2>
+<p>According to the NHS:</p>
+<ul>
+<li><strong>the council</strong> will only pay for respite care for people it has assessed as needing it, through a needs assessment and a carer’s assessment, and then a financial assessment decides how much it pays</li>
+<li>if the council funds it, you can ask it to arrange the care, or arrange it yourself with a <strong>personal budget or direct payment</strong></li>
+<li><strong>charities</strong> can help: Carers Trust and Turn2us list grants for people who need respite care but can’t afford it</li>
+<li>if the person you look after pays for their own care, benefits such as <strong>Attendance Allowance</strong> can help</li>
+</ul>
+<p>Our guide to ' . $a( home_url( '/how-much-does-home-care-cost/' ), 'what home care costs' ) . ' explains Attendance Allowance and the council’s means test in more detail.</p>
+<h2>Plan your summer break now</h2>
+<p>The NHS warns that respite can be hard to find at short notice, and that some care homes take bookings in advance so you can plan a holiday. Care at home works the same way: a good agency wants time to find the right carers and introduce them before you go. So if you’d like a break in the summer, spring is the time to start.</p>
+<h2>Have a plan for emergencies</h2>
+<p>The NHS also suggests thinking now about who could step in if you suddenly couldn’t, because of an accident or illness. Make sure they have a key or know the key safe code, and leave written notes about the care needed, including medicines and any dos and don’ts.</p>
+<p>In Kent and Medway you can also carry a ' . $a( $kent . 'kent-and-medway-carers-emergency-card', 'Carers’ Emergency Card' ) . '. Kent County Council says that if you become unwell or have an accident, someone close to you can then be contacted, so the person you look after is supported while you’re unavailable.</p>
+<h2>A break away together: Restwell Retreats</h2>
+<p>Sometimes the best break isn’t time apart, but a holiday together without the hard work. ' . $a( 'https://restwellretreats.co.uk/', 'Restwell Retreats' ) . ' is our accessible holiday home in Whitstable: a private, single-storey bungalow a short walk from the sea, with a level wet room and a ceiling track hoist already fitted. It sleeps five, and it’s step-free throughout.</p>
+<p>Guests can add home care from us during their stay, so you can both have a holiday while a carer helps with the things you’d usually do. The people we support get 10% off a booking.</p>
+<h2>How we can help</h2>
+<p>We provide ' . $a( home_url( '/services/respite-care/' ), 'respite care at home' ) . ' across Maidstone and Kent, for a few hours or a few days. A carer learns your loved one’s routines and preferences before you step away, and meets them beforehand wherever possible. It can be regular weekly breaks, so you can go to appointments, work or simply rest, or cover while you’re on holiday.</p>
+<p>A first conversation is free, takes about twenty minutes, and there’s nothing to sign.</p>
+<p>' . $a( home_url( '/contact-us/' ), 'Book a free consultation' ) . ' or call ' . $a( 'tel:01622809881', '01622 809 881' ) . '.</p>
+<h2>Sources</h2>
+<ul>
+<li>' . $a( 'https://www.nhs.uk/social-care-and-support/support-and-benefits-for-carers/carer-breaks-and-respite-care/', 'NHS: Carers’ breaks and respite care' ) . '</li>
+<li>' . $a( 'https://www.nhs.uk/social-care-and-support/support-and-benefits-for-carers/carer-assessments/', 'NHS: Carer’s assessments' ) . '</li>
+<li>' . $a( $kent . 'support-for-carers', 'Kent County Council: Support for carers' ) . '</li>
+<li>' . $a( $kent . 'a-break-from-caring', 'Kent County Council: A break from caring' ) . '</li>
+</ul>';
+}
+
+/**
+ * Add the April article once, scheduled for Monday 5 April 2027, 9am UK
+ * time. That's British Summer Time, so the GMT date is an hour earlier. On
+ * a site set up after that date it's published straight away. Skipped if an
+ * article already exists at its address.
+ *
+ * @return void
+ */
+function ccs_respite_article_2027_04() {
+	if ( get_option( 'ccs_respite_article_2027_04' ) ) {
+		return;
+	}
+	$slug = 'how-to-get-respite-care';
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
+		$local  = '2027-04-05 09:00:00';
+		$gmt    = '2027-04-05 08:00:00';
+		$future = strtotime( $gmt . ' UTC' ) > time();
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'     => 'post',
+					'post_status'   => $future ? 'future' : 'publish',
+					'post_date'     => $future ? $local : current_time( 'mysql' ),
+					'post_date_gmt' => $future ? $gmt : current_time( 'mysql', true ),
+					'post_author'   => $admins ? (int) $admins[0]->ID : 1,
+					'post_title'    => 'How to get a break from caring: respite care, a carer’s assessment and a break away',
+					'post_name'     => $slug,
+					'post_excerpt'  => 'If you look after someone, you can ask for help. How a carer’s assessment works, the kinds of respite care, help with the cost, and planning a summer break.',
+					'post_content'  => ccs_respite_article_content(),
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ccs_seo_title', 'How to get respite care: a guide for family carers' );
+			update_post_meta( $id, 'ccs_meta_description', 'If you look after someone, you\'re entitled to ask for help. How a carer\'s assessment works, the kinds of respite care, help with the cost, and planning a summer break.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'how to get respite care' );
+			$term = get_term_by( 'slug', 'from-the-team', 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
+				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'category' );
+			}
+			if ( $term instanceof WP_Term ) {
+				wp_set_post_categories( $id, array( (int) $term->term_id ), false );
+			}
+		}
+	}
+	update_option( 'ccs_respite_article_2027_04', '1', false );
 }
 
 /**
