@@ -2759,6 +2759,13 @@
 	margin: 0;
 }
 
+/* "Minimum visit 1 hour", set like the small words beside the figure. */
+.rate-finder__minimum {
+	margin: 0.5rem 0 0;
+	font-size: var(--text-base);
+	color: var(--color-ink-soft);
+}
+
 .rate-finder__figure {
 	font-family: var(--font-family-heading);
 	font-size: clamp(3rem, 2.2rem + 3.6vw, 4.5rem);

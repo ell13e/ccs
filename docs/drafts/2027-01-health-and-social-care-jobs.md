@@ -175,6 +175,10 @@ consultation". This page is for job-seekers, not families.
   isn't confirmed. If the registered manager says yes to any of them, a short
   section can go before "Starting in home care with us". For under-18s,
   home visits have safeguarding rules, so the manager needs to decide this.
+  Client, 30 Nov 2026: "we don't take anyone under 18, I don't think" (to
+  confirm with Mags). Until then the article says nothing about age, and the
+  foundation apprenticeship line (16 to 21) stays as national information,
+  not a CCS offer.
 - **CCS pay rates.** The site doesn't publish them. The salary figures are the
   National Careers Service's national averages, and are credited to them.
 - **The government's fair pay agreement for care.** It's announced but not in

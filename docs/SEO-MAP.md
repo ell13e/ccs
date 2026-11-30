@@ -212,6 +212,14 @@ Ashford" and so on): that's the pattern Google describes.
 canterbury", "home care sevenoaks"). Do you cover them? If yes, and you have
 something real to say about each, they're candidates for area pages.
 
+**Answer so far (client, 30 Nov 2026, not yet confirmed):** "I think we
+can... not for domiciliary care but for all other care". So probably not
+visiting home care, but possibly the longer packages (continuous, complex,
+nursing, overnight). Confirm with Keelie which services, before anything is
+published. An area page saying "home care in Canterbury" would be wrong if
+visiting care isn't offered there, so if it goes ahead it would be a page for
+those services only, such as "Complex and continuous care in Canterbury".
+
 ### Costs, choosing and switching
 
 | Page | Main phrase | Also covers | Notes |

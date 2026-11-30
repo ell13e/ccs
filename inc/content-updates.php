@@ -946,6 +946,7 @@ function ccs_content_update_steps() {
 		'ccs_hsc_jobs_article_2027_01',
 		'ccs_careers_corrections_2026_11',
 		'ccs_cost_article_2027_02',
+		'ccs_minimum_visit_2026_11',
 	);
 }
 
@@ -1643,7 +1644,7 @@ function ccs_cost_article_content() {
 	};
 	return '<p>“How much will it cost?” is usually one of the first questions families ask us, and it’s a fair one. Not every care company publishes its prices, which makes it hard to plan. We do publish ours, so here’s what home care costs in real weeks, and the help that can bring the cost down.</p>
 <h2>How home care is charged</h2>
-<p>Home care is usually charged by the hour. You pay for the time a carer spends with you, so the cost depends on how much help is needed and when.</p>
+<p>Home care is usually charged by the hour. You pay for the time a carer spends with you, so the cost depends on how much help is needed and when. Every visit with us is at least an hour.</p>
 <p>Our rates, from 1 September 2026 to 31 August 2027:</p>
 <ul>
 <li><strong>Help at home, 7am to 10pm:</strong> from £36.38 an hour on weekdays, £43.31 at weekends</li>
@@ -1747,6 +1748,32 @@ function ccs_cost_article_2027_02() {
 		}
 	}
 	update_option( 'ccs_cost_article_2027_02', '1', false );
+}
+
+/**
+ * Minimum visit of one hour (client, 30 Nov 2026): one sentence in the
+ * February cost article, which may already be scheduled. Exact text only,
+ * so edits stay. The Costs page shows it under the hourly rate
+ * (costs_minimum_visit in inc/home-content.php), not in the "also charged"
+ * list: it isn't a charge, and that list shows only four rows, so it would
+ * have pushed the escort mileage charge off the card.
+ *
+ * @return void
+ */
+function ccs_minimum_visit_2026_11() {
+	if ( get_option( 'ccs_minimum_visit_2026_11' ) ) {
+		return;
+	}
+	$article = get_posts( array( 'name' => 'how-much-does-home-care-cost', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+	if ( $article ) {
+		$old = 'so the cost depends on how much help is needed and when.</p>';
+		$new = 'so the cost depends on how much help is needed and when. Every visit with us is at least an hour.</p>';
+		$post = $article[0];
+		if ( false !== strpos( $post->post_content, $old ) && false === strpos( $post->post_content, 'at least an hour' ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => str_replace( $old, $new, $post->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_minimum_visit_2026_11', '1', false );
 }
 
 /**

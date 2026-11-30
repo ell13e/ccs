@@ -38,7 +38,7 @@ weeks, and the help that can bring the cost down.
 ### How home care is charged
 
 Home care is usually charged by the hour. You pay for the time a carer
-spends with you, so the cost depends on how much help is needed and when.
+spends with you, so the cost depends on how much help is needed and when. Every visit with us is at least an hour (client, 30 Nov 2026).
 
 Our rates, from 1 September 2026 to 31 August 2027:
 

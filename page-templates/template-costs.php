@@ -176,6 +176,15 @@ $ccs_pay_ways = array(
 								<span class="rate-finder__figure" data-rate-line="<?php echo esc_attr( $ccs_main_time ); ?>"><?php echo esc_html( $ccs_first['weekday'] ); ?></span>
 								<span class="rate-finder__unit"><?php echo esc_html( $ccs_main_unit ); ?></span>
 							</p>
+							<?php
+							// Under the hourly rate, where it applies (client, 30 Nov 2026:
+							// "minimum of 1 hour visit"). Not in the "also charged" list: it
+							// isn't a charge, and that list shows four rows.
+							$ccs_minimum = trim( (string) ccs_copy( 'costs_minimum_visit' ) );
+							?>
+							<?php if ( '' !== $ccs_minimum ) : ?>
+								<p class="rate-finder__minimum"><?php echo esc_html( $ccs_minimum ); ?></p>
+							<?php endif; ?>
 						</div>
 						<ul class="rate-finder__lines" role="list">
 							<?php foreach ( array_slice( $ccs_times, 1 ) as $ccs_time_label ) : ?>
