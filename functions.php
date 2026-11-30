@@ -46,6 +46,7 @@ require_once THEME_DIR . '/inc/header-footer-helpers.php';
 require_once THEME_DIR . '/inc/team.php';
 require_once THEME_DIR . '/inc/icons.php';
 require_once THEME_DIR . '/inc/auto-dark.php';
+require_once THEME_DIR . '/inc/seasonal-snow.php';
 require_once THEME_DIR . '/inc/theme-images.php';
 require_once THEME_DIR . '/inc/home-content.php';
 require_once THEME_DIR . '/inc/switching.php';
