@@ -945,6 +945,7 @@ function ccs_content_update_steps() {
 		'ccs_careers_seo_2026_11',
 		'ccs_hsc_jobs_article_2027_01',
 		'ccs_careers_corrections_2026_11',
+		'ccs_cost_article_2027_02',
 	);
 }
 
@@ -1623,6 +1624,129 @@ function ccs_careers_corrections_2026_11() {
 		)
 	);
 	update_option( 'ccs_careers_corrections_2026_11', '1', false );
+}
+
+/**
+ * February article (client approved 30 Nov 2026; docs/drafts/
+ * 2027-02-home-care-cost-kent.md): what home care costs in a real week,
+ * worked out from the published rates (fee schedule 1 Sep 2026 to 31 Aug
+ * 2027), and the help with paying. Facts from GOV.UK (Attendance Allowance
+ * and the proposed 2027 to 2028 rates), Kent County Council's charging pages
+ * and the NHS's free care page, all read 30 Nov 2026 and linked in the
+ * article. Rates are a list, not a table: articles have no table styling.
+ *
+ * @return string HTML.
+ */
+function ccs_cost_article_content() {
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	return '<p>“How much will it cost?” is usually one of the first questions families ask us, and it’s a fair one. Not every care company publishes its prices, which makes it hard to plan. We do publish ours, so here’s what home care costs in real weeks, and the help that can bring the cost down.</p>
+<h2>How home care is charged</h2>
+<p>Home care is usually charged by the hour. You pay for the time a carer spends with you, so the cost depends on how much help is needed and when.</p>
+<p>Our rates, from 1 September 2026 to 31 August 2027:</p>
+<ul>
+<li><strong>Help at home, 7am to 10pm:</strong> from £36.38 an hour on weekdays, £43.31 at weekends</li>
+<li><strong>Help at home, 10pm to 7am:</strong> from £42.16 an hour on weekdays, £51.54 at weekends</li>
+<li><strong>Sleep-in night:</strong> from £242.49</li>
+<li><strong>Waking night:</strong> from £323.00</li>
+</ul>
+<p>There’s also a one-off £30 charge to set up your care. Bank holidays are charged at double the rate, and Christmas Day, Boxing Day, New Year’s Day and New Year’s Eve after 7pm at treble the rate. Complex care has its own rates, on ' . $a( home_url( '/costs-and-funding/' ), 'our costs page' ) . '.</p>
+<h2>What a week of care costs</h2>
+<p>These are worked out from the rates above, for help at home between 7am and 10pm.</p>
+<ul>
+<li><strong>An hour every weekday morning</strong>, for help getting up, washed and dressed: 5 hours a week, <strong>from £181.90 a week</strong>.</li>
+<li><strong>An hour every day, including weekends:</strong> 5 weekday hours and 2 weekend hours, <strong>from £268.52 a week</strong>.</li>
+<li><strong>An hour in the morning and an hour in the evening</strong>, every day: <strong>from £537.04 a week</strong>.</li>
+<li><strong>A carer sleeping in every night</strong>, there if needed: <strong>from £1,697.43 a week</strong>.</li>
+<li><strong>A carer awake all night</strong>, every night: <strong>from £2,261 a week</strong>.</li>
+</ul>
+<p>Care can start small and grow as needs change. Every care plan is different, so after a free consultation we’ll give you a quote for the care you actually need.</p>
+<h2>Help with paying</h2>
+<p>Many families pay for care themselves, but it’s worth checking what help is there first. Some of it isn’t means-tested.</p>
+<h3>Attendance Allowance</h3>
+<p>Attendance Allowance is a weekly benefit for people over State Pension age who need help looking after themselves because of a disability or health condition, and have needed that help for at least 6 months. According to GOV.UK:</p>
+<ul>
+<li>it’s <strong>not means-tested</strong>: savings and income don’t affect it</li>
+<li>it’s paid at <strong>£76.70 or £114.60 a week</strong>, depending on how much help is needed (from April 2027, the government’s proposed rates are £79.40 and £118.60)</li>
+<li>you don’t need to have a carer to claim it</li>
+</ul>
+<p>It’s paid to the person, not to a care company, but it can help with the cost of care. For example, the lower rate would bring an hour every day (from £268.52 a week) down to about £191.82 a week. It’s one of the benefits most often missed, so check before anything else.</p>
+<h3>Help from Kent County Council</h3>
+<p>Anyone can ask the council for a free care needs assessment. If you’re eligible for support, Kent County Council works out a personal budget for your care, then a financial assessment decides how much you pay towards it. According to the council:</p>
+<ul>
+<li><strong>if you have over £23,250</strong> in savings and investments, you pay the full cost of your care</li>
+<li><strong>between £14,250 and £23,250</strong>, the council counts £1 a week of income for every £250 over £14,250</li>
+<li><strong>the home you live in isn’t counted</strong> when you’re getting care at home</li>
+<li>some income is protected for daily living costs, and most people pay something towards their care</li>
+</ul>
+<p>The council has an online ' . $a( 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/paying-for-care-and-support/how-much-you-will-pay-for-care-and-support/estimate-how-much-you-may-need-to-pay-towards-your-care', 'estimator' ) . ' that gives a rough idea of what you’d pay. If the council funds your care, you can take it as a direct payment and choose your provider, which can be us.</p>
+<h3>When the NHS pays</h3>
+<p>If someone has a serious disability or illness, they may qualify for <strong>NHS continuing healthcare</strong>. The NHS says it covers the full cost of care, including care at home. A team of health professionals assesses whether you qualify, based on your needs rather than a particular diagnosis.</p>
+<p>After a hospital stay, or to avoid one, the NHS says you may also get free care and support at home for <strong>up to 6 weeks</strong>, called intermediate care or reablement. Hospital staff can arrange it before you leave, where it’s available.</p>
+<h3>Free equipment and adaptations</h3>
+<p>The council must provide equipment or adaptations that cost under £1,000 each free of charge if an assessment finds you need them, says the NHS. Things like grab rails, stair rails and perching stools can make the hours of care you need go further.</p>
+<h2>How we can help</h2>
+<p>We’re a home care provider in Maidstone, caring for people across Kent. A first conversation with our office is free, takes about twenty minutes, and there’s nothing to sign. We can talk through what care might cost for you, and which kinds of help to look into.</p>
+<p>See ' . $a( home_url( '/costs-and-funding/' ), 'our full rates' ) . ' and ' . $a( home_url( '/resources/faqs/' ), 'funding questions' ) . ', or ' . $a( home_url( '/contact-us/' ), 'book a free consultation' ) . ' or call ' . $a( 'tel:01622809881', '01622 809 881' ) . '.</p>
+<h2>Sources</h2>
+<ul>
+<li>' . $a( home_url( '/costs-and-funding/' ), 'Our rates' ) . ' (1 September 2026 to 31 August 2027)</li>
+<li>' . $a( 'https://www.gov.uk/attendance-allowance', 'GOV.UK: Attendance Allowance' ) . '</li>
+<li>' . $a( 'https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028', 'GOV.UK: Proposed benefit and pension rates 2027 to 2028' ) . '</li>
+<li>' . $a( 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/paying-for-care-and-support/how-much-you-will-pay-for-care-and-support', 'Kent County Council: How much you will pay for care and support' ) . '</li>
+<li>' . $a( 'https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/care-and-support-you-can-get-for-free/', 'NHS: Care and support you can get for free' ) . '</li>
+</ul>';
+}
+
+/**
+ * Add the February article once, scheduled for Monday 1 February 2027, 9am
+ * UK time. On a site set up after that date it's published straight away.
+ * Skipped if an article already exists at its address; the statuses are
+ * listed because 'any' leaves out scheduled posts.
+ *
+ * @return void
+ */
+function ccs_cost_article_2027_02() {
+	if ( get_option( 'ccs_cost_article_2027_02' ) ) {
+		return;
+	}
+	$slug = 'how-much-does-home-care-cost';
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
+		$when   = '2027-02-01 09:00:00';
+		$future = strtotime( $when . ' UTC' ) > time();
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'     => 'post',
+					'post_status'   => $future ? 'future' : 'publish',
+					'post_date'     => $future ? $when : current_time( 'mysql' ),
+					'post_date_gmt' => $future ? $when : current_time( 'mysql', true ),
+					'post_author'   => $admins ? (int) $admins[0]->ID : 1,
+					'post_title'    => 'How much does home care cost in Kent? Real examples, and help with paying',
+					'post_name'     => $slug,
+					'post_excerpt'  => 'What home care costs in a typical week, worked out from our published rates, and the help with paying from Attendance Allowance, the council and the NHS.',
+					'post_content'  => ccs_cost_article_content(),
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ccs_seo_title', 'How much does home care cost in Kent?' );
+			update_post_meta( $id, 'ccs_meta_description', 'What home care costs in a typical week, worked out from our published rates, and the help that\'s out there: Attendance Allowance, the council and the NHS.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'how much does home care cost' );
+			$term = get_term_by( 'slug', 'from-the-team', 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
+				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'category' );
+			}
+			if ( $term instanceof WP_Term ) {
+				wp_set_post_categories( $id, array( (int) $term->term_id ), false );
+			}
+		}
+	}
+	update_option( 'ccs_cost_article_2027_02', '1', false );
 }
 
 /**

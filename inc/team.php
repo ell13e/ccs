@@ -62,6 +62,11 @@ function ccs_team_members() {
 			'role'  => __( 'General Manager', 'ccs-wp-theme' ),
 			'photo' => 'amanda-carter.jpg',
 			'intro' => __( 'Amanda is our General Manager.', 'ccs-wp-theme' ),
+			// Her own words (her email of 30 Nov 2026), lightly polished and
+			// approved by Ellie: "to ensure" became "to make sure", the first
+			// sentence split after "cogs turning!", and the values sentence made
+			// parallel.
+			'bio'   => '<p>I joined the team in November 2025 as General Manager. My role is all about keeping the office cogs turning! I work closely with the team to make sure everything runs smoothly, supporting both our staff and the families we work with. What I enjoy most is being part of a team of like-minded people who share the same values, support one another and work together to make a difference.</p><p>Outside of work, I love spending quality time away with my family, travelling and exploring new places. I’m also very lucky to have wonderful friends who mean the world to me. For me, life is all about finding the right balance, keeping smiling and laughing and, most importantly, having fun!</p>',
 		),
 		array(
 			'name'  => 'Nikki Mackay',
@@ -408,6 +413,48 @@ function ccs_fill_team_bios_2026_11() {
 	}
 }
 add_action( 'init', 'ccs_fill_team_bios_2026_11', 46 );
+
+/**
+ * Fill the editor of an existing profile when a bio is added to the roster
+ * later (Amanda's, 30 Nov 2026; Shayna-Rae's and Jacqueline's when they
+ * arrive). Each person is filled once, and only while their editor is still
+ * empty, so anything written in the editor wins. The four bios filled by
+ * ccs_fill_team_bios_2026_11() count as done.
+ */
+function ccs_fill_new_team_bios() {
+	if ( ! get_option( 'ccs_team_profiles_2026_11' ) ) {
+		return;
+	}
+	$done = get_option( 'ccs_team_bios_filled', null );
+	if ( ! is_array( $done ) ) {
+		$done = get_option( 'ccs_team_bios_2026_11' ) ? array( 'victoria-walker', 'nikki-mackay', 'keelie-varney', 'magdalena-zoledz' ) : array();
+	}
+	$before = $done;
+	foreach ( ccs_team_members() as $member ) {
+		if ( empty( $member['bio'] ) || in_array( $member['slug'], $done, true ) ) {
+			continue;
+		}
+		$page = ccs_team_profile_page( $member['slug'] );
+		if ( ! $page ) {
+			continue;
+		}
+		if ( ! ccs_team_profile_has_bio( $page->ID ) ) {
+			wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $page->ID,
+						'post_content' => $member['bio'],
+					)
+				)
+			);
+		}
+		$done[] = $member['slug'];
+	}
+	if ( $done !== $before || null === get_option( 'ccs_team_bios_filled', null ) ) {
+		update_option( 'ccs_team_bios_filled', $done, false );
+	}
+}
+add_action( 'init', 'ccs_fill_new_team_bios', 47 );
 
 /**
  * A profile without the person's own words is kept out of search (and the
