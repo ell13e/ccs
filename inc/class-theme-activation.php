@@ -803,14 +803,14 @@ class CCS_Theme_Activation {
 			'professional-development' => '<p class="lead">Training here is funded, paid, and scheduled during working hours. We would rather carry the cost than have people learning clinical tasks on their own time or, worse, on the job.</p>
 
 <h2>Before your first unsupervised shift</h2>
-<p>Everyone completes the Care Certificate — the fifteen standards set nationally for anyone new to care — alongside mandatory training in safeguarding adults and children, moving and handling, infection prevention, basic life support, food hygiene, medication administration, and the Mental Capacity Act and Deprivation of Liberty Safeguards.</p>
+<p>Everyone completes the Care Certificate — the 16 standards set nationally for anyone new to care — alongside mandatory training in safeguarding adults and children, moving and handling, infection prevention, basic life support, food hygiene, medication administration, and the Mental Capacity Act and Deprivation of Liberty Safeguards.</p>
 <p>You then shadow an experienced carer on the actual rounds you will be working, for as long as it takes to feel ready. Nobody is signed off to a schedule.</p>
 
 <h2>Qualifications we fund</h2>
 <ul>
 <li><strong>Level 2 Diploma in Care</strong> — the standard qualification for a care worker, usually taken in the first year.</li>
 <li><strong>Level 3 Diploma in Adult Care</strong> — for carers taking on more complex packages or moving towards a senior role.</li>
-<li><strong>Level 5 Diploma in Leadership and Management for Adult Care</strong> — the qualification required to register as a manager with the Care Quality Commission.</li>
+<li><strong>Level 5 Diploma in Leadership and Management for Adult Care</strong> — the qualification every registered manager must have, or be working towards.</li>
 </ul>
 <p>These are delivered with local providers including MidKent College, and we cover the cost and the study time.</p>
 

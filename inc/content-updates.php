@@ -944,6 +944,7 @@ function ccs_content_update_steps() {
 		'ccs_care_home_article_2027_01',
 		'ccs_careers_seo_2026_11',
 		'ccs_hsc_jobs_article_2027_01',
+		'ccs_careers_corrections_2026_11',
 	);
 }
 
@@ -1493,17 +1494,17 @@ function ccs_hsc_jobs_article_content() {
 </ul>
 <p>Whichever way you come in, you’ll start with the <strong>Care Certificate</strong>. It’s the set of standards for anyone new to care, updated in March 2025 to 16 standards, including a new one on learning disability and autism.</p>
 <h2>Starting in home care with us</h2>
-<p>We’re a small, family-run home care provider in Maidstone, and most of our team started with no care qualifications at all. If you join us:</p>
+<p>We’re a small, family-run home care provider in Maidstone, and many of our team started with no care experience: several came from retail, hospitality and warehouse work, and some of our best carers started with no qualifications at all. If you join us:</p>
 <ul>
 <li><strong>No experience is needed.</strong> We look for kindness and reliability first.</li>
 <li><strong>Your training is paid.</strong> You complete the Care Certificate before you work alone, and shadow an experienced carer for as long as it takes, not a fixed number of shifts.</li>
-<li><strong>We fund your qualifications.</strong> The Level 2 and Level 3 diplomas, with local providers including MidKent College, and we cover the study time.</li>
+<li><strong>You can work towards qualifications.</strong> There are opportunities to take health and social care qualifications while you work with us. Tell us where you want to get to and we’ll talk through which one fits.</li>
 <li><strong>We pay for your DBS check</strong>, your travel time between visits and mileage.</li>
 <li><strong>You keep a small group of regular clients</strong>, so you get to know the people you care for.</li>
 <li><strong>You can progress.</strong> Carer, senior carer, field supervisor, care coordinator, deputy manager, registered manager. Almost everyone in our office started on the rounds, and we recruit from our own team first.</li>
 <li><strong>If you want to move into nursing</strong>, we’ll support an access route and work around your study.</li>
 </ul>
-<p>If you already have a level 2 or 3, it counts from day one. If you don’t, we’ll help you get one.</p>
+<p>If you already have a level 2 or 3, tell us when you apply. If you don’t, you can still start with us.</p>
 <p>' . $a( home_url( '/careers/current-vacancies/' ), 'See our current vacancies' ) . ', or read more about ' . $a( home_url( '/careers/working-with-us/' ), 'working with us' ) . ' and our ' . $a( home_url( '/careers/professional-development/' ), 'training and progression' ) . '.</p>
 <h2>Sources</h2>
 <ul>
@@ -1528,7 +1529,7 @@ function ccs_hsc_jobs_article_2027_01() {
 		return;
 	}
 	$slug = 'health-and-social-care-jobs';
-	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
 		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
 		$when   = '2027-01-11 09:00:00';
 		$future = strtotime( $when . ' UTC' ) > time();
@@ -1563,6 +1564,65 @@ function ccs_hsc_jobs_article_2027_01() {
 		}
 	}
 	update_option( 'ccs_hsc_jobs_article_2027_01', '1', false );
+}
+
+/**
+ * Careers facts corrected (client, 30 Nov 2026: "make the changes for things
+ * that are wrong"), found while researching the careers article:
+ *
+ * - Professional development said the Care Certificate has fifteen
+ *   standards. There are 16 since March 2025 (Skills for Care, Care
+ *   Certificate standards page, read 30 Nov 2026).
+ * - It said Level 5 is "required to register as a manager with the Care
+ *   Quality Commission". The government's care workforce pathway says every
+ *   registered manager "must have or be working towards" it; CQC's own
+ *   guidance says it strengthens an application.
+ * - The careers article said "most of our team" started with no
+ *   qualifications; Working with us says "several" and "some of the best
+ *   carers", so the article now says that.
+ * - The article said we fund the Level 2 and 3 diplomas with MidKent
+ *   College. The client said earlier this month that the specific
+ *   qualifications aren't known (ccs_apply_unnamed_qualifications), and the
+ *   careers pages now say "there are opportunities to take health and social
+ *   care qualifications", so the article says that too.
+ *
+ * Only those exact phrases are replaced, so anything else the client has
+ * written stays as it is.
+ *
+ * @return void
+ */
+function ccs_careers_corrections_2026_11() {
+	if ( get_option( 'ccs_careers_corrections_2026_11' ) ) {
+		return;
+	}
+	$fix = static function ( $post, $swaps ) {
+		if ( ! $post instanceof WP_Post ) {
+			return;
+		}
+		$content = str_replace( array_keys( $swaps ), array_values( $swaps ), $post->post_content );
+		if ( $content !== $post->post_content ) {
+			wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $content ) ) );
+		}
+	};
+	$fix(
+		get_page_by_path( 'careers/professional-development' ),
+		array(
+			'the fifteen standards set nationally' => 'the 16 standards set nationally',
+			'the qualification required to register as a manager with the Care Quality Commission.' => 'the qualification every registered manager must have, or be working towards.',
+		)
+	);
+	// Listed, not 'any': 'any' leaves out scheduled posts, and this one is
+	// scheduled until 11 January.
+	$article = get_posts( array( 'name' => 'health-and-social-care-jobs', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+	$fix(
+		$article ? $article[0] : null,
+		array(
+			'and most of our team started with no care qualifications at all.' => 'and many of our team started with no care experience: several came from retail, hospitality and warehouse work, and some of our best carers started with no qualifications at all.',
+			'<li><strong>We fund your qualifications.</strong> The Level 2 and Level 3 diplomas, with local providers including MidKent College, and we cover the study time.</li>' => '<li><strong>You can work towards qualifications.</strong> There are opportunities to take health and social care qualifications while you work with us. Tell us where you want to get to and we’ll talk through which one fits.</li>',
+			'<p>If you already have a level 2 or 3, it counts from day one. If you don’t, we’ll help you get one.</p>' => '<p>If you already have a level 2 or 3, tell us when you apply. If you don’t, you can still start with us.</p>',
+		)
+	);
+	update_option( 'ccs_careers_corrections_2026_11', '1', false );
 }
 
 /**

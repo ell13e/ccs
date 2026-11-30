@@ -106,15 +106,18 @@ standards, including a new one on learning disability and autism.
 
 ### Starting in home care with us
 
-We're a small, family-run home care provider in Maidstone, and most of our
-team started with no care qualifications at all. If you join us:
+We're a small, family-run home care provider in Maidstone, and many of our
+team started with no care experience: several came from retail, hospitality
+and warehouse work, and some of our best carers started with no
+qualifications at all. If you join us:
 
 - **No experience is needed.** We look for kindness and reliability first.
 - **Your training is paid.** You complete the Care Certificate before you work
   alone, and shadow an experienced carer for as long as it takes, not a fixed
   number of shifts.
-- **We fund your qualifications.** The Level 2 and Level 3 diplomas, with
-  local providers including MidKent College, and we cover the study time.
+- **You can work towards qualifications.** There are opportunities to take
+  health and social care qualifications while you work with us. Tell us where
+  you want to get to and we'll talk through which one fits.
 - **We pay for your DBS check**, your travel time between visits and mileage.
 - **You keep a small group of regular clients**, so you get to know the
   people you care for.
@@ -124,8 +127,8 @@ team started with no care qualifications at all. If you join us:
 - **If you want to move into nursing**, we'll support an access route and work
   around your study.
 
-If you already have a level 2 or 3, it counts from day one. If you don't,
-we'll help you get one.
+If you already have a level 2 or 3, tell us when you apply. If you don't, you
+can still start with us.
 
 **[See our current vacancies](/careers/current-vacancies/)**, or read more about
 [working with us](/careers/working-with-us/) and our
@@ -153,11 +156,12 @@ come from them:
 - the 16 Care Certificate standards;
 - the Level 5 requirement.
 
-**CCS facts.** These are from Working with us and Professional development.
-Nothing new is claimed:
+**CCS facts.** These are from the careers pages as they are now. Nothing new is
+claimed:
 - no experience needed, with kindness and reliability first;
+- several of the team came from retail, hospitality and warehouse work;
 - the paid Care Certificate and open-ended shadowing;
-- Level 2 and 3 funded with MidKent College, including study time;
+- opportunities to take health and social care qualifications;
 - the DBS check, travel time and mileage paid;
 - regular clients;
 - the progression ladder, recruiting from the team first, and the nursing access route.
@@ -176,22 +180,21 @@ consultation". This page is for job-seekers, not families.
 - **The government's fair pay agreement for care.** It's announced but not in
   force, so it could date the article.
 
-**Two things on the current careers pages to check** (your content, so I
-haven't changed them):
-1. **Professional development says the Care Certificate has "fifteen
-   standards".** Since March 2025 there are 16 (Skills for Care). Suggested
-   fix: "the national standards for anyone new to care".
-2. **Professional development says Level 5 is "the qualification required to
-   register as a manager with the Care Quality Commission".** The government's
-   pathway says registered managers "must have or be working towards" it. CQC's
-   own registration guidance says it would strengthen an application. Suggested
-   fix: "the qualification expected of a registered manager".
-
-**Check with MidKent College or your training lead.** Working with us says
-"Level 2 and Level 3 Diploma in Adult Care". Professional development says
-"Level 2 Diploma in Care". The article avoids the exact title ("the Level 2
-and Level 3 diplomas"). It would help to make the two pages match whichever
-one CCS uses.
+**Corrections made on 30 Nov 2026** (client: "make the changes for things
+that are wrong"; theme update `ccs_careers_corrections_2026_11`):
+1. **Professional development:** the Care Certificate now has 16 standards,
+   not fifteen (Skills for Care, updated March 2025).
+2. **Level 5 wording in the theme's starting content:** "required to register
+   as a manager with the CQC" became "the qualification every registered
+   manager must have, or be working towards" (government care workforce
+   pathway; CQC says it strengthens an application). The live page no longer
+   names qualifications, so this only affects new installs.
+3. **This article:** "most of our team started with no qualifications" became
+   the wording Working with us uses ("several", "some of our best carers").
+   "We fund the Level 2 and 3 diplomas with MidKent College" became
+   "opportunities to take health and social care qualifications", because you
+   said earlier this month that the specific qualifications aren't known, and
+   the careers pages were changed to say that.
 
 **Photo:** a real CCS carer or a team training photo, with consent, or none.
 
