@@ -949,6 +949,7 @@ function ccs_content_update_steps() {
 		'ccs_minimum_visit_2026_11',
 		'ccs_carer_article_2027_03',
 		'ccs_respite_article_2027_04',
+		'ccs_dementia_article_2027_05',
 	);
 }
 
@@ -2034,6 +2035,125 @@ function ccs_respite_article_2027_04() {
 		}
 	}
 	update_option( 'ccs_respite_article_2027_04', '1', false );
+}
+
+/**
+ * May article (client approved 30 Nov 2026; docs/drafts/
+ * 2027-05-after-a-dementia-diagnosis.md): the family's guide to the first
+ * weeks after a dementia diagnosis, the week before Dementia Action Week.
+ * It supports the Dementia care page ("dementia care at home") rather than
+ * competing with it. Sources, read 30 Nov 2026 and linked in the article:
+ * the NHS, Kent and Medway Mental Health NHS Trust, the Alzheimer's Society
+ * and GOV.UK. The CCS facts are the Dementia care page's.
+ *
+ * @return string HTML.
+ */
+function ccs_dementia_article_content() {
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	return '<p>A dementia diagnosis changes things, for the person diagnosed and for everyone around them. It can be a lot to take in. But the NHS says that, with the right support when it’s needed, many people live independently for several years.</p>
+<p>There’s no need to sort everything at once. Here are the things worth doing in the first weeks and months, and where to find help in Kent.</p>
+<h2>Get support early</h2>
+<p>After a diagnosis, the NHS says you should be given information about local support and services. In Kent and Medway, memory assessment is run by Kent and Medway Mental Health NHS Trust, which offers support after a diagnosis too. Its <strong>Admiral Nurses</strong> are registered nurses who support families affected by dementia.</p>
+<p>You can also call the Alzheimer’s Society’s <strong>Dementia Support Line</strong> on <strong>' . $a( 'tel:03331503456', '0333 150 3456' ) . '</strong>:</p>
+<ul>
+<li>Monday to Wednesday, 9am to 8pm</li>
+<li>Thursday and Friday, 9am to 5pm</li>
+<li>Saturday and Sunday, 10am to 4pm</li>
+</ul>
+<p>Its website lists local support groups, and the NHS points to online forums as a good way to share experiences.</p>
+<h2>Plan ahead while you can</h2>
+<p>The NHS suggests making plans while the person with dementia can still make their own decisions, so their wishes can be respected later:</p>
+<ul>
+<li><strong>a lasting power of attorney (LPA)</strong>: choosing someone they trust to make decisions for them. According to GOV.UK, there are two types: health and welfare, and property and financial affairs. It has to be made while the person still has mental capacity, and registering it takes 8 to 10 weeks</li>
+<li><strong>an advance statement</strong>: the care and treatment they’d like in the later stages, including where they’d like to be cared for</li>
+<li><strong>a will</strong>, if they haven’t made one</li>
+</ul>
+<h2>A few practical things</h2>
+<p>According to the NHS:</p>
+<ul>
+<li><strong>Driving.</strong> Someone diagnosed with dementia must tell the DVLA and their car insurer. It doesn’t necessarily mean they have to stop driving straight away.</li>
+<li><strong>Work.</strong> If they’re working, employers must make reasonable adjustments under the Equality Act 2010, such as changes to working hours.</li>
+</ul>
+<h2>Money you may be able to claim</h2>
+<ul>
+<li><strong>Attendance Allowance.</strong> If the person is over State Pension age and has needed help for at least 6 months, they may get Attendance Allowance. It’s not means-tested. Our guide to ' . $a( home_url( '/how-much-does-home-care-cost/' ), 'what home care costs' ) . ' has the rates.</li>
+<li><strong>A Council Tax discount.</strong> GOV.UK says that someone who is severely mentally impaired may get a discount, with a certificate from a medical professional such as their GP and certain benefits. Someone who lives alone and qualifies gets a 100% discount, and if you live with someone who qualifies, there’s a 25% discount when there are no other adults in the home. A diagnosis alone doesn’t mean someone qualifies, so ask your council.</li>
+<li><strong>Help for you, as a carer.</strong> If you look after them, you can ask for a free carer’s assessment. Our guide to ' . $a( home_url( '/how-to-get-respite-care/' ), 'getting a break from caring' ) . ' explains how.</li>
+</ul>
+<h2>Help at home</h2>
+<p>The NHS suggests asking the council for a <strong>care needs assessment</strong>, which shows where help would make a difference, such as with meals or housework. It also points to simple things that help people stay independent:</p>
+<ul>
+<li>clocks that show the day and date as well as the time</li>
+<li>pill dispensers and reminders for medicines and appointments</li>
+<li>phones with big buttons and saved numbers</li>
+<li>alarms and sensors that alert family if something’s wrong (telecare)</li>
+</ul>
+<h2>How we can help</h2>
+<p>When more help is needed, care at home means staying somewhere familiar, with the routines that help. Our ' . $a( home_url( '/services/dementia-care/' ), 'dementia care' ) . ' comes from a small team of dementia-trained carers, so the faces stay the same. They give gentle prompts with washing, dressing, eating and drinking, and use conversation, music and activities based on your loved one’s life story. We support all types of dementia, and we introduce your carers before your care begins.</p>
+<p>A first conversation is free, takes about twenty minutes, and there’s nothing to sign.</p>
+<p>' . $a( home_url( '/contact-us/' ), 'Book a free consultation' ) . ' or call ' . $a( 'tel:01622809881', '01622 809 881' ) . '.</p>
+<h2>Sources</h2>
+<ul>
+<li>' . $a( 'https://www.nhs.uk/conditions/dementia/living-with-dementia/staying-independent/', 'NHS: Staying independent with dementia' ) . '</li>
+<li>' . $a( 'https://www.kentmedwaymentalhealth.nhs.uk/information-and-advice/dementia-services/', 'Kent and Medway Mental Health NHS Trust: Dementia services' ) . '</li>
+<li>' . $a( 'https://www.alzheimers.org.uk/get-support/dementia-support-line', 'Alzheimer’s Society: Dementia Support Line' ) . '</li>
+<li>' . $a( 'https://www.gov.uk/power-of-attorney', 'GOV.UK: Make a lasting power of attorney' ) . '</li>
+<li>' . $a( 'https://www.gov.uk/council-tax/discounts-for-disabled-people', 'GOV.UK: Council Tax discounts for disabled people' ) . '</li>
+<li>' . $a( 'https://www.gov.uk/attendance-allowance', 'GOV.UK: Attendance Allowance' ) . '</li>
+</ul>';
+}
+
+/**
+ * Add the May article once, scheduled for Monday 10 May 2027, 9am UK time
+ * (British Summer Time, so 8am GMT). On a site set up after that date it's
+ * published straight away. Skipped if an article already exists at its
+ * address.
+ *
+ * @return void
+ */
+function ccs_dementia_article_2027_05() {
+	if ( get_option( 'ccs_dementia_article_2027_05' ) ) {
+		return;
+	}
+	$slug = 'after-a-dementia-diagnosis';
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
+		$local  = '2027-05-10 09:00:00';
+		$gmt    = '2027-05-10 08:00:00';
+		$future = strtotime( $gmt . ' UTC' ) > time();
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'     => 'post',
+					'post_status'   => $future ? 'future' : 'publish',
+					'post_date'     => $future ? $local : current_time( 'mysql' ),
+					'post_date_gmt' => $future ? $gmt : current_time( 'mysql', true ),
+					'post_author'   => $admins ? (int) $admins[0]->ID : 1,
+					'post_title'    => 'After a dementia diagnosis: what to do next, and where to find help in Kent',
+					'post_name'     => $slug,
+					'post_excerpt'  => 'Support in Kent after a dementia diagnosis, planning ahead with a lasting power of attorney, money you may be able to claim, and help at home.',
+					'post_content'  => ccs_dementia_article_content(),
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ccs_seo_title', 'What to do after a dementia diagnosis: a family guide' );
+			update_post_meta( $id, 'ccs_meta_description', 'Just had a dementia diagnosis in the family? Support in Kent, planning ahead with a lasting power of attorney, money help like Attendance Allowance, and care at home.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'what to do after a dementia diagnosis' );
+			$term = get_term_by( 'slug', 'from-the-team', 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
+				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'category' );
+			}
+			if ( $term instanceof WP_Term ) {
+				wp_set_post_categories( $id, array( (int) $term->term_id ), false );
+			}
+		}
+	}
+	update_option( 'ccs_dementia_article_2027_05', '1', false );
 }
 
 /**
