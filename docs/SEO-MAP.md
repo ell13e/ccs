@@ -369,7 +369,7 @@ Evidence for each point is in `seo-research/NOTES.md` (third round).
 
 | When | What people do | What CCS does |
 | --- | --- | --- |
-| **Dec** | Fewest care searches; families see relatives at Christmas | Publish by mid-December a guide like "Noticed changes in a parent over Christmas? What to do next", ready for January. Google Business Profile post with holiday office hours |
+| **Dec** | Fewest care searches; families see relatives at Christmas | Guide published 30 Nov 2026: "Noticed changes in a parent over Christmas? Signs they may need help at home" (/signs-elderly-parent-needs-help/). Google Business Profile post with holiday office hours |
 | **Jan–Mar** | Most home care searches of the year (Jan about 5% above average); care-job searches peak (Jan about 13% above) | Careers push in January: vacancies, Working with us, a profile post. Make sure Getting started and Costs are at their best |
 | **1 Apr 2027** | National Living Wage rises to £13.21 | If rates change, update the Costs page that day, with the date shown, and the FAQ prices |
 | **May** | Dementia Action Week (17–23 May 2027, to confirm) | Dementia guide or update to the Dementia care page; profile post |
