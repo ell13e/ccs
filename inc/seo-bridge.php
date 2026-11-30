@@ -106,6 +106,9 @@ function ccs_seo_bridge_setting_default( $default, $key ) {
 			// LocalBusiness). "HomeHealthCareService", used before, isn't a
 			// schema.org type at all (schema.org returns 404), so it was dropped.
 			return 'MedicalBusiness';
+		case 'llms_summary':
+			// The site's own wording (homepage description and hero), nothing new.
+			return 'Home care for children and adults in Maidstone and across Kent, from a small, matched team of carers. Continuity of Care Services is regulated by the Care Quality Commission (CQC).';
 		case 'separator':
 			return '|';
 		case 'phone':
@@ -845,3 +848,180 @@ function ccs_seo_box_keys_2026_11() {
 	}
 }
 add_action( 'init', 'ccs_seo_box_keys_2026_11', 50 );
+
+// -----------------------------------------------------------------------------
+// llms.txt: this site's pages in groups a reader (or an AI tool) would expect,
+// rather than the plugin's one list per post type.
+// -----------------------------------------------------------------------------
+
+/**
+ * Group the site's pages for llms.txt. Pages are placed by template, then by
+ * the page they sit under; anything not placed goes in "More pages", so a
+ * new page is never left out.
+ *
+ * @param array $sections Plugin's default sections.
+ * @return array
+ */
+function ccs_seo_bridge_llms_sections( $sections ) {
+	$pages = get_pages(
+		array(
+			'sort_column' => 'menu_order,post_title',
+			'post_status' => 'publish',
+		)
+	);
+	$by_template = array();
+	$by_id       = array();
+	foreach ( $pages as $p ) {
+		$by_template[ (string) get_page_template_slug( $p ) ][] = $p->ID;
+		$by_id[ $p->ID ] = $p;
+	}
+	$tpl     = static function ( $name ) use ( $by_template ) {
+		return isset( $by_template[ 'page-templates/template-' . $name . '.php' ] ) ? $by_template[ 'page-templates/template-' . $name . '.php' ] : array();
+	};
+	$under   = static function ( $parents ) use ( $pages ) {
+		$out = array();
+		foreach ( $pages as $p ) {
+			if ( in_array( (int) $p->post_parent, $parents, true ) ) {
+				$out[] = $p->ID;
+			}
+		}
+		return $out;
+	};
+	$slugs   = static function ( $names ) use ( $pages ) {
+		$out = array();
+		foreach ( $pages as $p ) {
+			if ( in_array( $p->post_name, $names, true ) ) {
+				$out[] = $p->ID;
+			}
+		}
+		return $out;
+	};
+	$posts_of = static function ( $type, $limit = 200 ) {
+		return get_posts(
+			array(
+				'post_type'   => $type,
+				'post_status' => 'publish',
+				'numberposts' => $limit,
+				'orderby'     => 'post' === $type ? 'date' : 'menu_order title',
+				'order'       => 'post' === $type ? 'DESC' : 'ASC',
+				'fields'      => 'ids',
+			)
+		);
+	};
+	$front     = (int) get_option( 'page_on_front' );
+	$news      = (int) get_option( 'page_for_posts' );
+	$privacy   = (int) get_option( 'wp_page_for_privacy_policy' );
+	$team      = $tpl( 'team' );
+	$careers   = $tpl( 'careers' );
+	$resources = $slugs( array( 'resources' ) );
+
+	$groups = array(
+		array(
+			'title'   => 'Start here',
+			'summary' => 'Who we are and how to arrange care.',
+			'items'   => array_merge( $front ? array( $front ) : array(), $tpl( 'about' ), $tpl( 'getting-started' ), $tpl( 'contact' ) ),
+		),
+		array(
+			'title'   => 'Care we provide',
+			'summary' => 'Each kind of care at home, with what it involves.',
+			'items'   => array_merge( $tpl( 'services' ), $posts_of( 'service' ) ),
+		),
+		array(
+			'title'   => 'Where we work',
+			'summary' => 'Towns and areas in Kent we cover, from the Maidstone office.',
+			'items'   => $posts_of( 'location' ),
+		),
+		array(
+			'title'   => 'Costs, choosing care and switching',
+			'summary' => 'Prices and funding, help choosing the right care, questions families ask, and information for professionals.',
+			'items'   => array_merge( $tpl( 'costs' ), $tpl( 'care-finder' ), $tpl( 'switch' ), $tpl( 'faqs' ), $resources, $under( $resources ), $tpl( 'care-guides' ) ),
+		),
+		array(
+			'title'   => 'Our team and standards',
+			'summary' => 'The people who manage and deliver care, and how the CQC rates us.',
+			'items'   => array_merge( $tpl( 'cqc' ), $team, $tpl( 'team-member' ), $under( $team ) ),
+		),
+		array(
+			'title'   => 'Working for us',
+			'summary' => 'Jobs, training and what it is like to work here.',
+			'items'   => array_merge( $careers, $under( $careers ), $tpl( 'current-vacancies' ) ),
+		),
+		array(
+			'title'   => 'Latest articles',
+			'summary' => 'News and stories from the team.',
+			'items'   => array_merge( $news ? array( $news ) : array(), $posts_of( 'post', 20 ) ),
+		),
+		array(
+			'title'   => 'About this website',
+			'summary' => '',
+			'items'   => array_merge( $privacy ? array( $privacy ) : array(), $slugs( array( 'cookies', 'cookie-policy', 'terms-and-conditions', 'accessibility-statement' ) ) ),
+		),
+	);
+	// Each page once, in its first group; the rest in "More pages". The
+	// unsubscribe page is a tool, not content, so it's left out.
+	$placed = array_fill_keys( $tpl( 'unsubscribe' ), true );
+	foreach ( $groups as $i => $g ) {
+		$keep = array();
+		foreach ( $g['items'] as $id ) {
+			if ( ! isset( $placed[ $id ] ) ) {
+				$placed[ $id ] = true;
+				$keep[]        = $id;
+			}
+		}
+		$groups[ $i ]['items'] = $keep;
+	}
+	$rest = array();
+	foreach ( $pages as $p ) {
+		if ( ! isset( $placed[ $p->ID ] ) ) {
+			$rest[] = $p->ID;
+		}
+	}
+	if ( $rest ) {
+		array_splice(
+			$groups,
+			count( $groups ) - 1,
+			0,
+			array(
+				array(
+					'title'   => 'More pages',
+					'summary' => '',
+					'items'   => $rest,
+				),
+			)
+		);
+	}
+	return $groups;
+}
+add_filter( 'ccs_seo_llms_sections', 'ccs_seo_bridge_llms_sections' );
+
+/**
+ * The CQC listing (and rating, when the Customizer has one) in llms.txt's
+ * details, from the same values the site shows.
+ *
+ * @param string[] $lines Detail lines.
+ * @return string[]
+ */
+function ccs_seo_bridge_llms_details( $lines ) {
+	$cqc    = esc_url_raw( (string) get_theme_mod( 'ccs_cqc_url', 'https://www.cqc.org.uk/location/1-2624556588' ) );
+	$rating = trim( (string) get_theme_mod( 'ccs_cqc_rating', '' ) );
+	$line   = '- Regulator: Care Quality Commission (CQC)';
+	if ( '' !== $rating ) {
+		$line .= ', rated ' . $rating;
+	}
+	$lines[] = $line . ': [CQC listing](' . $cqc . ')';
+	return $lines;
+}
+add_filter( 'ccs_seo_llms_details', 'ccs_seo_bridge_llms_details' );
+
+/**
+ * Leave the handwritten notes out of the Markdown copies: they repeat the
+ * heading beside them as decoration ("unhurried help / with everyday tasks").
+ *
+ * @param string[] $drop XPath queries.
+ * @return string[]
+ */
+function ccs_seo_bridge_llms_md_drop( $drop ) {
+	$drop[] = '//*[contains(concat(" ", normalize-space(@class), " "), " hand-note ") or contains(concat(" ", normalize-space(@class), " "), " hand-note-stack ")]';
+	return $drop;
+}
+add_filter( 'ccs_seo_llms_md_drop', 'ccs_seo_bridge_llms_md_drop' );
