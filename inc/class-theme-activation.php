@@ -90,12 +90,12 @@ class CCS_Theme_Activation {
 		// Careers section (mini-site).
 		'careers'                     => array(
 			'title'           => 'Careers',
-			'heading'         => 'Careers in care',
+			'heading'         => 'Care jobs in Maidstone and Kent',
 			'intro'           => 'Flexible hours, proper training, and enough time to do the job well.',
 			'template'        => 'page-templates/template-careers.php',
 			'hero_image'      => 'assets/images/site-photos/team-celebration-flowers-party-hats.webp',
-			'seo_title'       => 'Careers in Care',
-			'seo_description' => 'Join our Kent home care team. Flexible hours, ongoing training and real support — see current vacancies and what it\'s like to work with us.',
+			'seo_title'       => 'Care jobs in Maidstone and Kent',
+			'seo_description' => 'Care jobs in Maidstone and Kent with paid training, paid travel time and a small group of regular clients. No experience needed. See our current vacancies.',
 		),
 		'professional-development'    => array( 'title' => 'Professional Development', 'parent_slug' => 'careers' ),
 		'current-vacancies'           => array( 'title' => 'Current Vacancies', 'parent_slug' => 'careers', 'template' => 'page-templates/template-current-vacancies.php', 'hero_image' => 'assets/images/site-photos/careers-apprenticeships-fair.webp' ),

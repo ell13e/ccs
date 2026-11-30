@@ -55,6 +55,14 @@ $items = array(
 				printf( esc_html__( "Here's what you can %s", 'ccs-wp-theme' ), ccs_accent( __( 'expect', 'ccs-wp-theme' ) ) );
 				?>
 			</h2>
+			<?php
+			// "No experience needed" up front (client approved 30 Nov 2026,
+			// docs/drafts/2027-01-careers-push.md): one of the most searched job
+			// phrases, and until now only on Working with us. A line under the
+			// heading rather than a fifth photo card, which would break the row of
+			// four and need another unused photo.
+			?>
+			<p class="ccs-lede"><?php esc_html_e( "No experience needed. Kindness and reliability come first: we train you, paid, and you shadow an experienced carer until you're ready.", 'ccs-wp-theme' ); ?></p>
 		</header>
 		<ul class="feature-grid feature-grid--photo" role="list">
 			<?php foreach ( $items as $item ) : ?>

@@ -942,6 +942,7 @@ function ccs_content_update_steps() {
 		'ccs_page_headings_2026_11',
 		'ccs_signs_article_2026_12',
 		'ccs_care_home_article_2027_01',
+		'ccs_careers_seo_2026_11',
 	);
 }
 
@@ -1389,6 +1390,54 @@ function ccs_care_home_article_2027_01() {
 		}
 	}
 	update_option( 'ccs_care_home_article_2027_01', '1', false );
+}
+
+/**
+ * January careers push (client approved 30 Nov 2026; docs/drafts/
+ * 2027-01-careers-push.md): titles and descriptions that use the words
+ * job-seekers search ("care jobs Maidstone", "carer vacancies"), in place
+ * of generic titles and cut-off descriptions, and the Careers heading
+ * "Care jobs in Maidstone and Kent". Every fact is already on the page it
+ * describes. A field only changes if it's empty or still holds the old
+ * wording.
+ *
+ * @return void
+ */
+function ccs_careers_seo_2026_11() {
+	if ( get_option( 'ccs_careers_seo_2026_11' ) ) {
+		return;
+	}
+	$same = static function ( $a, $b ) {
+		$n = static function ( $s ) {
+			return trim( (string) preg_replace( '/\\s+/u', ' ', html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' ) ) );
+		};
+		return $n( $a ) === $n( $b );
+	};
+	$put = static function ( $id, $key, $new, $old ) use ( $same ) {
+		$now = (string) get_post_meta( $id, $key, true );
+		if ( '' === trim( $now ) || ( '' !== $old && $same( $now, $old ) ) ) {
+			update_post_meta( $id, $key, $new );
+		}
+	};
+	$changes = array(
+		'careers'                          => array( 'Care jobs in Maidstone and Kent', 'Careers in Care', 'Care jobs in Maidstone and Kent with paid training, paid travel time and a small group of regular clients. No experience needed. See our current vacancies.', 'Join our Kent home care team. Flexible hours, ongoing training and real support — see current vacancies and what it\'s like to work with us.' ),
+		'careers/current-vacancies'        => array( 'Carer vacancies in Maidstone and Kent', 'Current Vacancies', 'Carer and care assistant vacancies in Maidstone and across Kent. No experience needed: we pay for your DBS check and your Care Certificate training.', '' ),
+		'careers/working-with-us'          => array( 'Working as a carer in Kent: pay and support', 'Working with us', 'What it\'s like to be a carer here: paid travel time, enhanced weekend rates, regular clients, and shadow shifts until you\'re ready to work alone.', '' ),
+		'careers/professional-development' => array( 'Paid carer training and career progression', 'Professional Development', 'Fully funded, paid training: the Care Certificate, health and social care qualifications and clinical skills, with our own training academy in Maidstone.', '' ),
+	);
+	foreach ( $changes as $path => $c ) {
+		$page = get_page_by_path( $path );
+		if ( ! $page ) {
+			continue;
+		}
+		$put( $page->ID, 'ccs_seo_title', $c[0], $c[1] );
+		$put( $page->ID, 'ccs_meta_description', $c[2], $c[3] );
+	}
+	$careers = get_page_by_path( 'careers' );
+	if ( $careers && 'Careers in care' === trim( (string) get_post_meta( $careers->ID, 'ccs_page_heading', true ) ) ) {
+		update_post_meta( $careers->ID, 'ccs_page_heading', 'Care jobs in Maidstone and Kent' );
+	}
+	update_option( 'ccs_careers_seo_2026_11', '1', false );
 }
 
 /**
