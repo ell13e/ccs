@@ -180,8 +180,11 @@
 	}
 
 	function size() {
-		width = Math.max( 1, window.innerWidth );
-		height = Math.max( 1, window.innerHeight );
+		// The visible page, without the scrollbar: the canvas is shown at
+		// this size, so drawing at the window's full width (scrollbar included)
+		// squeezed everything and left a bare strip at the right edge.
+		width = Math.max( 1, document.documentElement.clientWidth );
+		height = Math.max( 1, document.documentElement.clientHeight || window.innerHeight );
 		ratio = Math.min( window.devicePixelRatio || 1, 2 );
 		canvas.width = width * ratio;
 		canvas.height = height * ratio;
@@ -189,9 +192,9 @@
 		// About one flake per 2,400 square pixels, 100 to 300 in all (client:
 		// "smaller and more of them", "more", then "a lot more of it").
 		var count = Math.max( 100, Math.min( 300, Math.round( ( width * height ) / 2400 ) ) );
-		if ( less ) {
-			count = Math.round( count * 0.35 );
-		}
+		// The standard is the middle amount (client: "make the middle snow
+		// the standard"); "Less snow" drops to a light fall.
+		count = Math.round( count * ( less ? 0.35 : 0.6 ) );
 		while ( flakes.length < count ) {
 			flakes.push( flake( true ) );
 		}
