@@ -93,6 +93,8 @@ function ccs_service_copy( $slug ) {
 			'respite-care' => array(
 				'title' => 'Respite Care at Home: Supporting You While You Take a Break',
 				'intro' => array(
+					// Answers the search first (SEO map, Nov 2026: "what is respite care" is searched 1k–10k times a month). Client approved 30 Nov 2026.
+					'Respite care means someone steps in for a while, so the person who usually provides care can take a break.',
 					'Caring for a loved one is deeply rewarding, but it can also be exhausting. Taking time to rest isn’t selfish, it is essential for your own health and for the person you care for.',
 				),
 				'sections' => array(

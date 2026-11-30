@@ -939,6 +939,7 @@ function ccs_content_update_steps() {
 		'ccs_news_heading_2026_11',
 		'ccs_seo_phrases_2026_11',
 		'ccs_seo_titles_2026_11',
+		'ccs_page_headings_2026_11',
 	);
 }
 
@@ -1124,6 +1125,31 @@ function ccs_seo_titles_2026_11() {
 		$put( $post->ID, $service ? 'service_meta_description' : 'ccs_meta_description', $desc, $old_desc );
 	}
 	update_option( 'ccs_seo_titles_2026_11', '1', false );
+}
+
+/**
+ * Main headings approved by the client on 30 Nov 2026 (docs/SEO-DRAFTS.md):
+ * "What care costs" becomes "What home care costs" and "Our care services"
+ * becomes "Home care services in Kent", so each heading carries the page's
+ * search phrase. Only changes a heading that still holds the old wording.
+ *
+ * @return void
+ */
+function ccs_page_headings_2026_11() {
+	if ( get_option( 'ccs_page_headings_2026_11' ) ) {
+		return;
+	}
+	$changes = array(
+		'costs-and-funding'       => array( 'What care costs', 'What home care costs' ),
+		'home-care-services-kent' => array( 'Our care services', 'Home care services in Kent' ),
+	);
+	foreach ( $changes as $path => $pair ) {
+		$page = get_page_by_path( $path );
+		if ( $page && trim( (string) get_post_meta( $page->ID, 'ccs_page_heading', true ) ) === $pair[0] ) {
+			update_post_meta( $page->ID, 'ccs_page_heading', $pair[1] );
+		}
+	}
+	update_option( 'ccs_page_headings_2026_11', '1', false );
 }
 
 /**

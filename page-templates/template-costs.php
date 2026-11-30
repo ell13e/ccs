@@ -46,8 +46,12 @@ $ccs_pay_ways = array(
 	),
 	array(
 		'icon'  => 'pulse',
-		'title' => __( 'NHS funding', 'ccs-wp-theme' ),
-		'text'  => __( 'For people with ongoing, complex health needs, the NHS may pay for care at home, which we can provide.', 'ccs-wp-theme' ),
+		// Asked as families search it (SEO map, Nov 2026: "NHS home care" and
+		// "NHS night carers" are searched 100–1k times a month). Facts from the
+		// NHS page linked below, read 30 Nov 2026.
+		'title' => __( 'Does the NHS pay for home care?', 'ccs-wp-theme' ),
+		'text'  => __( 'For people with ongoing, complex health needs, the NHS may pay for care at home, which we can provide. This is called NHS continuing healthcare: a team of health professionals assesses whether you qualify, based on your needs rather than a diagnosis.', 'ccs-wp-theme' ),
+		'link'  => array( 'https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/', __( 'Read the NHS guide to continuing healthcare', 'ccs-wp-theme' ) ),
 	),
 );
 ?>
@@ -240,7 +244,11 @@ $ccs_pay_ways = array(
 					<?php
 					$ccs_pay_items = array();
 					foreach ( $ccs_pay_ways as $ccs_way ) {
-						$ccs_pay_items[] = array( 'heading' => $ccs_way['title'], 'body' => '<p>' . esc_html( $ccs_way['text'] ) . '</p>' );
+						$ccs_pay_body = '<p>' . esc_html( $ccs_way['text'] ) . '</p>';
+						if ( ! empty( $ccs_way['link'] ) ) {
+							$ccs_pay_body .= '<p><a href="' . esc_url( $ccs_way['link'][0] ) . '">' . esc_html( $ccs_way['link'][1] ) . '</a></p>';
+						}
+						$ccs_pay_items[] = array( 'heading' => $ccs_way['title'], 'body' => $ccs_pay_body );
 					}
 					get_template_part( 'template-parts/num-acc', null, array( 'items' => $ccs_pay_items, 'name' => 'ways-to-pay' ) );
 					?>

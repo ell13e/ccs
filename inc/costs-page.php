@@ -45,7 +45,7 @@ function ccs_ensure_costs_page() {
 
 	if ( ! is_wp_error( $page_id ) ) {
 		update_post_meta( $page_id, '_wp_page_template', 'page-templates/template-costs.php' );
-		update_post_meta( $page_id, 'ccs_page_heading', __( 'What care costs', 'ccs-wp-theme' ) );
+		update_post_meta( $page_id, 'ccs_page_heading', __( 'What home care costs', 'ccs-wp-theme' ) );
 		update_post_meta( $page_id, 'ccs_page_intro', __( 'Our published rates, what affects them, and the ways care can be paid for.', 'ccs-wp-theme' ) );
 	}
 }

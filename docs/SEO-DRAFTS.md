@@ -2,8 +2,9 @@
 
 **Status:** the titles and descriptions table was approved as drafted on
 30 Nov 2026 and applied by the theme's one-time update
-`ccs_seo_titles_2026_11`. The optional wording changes below are not
-applied; they still need a yes.
+`ccs_seo_titles_2026_11`. The four optional wording changes below were
+approved and applied the same day (theme files, plus the update
+`ccs_page_headings_2026_11` for the two stored headings).
 
 Drafted from the SEO map (`SEO-MAP.md`) and each page's own wording. Every
 fact is already on the site: rated Good by the CQC (report published 6

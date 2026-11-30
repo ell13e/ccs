@@ -412,7 +412,7 @@ at Home, Bluebird, Visiting Angels, respite, jobs). Summary in
    overused" and "links onwards"; most show "worth a look" for the main
    heading, opening paragraph or a section heading. Nothing fails. Those
    notes are the to-do list for step 2.
-2. ~~**Titles and descriptions** for the ✏️ pages~~ Approved and applied 30 Nov 2026 (`docs/SEO-DRAFTS.md`, update `ccs_seo_titles_2026_11`). The four optional on-page wording changes there still need a yes.
+2. ~~**Titles and descriptions** for the ✏️ pages~~ Approved and applied 30 Nov 2026 (`docs/SEO-DRAFTS.md`, update `ccs_seo_titles_2026_11`). The four on-page wording changes there were applied too.
 3. **Google Business Profile and reviews** (you, or whoever holds the login).
 4. **One new article a month** from section 4, then link it in with Link ideas.
 5. **Follow the calendar** in section 6 for posts and seasonal updates.
