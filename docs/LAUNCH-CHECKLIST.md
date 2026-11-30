@@ -38,7 +38,7 @@ Pre-launch audit, 25 November 2026. Checked against the launch checklist and the
    - **Rebuild first:** rebuild the zips after any later change.
 1. In the Customizer, enter **GTM-TGWL555X**. Publish the GTM container first.
 2. Send one test enquiry, then mark **generate_lead** as a key event in GA4.
-3. Verify Search Console as a Domain property (a DNS TXT record), submit `/wp-sitemap.xml` and `/sitemap-images.xml`, then link it to GA4. Run SEO > SEO check once on the live site first: its page read fills the image sitemap with the photos the theme places.
+3. Verify Search Console as a Domain property (a DNS TXT record), submit `/wp-sitemap.xml` and `/sitemap-images.xml`, then link it to GA4. Run SEO > SEO check once on the live site first: its page read fills the image sitemap with the photos the theme places. Then connect it in SEO > Search performance on the live site (about ten minutes: the steps are on that screen; publish the Google Cloud sign-in app so the connection doesn't lapse after 7 days). Figures appear a few days after Google starts showing the site.
 4. Add the site to Bing Webmaster Tools (it can import from Search Console). After the first page update, check its IndexNow report to confirm pings are arriving.
 5. Event data retention is set to 14 months (done 27 Nov 2026). From the office: search "what is my IP", add that address under the data stream's internal traffic rules, then set the Internal Traffic filter to Active. Check whether the office broadband keeps a fixed IP address.
 6. Server: turn WP_DEBUG off, force HTTPS, and check HSTS.
