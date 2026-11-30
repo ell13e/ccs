@@ -106,7 +106,7 @@ class CCS_Enquiry_Meta_Box extends CCS_Meta_Box_Base {
 				'id'          => 'enquiry_care_type',
 				'type'        => 'text',
 				'label'       => __( 'Care type', 'ccs-wp-theme' ),
-				'description' => __( 'e.g. live-in, visiting, respite', 'ccs-wp-theme' ),
+				'description' => __( 'e.g. visiting, overnight, respite', 'ccs-wp-theme' ),
 			),
 			array(
 				'id'          => 'enquiry_conditions',

@@ -189,7 +189,6 @@ $ccs_next_steps = apply_filters(
 									<option value="complex-care"><?php esc_html_e( 'Complex care', 'ccs-wp-theme' ); ?></option>
 									<option value="personal-care"><?php esc_html_e( 'Personal care', 'ccs-wp-theme' ); ?></option>
 									<option value="companionship"><?php esc_html_e( 'Companionship', 'ccs-wp-theme' ); ?></option>
-									<option value="live-in"><?php esc_html_e( 'Live-in care', 'ccs-wp-theme' ); ?></option>
 									<option value="visiting"><?php esc_html_e( 'Visiting care', 'ccs-wp-theme' ); ?></option>
 									<option value="respite"><?php esc_html_e( 'Respite care', 'ccs-wp-theme' ); ?></option>
 									<option value="not-sure"><?php esc_html_e( 'Not sure yet', 'ccs-wp-theme' ); ?></option>

@@ -126,7 +126,7 @@ function ccs_register_block_patterns() {
 <!-- /wp:heading -->
 
 <!-- wp:list -->
-<ul class="wp-block-list"><li>Person-centred care plans tailored to you</li><li>Experienced, trained care staff</li><li>Flexible visits from short calls to live-in care</li><li>Support with daily living and companionship</li></ul>
+<ul class="wp-block-list"><li>Person-centred care plans tailored to you</li><li>Experienced, trained care staff</li><li>Flexible care, from short visits to care around the clock</li><li>Support with daily living and companionship</li></ul>
 <!-- /wp:list -->',
 	) );
 
