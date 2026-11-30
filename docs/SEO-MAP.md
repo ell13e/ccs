@@ -323,14 +323,73 @@ reviews you have".
    MidKent College, Continuity Training Academy, Restwell Retreats): ask each
    to link to you from a members or partners page.
 
-## 6. Order of work
+## 6. What's true in the UK right now (Nov 2026), and through the year
+
+Evidence for each point is in `seo-research/NOTES.md` (third round).
+
+### What changes how we work
+
+- **Families decide on trust before they call.** Care England's 2026 survey
+  of 1,000 people arranging care: two thirds didn't know what type of care
+  they needed; they looked in **directories (55%)**, online search (40%) and
+  word of mouth (38%); they chose on **reputation (30%) and safety and
+  safeguarding (29%)**, then cost and staff experience. Only 19% looked at
+  CQC reports. So:
+  - keep "Which care is right for us?" easy to find (it answers the most
+    common starting point);
+  - homecare.co.uk and Google reviews matter as much as the site;
+  - say plainly how CCS keeps people safe (checks, training, who to call),
+    near the top of Getting started and About;
+  - show the CQC rating with its date, but don't lean on it alone.
+- **Reviews are now law, not just etiquette.** Since April 2025, fake
+  reviews, undisclosed incentives, hiding negative reviews and misleading
+  star ratings are banned practices (DMCC Act 2024); the CMA opened five
+  cases in March 2026, one about **staff being asked to review their own
+  employer**. Google bans any incentive for reviews. For CCS:
+  - ask real clients and families only, with the Google link or QR code;
+  - no gifts, discounts or prize draws for reviews; staff don't review CCS;
+  - reply to every review, including the critical one, briefly and without
+    personal details;
+  - on the site, quotes are fine, but don't show a star average that isn't
+    the full, real one (the theme already avoids review markup).
+- **AI answers take the clicks on questions.** AI Overviews appear on most
+  health questions; Google says no special files or markup are needed, and
+  that an up-to-date Business Profile matters. Keep writing clear answers
+  (they're how families come to trust you), but expect enquiries to come
+  through the profile, the map and direct visits.
+- **Price is in the news.** The Casey Commission (11 Nov 2026) found
+  self-funders pay about 40% more than councils for the same care. CCS
+  already publishes its rates; keep them prominent and dated, and explain
+  what's included. Don't claim to be cheaper unless it's checked.
+- **The December 2026 core update** is announced. Avoid big changes to
+  titles and pages while it rolls out; judge any effect a week after it
+  ends.
+
+### Through the year
+
+| When | What people do | What CCS does |
+| --- | --- | --- |
+| **Dec** | Fewest care searches; families see relatives at Christmas | Publish by mid-December a guide like "Noticed changes in a parent over Christmas? What to do next", ready for January. Google Business Profile post with holiday office hours |
+| **Jan–Mar** | Most home care searches of the year (Jan about 5% above average); care-job searches peak (Jan about 13% above) | Careers push in January: vacancies, Working with us, a profile post. Make sure Getting started and Costs are at their best |
+| **1 Apr 2027** | National Living Wage rises to £13.21 | If rates change, update the Costs page that day, with the date shown, and the FAQ prices |
+| **May** | Dementia Action Week (17–23 May 2027, to confirm) | Dementia guide or update to the Dementia care page; profile post |
+| **Jun** | Carers Week (7–13 June 2027, to confirm) | Respite care: "book summer respite early" |
+| **Jun–Aug** | Respite searches peak (July about 7% above average) | Respite page and profile posts in late May and June |
+| **Oct–Nov** | Flu season; Carers Rights Day (19 Nov in 2026) | Flu vaccine post for care workers (done in 2026); a post for unpaid carers on their rights, linking to respite |
+| **Winter** | Hospital discharge pressure; "home first" is NHS policy | Only if CCS starts care quickly after discharge: say so on Getting started (question in section 4) |
+
+Monthly differences are modest (a few per cent): the calendar is about
+timing content and posts, not chasing spikes.
+
+## 7. Order of work
 
 1. **Search phrases into every SEO box** (from section 3). Quick, and it
    switches on the checklist for each page. I can do this.
 2. **Titles and descriptions** for the ✏️ pages, drafted for your approval.
 3. **Google Business Profile and reviews** (you, or whoever holds the login).
 4. **One new article a month** from section 4, then link it in with Link ideas.
-5. **After launch:** monthly, open SEO > Search performance, look at "Just
+5. **Follow the calendar** in section 6 for posts and seasonal updates.
+6. **After launch:** monthly, open SEO > Search performance, look at "Just
    off page one", and improve the page that answers each of those searches.
 
 ## Sources
@@ -344,3 +403,15 @@ reviews you have".
 - [CQC: Continuity of Care Services](https://www.cqc.org.uk/location/1-2624556588/inspection-summary)
 - [homecare.co.uk listing](https://homecare.co.uk/homecare/agency.cfm/id/65432230417) (review figures from a search summary; the page didn't load for me)
 - Competitor pages: [Home Instead Maidstone](https://www.homeinstead.co.uk/maidstone/local-home-care-services/home-care), [Caremark Maidstone](https://www.caremark.co.uk/maidstone/), [Helping Hands Maidstone](https://www.helpinghandshomecare.co.uk/our-locations/maidstone/), [Bluebird Care Maidstone](https://www.bluebirdcare.co.uk/maidstone/home-care-in-maidstone)
+- [Google Search Status Dashboard: ranking updates](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history)
+- [Google Search Central: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- [Google Business Profile Help: Tips to get more reviews](https://support.google.com/business/answer/3474122?hl=en-GB)
+- [CMA: Reviews guidance for businesses and agencies](https://www.gov.uk/government/publications/reviews-and-social-media-endorsements-guidance-for-businesses-and-brands/reviews-guidance-for-businesses-and-agencies)
+- [CMA: Fake and misleading reviews, 5 businesses under investigation (27 Mar 2026)](https://www.gov.uk/government/news/fake-and-misleading-reviews-5-businesses-under-cma-investigation)
+- [Care England and Log my Care: How families find and choose care (29 Apr 2026)](https://www.careengland.org.uk/new-report-how-families-find-and-choose-care/)
+- [CQC: March 2026 update (draft frameworks)](https://www.cqc.org.uk/news/our-march-update)
+- [Casey Commission, 11 Nov 2026](https://caseycommission.co.uk/2026/11/baroness-casey-successive-governments-asleep-at-the-wheel-on-social-care/)
+- [GOV.UK: National Living Wage to £13.21](https://www.gov.uk/government/news/lpc-recommendations-take-the-national-living-wage-to-1321)
+- [Age UK Factsheet 37: Hospital discharge and recovery (Nov 2026)](https://www.ageuk.org.uk/siteassets/documents/factsheets/fs37_hospital_discharge_fcs.pdf)
+- [Carers UK: Carers Rights Day](https://www.carersuk.org/news-and-campaigns/our-campaigns/carers-rights-day/)
+- Google Trends, UK, web search, 5 years to Nov 2026: home care, respite care, dementia care, care jobs

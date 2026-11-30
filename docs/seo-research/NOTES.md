@@ -190,3 +190,121 @@ the map results were checked instead.
   "home care guide Maidstone", "dementia care at home Maidstone" (Dementia
   Action Week), "what to do after a dementia diagnosis", "staying active and
   connected in winter", local Christmas events, careers.
+
+## 30 Nov 2026 (third round): the UK picture in November 2026
+
+### Google Search
+
+- **Core updates 2026** (Google Search Status Dashboard, read 30 Nov 2026):
+  March (27 Mar), May (21 May), **November (10 Nov, 13 days 20 hours, so
+  finished 24 Nov)**, and a **December 2026 core update announced 24 Nov**
+  (listed as "Information", no start date yet). Spam updates in March, June,
+  August, September. Industry commentary: wait at least a week after an
+  update ends before judging its effect.
+- **AI features** (Search Central, "AI features and your website", updated
+  10 Dec 2025): no special optimisation, files or schema needed; a page must
+  be indexed and snippet-eligible; AI Overviews and AI Mode clicks count in
+  Search Console under "Web"; Google says clicks from pages with AI Overviews
+  are "higher quality". It lists "Checking that your … Business Profile
+  information is up-to-date" among the fundamentals. Controls: nosnippet,
+  max-snippet, noindex; Google-Extended for training and grounding outside
+  Search.
+- **AI Overviews and health** (secondary, indicative only): SISTRIX on UK
+  newsbrands, Jan to Apr 2026, reported AI Overviews on 72% of health
+  searches and health click-through down about 20%. Whitespark reported AI
+  Overviews on about 68% of local searches. Methods differ; treat as
+  direction, not fact. The consistent message: informational questions lose
+  clicks; the Business Profile and map results keep their value.
+
+### Reviews: Google's rules and UK law
+
+- **Google Business Profile Help, "Tips to get more reviews"** (read 30 Nov
+  2026): reviews "must reflect a genuine experience"; offering incentives
+  (free or discounted goods or services) to post, change or remove reviews is
+  "fake engagement and is strictly prohibited". Ask with a Google link or QR
+  code. Reply politely, keep it short, never share the reviewer's private
+  information, invite them to contact you, sign with a name or initials.
+- **Unconfirmed:** blog posts claim Google banned asking customers to name
+  staff, staff review quotas, kiosks and review gating in April 2026. Not
+  found on Google's own pages; avoid those practices anyway.
+- **CMA** (gov.uk, "Reviews: guidance for businesses and agencies", updated
+  28 Aug 2025 after the DMCC Act): don't pose as customers, don't commission
+  fake reviews, don't offer money or gifts for positive reviews; agencies
+  (PR, marketing, SEO) are covered too. Fines up to 10% of global turnover;
+  possibly criminal. Since April 2025 fake reviews, undisclosed incentivised
+  reviews, hiding negative reviews and misleading star ratings are "banned
+  practices" under the DMCC Act 2024.
+- **CMA investigations, 27 Mar 2026** (gov.uk news): Autotrader and Feefo
+  (unpublished 1-star reviews), **Dignity (whether staff were asked to write
+  positive reviews of its crematoria)**, Just Eat (inflated ratings), Pasta
+  Evangelists (discounts for 5-star reviews). Which? research quoted: 89% of
+  people use reviews. 14 businesses now under the new powers; an update on
+  the review cases is expected winter 2026/27.
+- **Site check:** the theme already doesn't mark testimonials up as
+  Review/AggregateRating (`template-parts/home/testimonial.php`).
+
+### How families choose care (Care England with Log my Care, 29 Apr 2026)
+
+Sapio Research, 1,000 people arranging care (older people's services,
+working-age adults, home care):
+
+- 97% found arranging care difficult; only 3% straightforward.
+- Two thirds started without knowing what type of care was needed.
+- 47% started because needs increased; 21% because of caregiver stress.
+- Sources used: **directories 55%, online search 40%, word of mouth 38%**;
+  inspection reports such as CQC ratings only 19%.
+- Deciding factors: **reputation 30%, safety and safeguarding 29%, cost 25%,
+  staff experience 24%**; inspection reports 11%.
+- Home care especially: families can't visit, so they judge "credibility and
+  communication from the earliest interaction".
+
+### CQC
+
+- Draft adult social care assessment framework published March 2026 (rating
+  characteristics return; five key questions and four ratings stay). No
+  confirmed start date found. CQC's State of Care 2025/26 (23 Oct 2026) says
+  ratings under the current framework shouldn't be compared with earlier
+  ones. A rating shown on the site should always carry its date.
+
+### Context in the UK, November 2026
+
+- **Casey Commission** (11 Nov 2026, research by the Nuffield Trust and the
+  Institute for Government): "no one" is in charge of adult social care;
+  **self-funders pay on average about 40% more for the same care** than
+  council-funded people; final recommendations toward a National Care
+  Service expected summer 2027. (Secondary reports; Commission site
+  caseycommission.co.uk.)
+- **National Living Wage £13.21 from 1 April 2027** (+3.9%; gov.uk "LPC
+  recommendations take the National Living Wage to £13.21"). Care prices are
+  likely to rise in April across the sector.
+- **Adult social care Fair Pay Agreement**: plan announced 16 Jul 2026,
+  £500m in 2028-29; negotiating body due by the end of 2026; no pay rates
+  yet.
+- **Winter and hospital discharge**: NHS England's winter letter (17 Jul
+  2026, per secondary source) and a Model discharge pathway (July 2026,
+  "home first", per Age UK factsheet 37, November 2026). Intermediate care /
+  reablement is free for up to six weeks. Attendance Allowance £76.70 or
+  £114.60 a week (Apr 2026 to Apr 2027, Age UK).
+- **Kent County Council**: council tax up 3.986% for 2026-27 (Band D
+  £1,758.60); a January 2026 paper proposed a CPI-linked fee uplift for home
+  care providers; capital limit for full self-funding £23,250 (secondary
+  sources; check KCC's charging policy).
+- **Carers Rights Day** was Thursday 19 Nov 2026 (Carers UK).
+- **2027 dates (unconfirmed, aggregators):** Dementia Action Week 17 to 23
+  May 2027; Carers Week 7 to 13 June 2027. Confirm with Alzheimer's Society
+  and Carers Week before publishing.
+
+### Seasonality (Google Trends, UK, web search, 5 years to Nov 2026)
+
+Read from the Trends chart (weekly points, 28 Nov 2021 to Nov 2026), month
+averages as an index where 100 = the term's own average:
+
+| Term | Highest | Lowest | Notes |
+| --- | --- | --- | --- |
+| home care | Jan 105, Feb–Mar 103 | Dec 94, May 96 | 2026 is the highest year in five (88 against 76–81) |
+| respite care | Jul 107, Jun/Aug 104 | Dec 91, Nov 94 | Summer holidays |
+| dementia care | Jul 103, Mar 102 | Dec 93 | Fairly flat; 2026 highest year |
+| care jobs | Jan 113, Feb 106 | Dec 86, Nov 92 | New-year job hunting |
+
+Relative sizes (UK average over 5 years): home care 78, care jobs 17,
+dementia care 4, respite care 2.
