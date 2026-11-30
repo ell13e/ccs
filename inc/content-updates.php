@@ -943,6 +943,7 @@ function ccs_content_update_steps() {
 		'ccs_signs_article_2026_12',
 		'ccs_care_home_article_2027_01',
 		'ccs_careers_seo_2026_11',
+		'ccs_hsc_jobs_article_2027_01',
 	);
 }
 
@@ -1438,6 +1439,130 @@ function ccs_careers_seo_2026_11() {
 		update_post_meta( $careers->ID, 'ccs_page_heading', 'Care jobs in Maidstone and Kent' );
 	}
 	update_option( 'ccs_careers_seo_2026_11', '1', false );
+}
+
+/**
+ * January careers article (client approved 30 Nov 2026; docs/drafts/
+ * 2027-01-health-and-social-care-jobs.md): what jobs a health and social
+ * care level 2 or 3 leads to, for students and job-seekers ("health and
+ * social care level 3 jobs", "jobs with health and social care level 2";
+ * research notes, round 5). Facts from the National Careers Service, the
+ * government's care workforce pathway and Skills for Care (read 30 Nov 2026,
+ * linked in the article) and the site's own careers pages. Placements, work
+ * experience and apprenticeships at CCS are left out until confirmed.
+ *
+ * @return string HTML.
+ */
+function ccs_hsc_jobs_article_content() {
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	return '<p>If you’re studying health and social care, or you’ve just finished a course, the most direct use of it is a job in care. It’s also one of the few careers where a qualification is welcome but not essential: many people start with none and are trained at work.</p>
+<p>Here’s what each level usually leads to, how far it can take you, and how to get started.</p>
+<h2>The levels in plain words</h2>
+<ul>
+<li><strong>Level 2</strong> is the starting level for care work. It covers the basics of supporting someone safely and well.</li>
+<li><strong>Level 3</strong> is for more experienced carers. It’s the usual qualification for senior care roles.</li>
+<li><strong>Level 5</strong> is the management level. The government’s care workforce pathway says every registered manager of a care service must have, or be working towards, a Level 5 Diploma in Leadership and Management.</li>
+</ul>
+<h2>Jobs with a level 2</h2>
+<p>The National Careers Service lists these as the same job under different names: <strong>care worker</strong>, <strong>care assistant</strong> and <strong>support worker</strong>. You help people with daily life so they can stay as independent as possible: personal care, meals, medicines, company, and keeping records up to date.</p>
+<p>You could do this:</p>
+<ul>
+<li><strong>in people’s own homes</strong> (home care, also called domiciliary care), where you visit a few people regularly</li>
+<li><strong>in a care home</strong>, as part of a team on shifts</li>
+<li><strong>in a hospital</strong>, as a healthcare assistant</li>
+</ul>
+<p>The National Careers Service gives an average salary of £20,000 for a new care worker and £25,000 with experience.</p>
+<h2>Jobs with a level 3</h2>
+<p>With a level 3 and some experience, you can apply for <strong>senior care worker</strong> (or senior care assistant) roles. According to the National Careers Service, seniors develop and review care plans, keep medication records, talk with families about how their relative is doing, and train and mentor new starters. It gives an average of £24,000 to £29,000.</p>
+<p>From there, the routes include:</p>
+<ul>
+<li><strong>specialist care</strong>, such as dementia, end of life or complex care</li>
+<li><strong>supervisor or team leader</strong>, managing a small team</li>
+<li><strong>deputy manager</strong> and <strong>registered manager</strong>, with a Level 5</li>
+<li><strong>nursing</strong>: many nurses and nursing associates started as carers</li>
+</ul>
+<p>The government’s care workforce pathway sets these out as a career structure for the whole sector, from someone new to care up to registered manager.</p>
+<h2>No qualification yet?</h2>
+<p>You don’t need one to start. The National Careers Service says you can apply for care worker jobs directly and be trained by your employer, and that kindness and a respectful attitude matter most. Other ways in:</p>
+<ul>
+<li><strong>An apprenticeship.</strong> Options include the Level 2 Adult Care Worker and Level 3 Lead Adult Care Worker apprenticeships, and a Level 2 foundation apprenticeship for people aged 16 to 21.</li>
+<li><strong>Volunteering</strong> with a care home, charity, hospice or the NHS, for experience before you apply.</li>
+<li><strong>Caring for someone you know.</strong> The National Careers Service says it counts as experience in a caring role, so put it on your application.</li>
+</ul>
+<p>Whichever way you come in, you’ll start with the <strong>Care Certificate</strong>. It’s the set of standards for anyone new to care, updated in March 2025 to 16 standards, including a new one on learning disability and autism.</p>
+<h2>Starting in home care with us</h2>
+<p>We’re a small, family-run home care provider in Maidstone, and most of our team started with no care qualifications at all. If you join us:</p>
+<ul>
+<li><strong>No experience is needed.</strong> We look for kindness and reliability first.</li>
+<li><strong>Your training is paid.</strong> You complete the Care Certificate before you work alone, and shadow an experienced carer for as long as it takes, not a fixed number of shifts.</li>
+<li><strong>We fund your qualifications.</strong> The Level 2 and Level 3 diplomas, with local providers including MidKent College, and we cover the study time.</li>
+<li><strong>We pay for your DBS check</strong>, your travel time between visits and mileage.</li>
+<li><strong>You keep a small group of regular clients</strong>, so you get to know the people you care for.</li>
+<li><strong>You can progress.</strong> Carer, senior carer, field supervisor, care coordinator, deputy manager, registered manager. Almost everyone in our office started on the rounds, and we recruit from our own team first.</li>
+<li><strong>If you want to move into nursing</strong>, we’ll support an access route and work around your study.</li>
+</ul>
+<p>If you already have a level 2 or 3, it counts from day one. If you don’t, we’ll help you get one.</p>
+<p>' . $a( home_url( '/careers/current-vacancies/' ), 'See our current vacancies' ) . ', or read more about ' . $a( home_url( '/careers/working-with-us/' ), 'working with us' ) . ' and our ' . $a( home_url( '/careers/professional-development/' ), 'training and progression' ) . '.</p>
+<h2>Sources</h2>
+<ul>
+<li>' . $a( 'https://nationalcareers.service.gov.uk/job-profiles/care-worker', 'National Careers Service: Care worker' ) . '</li>
+<li>' . $a( 'https://nationalcareers.service.gov.uk/job-profiles/senior-care-worker', 'National Careers Service: Senior care worker' ) . '</li>
+<li>' . $a( 'https://www.gov.uk/government/publications/care-workforce-pathway-for-adult-social-care/care-workforce-pathway-for-adult-social-care-overview', 'GOV.UK: Care workforce pathway for adult social care' ) . '</li>
+<li>' . $a( 'https://www.gov.uk/government/publications/care-workforce-pathway-for-adult-social-care/registered-manager-role-category', 'GOV.UK: Care workforce pathway, registered manager' ) . '</li>
+<li>' . $a( 'https://www.skillsforcare.org.uk/Developing-your-workforce/Care-Certificate/Care-Certificate-standards.aspx', 'Skills for Care: Care Certificate standards' ) . '</li>
+</ul>';
+}
+
+/**
+ * Add the careers article once, scheduled for Monday 11 January 2027, 9am
+ * UK time, a week after the families article, while care job searches are
+ * at their January peak. On a site set up after that date it's published
+ * straight away. Skipped if an article already exists at its address.
+ *
+ * @return void
+ */
+function ccs_hsc_jobs_article_2027_01() {
+	if ( get_option( 'ccs_hsc_jobs_article_2027_01' ) ) {
+		return;
+	}
+	$slug = 'health-and-social-care-jobs';
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
+		$when   = '2027-01-11 09:00:00';
+		$future = strtotime( $when . ' UTC' ) > time();
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'     => 'post',
+					'post_status'   => $future ? 'future' : 'publish',
+					'post_date'     => $future ? $when : current_time( 'mysql' ),
+					'post_date_gmt' => $future ? $when : current_time( 'mysql', true ),
+					'post_author'   => $admins ? (int) $admins[0]->ID : 1,
+					'post_title'    => 'What jobs can you get with a health and social care qualification?',
+					'post_name'     => $slug,
+					'post_excerpt'  => 'The jobs a health and social care level 2 or level 3 leads to, how far you can progress, and how to start in care without a qualification.',
+					'post_content'  => ccs_hsc_jobs_article_content(),
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ccs_seo_title', 'Health and social care level 2 and 3 jobs' );
+			update_post_meta( $id, 'ccs_meta_description', 'Studying health and social care? The jobs a level 2 or level 3 leads to, how far you can progress, and how to start in care without a qualification.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'health and social care level 3 jobs' );
+			$term = get_term_by( 'slug', 'from-the-team', 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
+				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'category' );
+			}
+			if ( $term instanceof WP_Term ) {
+				wp_set_post_categories( $id, array( (int) $term->term_id ), false );
+			}
+		}
+	}
+	update_option( 'ccs_hsc_jobs_article_2027_01', '1', false );
 }
 
 /**

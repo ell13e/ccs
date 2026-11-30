@@ -381,3 +381,54 @@ and other cities. Highest bid shown in brackets.
 - **Jobs, UK:** home care jobs, homecare vacancies, care worker job, care
   assistant vacancies, live in carer job (1k–10k each); companionship care
   jobs (100–1k).
+
+## Round 5: health and social care students and job-seekers (30 Nov 2026)
+
+Client's question: do people studying health and social care, or looking for
+job experience in it, search for care work? Yes, and in good numbers.
+
+**Google UK suggestions:** health and social care jobs (kent, maidstone, no
+experience); health and social care work experience (near me, year 10, year
+12); health and social care placements (for college students, level 3);
+"what jobs can you get with health and social care level 3"; jobs with
+health and social care level 2 / level 3; T level health and social care
+placement; health and social care apprenticeships (for 16 and 17 year olds,
+near me); care work experience; healthcare work experience.
+
+**Keyword Planner, UK, monthly (range | 3-month change | top-of-page bid):**
+
+| Phrase | Searches | Bid |
+| --- | --- | --- |
+| health and social care jobs | 1k–10k | £1.48 |
+| health and social care apprenticeships | 1k–10k | £1.48 |
+| health and social care careers | 100–1k | £1.48 |
+| health and social care apprenticeships near me | 100–1k (+900%) | £1.19 |
+| health and social care level 3 jobs | 100–1k | £0.50 |
+| jobs with health and social care level 2 | 100–1k (-90%) | £0.73 |
+| health and social care placements | 100–1k | £2.83 |
+| health and social care work experience | 100–1k | £3.11 |
+| healthcare work experience | 100–1k | £3.11 |
+| health and social care jobs kent | 10–100 | £0.42 |
+| health and social care jobs no experience | 10–100 | £0.71 |
+| health and social care placements near me | 10–100 | £2.41 |
+| health and social care work experience near me | 10–100 | £3.77 |
+| care work experience | 10–100 | |
+| t level health placement | 10–100 | |
+| care jobs for 16 year olds / 17 year olds | 10–100 each | |
+| health and social care jobs maidstone, placements for college students, T level health and social care placement, care apprenticeships kent, carer jobs for students | too few to show | |
+
+**What it means:**
+- Students search in three ways: what jobs a qualification leads to (level
+  2/3 jobs), getting experience (work experience, placements, T level), and
+  apprenticeships. The "jobs with a level 2/3" searches match what the
+  Professional development page already says (Level 2, 3 and 5 diplomas
+  funded, with MidKent College), but no page answers them directly.
+- Local versions are small; this is mostly national, so a page wins it by
+  answering the question well, with Kent mentioned, not by local wording.
+- Work experience and placement searches have the highest bids in this set
+  (about £3), so other employers and colleges compete for them.
+- Placements, work experience, T level placements and apprenticeships can
+  only be claimed if CCS offers them (not confirmed; the site shows a team
+  member at an apprenticeships fair and names MidKent College for funded
+  diplomas only). Under-18s also raise safeguarding rules for home visits,
+  so this needs the registered manager's answer first.
