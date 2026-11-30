@@ -947,6 +947,7 @@ function ccs_content_update_steps() {
 		'ccs_careers_corrections_2026_11',
 		'ccs_cost_article_2027_02',
 		'ccs_minimum_visit_2026_11',
+		'ccs_carer_article_2027_03',
 	);
 }
 
@@ -1774,6 +1775,141 @@ function ccs_minimum_visit_2026_11() {
 		}
 	}
 	update_option( 'ccs_minimum_visit_2026_11', '1', false );
+}
+
+/**
+ * March article (client approved 30 Nov 2026; docs/drafts/
+ * 2027-03-finding-a-carer.md): finding a carer and choosing a home care
+ * agency, with the questions to ask (SEO map, section 4, gap 4). Sources,
+ * read 30 Nov 2026 and linked in the article: the CQC's "What can you expect
+ * from a good home-care agency?" (the client's copy of the 2016 leaflet and
+ * the current page, which match), the NHS homecare page and the Homecare
+ * Association. CCS facts are from the site, plus two the client confirmed
+ * that day: two references for every carer, and a one-hour minimum visit.
+ *
+ * @return string HTML.
+ */
+function ccs_carer_article_content() {
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	return '<p>Finding a carer for someone you love is a big decision, and it often has to be made quickly. A 2026 survey for Care England found that 97% of people arranging care found it difficult. With home care you can’t walk round a building first, so it helps to know what to check and what to ask.</p>
+<h2>Start with the CQC</h2>
+<p>Every home care agency in England that provides personal care must be registered with the Care Quality Commission (CQC), the independent regulator. The NHS suggests using the CQC website to find agencies and read their latest inspection report. Every agency must also show its CQC rating on its website.</p>
+<p>When you look at a report, check:</p>
+<ul>
+<li><strong>the date</strong>: a rating describes the service when it was assessed</li>
+<li><strong>all five ratings</strong>: the CQC asks whether a service is safe, effective, caring, responsive and well-led, and the overall rating is a summary</li>
+<li><strong>what people said</strong>: reports include what people using the service, and their families, told the inspectors</li>
+<li><strong>who runs it</strong>: the listing names the registered manager</li>
+</ul>
+<h2>An agency or a private carer?</h2>
+<p>You can use an agency, or employ a carer yourself (sometimes called a private carer or personal assistant). The Homecare Association points out that regulated agencies check the staff they recruit, train them, and are inspected. The NHS says that if you employ a carer yourself, you take on the legal responsibilities of an employer, including arranging cover when they’re ill or on holiday.</p>
+<h2>Questions to ask an agency</h2>
+<p>These come from the NHS and the Homecare Association. You don’t need to ask them all: the Homecare Association suggests choosing two or three that matter most to you.</p>
+<h3>About the carers</h3>
+<ul>
+<li>Have your carers looked after someone with needs like mine?</li>
+<li>How will you choose the right carer for me, and will I meet them first?</li>
+<li>Will I see the same carers?</li>
+<li>What happens if my regular carer is ill or on holiday?</li>
+<li>Do you interview every carer, take references and do a criminal record (DBS) check?</li>
+<li>What training do your carers have before they start, and after?</li>
+</ul>
+<h3>About the visits</h3>
+<ul>
+<li>Will my carer come in an agreed time slot, and will I be told if they’re running late?</li>
+<li>Is there a written care plan, and can I help shape it?</li>
+<li>How can I contact you during the day, out of hours and in an emergency?</li>
+</ul>
+<h3>About the money</h3>
+<ul>
+<li>What will I pay, and what’s charged as an extra?</li>
+<li>Is there a minimum charge if I only need a little care?</li>
+<li>Do you have a contract I can read before signing?</li>
+</ul>
+<h2>What good care looks like</h2>
+<p>The CQC sets out what you can expect from a home care agency rated good. Among other things:</p>
+<ul>
+<li>you’re introduced to the staff who are going to care for you</li>
+<li>if your carer needs to change at short notice, you’re told, so you know who to expect</li>
+<li>there are enough staff for a reliable service that isn’t rushed</li>
+<li>your care is set out in a written plan that you, and your family where appropriate, help to write, and it changes as your needs do</li>
+<li>you can have a say in who helps you with personal care, like washing and dressing</li>
+<li>concerns and complaints are taken seriously and answered in good time</li>
+</ul>
+<p>The NHS adds that carers should knock or ring and say who they are before coming in, and carry an identity card.</p>
+<h2>If something goes wrong</h2>
+<p>Tell the agency first; every agency must have a complaints procedure. If you’re not happy with how it’s handled, the NHS says you can go to the Local Government and Social Care Ombudsman, whether you pay for your own care or the council does. You can also tell the CQC about your experience.</p>
+<h2>How we’d answer</h2>
+<p>We’re a home care provider in Maidstone, and these are questions we’re happy to be asked. Some of our answers:</p>
+<ul>
+<li><strong>Our CQC rating is Good</strong>, in all five areas, from the report published on 6 December 2023. It’s on ' . $a( home_url( '/cqc-and-our-care/' ), 'our CQC page' ) . ', with a link to the full report.</li>
+<li><strong>Our prices are published</strong> on ' . $a( home_url( '/costs-and-funding/' ), 'our costs page' ) . ', and every visit is at least an hour.</li>
+<li><strong>You meet your carers first.</strong> We agree a care plan with you and introduce your carers before your care begins.</li>
+<li><strong>You have a small, named team</strong>, chosen for the times you need, so the people who visit get to know you.</li>
+<li><strong>Out of hours, there’s always someone on call</strong> who can see your care plan.</li>
+<li><strong>Every visit is logged</strong>, and family members you agree to can see the notes.</li>
+<li><strong>Every carer is DBS-checked</strong>, we take two references for every carer we recruit, and every carer is trained in safeguarding before their first shift.</li>
+</ul>
+<p>A first conversation is free, takes about twenty minutes, and there’s nothing to sign. Ask us anything on this list.</p>
+<p>' . $a( home_url( '/contact-us/' ), 'Book a free consultation' ) . ' or call ' . $a( 'tel:01622809881', '01622 809 881' ) . '. You can also read ' . $a( home_url( '/getting-started/' ), 'how getting started works' ) . '.</p>
+<h2>Sources</h2>
+<ul>
+<li>' . $a( 'https://www.cqc.org.uk/care-services/what-expect-good-care-service/what-can-you-expect-good-home-care-agency', 'CQC: What can you expect from a good home-care agency?' ) . '</li>
+<li>' . $a( 'https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/homecare/', 'NHS: Help at home from a paid carer' ) . '</li>
+<li>' . $a( 'https://www.homecareassociation.org.uk/find-care/choosing-care-at-home.html', 'Homecare Association: Choosing care at home' ) . '</li>
+<li>Care England and Log my Care, survey of 1,000 people arranging care (April 2026)</li>
+</ul>';
+}
+
+/**
+ * Add the March article once, scheduled for Monday 1 March 2027, 9am UK
+ * time. On a site set up after that date it's published straight away.
+ * Skipped if an article already exists at its address.
+ *
+ * @return void
+ */
+function ccs_carer_article_2027_03() {
+	if ( get_option( 'ccs_carer_article_2027_03' ) ) {
+		return;
+	}
+	$slug = 'finding-a-carer';
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
+		$when   = '2027-03-01 09:00:00';
+		$future = strtotime( $when . ' UTC' ) > time();
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'     => 'post',
+					'post_status'   => $future ? 'future' : 'publish',
+					'post_date'     => $future ? $when : current_time( 'mysql' ),
+					'post_date_gmt' => $future ? $when : current_time( 'mysql', true ),
+					'post_author'   => $admins ? (int) $admins[0]->ID : 1,
+					'post_title'    => 'Finding a carer: how to choose a home care agency, and the questions to ask',
+					'post_name'     => $slug,
+					'post_excerpt'  => 'What to check first, the questions worth asking a home care agency, what good care looks like according to the CQC, and what to do if things go wrong.',
+					'post_content'  => ccs_carer_article_content(),
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ccs_seo_title', 'Finding a carer: how to choose a home care agency' );
+			update_post_meta( $id, 'ccs_meta_description', 'How to find a good home care agency: what to check first, the questions worth asking, what good care looks like according to the CQC, and what to do if things go wrong.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'finding a carer' );
+			$term = get_term_by( 'slug', 'from-the-team', 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
+				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'category' );
+			}
+			if ( $term instanceof WP_Term ) {
+				wp_set_post_categories( $id, array( (int) $term->term_id ), false );
+			}
+		}
+	}
+	update_option( 'ccs_carer_article_2027_03', '1', false );
 }
 
 /**

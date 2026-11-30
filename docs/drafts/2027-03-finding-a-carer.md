@@ -1,6 +1,6 @@
 # Draft article for approval: March 2027
 
-**Status:** draft for the client, 30 Nov 2026. Nothing added to the site yet.
+**Status:** approved by the client on 30 Nov 2026; added by the theme's one-time update `ccs_carer_article_2027_03`, scheduled for Monday 1 March 2027, 9am (published at once on a site set up after that date). The three question groups are subheadings on the page.
 **Publish:** Monday 1 March 2027, while home care searches are still at
 their spring high (SEO map, section 6). This is gap 4 in the SEO map,
 section 4 ("Questions to ask a home care agency").
