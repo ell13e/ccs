@@ -37,8 +37,10 @@ get_header();
 		if ( function_exists( 'ccs_reading_time_label' ) ) {
 			$ccs_art_meta[] = ccs_reading_time_label();
 		}
-		/* translators: %s: author display name. */
-		$ccs_art_meta[] = sprintf( __( 'By %s', 'ccs-wp-theme' ), get_the_author() );
+		// The byline links to About when the article is published under the
+		// organisation's own name (client, 2 Dec 2026); a person's name stays plain.
+		$ccs_art_author = get_the_author();
+		$ccs_art_about  = html_entity_decode( $ccs_art_author, ENT_QUOTES, 'UTF-8' ) === html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) ? ccs_page_url( 'about-home-care-maidstone' ) : '';
 		?>
 		<header class="page-hero page-hero--article">
 			<div class="page-hero__inner container container--lg">
@@ -55,6 +57,15 @@ get_header();
 						<?php foreach ( array_slice( $ccs_art_meta, 1 ) as $ccs_art_m ) : ?>
 							<span class="page-hero__meta-item"><?php echo esc_html( $ccs_art_m ); ?></span>
 						<?php endforeach; ?>
+						<span class="page-hero__meta-item">
+							<?php
+							printf(
+								/* translators: %s: author display name. */
+								esc_html__( 'By %s', 'ccs-wp-theme' ),
+								$ccs_art_about ? '<a href="' . esc_url( $ccs_art_about ) . '">' . esc_html( $ccs_art_author ) . '</a>' : esc_html( $ccs_art_author )
+							);
+							?>
+						</span>
 					</p>
 				</div>
 			</div>

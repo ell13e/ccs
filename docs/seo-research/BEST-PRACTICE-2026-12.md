@@ -32,7 +32,7 @@ It adds to `NOTES.md`, `../SEO-MAP.md` and `../SEO-PLUGIN-PLAN.md`.
 | --- | --- | --- |
 | Original information, first-hand experience and a substantial answer; not mainly a summary of other sources | [G] | Mixed (see part 4, item 2) |
 | On health, money and safety topics, accuracy and trust count most, in line with expert consensus | [G] | Good: sources are linked and were corrected on 2 December |
-| Show who wrote it and why they know; bylines lead to author information; never invent an author | [G] | "By Continuity of Care Services" on articles, with no link. Named, reviewed authorship is a decision for CCS |
+| Show who wrote it and why they know; bylines lead to author information; never invent an author | [G] | "By Continuity of Care Services" on articles, linked to About since 2 December. Named, reviewed authorship is a decision for CCS |
 | Tell readers how content was made where they would reasonably wonder, including AI help | [G] | Not stated. A decision for CCS |
 | Fact-check AI-assisted work, including titles, descriptions and alt text | [G] | Sources checked article by article. The published pages weren't re-read for this report |
 | One clear, unique, accurate title; no stuffing. Google sets no length limit but cuts long ones | [G] | All unique and 65 characters or fewer (66 pages) |
@@ -114,7 +114,7 @@ Search Console, not page views.
 
 ## 4. What I'd do at CCS, in order
 
-Items 1, 5 and 6 were done on 2 December at the client's request.
+Items 1, 5 and 6, and the byline in item 3, were done on 2 December at the client's request.
 Nothing else has been changed; each needs your go-ahead.
 
 1. **Language bug: fixed (code).** The preview said `en-US` in the page and
@@ -129,9 +129,10 @@ Nothing else has been changed; each needs your go-ahead.
    reader could get much of it from the source. One short, true paragraph in
    each from Mags, Keelie, Amanda or a carer would make it CCS's own. It must
    be theirs: nothing can be written for them. Ask for one example per article.
-3. **Make authorship clear (decision).** Options: keep the organisation
-   byline and link it to About; or name a real reviewer, only if they actually
-   review it. Also decide whether to say how articles are made.
+3. **Make authorship clear: byline linked (2 December).** The client kept the
+   organisation byline and linked it to About. Naming a real reviewer stays an
+   option, only if they actually review it. Still to decide: whether to say how
+   articles are made.
 4. **Service pages: keep the shared blocks, deepen the unique part (copy).**
    Pairs of service pages share about 45% of their wording (median; highest
    52%), in the closing sections: how care starts, costs, the call-back note. The

@@ -1051,7 +1051,7 @@ a.card {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--space-2xs) var(--space-sm);
+	gap: var(--space-2xs) calc(var(--space-sm) + var(--space-2xs));
 	margin: var(--space-sm) 0 0;
 	font-size: var(--text-sm);
 	color: var(--color-text-light);
@@ -1059,9 +1059,17 @@ a.card {
 
 /* Space rather than drawn dots, for the reason given on .post-card__meta above:
    this row wraps on mobile and a leading bullet on the wrapped line reads as a
-   list marker. */
-.page-hero__meta > * + * {
-	margin-left: var(--space-2xs);
+   list marker. The space is all in the gap, so a wrapped line starts at the edge. */
+
+/* The byline's link to About: underlined like any link in text, with a 44px
+   hit area that doesn't change the row's height. */
+.page-hero__meta-item a {
+	display: inline-block;
+	padding-block: 0.75rem;
+	margin-block: -0.75rem;
+	color: var(--color-primary);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 .single-post__caption {
