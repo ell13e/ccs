@@ -1,6 +1,6 @@
 # Draft article for approval: June 2027
 
-**Status:** approved by the client on 1 Dec 2026; added by the theme's one-time update `ccs_heat_article_2027_06`, scheduled for Monday 7 June 2027, 9am UK time (published at once on a site set up after that date). Search volumes still to check; the search phrase can be changed in the SEO box.
+**Status:** approved by the client on 1 Dec 2026; added by the theme's one-time update `ccs_heat_article_2027_06`, scheduled for Monday 7 June 2027, 9am UK time (published at once on a site set up after that date). Search volumes checked 2 Dec 2026 (below); the search phrase can be changed in the SEO box.
 **Publish:** Monday 7 June 2027, 9am UK time. UKHSA's heat-health alert
 season starts on 1 June, and respite and summer care questions peak in July
 (SEO map, section 6).
@@ -9,19 +9,30 @@ season starts on 1 June, and respite and summer care questions peak in July
 | Field | Draft | Length |
 | --- | --- | --- |
 | Title (on the page) | Keeping an older relative safe in hot weather | |
-| SEO title | Hot weather and older people: how to keep them safe | 50 |
-| Description | Hot weather is riskier for anyone over 65. How to keep a home cool, prevent dehydration, spot heat exhaustion and heatstroke, and get heat-health alerts. | 152 |
-| Search phrase | hot weather older people | |
+| SEO title | How to keep elderly people cool in hot weather | 46 |
+| Description | How to keep elderly relatives cool in hot weather: keeping the home cool, drinks, the signs of heat exhaustion and heatstroke, and heat-health alerts. | 150 |
+| Search phrase | how to keep elderly cool in hot weather | |
 | Address | /hot-weather-older-people/ | |
 
-**Search volumes: still to check.** Keyword Planner wouldn't load in the
-browser pane on 30 Nov 2026. Phrases to check before publishing:
-- heatwave elderly; keeping cool elderly; how to keep elderly cool in hot
-  weather;
-- signs of dehydration in elderly; elderly heat exhaustion;
-- heat health alert; hot weather dementia.
+**Searches this answers** (Keyword Planner UK, 2 Dec 2026; an average over the
+year, so summer months will be higher):
 
-The search phrase may change once those numbers are in.
+| Search | Monthly searches | Bid (low to high) |
+| --- | --- | --- |
+| heat health alert | 1,000 to 10,000 | |
+| signs of dehydration in elderly | 100 to 1,000 | £0.52 to £1.54 |
+| symptoms of dehydration in elderly | 100 to 1,000 | £0.32 to £1.54 |
+| elderly heat exhaustion | 100 to 1,000 | |
+| symptoms of heat stroke in elderly | 100 to 1,000 | |
+| how to keep elderly cool in hot weather | 10 to 100 | |
+| heatwave elderly | 10 to 100 | |
+| hot weather older people, keeping cool elderly, hot weather dementia | no figure shown | |
+
+The search phrase was "hot weather older people", which has no figure. The
+client changed it on 2 Dec 2026 to the closest phrase with one that fits the
+whole article and the SEO title and description
+match it (theme update `ccs_heat_seo_2026_12`). The article still says "older
+people".
 
 ---
 
@@ -171,7 +182,6 @@ quote anyone.
   to get them.
 
 **Check before publishing:**
-- the search volumes (above);
 - that the alert season dates are unchanged for 2027;
 - the NHS and UKHSA links.
 

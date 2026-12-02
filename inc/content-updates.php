@@ -953,6 +953,7 @@ function ccs_content_update_steps() {
 		'ccs_heat_article_2027_06',
 		'ccs_article_sources_2026_12',
 		'ccs_carer_complaints_2026_12',
+		'ccs_heat_seo_2026_12',
 	);
 }
 
@@ -2268,9 +2269,9 @@ function ccs_heat_article_2027_06() {
 			true
 		);
 		if ( ! is_wp_error( $id ) ) {
-			update_post_meta( $id, 'ccs_seo_title', 'Hot weather and older people: how to keep them safe' );
-			update_post_meta( $id, 'ccs_meta_description', 'Hot weather is riskier for anyone over 65. How to keep a home cool, prevent dehydration, spot heat exhaustion and heatstroke, and get heat-health alerts.' );
-			update_post_meta( $id, '_ccs_seo_phrase', 'hot weather older people' );
+			update_post_meta( $id, 'ccs_seo_title', 'How to keep elderly people cool in hot weather' );
+			update_post_meta( $id, 'ccs_meta_description', 'How to keep elderly relatives cool in hot weather: keeping the home cool, drinks, the signs of heat exhaustion and heatstroke, and heat-health alerts.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'how to keep elderly cool in hot weather' );
 			$term = get_term_by( 'slug', 'from-the-team', 'category' );
 			if ( ! $term instanceof WP_Term ) {
 				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
@@ -2371,6 +2372,36 @@ function ccs_carer_complaints_2026_12() {
 		}
 	}
 	update_option( 'ccs_carer_complaints_2026_12', '1', false );
+}
+
+/**
+ * June article's search phrase (client, 2 Dec 2026): Keyword Planner shows no
+ * figure for "hot weather older people", so it's now the closest phrase with
+ * one that fits the whole article, and the SEO title and description match
+ * it. The article itself still says "older people". Each field is changed
+ * only if it's still the old wording; statuses are listed because 'any'
+ * leaves out scheduled posts.
+ *
+ * @return void
+ */
+function ccs_heat_seo_2026_12() {
+	if ( get_option( 'ccs_heat_seo_2026_12' ) ) {
+		return;
+	}
+	$swaps = array(
+		'_ccs_seo_phrase'      => array( 'hot weather older people', 'how to keep elderly cool in hot weather' ),
+		'ccs_seo_title'        => array( 'Hot weather and older people: how to keep them safe', 'How to keep elderly people cool in hot weather' ),
+		'ccs_meta_description' => array( 'Hot weather is riskier for anyone over 65. How to keep a home cool, prevent dehydration, spot heat exhaustion and heatstroke, and get heat-health alerts.', 'How to keep elderly relatives cool in hot weather: keeping the home cool, drinks, the signs of heat exhaustion and heatstroke, and heat-health alerts.' ),
+	);
+	$found = get_posts( array( 'name' => 'hot-weather-older-people', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+	if ( $found ) {
+		foreach ( $swaps as $key => $swap ) {
+			if ( get_post_meta( $found[0]->ID, $key, true ) === $swap[0] ) {
+				update_post_meta( $found[0]->ID, $key, $swap[1] );
+			}
+		}
+	}
+	update_option( 'ccs_heat_seo_2026_12', '1', false );
 }
 
 /**
