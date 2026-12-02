@@ -208,7 +208,7 @@ class CCS_Email_Notifications {
 
 	/**
 	 * Send confirmation email to the submitter.
-	 * Subject: "Thank you for your enquiry - CCS". Confirms details, 24hr expectation, contact/social.
+	 * Subject: "Thank you for your enquiry - CCS". Confirms details, two-working-day expectation, contact/social.
 	 *
 	 * @param int $post_id Enquiry post ID.
 	 */
@@ -241,7 +241,7 @@ class CCS_Email_Notifications {
 			? sprintf( __( 'Hi %s,', 'ccs-wp-theme' ), esc_html( $name ) )
 			: __( 'Hi,', 'ccs-wp-theme' );
 
-		$expectation = __( "We'll contact you within 24 hours.", 'ccs-wp-theme' );
+		$expectation = __( "We'll try to contact you within two working days.", 'ccs-wp-theme' );
 		$expectation = (string) apply_filters( 'ccs_email_confirmation_expectation', $expectation );
 
 		$contact_phone = get_theme_mod( self::SETTING_PHONE, '' );
@@ -294,7 +294,7 @@ class CCS_Email_Notifications {
 			? sprintf( __( 'Hi %s,', 'ccs-wp-theme' ), $name )
 			: __( 'Hi,', 'ccs-wp-theme' );
 		$out = $greeting . "\n\n" . __( 'Thank you for getting in touch. We have received your enquiry and will be in touch shortly.', 'ccs-wp-theme' ) . "\n\n";
-		$out .= __( "We'll contact you within 24 hours.", 'ccs-wp-theme' ) . "\n\n";
+		$out .= __( "We'll try to contact you within two working days.", 'ccs-wp-theme' ) . "\n\n";
 		$out .= __( 'Your details', 'ccs-wp-theme' ) . "\n";
 		foreach ( $details as $label => $value ) {
 			$out .= $label . ': ' . wp_strip_all_tags( $value ) . "\n";
