@@ -121,6 +121,8 @@ happy with how it's handled, the NHS says you can go to the Local
 Government and Social Care Ombudsman. The Ombudsman says it looks at all adult
 social care complaints, including about care that's privately funded. You can also tell the CQC about your experience.
 
+If you decide to change agency, here's [how switching to us works](/switch-to-us/).
+
 ### How we'd answer
 
 We're a home care provider in Maidstone, and these are questions we're happy
@@ -211,6 +213,10 @@ funded complaints is credited to the Ombudsman's own page, read 2 Dec 2026.
 The complaints route now follows the NHS page: the council, or the agency if
 you pay for yourself, and "should have" a procedure
 (`ccs_carer_complaints_2026_12`).
+
+**Added on 2 Dec 2026** (client: "Yes, add all five"; theme update
+`ccs_about_and_switch_links_2026_12`): the line linking to Switch to us at the end
+of "If something goes wrong".
 
 **Main button:** "Book a free consultation".
 

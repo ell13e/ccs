@@ -28,6 +28,12 @@ $ccs_tm_name   = $ccs_tm ? $ccs_tm['name'] : get_the_title();
 $ccs_tm_first  = strtok( $ccs_tm_name, ' ' );
 $ccs_tm_role   = $ccs_tm ? $ccs_tm['role'] : '';
 $ccs_tm_intro  = $ccs_tm && ! empty( $ccs_tm['intro'] ) ? $ccs_tm['intro'] : '';
+// The intro, with its linked words if it has any ('intro_link', inc/team.php).
+$ccs_tm_intro_html = esc_html( $ccs_tm_intro );
+if ( $ccs_tm && ! empty( $ccs_tm['intro_link'] ) ) {
+	$ccs_tm_words      = esc_html( $ccs_tm['intro_link'][0] );
+	$ccs_tm_intro_html = str_replace( $ccs_tm_words, '<a href="' . esc_url( ccs_page_url( $ccs_tm['intro_link'][1] ) ) . '">' . $ccs_tm_words . '</a>', $ccs_tm_intro_html );
+}
 $ccs_tm_video  = $ccs_tm && ! empty( $ccs_tm['video'] ) ? $ccs_tm['video'] : '';
 $ccs_tm_dir    = get_template_directory() . '/assets/images/team/';
 $ccs_tm_uri    = get_template_directory_uri() . '/assets/images/team/';
@@ -71,7 +77,7 @@ $ccs_tm_band = static function () use ( &$ccs_tm_tint ) {
 				<?php endif; ?>
 				<h1 class="page-hero__title profile-hero__name"><?php echo esc_html( $ccs_tm_name ); ?></h1>
 				<?php if ( $ccs_tm_intro ) : ?>
-					<p class="page-hero__intro profile-hero__intro"><?php echo esc_html( $ccs_tm_intro ); ?></p>
+					<p class="page-hero__intro profile-hero__intro"><?php echo $ccs_tm_intro_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
 				<?php endif; ?>
 				<div class="ccs-actions profile-hero__actions">
 					<a class="btn btn-primary" href="<?php echo esc_url( $ccs_contact ); ?>"><?php esc_html_e( 'Book a free consultation', 'ccs-wp-theme' ); ?></a>

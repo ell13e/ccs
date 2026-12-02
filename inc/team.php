@@ -42,10 +42,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * is the person's own words, as published on the client's current site
  * (continuitycareservices.co.uk/home/who-youll-meet/, Nov 2026), for the
  * four who have one there; it fills the profile page's editor once, and
- * from then on the editor is where it is changed. A profile with an empty
+ * from then on the editor is where it is changed. 'intro_link' is words in
+ * the intro and the slug of the page they link to on the profile. A profile with an empty
  * editor hides its "About" section and stays out of search.
  *
- * @return array<int, array{name: string, role: string, photo: string, slug: string, intro: string, video?: string}>
+ * @return array<int, array{name: string, role: string, photo: string, slug: string, intro: string, intro_link?: array{0: string, 1: string}, video?: string}>
  */
 function ccs_team_members() {
 	$members = array(
@@ -54,6 +55,7 @@ function ccs_team_members() {
 			'role'  => __( 'Registered Manager', 'ccs-wp-theme' ),
 			'photo' => 'victoria-walker.jpg',
 			'intro' => __( 'Victoria is our Registered Manager and Company Director. In the video below she tells the story of how Continuity of Care started here in Kent, and what it set out to do differently.', 'ccs-wp-theme' ),
+			'intro_link' => array( __( 'how Continuity of Care started here in Kent', 'ccs-wp-theme' ), 'about-home-care-maidstone' ),
 			'video' => '7RJ-pdNh65o',
 			'bio'   => '<p>My name is Victoria Walker, I am the Registered Manager and Company Director of Continuity of Care Services. I fell into care in 2008 and have never looked back.</p><p>I have previous experience as a Registered Manager and Director working for another company, but set up Continuity in April 2016, taking with me my ethos and the need to drive forward a change in the care industry.</p>',
 		),

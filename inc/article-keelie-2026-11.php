@@ -180,8 +180,12 @@ function ccs_link_keelie_article_2026_11() {
 		array( $careers, '<p>Not sure care is for you? Read <a href="' . esc_url( $url ) . '">our Care Manager Keelie’s story</a>.</p>' ),
 	);
 	foreach ( $lines as $line ) {
-		if ( false === strpos( $line[0]->post_content, CCS_KEELIE_ARTICLE_SLUG ) ) {
-			wp_update_post( wp_slash( array( 'ID' => $line[0]->ID, 'post_content' => rtrim( $line[0]->post_content ) . "\n\n" . $line[1] ) ) );
+		// Read again just before saving: on a fresh site a content update in
+		// another visit changed Careers in between, and the older copy undid it (Dec 2026).
+		clean_post_cache( $line[0]->ID );
+		$now = get_post( $line[0]->ID );
+		if ( $now && false === strpos( $now->post_content, CCS_KEELIE_ARTICLE_SLUG ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => rtrim( $now->post_content ) . "\n\n" . $line[1] ) ) );
 		}
 	}
 	update_option( 'ccs_keelie_article_links_2026_11', '1', false );

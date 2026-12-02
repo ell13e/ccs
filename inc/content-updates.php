@@ -954,6 +954,7 @@ function ccs_content_update_steps() {
 		'ccs_article_sources_2026_12',
 		'ccs_carer_complaints_2026_12',
 		'ccs_heat_seo_2026_12',
+		'ccs_about_and_switch_links_2026_12',
 	);
 }
 
@@ -2402,6 +2403,47 @@ function ccs_heat_seo_2026_12() {
 		}
 	}
 	update_option( 'ccs_heat_seo_2026_12', '1', false );
+}
+
+/**
+ * Links to About and Switch to us (client, 2 Dec 2026: "Yes, add all five"),
+ * after the SEO research found no page linking to About from its main text
+ * and one linking to Switch to us. Careers and Maidstone gain a link on words
+ * already there; the FAQ and the March article gain one sentence each. The
+ * fifth, on Victoria's profile, is in inc/team.php ('intro_link').
+ *
+ * Each change is made only where the old text appears exactly once and the new
+ * text isn't there yet; statuses are listed because 'any' leaves out scheduled
+ * posts. The page is read again just before it's saved: on a fresh site another
+ * visit's setup job can be adding to it at the same moment.
+ *
+ * @return void
+ */
+function ccs_about_and_switch_links_2026_12() {
+	if ( get_option( 'ccs_about_and_switch_links_2026_12' ) ) {
+		return;
+	}
+	$about  = esc_url( ccs_page_url( 'about-home-care-maidstone' ) );
+	$switch = esc_url( ccs_page_url( 'switch-to-us' ) );
+	$cqc    = '<p><a href="https://www.cqc.org.uk/care-services/find-homecare-agencies">Find home-care agencies and inspection reports on the CQC website</a></p>';
+	$swaps  = array(
+		array( 'page', 'careers', 'family-run care company in Maidstone, and our values apply', '<a href="' . $about . '">family-run care company in Maidstone</a>, and our values apply' ),
+		array( 'location', 'maidstone', 'Continuity of Care Services provides home care in Maidstone from our own base', '<a href="' . $about . '">Continuity of Care Services</a> provides home care in Maidstone from our own base' ),
+		array( 'page', 'faqs', $cqc, $cqc . "\n" . '<p>If you already have care and want to change provider, see <a href="' . $switch . '">how switching to us works</a>.</p>' ),
+		array( 'post', 'finding-a-carer', 'You can also tell the CQC about your experience.</p>', 'You can also tell the CQC about your experience.</p>' . "\n" . '<p>If you decide to change agency, here’s <a href="' . $switch . '">how switching to us works</a>.</p>' ),
+	);
+	foreach ( $swaps as $swap ) {
+		$found = get_posts( array( 'name' => $swap[1], 'post_type' => $swap[0], 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+		if ( ! $found ) {
+			continue;
+		}
+		clean_post_cache( $found[0]->ID );
+		$now = get_post( $found[0]->ID );
+		if ( $now && 1 === substr_count( $now->post_content, $swap[2] ) && false === strpos( $now->post_content, $swap[3] ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $swap[2], $swap[3], $now->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_about_and_switch_links_2026_12', '1', false );
 }
 
 /**

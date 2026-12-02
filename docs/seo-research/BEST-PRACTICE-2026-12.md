@@ -62,7 +62,7 @@ From Google's spam policies [G]:
 | --- | --- | --- |
 | Words in the HTML the server sends, not added later by script | [G] [B] | Yes: launch audit, and the pages read here as plain HTML |
 | Canonicals to itself, one h1, crawlable `<a href>` links | [G] | All 66 sitemap pages pass; no heading skips found |
-| Every important page linked from another | [G] | Yes, counting the menu and footer. In page content, About and the three legal pages have no links; see part 4, item 6 |
+| Every important page linked from another | [G] | Yes, counting the menu and footer. In page content, About and three policy pages had none; About now has three (part 4, item 6) |
 | Core Web Vitals: LCP 2.5s, INP 200ms, CLS 0.1 at the 75th percentile | [G] | Not measurable on the preview: they need real visitors. Lighthouse on launch day |
 | Don't lazy-load what is seen on opening; mark the main image as high priority | [G] | On a 375px phone size the largest element was text on both pages tested (homepage h1, Palliative intro), so it doesn't wait for a photo |
 | Width and height on images, so the page doesn't jump | [G] | Were missing on some theme photos; added 2 Dec (part 4, item 5) |
@@ -114,7 +114,7 @@ Search Console, not page views.
 
 ## 4. What I'd do at CCS, in order
 
-Items 1 and 5 were done on 2 December at the client's request.
+Items 1, 5 and 6 were done on 2 December at the client's request.
 Nothing else has been changed; each needs your go-ahead.
 
 1. **Language bug: fixed (code).** The preview said `en-US` in the page and
@@ -143,8 +143,9 @@ Nothing else has been changed; each needs your go-ahead.
    the Getting started and Resources photos now carry width and height
    (`ccs_theme_image_dims()`). Checked at 375px first: the frames already held
    the space, so the pages didn't jump before either.
-6. **Two small linking jobs (copy).** Link About from a relevant sentence, and
-   the "Switch to us" page from more than one. Only where it reads naturally.
+6. **Links to About and Switch to us: added (2 December, client approved all
+   five).** About is linked from Careers, Maidstone and Victoria's profile;
+   Switch to us from the FAQs and the March article.
 7. **Launch day:** Lighthouse, Search Console, the generative AI report, and a
    GA4 segment for `googsrc=ai-uk`.
 8. **Business Profile and reviews (Ellie).** Likely worth more to local
