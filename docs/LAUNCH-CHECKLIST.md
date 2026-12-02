@@ -30,7 +30,7 @@ Pre-launch audit, 25 November 2026. Checked against the launch checklist and the
 
 ## Launch day (your jobs)
 
-0. Upload two zips, both built by `python3 bin/build-release.py` into the folder beside the theme: **ccs-theme-1.0.0.zip** (Appearance → Themes → Add new → Upload) and **ccs-seo-0.5.1.zip** (Plugins → Add new → Upload). Activating the theme switches the plugin on (without it: no descriptions, schema or old-site redirects). Tested 27 Nov 2026 as a fresh install from these zips:
+0. Upload two zips, both built by `python3 bin/build-release.py` into the folder beside the theme: **ccs-theme-1.0.0.zip** (Appearance → Themes → Add new → Upload) and **ccs-seo-0.14.0.zip** (Plugins → Add new → Upload). Activating the theme switches the plugin on (without it: no descriptions, schema or old-site redirects). The zips of 27 Nov 2026 (plugin 0.5.1) were tested as a fresh install; the current ones, rebuilt since (theme 2 Dec, plugin 30 Nov), haven't been yet:
    - **Setup:** the plugin switched on, every one-time update ran, and Care guides started "coming soon".
    - **No duplicates:** none, even with requests sent six at a time.
    - **Checks:** QA passed at all four widths; all 302 images and files load; links and old-site redirects pass.
