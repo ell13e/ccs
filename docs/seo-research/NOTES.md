@@ -432,3 +432,5 @@ near me); care work experience; healthcare work experience.
   member at an apprenticeships fair and names MidKent College for funded
   diplomas only). Under-18s also raise safeguarding rules for home visits,
   so this needs the registered manager's answer first.
+  **Answered 2 Dec 2026 (Mags):** no placements or work experience, and nobody
+  under 18, at present; students welcome part-time. Apprenticeships not answered.

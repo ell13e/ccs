@@ -126,6 +126,11 @@ qualifications at all. If you join us:
   office started on the rounds, and we recruit from our own team first.
 - **If you want to move into nursing**, we'll support an access route and work
   around your study.
+- **Students are welcome.** We're happy to recruit and train students looking
+  for part-time work or flexible hours. Nursing students on our team already
+  balance shifts around university and placements.
+- **You need to be 18 or over.** We don't offer placements or work experience
+  at the moment.
 
 If you already have a level 2 or 3, tell us when you apply. If you don't, you
 can still start with us.
@@ -170,15 +175,21 @@ claimed:
 consultation". This page is for job-seekers, not families.
 
 **Left out on purpose:**
-- **Placements, work experience, T level placements, apprenticeships and
-  under-18s.** None of these are mentioned as things CCS offers, because that
-  isn't confirmed. If the registered manager says yes to any of them, a short
-  section can go before "Starting in home care with us". For under-18s,
-  home visits have safeguarding rules, so the manager needs to decide this.
-  Client, 30 Nov 2026: "we don't take anyone under 18, I don't think" (to
-  confirm with Mags). Until then the article says nothing about age, and the
-  foundation apprenticeship line (16 to 21) stays as national information,
-  not a CCS offer.
+- **Apprenticeships at CCS.** Not confirmed: Mags was asked and didn't answer.
+  The foundation apprenticeship line (16 to 21) is national information, not
+  a CCS offer.
+
+**Placements, work experience, under-18s and students:** answered by Mags
+(recruitment), email shared by the client 2 Dec 2026. No placements or work
+experience at present (clients' complex needs, and the supervision needed on
+site); nobody under 18 at present; students are welcome for part-time or
+flexible work and are trained, and three nursing students on the team balance
+shifts around university and placements. Added to the article on 2 Dec 2026
+(client: "Yes, add it"; theme update `ccs_hsc_jobs_students_2026_12`). The
+number of students is left out because it will change. Both limits are "at
+present": check them before publishing.
+
+**Also left out on purpose:**
 - **CCS pay rates.** The site doesn't publish them. The salary figures are the
   National Careers Service's national averages, and are credited to them.
 - **The government's fair pay agreement for care.** It's announced but not in

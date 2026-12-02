@@ -955,6 +955,7 @@ function ccs_content_update_steps() {
 		'ccs_carer_complaints_2026_12',
 		'ccs_heat_seo_2026_12',
 		'ccs_about_and_switch_links_2026_12',
+		'ccs_hsc_jobs_students_2026_12',
 	);
 }
 
@@ -1459,8 +1460,9 @@ function ccs_careers_seo_2026_11() {
  * social care level 3 jobs", "jobs with health and social care level 2";
  * research notes, round 5). Facts from the National Careers Service, the
  * government's care workforce pathway and Skills for Care (read 30 Nov 2026,
- * linked in the article) and the site's own careers pages. Placements, work
- * experience and apprenticeships at CCS are left out until confirmed.
+ * linked in the article) and the site's own careers pages. Students, the age
+ * limit and no placements or work experience: Mags (recruitment), Dec 2026.
+ * Apprenticeships at CCS are left out until confirmed.
  *
  * @return string HTML.
  */
@@ -1513,6 +1515,8 @@ function ccs_hsc_jobs_article_content() {
 <li><strong>You keep a small group of regular clients</strong>, so you get to know the people you care for.</li>
 <li><strong>You can progress.</strong> Carer, senior carer, field supervisor, care coordinator, deputy manager, registered manager. Almost everyone in our office started on the rounds, and we recruit from our own team first.</li>
 <li><strong>If you want to move into nursing</strong>, we’ll support an access route and work around your study.</li>
+<li><strong>Students are welcome.</strong> We’re happy to recruit and train students looking for part-time work or flexible hours. Nursing students on our team already balance shifts around university and placements.</li>
+<li><strong>You need to be 18 or over.</strong> We don’t offer placements or work experience at the moment.</li>
 </ul>
 <p>If you already have a level 2 or 3, tell us when you apply. If you don’t, you can still start with us.</p>
 <p>' . $a( home_url( '/careers/current-vacancies/' ), 'See our current vacancies' ) . ', or read more about ' . $a( home_url( '/careers/working-with-us/' ), 'working with us' ) . ' and our ' . $a( home_url( '/careers/professional-development/' ), 'training and progression' ) . '.</p>
@@ -2444,6 +2448,34 @@ function ccs_about_and_switch_links_2026_12() {
 		}
 	}
 	update_option( 'ccs_about_and_switch_links_2026_12', '1', false );
+}
+
+/**
+ * January's careers article: students are welcome, 18 or over, no placements
+ * or work experience (Mags's answers, client 2 Dec 2026: "Yes, add it"). For a
+ * site that already has the article; a new one gets it from
+ * ccs_hsc_jobs_article_content(). Skipped if the wording is already there or
+ * the line it follows has been edited. The article is read again just before it
+ * is saved, as in ccs_about_and_switch_links_2026_12().
+ *
+ * @return void
+ */
+function ccs_hsc_jobs_students_2026_12() {
+	if ( get_option( 'ccs_hsc_jobs_students_2026_12' ) ) {
+		return;
+	}
+	$after = '<li><strong>If you want to move into nursing</strong>, we’ll support an access route and work around your study.</li>';
+	$lines = "\n" . '<li><strong>Students are welcome.</strong> We’re happy to recruit and train students looking for part-time work or flexible hours. Nursing students on our team already balance shifts around university and placements.</li>'
+		. "\n" . '<li><strong>You need to be 18 or over.</strong> We don’t offer placements or work experience at the moment.</li>';
+	$found = get_posts( array( 'name' => 'health-and-social-care-jobs', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+	if ( $found ) {
+		clean_post_cache( $found[0]->ID );
+		$now = get_post( $found[0]->ID );
+		if ( $now && 1 === substr_count( $now->post_content, $after ) && false === strpos( $now->post_content, 'Students are welcome.' ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $after, $after . $lines, $now->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_hsc_jobs_students_2026_12', '1', false );
 }
 
 /**
