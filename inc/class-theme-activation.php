@@ -600,6 +600,9 @@ class CCS_Theme_Activation {
 		 * default en_US install), so a deliberate choice of any other language
 		 * is never overwritten. Guarded on the timezone too, for the same
 		 * reason: UK offices should not be publishing UTC opening hours.
+		 *
+		 * WordPress ignores this when the en_GB files aren't installed;
+		 * ccs_default_locale() (inc/header-footer-helpers.php) covers that.
 		 */
 		$this->ensure_author_display_name();
 

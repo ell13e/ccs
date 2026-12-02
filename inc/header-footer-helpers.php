@@ -371,6 +371,31 @@ function ccs_default_site_icon( $url, $size ) {
 add_filter( 'get_site_icon_url', 'ccs_default_site_icon', 10, 2 );
 
 /**
+ * British English on the public pages when no language has been chosen
+ * (Dec 2026): the page's lang, og:locale and the schema's inLanguage.
+ *
+ * Theme setup asks for en_GB (class-theme-activation.php), but WordPress
+ * only stores a language whose files are installed and otherwise ignores the
+ * request without an error, so a site without the en_GB files still said
+ * en-US. The wording needs no language files, so nothing is downloaded.
+ *
+ * Choosing any other language in Settings > General wins: it is stored, so
+ * the locale is no longer en_US here. Left alone in the admin and in cron, so
+ * WordPress asks for its own updates as before. US English is stored as "no
+ * choice", so it can't be told apart; this is a site for Kent.
+ *
+ * @param string $locale Locale WordPress has settled on.
+ * @return string
+ */
+function ccs_default_locale( $locale ) {
+	if ( 'en_US' !== $locale || is_admin() || wp_doing_cron() || wp_installing() ) {
+		return $locale;
+	}
+	return '' === (string) get_option( 'WPLANG', '' ) ? 'en_GB' : $locale;
+}
+add_filter( 'locale', 'ccs_default_locale' );
+
+/**
  * The breadcrumb trail for the current page: Home, then the hub or parent
  * pages, then the page itself (url '' for the current page).
  *
