@@ -96,8 +96,8 @@ According to the NHS:
   professional such as their GP and certain benefits. Someone who lives
   alone and qualifies gets a 100% discount, and if you live with someone who
   qualifies, there's a 25% discount when there are no other adults in the
-  home. A diagnosis alone doesn't mean someone qualifies, so ask your
-  council.
+  home. The Alzheimer's Society says someone with dementia only qualifies
+  if they meet both conditions, so ask your council.
 - **Help for you, as a carer.** If you look after them, you can ask for a
   free carer's assessment. Our guide to
   [getting a break from caring](/how-to-get-respite-care/) explains how.
@@ -135,6 +135,7 @@ nothing to sign.
 - [Alzheimer's Society: Dementia Support Line](https://www.alzheimers.org.uk/get-support/dementia-support-line)
 - [GOV.UK: Make a lasting power of attorney](https://www.gov.uk/power-of-attorney)
 - [GOV.UK: Council Tax discounts for disabled people](https://www.gov.uk/council-tax/discounts-for-disabled-people)
+- [Alzheimer's Society: Council Tax discounts](https://www.alzheimers.org.uk/get-support/legal-financial/discounts-disregards-exemptions-council-tax)
 - [GOV.UK: Attendance Allowance](https://www.gov.uk/attendance-allowance)
 
 ---
@@ -160,8 +161,10 @@ nothing to sign.
   - **Council Tax:** a GP certificate and benefits; 100% if living alone; 25%
     for the person living with them.
   - **Attendance Allowance:** State Pension age, 6 months, not means-tested.
-- **"A diagnosis alone doesn't mean someone qualifies"** for Council Tax:
-  several councils' pages say so; GOV.UK says to check with your council.
+- **"Only qualifies if they meet both conditions"** for Council Tax: the
+  Alzheimer's Society page, read 2 Dec 2026 (Maidstone Borough Council's page
+  says the same). It replaced "a diagnosis alone doesn't mean someone
+  qualifies", which rested on search summaries (`ccs_article_sources_2026_12`).
 
 **CCS facts.** All are from the Dementia care page:
 - a small dedicated team of dementia-trained carers;

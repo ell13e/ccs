@@ -81,7 +81,8 @@ From there, the routes include:
 - **specialist care**, such as dementia, end of life or complex care
 - **supervisor or team leader**, managing a small team
 - **deputy manager** and **registered manager**, with a Level 5
-- **nursing**: many nurses and nursing associates started as carers
+- **nursing**: the National Careers Service says senior care workers may go
+  on to train as a nurse
 
 The government's care workforce pathway sets these out as a career structure
 for the whole sector, from someone new to care up to registered manager.
@@ -100,15 +101,14 @@ kindness and a respectful attitude matter most. Other ways in:
 - **Caring for someone you know.** The National Careers Service says it counts
   as experience in a caring role, so put it on your application.
 
-Whichever way you come in, you'll start with the **Care Certificate**. It's
-the set of standards for anyone new to care, updated in March 2025 to 16
+If you're new to care, your induction may be based on the **Care
+Certificate**. It's a set of standards for health and social care workers, updated in March 2025 to 16
 standards, including a new one on learning disability and autism.
 
 ### Starting in home care with us
 
-We're a small, family-run home care provider in Maidstone, and many of our
-team started with no care experience: several came from retail, hospitality
-and warehouse work, and some of our best carers started with no
+We're a small, family-run home care provider in Maidstone. Several of our
+team came from retail, hospitality and warehouse work, and some of our best carers started with no
 qualifications at all. If you join us:
 
 - **No experience is needed.** We look for kindness and reliability first.
@@ -199,6 +199,12 @@ that are wrong"; theme update `ccs_careers_corrections_2026_11`):
    "opportunities to take health and social care qualifications", because you
    said earlier this month that the specific qualifications aren't known, and
    the careers pages were changed to say that.
+
+**Corrected on 2 Dec 2026** (client: "yes, fix them"; theme update
+`ccs_article_sources_2026_12`): "many of our team" became
+"several"; the nursing line is now the National Careers Service's (senior
+care worker page); "you'll start with the Care Certificate" became "may be
+based on" (Skills for Care).
 
 **Photo:** a real CCS carer or a team training photo, with consent, or none.
 

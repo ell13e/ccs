@@ -38,7 +38,7 @@ weeks, and the help that can bring the cost down.
 ### How home care is charged
 
 Home care is usually charged by the hour. You pay for the time a carer
-spends with you, so the cost depends on how much help is needed and when. Every visit with us is at least an hour (client, 30 Nov 2026).
+spends with you, so the cost depends on how much help is needed and when. Every visit with us is at least an hour.
 
 Our rates, from 1 September 2026 to 31 August 2027:
 
@@ -92,8 +92,8 @@ GOV.UK:
 
 It's paid to the person, not to a care company, but it can help with the
 cost of care. For example, the lower rate would bring an hour every day
-(from £268.52 a week) down to about £191.82 a week. It's one of the benefits
-most often missed, so check before anything else.
+(from £268.52 a week) down to about £191.82 a week. MoneySavingExpert says
+it's one of the most underclaimed benefits, so check before anything else.
 
 #### Help from Kent County Council
 
@@ -148,6 +148,7 @@ See [our full rates](/costs-and-funding/) and
 
 - [Our rates](/costs-and-funding/) (1 September 2026 to 31 August 2027)
 - [GOV.UK: Attendance Allowance](https://www.gov.uk/attendance-allowance)
+- [MoneySavingExpert: Attendance Allowance](https://www.moneysavingexpert.com/family/attendance-allowance/)
 - [GOV.UK: Proposed benefit and pension rates 2027 to 2028](https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028)
 - [Kent County Council: How much you will pay for care and support](https://www.kent.gov.uk/social-care-and-health/adult-social-care/paying-for-care-and-support/how-much-you-will-pay-for-care-and-support)
 - [Kent County Council: Estimate how much you may need to pay](https://www.kent.gov.uk/social-care-and-health/adult-social-care/paying-for-care-and-support/how-much-you-will-pay-for-care-and-support/estimate-how-much-you-may-need-to-pay-towards-your-care)
@@ -156,6 +157,11 @@ See [our full rates](/costs-and-funding/) and
 ---
 
 ## Notes for approval
+
+**Corrected on 2 Dec 2026** (client: "yes, fix them"; theme update
+`ccs_article_sources_2026_12`): "most often missed" became
+MoneySavingExpert's "one of the most underclaimed benefits" (guide updated
+13 October 2026), credited and linked.
 
 **Sources.** I read every page listed above on 30 Nov 2026.
 - **Attendance Allowance (GOV.UK):** eligibility, including the 6-month rule;

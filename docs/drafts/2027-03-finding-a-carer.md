@@ -67,7 +67,7 @@ ill or on holiday.
 
 ### Questions to ask an agency
 
-These come from the NHS and the Homecare Association. You don't need to ask
+Most of these come from the NHS and the Homecare Association. You don't need to ask
 them all: the Homecare Association suggests choosing two or three that
 matter most to you.
 
@@ -116,8 +116,8 @@ coming in, and carry an identity card.
 
 Tell the agency first; every agency must have a complaints procedure. If
 you're not happy with how it's handled, the NHS says you can go to the Local
-Government and Social Care Ombudsman, whether you pay for your own care or
-the council does. You can also tell the CQC about your experience.
+Government and Social Care Ombudsman. The Ombudsman says it looks at all adult
+social care complaints, including about care that's privately funded. You can also tell the CQC about your experience.
 
 ### How we'd answer
 
@@ -152,6 +152,7 @@ can also read [how getting started works](/getting-started/).
 - [CQC: What can you expect from a good home-care agency?](https://www.cqc.org.uk/care-services/what-expect-good-care-service/what-can-you-expect-good-home-care-agency)
 - [NHS: Help at home from a paid carer](https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/homecare/)
 - [Homecare Association: Choosing care at home](https://www.homecareassociation.org.uk/find-care/choosing-care-at-home.html)
+- [Local Government and Social Care Ombudsman: Adult social care](https://www.lgo.org.uk/adult-social-care/)
 - Care England and Log my Care, survey of 1,000 people arranging care (April 2026)
 
 ---
@@ -199,6 +200,12 @@ minimum of one hour.
 References are answered: the client confirmed on 30 Nov 2026 that two
 references are taken for every carer recruited, and it's now in "How we'd
 answer".
+
+**Corrected on 2 Dec 2026** (client: "yes, fix them"; theme update
+`ccs_article_sources_2026_12`): "these come from" became
+"most of these" ("will I see the same carers", "will I meet them first" and
+the care plan question aren't on either list); the line about privately
+funded complaints is credited to the Ombudsman's own page, read 2 Dec 2026.
 
 **Main button:** "Book a free consultation".
 

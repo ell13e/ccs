@@ -951,6 +951,7 @@ function ccs_content_update_steps() {
 		'ccs_respite_article_2027_04',
 		'ccs_dementia_article_2027_05',
 		'ccs_heat_article_2027_06',
+		'ccs_article_sources_2026_12',
 	);
 }
 
@@ -1488,7 +1489,7 @@ function ccs_hsc_jobs_article_content() {
 <li><strong>specialist care</strong>, such as dementia, end of life or complex care</li>
 <li><strong>supervisor or team leader</strong>, managing a small team</li>
 <li><strong>deputy manager</strong> and <strong>registered manager</strong>, with a Level 5</li>
-<li><strong>nursing</strong>: many nurses and nursing associates started as carers</li>
+<li><strong>nursing</strong>: the National Careers Service says senior care workers may go on to train as a nurse</li>
 </ul>
 <p>The government’s care workforce pathway sets these out as a career structure for the whole sector, from someone new to care up to registered manager.</p>
 <h2>No qualification yet?</h2>
@@ -1498,9 +1499,9 @@ function ccs_hsc_jobs_article_content() {
 <li><strong>Volunteering</strong> with a care home, charity, hospice or the NHS, for experience before you apply.</li>
 <li><strong>Caring for someone you know.</strong> The National Careers Service says it counts as experience in a caring role, so put it on your application.</li>
 </ul>
-<p>Whichever way you come in, you’ll start with the <strong>Care Certificate</strong>. It’s the set of standards for anyone new to care, updated in March 2025 to 16 standards, including a new one on learning disability and autism.</p>
+<p>If you’re new to care, your induction may be based on the <strong>Care Certificate</strong>. It’s a set of standards for health and social care workers, updated in March 2025 to 16 standards, including a new one on learning disability and autism.</p>
 <h2>Starting in home care with us</h2>
-<p>We’re a small, family-run home care provider in Maidstone, and many of our team started with no care experience: several came from retail, hospitality and warehouse work, and some of our best carers started with no qualifications at all. If you join us:</p>
+<p>We’re a small, family-run home care provider in Maidstone. Several of our team came from retail, hospitality and warehouse work, and some of our best carers started with no qualifications at all. If you join us:</p>
 <ul>
 <li><strong>No experience is needed.</strong> We look for kindness and reliability first.</li>
 <li><strong>Your training is paid.</strong> You complete the Care Certificate before you work alone, and shadow an experienced carer for as long as it takes, not a fixed number of shifts.</li>
@@ -1676,7 +1677,7 @@ function ccs_cost_article_content() {
 <li>it’s paid at <strong>£76.70 or £114.60 a week</strong>, depending on how much help is needed (from April 2027, the government’s proposed rates are £79.40 and £118.60)</li>
 <li>you don’t need to have a carer to claim it</li>
 </ul>
-<p>It’s paid to the person, not to a care company, but it can help with the cost of care. For example, the lower rate would bring an hour every day (from £268.52 a week) down to about £191.82 a week. It’s one of the benefits most often missed, so check before anything else.</p>
+<p>It’s paid to the person, not to a care company, but it can help with the cost of care. For example, the lower rate would bring an hour every day (from £268.52 a week) down to about £191.82 a week. MoneySavingExpert says it’s one of the most underclaimed benefits, so check before anything else.</p>
 <h3>Help from Kent County Council</h3>
 <p>Anyone can ask the council for a free care needs assessment. If you’re eligible for support, Kent County Council works out a personal budget for your care, then a financial assessment decides how much you pay towards it. According to the council:</p>
 <ul>
@@ -1698,6 +1699,7 @@ function ccs_cost_article_content() {
 <ul>
 <li>' . $a( home_url( '/costs-and-funding/' ), 'Our rates' ) . ' (1 September 2026 to 31 August 2027)</li>
 <li>' . $a( 'https://www.gov.uk/attendance-allowance', 'GOV.UK: Attendance Allowance' ) . '</li>
+<li>' . $a( 'https://www.moneysavingexpert.com/family/attendance-allowance/', 'MoneySavingExpert: Attendance Allowance' ) . '</li>
 <li>' . $a( 'https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028', 'GOV.UK: Proposed benefit and pension rates 2027 to 2028' ) . '</li>
 <li>' . $a( 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/paying-for-care-and-support/how-much-you-will-pay-for-care-and-support', 'Kent County Council: How much you will pay for care and support' ) . '</li>
 <li>' . $a( 'https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/care-and-support-you-can-get-for-free/', 'NHS: Care and support you can get for free' ) . '</li>
@@ -1809,7 +1811,7 @@ function ccs_carer_article_content() {
 <h2>An agency or a private carer?</h2>
 <p>You can use an agency, or employ a carer yourself (sometimes called a private carer or personal assistant). The Homecare Association points out that regulated agencies check the staff they recruit, train them, and are inspected. The NHS says that if you employ a carer yourself, you take on the legal responsibilities of an employer, including arranging cover when they’re ill or on holiday.</p>
 <h2>Questions to ask an agency</h2>
-<p>These come from the NHS and the Homecare Association. You don’t need to ask them all: the Homecare Association suggests choosing two or three that matter most to you.</p>
+<p>Most of these come from the NHS and the Homecare Association. You don’t need to ask them all: the Homecare Association suggests choosing two or three that matter most to you.</p>
 <h3>About the carers</h3>
 <ul>
 <li>Have your carers looked after someone with needs like mine?</li>
@@ -1843,7 +1845,7 @@ function ccs_carer_article_content() {
 </ul>
 <p>The NHS adds that carers should knock or ring and say who they are before coming in, and carry an identity card.</p>
 <h2>If something goes wrong</h2>
-<p>Tell the agency first; every agency must have a complaints procedure. If you’re not happy with how it’s handled, the NHS says you can go to the Local Government and Social Care Ombudsman, whether you pay for your own care or the council does. You can also tell the CQC about your experience.</p>
+<p>Tell the agency first; every agency must have a complaints procedure. If you’re not happy with how it’s handled, the NHS says you can go to the Local Government and Social Care Ombudsman. The Ombudsman says it looks at all adult social care complaints, including about care that’s privately funded. You can also tell the CQC about your experience.</p>
 <h2>How we’d answer</h2>
 <p>We’re a home care provider in Maidstone, and these are questions we’re happy to be asked. Some of our answers:</p>
 <ul>
@@ -1862,6 +1864,7 @@ function ccs_carer_article_content() {
 <li>' . $a( 'https://www.cqc.org.uk/care-services/what-expect-good-care-service/what-can-you-expect-good-home-care-agency', 'CQC: What can you expect from a good home-care agency?' ) . '</li>
 <li>' . $a( 'https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/homecare/', 'NHS: Help at home from a paid carer' ) . '</li>
 <li>' . $a( 'https://www.homecareassociation.org.uk/find-care/choosing-care-at-home.html', 'Homecare Association: Choosing care at home' ) . '</li>
+<li>' . $a( 'https://www.lgo.org.uk/adult-social-care/', 'Local Government and Social Care Ombudsman: Adult social care' ) . '</li>
 <li>Care England and Log my Care, survey of 1,000 people arranging care (April 2026)</li>
 </ul>';
 }
@@ -2080,7 +2083,7 @@ function ccs_dementia_article_content() {
 <h2>Money you may be able to claim</h2>
 <ul>
 <li><strong>Attendance Allowance.</strong> If the person is over State Pension age and has needed help for at least 6 months, they may get Attendance Allowance. It’s not means-tested. Our guide to ' . $a( home_url( '/how-much-does-home-care-cost/' ), 'what home care costs' ) . ' has the rates.</li>
-<li><strong>A Council Tax discount.</strong> GOV.UK says that someone who is severely mentally impaired may get a discount, with a certificate from a medical professional such as their GP and certain benefits. Someone who lives alone and qualifies gets a 100% discount, and if you live with someone who qualifies, there’s a 25% discount when there are no other adults in the home. A diagnosis alone doesn’t mean someone qualifies, so ask your council.</li>
+<li><strong>A Council Tax discount.</strong> GOV.UK says that someone who is severely mentally impaired may get a discount, with a certificate from a medical professional such as their GP and certain benefits. Someone who lives alone and qualifies gets a 100% discount, and if you live with someone who qualifies, there’s a 25% discount when there are no other adults in the home. The Alzheimer’s Society says someone with dementia only qualifies if they meet both conditions, so ask your council.</li>
 <li><strong>Help for you, as a carer.</strong> If you look after them, you can ask for a free carer’s assessment. Our guide to ' . $a( home_url( '/how-to-get-respite-care/' ), 'getting a break from caring' ) . ' explains how.</li>
 </ul>
 <h2>Help at home</h2>
@@ -2102,6 +2105,7 @@ function ccs_dementia_article_content() {
 <li>' . $a( 'https://www.alzheimers.org.uk/get-support/dementia-support-line', 'Alzheimer’s Society: Dementia Support Line' ) . '</li>
 <li>' . $a( 'https://www.gov.uk/power-of-attorney', 'GOV.UK: Make a lasting power of attorney' ) . '</li>
 <li>' . $a( 'https://www.gov.uk/council-tax/discounts-for-disabled-people', 'GOV.UK: Council Tax discounts for disabled people' ) . '</li>
+<li>' . $a( 'https://www.alzheimers.org.uk/get-support/legal-financial/discounts-disregards-exemptions-council-tax', 'Alzheimer’s Society: Council Tax discounts' ) . '</li>
 <li>' . $a( 'https://www.gov.uk/attendance-allowance', 'GOV.UK: Attendance Allowance' ) . '</li>
 </ul>';
 }
@@ -2277,6 +2281,68 @@ function ccs_heat_article_2027_06() {
 		}
 	}
 	update_option( 'ccs_heat_article_2027_06', '1', false );
+}
+
+/**
+ * Article wording brought back to its sources (client, 2 Dec 2026), found on
+ * re-reading the approved drafts against them:
+ *
+ * - Jobs: "many of our team" is now "several", as Working with us says; the
+ *   nursing line is the National Careers Service's; not every employer starts
+ *   people with the Care Certificate, so it says "may" (Skills for Care).
+ * - Cost: "most often missed" is now MoneySavingExpert's "one of the most
+ *   underclaimed", credited and linked.
+ * - Finding a carer: two of the questions aren't on either list, so "most of
+ *   these"; privately funded complaints are credited to the Ombudsman.
+ * - Dementia: the Council Tax line is the Alzheimer's Society's, with a link.
+ *
+ * Only those exact phrases are replaced, so anything the client has written
+ * stays. Statuses are listed because 'any' leaves out scheduled posts.
+ *
+ * @return void
+ */
+function ccs_article_sources_2026_12() {
+	if ( get_option( 'ccs_article_sources_2026_12' ) ) {
+		return;
+	}
+	$articles = array(
+		'health-and-social-care-jobs' => array(
+			'<li><strong>nursing</strong>: many nurses and nursing associates started as carers</li>' => '<li><strong>nursing</strong>: the National Careers Service says senior care workers may go on to train as a nurse</li>',
+			'<p>Whichever way you come in, you’ll start with the <strong>Care Certificate</strong>. It’s the set of standards for anyone new to care, updated in March 2025 to 16 standards, including a new one on learning disability and autism.</p>' => '<p>If you’re new to care, your induction may be based on the <strong>Care Certificate</strong>. It’s a set of standards for health and social care workers, updated in March 2025 to 16 standards, including a new one on learning disability and autism.</p>',
+			'provider in Maidstone, and many of our team started with no care experience: several came from retail, hospitality and warehouse work, and some' => 'provider in Maidstone. Several of our team came from retail, hospitality and warehouse work, and some',
+		),
+		'how-much-does-home-care-cost' => array(
+			'It’s one of the benefits most often missed, so check before anything else.</p>' => 'MoneySavingExpert says it’s one of the most underclaimed benefits, so check before anything else.</p>',
+			'<li><a href="https://www.gov.uk/attendance-allowance">GOV.UK: Attendance Allowance</a></li>' . "\n" => '<li><a href="https://www.gov.uk/attendance-allowance">GOV.UK: Attendance Allowance</a></li>' . "\n" . '<li><a href="https://www.moneysavingexpert.com/family/attendance-allowance/">MoneySavingExpert: Attendance Allowance</a></li>' . "\n",
+		),
+		'finding-a-carer' => array(
+			'<p>These come from the NHS and the Homecare Association. You' => '<p>Most of these come from the NHS and the Homecare Association. You',
+			'Ombudsman, whether you pay for your own care or the council does. You can also' => 'Ombudsman. The Ombudsman says it looks at all adult social care complaints, including about care that’s privately funded. You can also',
+			'<li><a href="https://www.homecareassociation.org.uk/find-care/choosing-care-at-home.html">Homecare Association: Choosing care at home</a></li>' . "\n" => '<li><a href="https://www.homecareassociation.org.uk/find-care/choosing-care-at-home.html">Homecare Association: Choosing care at home</a></li>' . "\n" . '<li><a href="https://www.lgo.org.uk/adult-social-care/">Local Government and Social Care Ombudsman: Adult social care</a></li>' . "\n",
+		),
+		'after-a-dementia-diagnosis' => array(
+			'A diagnosis alone doesn’t mean someone qualifies, so ask your council.</li>' => 'The Alzheimer’s Society says someone with dementia only qualifies if they meet both conditions, so ask your council.</li>',
+			'<li><a href="https://www.gov.uk/council-tax/discounts-for-disabled-people">GOV.UK: Council Tax discounts for disabled people</a></li>' . "\n" => '<li><a href="https://www.gov.uk/council-tax/discounts-for-disabled-people">GOV.UK: Council Tax discounts for disabled people</a></li>' . "\n" . '<li><a href="https://www.alzheimers.org.uk/get-support/legal-financial/discounts-disregards-exemptions-council-tax">Alzheimer’s Society: Council Tax discounts</a></li>' . "\n",
+		),
+	);
+	foreach ( $articles as $slug => $swaps ) {
+		$found = get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+		if ( ! $found ) {
+			continue;
+		}
+		$content = $found[0]->post_content;
+		foreach ( $swaps as $old => $new ) {
+			// Skipped when the new wording is there already: a new source line
+			// starts with the old one, so it would be added twice.
+			if ( false === strpos( $content, $new ) ) {
+				$content = str_replace( $old, $new, $content );
+			}
+		}
+		if ( $content !== $found[0]->post_content ) {
+			wp_update_post( wp_slash( array( 'ID' => $found[0]->ID, 'post_content' => $content ) ) );
+		}
+	}
+	update_option( 'ccs_article_sources_2026_12', '1', false );
 }
 
 /**
