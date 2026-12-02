@@ -114,8 +114,10 @@ coming in, and carry an identity card.
 
 ### If something goes wrong
 
-Tell the agency first; every agency must have a complaints procedure. If
-you're not happy with how it's handled, the NHS says you can go to the Local
+If you're paying for your own care, the NHS says to complain to the agency
+first; otherwise, complain to your local council. The agency or council
+should have a formal complaints procedure on its website. If you're not
+happy with how it's handled, the NHS says you can go to the Local
 Government and Social Care Ombudsman. The Ombudsman says it looks at all adult
 social care complaints, including about care that's privately funded. You can also tell the CQC about your experience.
 
@@ -206,6 +208,9 @@ answer".
 "most of these" ("will I see the same carers", "will I meet them first" and
 the care plan question aren't on either list); the line about privately
 funded complaints is credited to the Ombudsman's own page, read 2 Dec 2026.
+The complaints route now follows the NHS page: the council, or the agency if
+you pay for yourself, and "should have" a procedure
+(`ccs_carer_complaints_2026_12`).
 
 **Main button:** "Book a free consultation".
 

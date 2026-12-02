@@ -952,6 +952,7 @@ function ccs_content_update_steps() {
 		'ccs_dementia_article_2027_05',
 		'ccs_heat_article_2027_06',
 		'ccs_article_sources_2026_12',
+		'ccs_carer_complaints_2026_12',
 	);
 }
 
@@ -1845,7 +1846,7 @@ function ccs_carer_article_content() {
 </ul>
 <p>The NHS adds that carers should knock or ring and say who they are before coming in, and carry an identity card.</p>
 <h2>If something goes wrong</h2>
-<p>Tell the agency first; every agency must have a complaints procedure. If you’re not happy with how it’s handled, the NHS says you can go to the Local Government and Social Care Ombudsman. The Ombudsman says it looks at all adult social care complaints, including about care that’s privately funded. You can also tell the CQC about your experience.</p>
+<p>If you’re paying for your own care, the NHS says to complain to the agency first; otherwise, complain to your local council. The agency or council should have a formal complaints procedure on its website. If you’re not happy with how it’s handled, the NHS says you can go to the Local Government and Social Care Ombudsman. The Ombudsman says it looks at all adult social care complaints, including about care that’s privately funded. You can also tell the CQC about your experience.</p>
 <h2>How we’d answer</h2>
 <p>We’re a home care provider in Maidstone, and these are questions we’re happy to be asked. Some of our answers:</p>
 <ul>
@@ -2343,6 +2344,33 @@ function ccs_article_sources_2026_12() {
 		}
 	}
 	update_option( 'ccs_article_sources_2026_12', '1', false );
+}
+
+/**
+ * Finding a carer, complaints (client, 2 Dec 2026): it said to tell the agency
+ * first and that every agency "must" have a complaints procedure. The NHS page
+ * says to complain to the council, or to the agency if you pay for yourself,
+ * and that they "should" have one. Only that exact wording is replaced;
+ * statuses are listed because 'any' leaves out scheduled posts.
+ *
+ * @return void
+ */
+function ccs_carer_complaints_2026_12() {
+	if ( get_option( 'ccs_carer_complaints_2026_12' ) ) {
+		return;
+	}
+	$found = get_posts( array( 'name' => 'finding-a-carer', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+	if ( $found ) {
+		$content = str_replace(
+			'Tell the agency first; every agency must have a complaints procedure. If you’re not happy with how it’s handled, the NHS says you can go to',
+			'If you’re paying for your own care, the NHS says to complain to the agency first; otherwise, complain to your local council. The agency or council should have a formal complaints procedure on its website. If you’re not happy with how it’s handled, the NHS says you can go to',
+			$found[0]->post_content
+		);
+		if ( $content !== $found[0]->post_content ) {
+			wp_update_post( wp_slash( array( 'ID' => $found[0]->ID, 'post_content' => $content ) ) );
+		}
+	}
+	update_option( 'ccs_carer_complaints_2026_12', '1', false );
 }
 
 /**
