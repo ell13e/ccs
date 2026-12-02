@@ -512,6 +512,9 @@ function ccs_theme_scripts() {
 				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 				'nonceEnquiry'  => wp_create_nonce( 'ccs_enquiry_form' ),
 				'nonceCallback' => wp_create_nonce( 'ccs_callback_form' ),
+				'failed'        => ccs_form_message( 'failed' ),
+				'phone'         => ccs_get_contact_info()['phone'],
+				'phoneLink'     => ccs_get_contact_info()['phone_link'],
 			)
 		);
 

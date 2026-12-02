@@ -2166,6 +2166,14 @@ a.card {
 	color: var(--color-primary-dark);
 }
 
+.ccs-form-message__phone,
+.ccs-on-dark .ccs-form-message__phone {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
 /* #A83A3A, not --color-urgent (#C64B4B): the latter is 4.26:1 on this pink,
    under the 4.5:1 small text needs. An error nobody can read is the worst
    place to miss the bar. */

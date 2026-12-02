@@ -1,6 +1,6 @@
 /**
  * Front-end form handler: AJAX submit, validation, loading states, conversion tracking.
- * Expects window.ccsFormHandler: { ajaxUrl, nonceEnquiry, nonceCallback }
+ * Expects window.ccsFormHandler: { ajaxUrl, nonceEnquiry, nonceCallback, failed, phone, phoneLink }
  *
  * Forms: data-ccs-action="submit_enquiry" or data-ccs-action="request_callback"
  * Honeypot: input name _company (hidden, leave empty)
@@ -17,6 +17,41 @@
 
 	if (!ajaxUrl) return;
 
+	var failedMessage = config.failed || 'Sorry, we couldn’t send that. Please try again.';
+
+	/**
+	 * Print a message: one line per "\n", the first line of a thank-you in bold,
+	 * and the office number as a link so it can be tapped. Built from text
+	 * nodes, never HTML.
+	 * @param {HTMLElement} container
+	 * @param {string} message
+	 * @param {string} type 'success' | 'error'
+	 */
+	function fillMessage(container, message, type) {
+		container.textContent = '';
+		var lines = message.split('\n');
+		lines.forEach(function(line, i) {
+			if (i) container.appendChild(document.createElement('br'));
+			var target = container;
+			if (i === 0 && type === 'success' && lines.length > 1) {
+				target = document.createElement('strong');
+				container.appendChild(target);
+			}
+			var at = config.phone && config.phoneLink ? line.indexOf(config.phone) : -1;
+			if (at === -1) {
+				target.appendChild(document.createTextNode(line));
+				return;
+			}
+			var link = document.createElement('a');
+			link.href = config.phoneLink;
+			link.className = 'ccs-form-message__phone';
+			link.textContent = config.phone;
+			target.appendChild(document.createTextNode(line.slice(0, at)));
+			target.appendChild(link);
+			target.appendChild(document.createTextNode(line.slice(at + config.phone.length)));
+		});
+	}
+
 	/**
 	 * Show message in form message area or as alert.
 	 * @param {HTMLFormElement} form
@@ -27,7 +62,7 @@
 	function showMessage(form, message, type, firstInvalidField) {
 		var container = form.querySelector('[data-ccs-form-message]');
 		if (container) {
-			container.textContent = message;
+			fillMessage(container, message, type);
 			container.className = 'ccs-form-message ccs-form-message--' + type;
 			container.setAttribute('role', 'alert');
 			container.hidden = false;
@@ -237,12 +272,12 @@
 					form.reset();
 					document.dispatchEvent(new CustomEvent('ccs_form_success', { detail: { action: action } }));
 				} else {
-					showMessage(form, (data && data.data && data.data.message) ? data.data.message : 'Something went wrong. Please try again.', 'error');
+					showMessage(form, (data && data.data && data.data.message) ? data.data.message : failedMessage, 'error');
 				}
 			})
 			.catch(function() {
 				setLoading(form, false);
-				showMessage(form, 'Something went wrong. Please try again.', 'error');
+				showMessage(form, failedMessage, 'error');
 			});
 	}
 

@@ -50,6 +50,58 @@ function ccs_heard_about_from_post( $field ) {
 }
 
 /**
+ * What a form says after it is sent, or when it can't be (client approved the
+ * wording, 2 Dec 2026): what happens next, when, and the number to ring
+ * instead. One line per "\n"; form-handler.js prints the first line of a
+ * thank-you in bold and makes the phone number a link.
+ *
+ * The timescale matches the confirmation email
+ * (inc/integrations/class-email-notifications.php): change both together.
+ *
+ * @param string $key 'enquiry', 'callback', 'failed', 'expired' or 'limit'.
+ * @return string Plain text.
+ */
+function ccs_form_message( $key ) {
+	$contact = ccs_get_contact_info();
+	$phone   = trim( (string) $contact['phone'] );
+	$hours   = trim( (string) get_theme_mod( 'ccs_office_hours', 'Mon–Fri 9am–5pm' ) );
+
+	// With no number in the Customizer, the sentence ends without the offer to ring.
+	switch ( $key ) {
+		case 'enquiry':
+		case 'callback':
+			$lines = 'enquiry' === $key
+				? array( __( 'Thank you. We’ve got your request.', 'ccs-wp-theme' ), __( 'We’ll try to contact you within two working days.', 'ccs-wp-theme' ) )
+				: array( __( 'Thank you. We’ve got your number.', 'ccs-wp-theme' ), __( 'We’ll try to call you within two working days.', 'ccs-wp-theme' ) );
+			if ( '' !== $phone ) {
+				$lines[] = '' !== $hours
+					/* translators: 1: phone number, 2: office hours. */
+					? sprintf( __( 'If you’d rather not wait, call us on %1$s (%2$s).', 'ccs-wp-theme' ), $phone, $hours )
+					/* translators: %s: phone number. */
+					: sprintf( __( 'If you’d rather not wait, call us on %s.', 'ccs-wp-theme' ), $phone );
+			}
+			return implode( "\n", $lines );
+
+		case 'expired':
+			return '' !== $phone
+				/* translators: %s: phone number. */
+				? sprintf( __( 'This page has been open a while. Please refresh it and send again, or call us on %s.', 'ccs-wp-theme' ), $phone )
+				: __( 'This page has been open a while. Please refresh it and send again.', 'ccs-wp-theme' );
+
+		case 'limit':
+			return '' !== $phone
+				/* translators: %s: phone number. */
+				? sprintf( __( 'We’ve had several requests from your connection. Please try again later, or call us on %s.', 'ccs-wp-theme' ), $phone )
+				: __( 'We’ve had several requests from your connection. Please try again later.', 'ccs-wp-theme' );
+	}
+
+	return '' !== $phone
+		/* translators: %s: phone number. */
+		? sprintf( __( 'Sorry, we couldn’t send that. Please try again, or call us on %s.', 'ccs-wp-theme' ), $phone )
+		: __( 'Sorry, we couldn’t send that. Please try again.', 'ccs-wp-theme' );
+}
+
+/**
  * Print the question as a required dropdown (seven answers: more than the
  * two to four that rule 20 shows as radios).
  *

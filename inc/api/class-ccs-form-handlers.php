@@ -100,15 +100,15 @@ class CCS_Form_Handlers {
 	 */
 	public function handle_enquiry() {
 		if ( $this->is_honeypot_filled() ) {
-			wp_send_json_success( array( 'message' => __( 'Thank you. We will be in touch shortly.', 'ccs-wp-theme' ) ) );
+			wp_send_json_success( array( 'message' => ccs_form_message( 'enquiry' ) ) );
 			return;
 		}
 		if ( ! $this->verify_nonce( 'ccs_enquiry_form' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed. Please refresh and try again.', 'ccs-wp-theme' ) ) );
+			wp_send_json_error( array( 'message' => ccs_form_message( 'expired' ) ) );
 			return;
 		}
 		if ( ! $this->rate_limit_check() ) {
-			wp_send_json_error( array( 'message' => __( 'Too many submissions. Please try again later.', 'ccs-wp-theme' ) ) );
+			wp_send_json_error( array( 'message' => ccs_form_message( 'limit' ) ) );
 			return;
 		}
 
@@ -163,7 +163,7 @@ class CCS_Form_Handlers {
 		), true );
 
 		if ( is_wp_error( $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Something went wrong. Please try again.', 'ccs-wp-theme' ) ) );
+			wp_send_json_error( array( 'message' => ccs_form_message( 'failed' ) ) );
 			return;
 		}
 
@@ -232,7 +232,7 @@ class CCS_Form_Handlers {
 		do_action( 'ccs_enquiry_created', $post_id );
 
 		wp_send_json_success( array(
-			'message' => __( 'Thank you. We have received your enquiry and will be in touch shortly.', 'ccs-wp-theme' ),
+			'message' => ccs_form_message( 'enquiry' ),
 		) );
 	}
 
@@ -241,15 +241,15 @@ class CCS_Form_Handlers {
 	 */
 	public function handle_callback() {
 		if ( $this->is_honeypot_filled() ) {
-			wp_send_json_success( array( 'message' => __( 'Thank you. We will call you shortly.', 'ccs-wp-theme' ) ) );
+			wp_send_json_success( array( 'message' => ccs_form_message( 'callback' ) ) );
 			return;
 		}
 		if ( ! $this->verify_nonce( 'ccs_callback_form' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed. Please refresh and try again.', 'ccs-wp-theme' ) ) );
+			wp_send_json_error( array( 'message' => ccs_form_message( 'expired' ) ) );
 			return;
 		}
 		if ( ! $this->rate_limit_check() ) {
-			wp_send_json_error( array( 'message' => __( 'Too many requests. Please try again later.', 'ccs-wp-theme' ) ) );
+			wp_send_json_error( array( 'message' => ccs_form_message( 'limit' ) ) );
 			return;
 		}
 
@@ -288,7 +288,7 @@ class CCS_Form_Handlers {
 		), true );
 
 		if ( is_wp_error( $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Something went wrong. Please try again.', 'ccs-wp-theme' ) ) );
+			wp_send_json_error( array( 'message' => ccs_form_message( 'failed' ) ) );
 			return;
 		}
 
@@ -307,7 +307,7 @@ class CCS_Form_Handlers {
 		do_action( 'ccs_callback_request_created', $post_id );
 
 		wp_send_json_success( array(
-			'message' => __( 'Thank you. We will call you back as soon as possible.', 'ccs-wp-theme' ),
+			'message' => ccs_form_message( 'callback' ),
 		) );
 	}
 
