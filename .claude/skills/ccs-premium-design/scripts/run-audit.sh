@@ -37,6 +37,13 @@ trap 'rm -f "$HARNESS"; rm -rf "$PROFILE"' EXIT
 	print -r -- '<!doctype html><meta charset="utf-8"><body><pre id="out">pending</pre><script>'
 	cat "$SCRIPT_DIR/design-audit.js"
 	print -r -- '</script><script>'
+	# December snow (inc/seasonal-snow.php) makes full-width coloured bands
+	# transparent and paints their colour on its canvas, so in December the
+	# audit read every band as white: white text at 1.00:1 and "same-ground
+	# bands touching". Pause the snow first, the visitor's own "Pause snow"
+	# setting (same origin, so the pages in the frames see it), so the audit
+	# checks the page as designed.
+	print -r -- 'try{localStorage.setItem("ccs-snow-off","1");}catch(e){}'
 	print -r -- 'var W=+(new URLSearchParams(location.search).get("w")||1440);var P=JSON.parse(decodeURIComponent(location.hash.slice(1)));var out={};'
 	# One run per page, whichever comes first: the load event, or 8s. A page with
 	# a slow third-party iframe (the CV Minder job portal) may never fire load,

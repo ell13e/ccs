@@ -950,6 +950,7 @@ function ccs_content_update_steps() {
 		'ccs_carer_article_2027_03',
 		'ccs_respite_article_2027_04',
 		'ccs_dementia_article_2027_05',
+		'ccs_heat_article_2027_06',
 	);
 }
 
@@ -2154,6 +2155,128 @@ function ccs_dementia_article_2027_05() {
 		}
 	}
 	update_option( 'ccs_dementia_article_2027_05', '1', false );
+}
+
+/**
+ * June article (client approved 30 Nov 2026; docs/drafts/
+ * 2027-06-hot-weather-older-people.md): keeping an older relative safe in
+ * hot weather, as UKHSA's heat-health alert season starts (1 June). Sources,
+ * read 30 Nov 2026 and linked in the article: UKHSA's "Beat the heat", the
+ * Weather-Health Alerting System page, and the NHS heatwave and heat
+ * exhaustion pages. The CCS facts are Getting started's; nothing heat
+ * specific is claimed. Search volumes were still to check when approved.
+ *
+ * @return string HTML.
+ */
+function ccs_heat_article_content() {
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	return '<p>Most of us look forward to warm weather. But heat is harder on older bodies, and UK summers are getting hotter. The UK Health Security Agency (UKHSA) estimates that 2,803 people aged 65 and over died because of the heat in England in 2022, and says many of the harms are preventable with a few simple steps.</p>
+<p>Here’s how to help someone you care about stay cool and well, and the signs that mean they need help.</p>
+<h2>Who’s most at risk</h2>
+<p>UKHSA now counts everyone <strong>aged 65 and over</strong> as being at higher risk in hot weather; its earlier guidance said 75. Older bodies are less able to control their temperature. The risk is higher still for people:</p>
+<ul>
+<li>with heart or breathing problems, dementia, diabetes, kidney disease, Parkinson’s disease or mobility problems</li>
+<li>on certain medicines</li>
+<li>who live alone and may not be able to look after themselves</li>
+</ul>
+<h2>Before it gets hot</h2>
+<ul>
+<li><strong>Watch for heat-health alerts.</strong> UKHSA and the Met Office issue heat-health alerts from 1 June to 30 September, and anyone can ' . $a( 'https://www.gov.uk/guidance/weather-health-alerting-system', 'register to get them by email' ) . '.</li>
+<li><strong>Plan your check-ins.</strong> UKHSA suggests checking on family, friends and neighbours who may be at higher risk, and asking someone to do the same for you if you’re at risk yourself.</li>
+<li><strong>Check the medicines.</strong> UKHSA says to keep taking prescribed medicines unless a medical professional says otherwise. Some need to be stored below 25°C or in the fridge, so check the packaging.</li>
+</ul>
+<h2>Keep the home cool</h2>
+<p>The NHS suggests:</p>
+<ul>
+<li>closing windows, curtains and blinds during the day, and opening them at night when it’s cooler outside</li>
+<li>using an electric fan, which helps if the temperature is below 35°C</li>
+<li>checking the temperature of the rooms where they spend time and sleep</li>
+<li>turning off lights and electrical equipment that give off heat</li>
+</ul>
+<h2>Drinks and food</h2>
+<ul>
+<li><strong>Drink regularly</strong> through the day. UKHSA suggests drinking enough that pee is a pale straw colour. Water, diluted squash and lower-fat milk are good choices.</li>
+<li><strong>Cold food</strong> helps, and the NHS suggests avoiding alcohol, caffeine and hot drinks.</li>
+<li><strong>A cool shower,</strong> or cool water on the skin or clothes, helps too.</li>
+</ul>
+<h2>Going out</h2>
+<p>The NHS and UKHSA suggest staying in the shade between 11am and 3pm, when it’s hottest, and wearing a hat, sunscreen and light, loose clothes. Plan walks and errands for the early morning or evening.</p>
+<h2>Know the signs</h2>
+<p>According to the NHS, signs of <strong>heat exhaustion</strong> include tiredness, dizziness, a headache, feeling sick, heavy sweating, cramps, a high temperature and being very thirsty. If you see them:</p>
+<ol>
+<li>Move them somewhere cool.</li>
+<li>Take off unnecessary clothing, like a jacket or socks.</li>
+<li>Give them plenty of water, or a sports or rehydration drink.</li>
+<li>Cool their skin with cool water, and fan them.</li>
+</ol>
+<p>They should start to feel better within 30 minutes. Call NHS 111 if you’re worried.</p>
+<p><strong>Heatstroke is an emergency.</strong> Call 999 if someone is still unwell after 30 minutes of cooling down, or has a very high temperature, hot skin that isn’t sweating, a fast heartbeat or fast breathing, confusion, a seizure or loses consciousness.</p>
+<h2>If you live further away</h2>
+<p>When you can’t pop round, a daily phone call during hot spells, a neighbour who’ll knock on the door, and a plan for who to call can make a real difference.</p>
+<h2>How we can help</h2>
+<p>Regular visits from the same small team mean someone notices when things change. On our ' . $a( home_url( '/getting-started/' ), 'Getting started' ) . ' page we put it this way: a small team means a carer “will notice that you are quieter than usual, or that the fridge is fuller than it should be”. Every visit is logged, and family members your loved one agrees to can see the notes. If a carer has a concern, such as a missed meal or a change in mood, it’s raised the same day.</p>
+<p>A first conversation is free, takes about twenty minutes, and there’s nothing to sign.</p>
+<p>' . $a( home_url( '/contact-us/' ), 'Book a free consultation' ) . ' or call ' . $a( 'tel:01622809881', '01622 809 881' ) . '.</p>
+<h2>Sources</h2>
+<ul>
+<li>' . $a( 'https://www.gov.uk/government/publications/beat-the-heat-resources-for-hot-weather/beat-the-heat-staying-safe-in-hot-weather', 'UKHSA: Beat the heat, staying safe in hot weather' ) . '</li>
+<li>' . $a( 'https://www.gov.uk/guidance/weather-health-alerting-system', 'GOV.UK: Weather-Health Alerting System' ) . '</li>
+<li>' . $a( 'https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/', 'NHS: Heatwave, how to cope in hot weather' ) . '</li>
+<li>' . $a( 'https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/', 'NHS: Heat exhaustion and heatstroke' ) . '</li>
+</ul>';
+}
+
+/**
+ * Add the June article once, scheduled for Monday 7 June 2027, 9am UK time
+ * (British Summer Time, so 8am GMT). On a site set up after that date it's
+ * published straight away. Skipped if an article already exists at its
+ * address.
+ *
+ * @return void
+ */
+function ccs_heat_article_2027_06() {
+	if ( get_option( 'ccs_heat_article_2027_06' ) ) {
+		return;
+	}
+	$slug = 'hot-weather-older-people';
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
+		$local  = '2027-06-07 09:00:00';
+		$gmt    = '2027-06-07 08:00:00';
+		$future = strtotime( $gmt . ' UTC' ) > time();
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'     => 'post',
+					'post_status'   => $future ? 'future' : 'publish',
+					'post_date'     => $future ? $local : current_time( 'mysql' ),
+					'post_date_gmt' => $future ? $gmt : current_time( 'mysql', true ),
+					'post_author'   => $admins ? (int) $admins[0]->ID : 1,
+					'post_title'    => 'Keeping an older relative safe in hot weather',
+					'post_name'     => $slug,
+					'post_excerpt'  => 'How to keep a home cool, prevent dehydration, spot heat exhaustion and heatstroke, and get heat-health alerts for someone over 65.',
+					'post_content'  => ccs_heat_article_content(),
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ccs_seo_title', 'Hot weather and older people: how to keep them safe' );
+			update_post_meta( $id, 'ccs_meta_description', 'Hot weather is riskier for anyone over 65. How to keep a home cool, prevent dehydration, spot heat exhaustion and heatstroke, and get heat-health alerts.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'hot weather older people' );
+			$term = get_term_by( 'slug', 'from-the-team', 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
+				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'category' );
+			}
+			if ( $term instanceof WP_Term ) {
+				wp_set_post_categories( $id, array( (int) $term->term_id ), false );
+			}
+		}
+	}
+	update_option( 'ccs_heat_article_2027_06', '1', false );
 }
 
 /**
