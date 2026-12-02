@@ -133,7 +133,7 @@ $ccs_next_steps = apply_filters(
 				<?php // No label above the heading (client, Nov 2026: "ugly eyebrow"). ?>
 				<h2 id="contact-form-heading" class="contact-form-card__title"><?php echo ccs_copy_accent( 'contact_form_title' ); ?></h2>
 				<p id="contact-form-desc" class="contact-form-card__desc">
-					<?php esc_html_e( 'Your name and a phone number are all we need. We will call you back to arrange a conversation or a visit.', 'ccs-wp-theme' ); ?>
+					<?php esc_html_e( 'A few quick details and we’ll call you back to arrange a conversation or a visit.', 'ccs-wp-theme' ); ?>
 				</p>
 				<?php // The envelope sits with a note under the lead, as the drawings on Getting started do (client: its place alone above the heading "isnt great"). The note repeats the lead. ?>
 				<?php echo ccs_doodle_note( 'envelope', __( 'we’ll call you back', 'ccs-wp-theme' ), 'contact-form-card__note' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle_note(). ?>

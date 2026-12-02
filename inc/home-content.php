@@ -237,7 +237,7 @@ function ccs_copy_fields() {
 		'switch_faq_3_q' => array( 'section' => 'p_switch', 'label' => __( 'Question 3', 'ccs-wp-theme' ), 'type' => 'text', 'default' => __( 'What if my care is arranged by the council?', 'ccs-wp-theme' ) ),
 		'switch_faq_3_a' => array( 'section' => 'p_switch', 'label' => __( 'Answer 3', 'ccs-wp-theme' ), 'type' => 'textarea', 'default' => __( 'Tell us when you call. If Kent County Council or the NHS arranges your care, the change goes through them, and we will talk you through what that involves.', 'ccs-wp-theme' ) ),
 		'switch_form_title' => array( 'section' => 'p_switch', 'label' => __( 'Form heading', 'ccs-wp-theme' ), 'type' => 'text', 'default' => __( '*Ask* about switching', 'ccs-wp-theme' ) ),
-		'switch_form_text' => array( 'section' => 'p_switch', 'label' => __( 'Form introduction', 'ccs-wp-theme' ), 'type' => 'textarea', 'default' => __( 'Your name and a phone number are all we need. We will call you back to talk it through.', 'ccs-wp-theme' ) ),
+		'switch_form_text' => array( 'section' => 'p_switch', 'label' => __( 'Form introduction', 'ccs-wp-theme' ), 'type' => 'textarea', 'default' => __( 'A few quick details and we’ll call you back to talk it through.', 'ccs-wp-theme' ) ),
 		'switch_call_text' => array( 'section' => 'p_switch', 'label' => __( 'Call card text', 'ccs-wp-theme' ), 'type' => 'textarea', 'default' => __( 'Switching can feel like a lot to put in writing. Ring our office team and we will talk it through with you.', 'ccs-wp-theme' ) ),
 		// Vacancies page.
 		'vac_steps_title' => array( 'section' => 'p_vac', 'label' => __( 'Steps heading', 'ccs-wp-theme' ), 'type' => 'text', 'default' => __( 'Your next *steps*', 'ccs-wp-theme' ) ),
