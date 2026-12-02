@@ -366,11 +366,12 @@ if ( ! $ccs_sb_lines ) {
 				<figure class="svc-intro__photo" data-ccs-exception="rule 15: one photograph in its frame">
 					<?php
 					printf(
-						'<img src="%1$s" alt="%2$s" loading="eager" decoding="async"%3$s%4$s>',
+						'<img src="%1$s" alt="%2$s"%5$s loading="eager" decoding="async"%3$s%4$s>',
 						esc_url( get_template_directory_uri() . '/assets/images/' . $ccs_sb_stand_in[0] ),
 						esc_attr( $ccs_sb_stand_in[1] ),
 						ccs_theme_image_srcset( $ccs_sb_stand_in[0], '(min-width: 960px) 480px, 92vw' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_theme_image_srcset().
-						isset( $ccs_sb_stand_in[2] ) ? ' style="object-position:' . esc_attr( $ccs_sb_stand_in[2] ) . '"' : ''
+						isset( $ccs_sb_stand_in[2] ) ? ' style="object-position:' . esc_attr( $ccs_sb_stand_in[2] ) . '"' : '',
+						ccs_theme_image_dims( $ccs_sb_stand_in[0] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integers only.
 					);
 					?>
 				</figure>

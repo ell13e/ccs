@@ -180,10 +180,11 @@ get_header();
 								<figure class="gs-path__photo" data-ccs-exception="rule 15: one photograph in its frame">
 									<?php
 									printf(
-										'<img src="%1$s" alt="" loading="lazy" decoding="async" style="object-position:%2$s"%3$s>',
+										'<img src="%1$s" alt=""%4$s loading="lazy" decoding="async" style="object-position:%2$s"%3$s>',
 										esc_url( get_template_directory_uri() . '/assets/images/' . $ccs_gs_photo[0] ),
 										esc_attr( $ccs_gs_photo[1] ),
-										ccs_theme_image_srcset( $ccs_gs_photo[0], '(min-width: 900px) 460px, 80vw' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_theme_image_srcset().
+										ccs_theme_image_srcset( $ccs_gs_photo[0], '(min-width: 900px) 460px, 80vw' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_theme_image_srcset().
+										ccs_theme_image_dims( $ccs_gs_photo[0] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integers only.
 									);
 									?>
 								</figure>

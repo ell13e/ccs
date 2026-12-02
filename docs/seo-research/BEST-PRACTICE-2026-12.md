@@ -65,7 +65,7 @@ From Google's spam policies [G]:
 | Every important page linked from another | [G] | Yes, counting the menu and footer. In page content, About and the three legal pages have no links; see part 4, item 6 |
 | Core Web Vitals: LCP 2.5s, INP 200ms, CLS 0.1 at the 75th percentile | [G] | Not measurable on the preview: they need real visitors. Lighthouse on launch day |
 | Don't lazy-load what is seen on opening; mark the main image as high priority | [G] | On a 375px phone size the largest element was text on both pages tested (homepage h1, Palliative intro), so it doesn't wait for a photo |
-| Width and height on images, so the page doesn't jump | [G] | Missing on some theme photos (part 4, item 5) |
+| Width and height on images, so the page doesn't jump | [G] | Were missing on some theme photos; added 2 Dec (part 4, item 5) |
 | Phone and desktop pages have the same content | [G] | One responsive theme |
 | Accordions and tabs are acceptable. Answers hidden in them may not get a "Read more" deep link | [G] | 114 FAQ accordions: no penalty, and no change suggested |
 | Real alt text; photos as `<img>`, not CSS backgrounds | [G] | No image lacks an alt attribute in the pages read |
@@ -114,7 +114,7 @@ Search Console, not page views.
 
 ## 4. What I'd do at CCS, in order
 
-Item 1 was done on 2 December at the client's request ("Yes, fix it").
+Items 1 and 5 were done on 2 December at the client's request.
 Nothing else has been changed; each needs your go-ahead.
 
 1. **Language bug: fixed (code).** The preview said `en-US` in the page and
@@ -139,9 +139,10 @@ Nothing else has been changed; each needs your go-ahead.
    each covers a different need, but the thinner pages (Continuous, Personal,
    Dementia, at 600 to 620 words in all) have most to gain from real
    examples. Area pages overlap about 24% (highest 29%), and I'd leave them.
-5. **Add image sizes (code, small).** Service lead photos and
-   the Getting started and Resources photos lack width and height. Their
-   frames may already hold the space, so check for page jumps first.
+5. **Image sizes: added (code, 2 December).** Service lead and card photos and
+   the Getting started and Resources photos now carry width and height
+   (`ccs_theme_image_dims()`). Checked at 375px first: the frames already held
+   the space, so the pages didn't jump before either.
 6. **Two small linking jobs (copy).** Link About from a relevant sentence, and
    the "Switch to us" page from more than one. Only where it reads naturally.
 7. **Launch day:** Lighthouse, Search Console, the generative AI report, and a

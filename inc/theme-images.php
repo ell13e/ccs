@@ -96,6 +96,24 @@ function ccs_theme_image_srcset( $rel, $sizes ) {
 }
 
 /**
+ * The width and height attributes for a bundled image, ready to print inside an <img> (Dec 2026).
+ *
+ * The frames already hold each photo's space in CSS, so nothing moved without
+ * them; they keep that true if the stylesheet is late.
+ *
+ * @param string $rel File, relative to assets/images.
+ * @return string Attributes with a leading space, or '' if the file can't be measured.
+ */
+function ccs_theme_image_dims( $rel ) {
+	$path = get_template_directory() . '/assets/images/' . $rel;
+	$size = file_exists( $path ) ? wp_getimagesize( $path ) : false;
+	if ( ! is_array( $size ) || empty( $size[0] ) || empty( $size[1] ) ) {
+		return '';
+	}
+	return sprintf( ' width="%1$d" height="%2$d"', (int) $size[0], (int) $size[1] );
+}
+
+/**
  * One bundled photograph in the shared section frame (.ccs-photo).
  *
  * Added Nov 2026 for the inner pages: between the hero and the closing band
@@ -220,10 +238,11 @@ function ccs_service_card_photo( $slug, $sizes ) {
 		return '';
 	}
 	return sprintf(
-		'<img src="%1$s" alt="" loading="lazy" decoding="async"%2$s style="object-position:%3$s">',
+		'<img src="%1$s" alt=""%4$s loading="lazy" decoding="async"%2$s style="object-position:%3$s">',
 		esc_url( get_template_directory_uri() . '/assets/images/' . $photo[0] ),
 		ccs_theme_image_srcset( $photo[0], $sizes ),
-		esc_attr( $photo[2] )
+		esc_attr( $photo[2] ),
+		ccs_theme_image_dims( $photo[0] )
 	);
 }
 

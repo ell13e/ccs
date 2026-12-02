@@ -139,10 +139,11 @@ $ccs_rh_last = count( $ccs_rh_rows ) - 1;
 				<figure class="signpost__photo" data-ccs-exception="rule 15: one photograph in its frame">
 					<?php
 					printf(
-						'<img src="%1$s" alt="" loading="%2$s" decoding="async"%3$s>',
+						'<img src="%1$s" alt=""%4$s loading="%2$s" decoding="async"%3$s>',
 						esc_url( get_template_directory_uri() . '/assets/images/' . $ccs_rh_img ),
 						0 === $ccs_rh_n ? 'eager' : 'lazy',
-						ccs_theme_image_srcset( $ccs_rh_img, '(min-width: 768px) 520px, 92vw' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_theme_image_srcset().
+						ccs_theme_image_srcset( $ccs_rh_img, '(min-width: 768px) 520px, 92vw' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_theme_image_srcset().
+						ccs_theme_image_dims( $ccs_rh_img ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integers only.
 					);
 					?>
 				</figure>
