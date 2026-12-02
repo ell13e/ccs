@@ -304,16 +304,19 @@
 	 */
 	var headerEl = document.getElementById('masthead');
 	if (headerEl) {
+		var headerBottom = '';
 		var setHeaderHeight = function() {
 			/*
 			 * Use the header's bottom edge, not its height: the WP admin bar (and
 			 * any emergency banner) pushes the header down the page, so height
 			 * alone left the panel starting partway up behind the header.
 			 */
-			document.documentElement.style.setProperty(
-				'--ccs-header-h',
-				Math.max(0, headerEl.getBoundingClientRect().bottom) + 'px'
-			);
+			var bottom = Math.max(0, headerEl.getBoundingClientRect().bottom) + 'px';
+			/* Only when it has changed: this runs on every scroll, and writing to
+			   the root makes the browser restyle the page each time. */
+			if (bottom === headerBottom) return;
+			headerBottom = bottom;
+			document.documentElement.style.setProperty('--ccs-header-h', bottom);
 		};
 		setHeaderHeight();
 		window.addEventListener('resize', setHeaderHeight);

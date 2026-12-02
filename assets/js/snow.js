@@ -203,18 +203,26 @@
 
 	// "Behind stuff" (client): the snow layer sits at the very back of the
 	// page (z-index -1, under everything), and the site's full-width colour
-	// bands (page headers, lilac sections, the footer) are painted onto it,
-	// under the flakes, while their own backgrounds turn see-through. The
-	// page looks the same, but flakes fall over the background and behind
-	// every word, photo, button and card. Bands are found by looking: any
+	// bands (page headers, lilac sections, the footer) are laid out again
+	// behind it as plain boxes, while their own backgrounds turn see-through.
+	// The page looks the same, but flakes fall over the background and behind
+	// every word, photo, button and card. The boxes are part of the page, so
+	// they scroll with it. They used to be painted onto the canvas each frame
+	// from scrollY, which the browser does after it has already moved the
+	// text: the colours trailed behind and scrolling looked jerky (client,
+	// 2 Dec 2026). Bands are found by looking: any
 	// element at least 90% of the window wide with a plain, solid
 	// background colour (no image), outside the header and fixed elements.
 	var bands = [];
+	var layer = document.createElement( 'div' );
+	layer.className = 'site-snow-bands';
+	layer.setAttribute( 'aria-hidden', 'true' );
+	document.body.insertBefore( layer, canvas );
 	function findBands() {
 		var found = [];
 		var wide = window.innerWidth * 0.9;
 		document.querySelectorAll( 'body *' ).forEach( function ( el ) {
-			if ( el === canvas || el.closest( '.site-header, .snow-controls, #wpadminbar' ) ) {
+			if ( el === canvas || el.closest( '.site-snow-bands, .site-header, .snow-controls, #wpadminbar' ) ) {
 				return;
 			}
 			var cs = window.getComputedStyle( el );
@@ -237,13 +245,19 @@
 		return found;
 	}
 	function measureBands() {
-		var top = window.scrollY;
-		bands.forEach( function ( b ) {
-			var r = b.el.getBoundingClientRect();
-			b.x = r.left;
-			b.y = r.top + top;
-			b.w = r.width;
-			b.h = r.height;
+		// Read every position first, then write, so the page is laid out once.
+		var from = layer.getBoundingClientRect();
+		var end = document.body.getBoundingClientRect().bottom;
+		var boxes = bands.map( function ( b ) {
+			return b.el.getBoundingClientRect();
+		} );
+		layer.style.height = Math.max( 0, end - from.top ) + 'px';
+		bands.forEach( function ( b, i ) {
+			var r = boxes[ i ];
+			b.box.style.left = ( r.left - from.left ) + 'px';
+			b.box.style.top = ( r.top - from.top ) + 'px';
+			b.box.style.width = r.width + 'px';
+			b.box.style.height = r.height + 'px';
 		} );
 	}
 	function takeBands() {
@@ -252,6 +266,9 @@
 		bands.forEach( function ( b ) {
 			b.el.dataset.snowBg = b.colour;
 			b.el.style.setProperty( 'background-color', 'transparent', 'important' );
+			b.box = document.createElement( 'div' );
+			b.box.style.backgroundColor = b.colour;
+			layer.appendChild( b.box );
 		} );
 		measureBands();
 	}
@@ -259,26 +276,15 @@
 		bands.forEach( function ( b ) {
 			b.el.style.removeProperty( 'background-color' );
 			delete b.el.dataset.snowBg;
+			layer.removeChild( b.box );
 		} );
 		bands = [];
-	}
-	function paintBands() {
-		var top = window.scrollY;
-		for ( var i = 0; i < bands.length; i++ ) {
-			var b = bands[ i ];
-			var y = b.y - top;
-			if ( y < height && y + b.h > 0 ) {
-				ctx.fillStyle = b.colour;
-				ctx.fillRect( b.x, y, b.w, b.h );
-			}
-		}
 	}
 
 	function draw( time ) {
 		var dt = last ? Math.min( ( time - last ) / 1000, 0.05 ) : 0;
 		last = time;
 		ctx.clearRect( 0, 0, width, height );
-		paintBands();
 		for ( var i = 0; i < flakes.length; i++ ) {
 			var f = flakes[ i ];
 			f.y += f.fall * ( 1 + f.flutter * Math.sin( f.phase * f.flutterSpeed * 2 ) ) * dt;

@@ -112,16 +112,21 @@
 		}
 
 		function draw() {
+			// Every measurement first, then every change: mixing them made the
+			// browser lay the page out again on each scroll.
 			var box = list.getBoundingClientRect();
+			var all = root.getBoundingClientRect();
 			var line = window.innerHeight * 0.55;
+			var reachedAll = items.map( function ( item ) {
+				return item.getBoundingClientRect().top <= line;
+			} );
 			var current = items[ 0 ];
 			list.style.setProperty( '--journey-progress', Math.max( 0, Math.min( 1, ( line - box.top ) / box.height ) ).toFixed( 4 ) );
 			// The same measure for the whole block: on narrow screens the line is
 			// drawn on the block, so it starts beside the heading.
-			var all = root.getBoundingClientRect();
 			root.style.setProperty( '--journey-progress-all', Math.max( 0, Math.min( 1, ( line - all.top ) / all.height ) ).toFixed( 4 ) );
-			items.forEach( function ( item ) {
-				var reached = item.getBoundingClientRect().top <= line;
+			items.forEach( function ( item, i ) {
+				var reached = reachedAll[ i ];
 				item.classList.toggle( 'is-in', reached );
 				if ( reached ) {
 					current = item;
