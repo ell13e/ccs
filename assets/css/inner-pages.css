@@ -4548,6 +4548,83 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	outline: none;
 }
 
+/* "Print or save these results": a quiet link, shown by inner-pages.js. */
+.care-finder-print-link {
+	margin: var(--space-lg) 0 0;
+}
+
+.care-finder-print-link[hidden] {
+	display: none;
+}
+
+.care-finder-print-link button {
+	min-height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+}
+
+.care-finder-print-link .ccs-icon {
+	display: inline-block; /* icons are block by default, which put it on its own line */
+	width: 1.25em;
+	height: 1.25em;
+	margin-right: 0.4rem;
+	vertical-align: -0.25em;
+}
+
+.care-finder-print {
+	display: none;
+}
+
+/* On paper: the answers, the care and the number, nothing else. Only once
+   there are results; a browser without :has() prints the page as it is. */
+@media print {
+	body:has(.care-finder-print) > :not(.site-content),
+	body:has(.care-finder-print) .site-main--care-finder > :not(.care-finder-result),
+	body:has(.care-finder-print) .care-finder-result > .container > :not(.care-finder-print) {
+		display: none !important;
+	}
+
+	body:has(.care-finder-print) .care-finder-result {
+		padding: 0;
+		background: none !important;
+	}
+
+	body:has(.care-finder-print) .care-finder-print {
+		display: block;
+		color: #000;
+		font-size: 12pt;
+		line-height: 1.6;
+	}
+
+	.care-finder-print__title {
+		margin: 0 0 12pt;
+		font-family: var(--font-family-heading);
+		font-size: 22pt;
+		line-height: 1.2;
+	}
+
+	.care-finder-print__head {
+		margin: 14pt 0 4pt;
+		font-weight: var(--font-weight-bold);
+	}
+
+	.care-finder-print ul {
+		margin: 0;
+		padding-left: 14pt;
+		list-style: disc;
+	}
+
+	.care-finder-print__call {
+		margin: 18pt 0 0;
+		padding-top: 10pt;
+		border-top: 1px solid #000;
+	}
+}
+
 /* =========================================================================
    News hub: topics on the left, one list of stories (Nov 2026, client picked
    option B, after myhomelife.org.uk's news hub). Used by the news index and

@@ -5,7 +5,9 @@
  * Four radio questions in one form card (rule 1: a form is its own thing),
  * then, once answered, the matching services as the site's usual service
  * cards. The CTA band below carries the free consultation, so the result
- * has no button of its own (rule 8). No script; see inc/care-finder.php.
+ * has no button of its own (rule 8), only a quiet "Print or save" link
+ * (client picked the sketch, 2 Dec 2026). The result needs no script; the
+ * print link does, and stays hidden without one. See inc/care-finder.php.
  *
  * Questions are optional: whatever is answered narrows the suggestion, and
  * nothing answered still shows the consultation, since "we don't know" is
@@ -102,6 +104,50 @@ $ccs_cf_unknown  = '' !== $ccs_cf_cond && ! $ccs_cf_match['matched'];
 					<?php
 					if ( $ccs_cf_services ) {
 						get_template_part( 'template-parts/service-cards', null, array( 'services' => $ccs_cf_services ) );
+						$ccs_cf_contact = ccs_get_contact_info();
+						$ccs_cf_hours   = get_theme_mod( 'ccs_office_hours', 'Mon–Fri 9am–5pm' );
+						?>
+						<p class="care-finder-print-link" data-ccs-print hidden>
+							<button type="button" class="ccs-text-link"><?php echo ccs_icon( 'print' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?><?php esc_html_e( 'Print or save these results', 'ccs-wp-theme' ); ?></button>
+						</p>
+						<?php // The printed page: hidden on screen, and the only thing that prints (inner-pages.css). ?>
+						<div class="care-finder-print">
+							<p class="care-finder-print__from"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
+							<p class="care-finder-print__title"><?php esc_html_e( 'Care that may fit', 'ccs-wp-theme' ); ?></p>
+							<?php if ( $ccs_cf_answers || '' !== $ccs_cf_cond ) : ?>
+								<p class="care-finder-print__head"><?php esc_html_e( 'Your answers', 'ccs-wp-theme' ); ?></p>
+								<ul>
+									<?php foreach ( $ccs_cf_q as $ccs_cf_name => $ccs_cf_question ) : ?>
+										<?php if ( isset( $ccs_cf_answers[ $ccs_cf_name ] ) ) : ?>
+											<li><?php echo esc_html( $ccs_cf_question['legend'] . ' ' . $ccs_cf_question['options'][ $ccs_cf_answers[ $ccs_cf_name ] ][0] ); ?></li>
+										<?php endif; ?>
+										<?php if ( 'when' === $ccs_cf_name && '' !== $ccs_cf_cond ) : ?>
+											<li><?php echo esc_html( __( 'Is a condition shaping the care?', 'ccs-wp-theme' ) . ' ' . $ccs_cf_cond ); ?></li>
+										<?php endif; ?>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+							<p class="care-finder-print__head"><?php esc_html_e( 'Care to ask about', 'ccs-wp-theme' ); ?></p>
+							<ul>
+								<?php foreach ( $ccs_cf_services as $ccs_cf_service ) : ?>
+									<li><?php echo esc_html( get_the_title( $ccs_cf_service ) ); ?></li>
+								<?php endforeach; ?>
+							</ul>
+							<?php if ( '' !== trim( (string) $ccs_cf_contact['phone'] ) ) : ?>
+								<p class="care-finder-print__call">
+									<?php
+									echo esc_html(
+										'' !== trim( (string) $ccs_cf_hours )
+											/* translators: 1: phone number, 2: office hours. */
+											? sprintf( __( 'To talk it through, call %1$s (%2$s).', 'ccs-wp-theme' ), $ccs_cf_contact['phone'], $ccs_cf_hours )
+											/* translators: %s: phone number. */
+											: sprintf( __( 'To talk it through, call %s.', 'ccs-wp-theme' ), $ccs_cf_contact['phone'] )
+									);
+									?>
+								</p>
+							<?php endif; ?>
+						</div>
+						<?php
 					}
 					?>
 				</div>

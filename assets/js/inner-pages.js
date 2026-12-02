@@ -10,9 +10,22 @@
  *    and the days chosen.
  * 3. Resources hub ([data-ccs-hub]): search, and one category at a time.
  * 4. A link to one question (#faq-3) or one part of a guide opens it.
+ * 5. Print ([data-ccs-print]): shows the link, which opens the print window.
  */
 ( function () {
 	'use strict';
+
+	// 5. Print or save: hidden in the markup, shown only where printing works.
+	document.querySelectorAll( '[data-ccs-print]' ).forEach( function ( wrap ) {
+		var button = wrap.querySelector( 'button' );
+		if ( ! button || typeof window.print !== 'function' ) {
+			return;
+		}
+		wrap.hidden = false;
+		button.addEventListener( 'click', function () {
+			window.print();
+		} );
+	} );
 
 	// 1. Filter a list of <details> by what is typed. A second list of
 	//    topics, each holding its own questions ([data-ccs-filter-groups]),
