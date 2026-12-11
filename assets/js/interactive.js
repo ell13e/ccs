@@ -10,6 +10,9 @@
  *    a way to stop it). CSS already pauses on hover and stops it entirely
  *    under prefers-reduced-motion.
  * 3. Journey ([data-ccs-journey]): see the block below.
+ * 4. Rail ([data-ccs-rail]): buttons for a row that scrolls sideways (an
+ *    area page's services): to the start, back one, forward one, to the end. Without JS the row still scrolls by
+ *    touch, trackpad or Tab.
  */
 ( function () {
 	'use strict';
@@ -171,5 +174,51 @@
 			button.setAttribute( 'aria-pressed', paused ? 'true' : 'false' );
 			button.setAttribute( 'aria-label', paused ? button.getAttribute( 'data-play' ) : button.getAttribute( 'data-pause' ) );
 		} );
+	} );
+
+	document.querySelectorAll( '[data-ccs-rail]' ).forEach( function ( root ) {
+		var list = root.querySelector( '[data-ccs-rail-list]' );
+		var nav = root.querySelector( '[data-ccs-rail-nav]' );
+		var first = root.querySelector( '[data-ccs-rail-first]' );
+		var prev = root.querySelector( '[data-ccs-rail-prev]' );
+		var next = root.querySelector( '[data-ccs-rail-next]' );
+		var last = root.querySelector( '[data-ccs-rail-last]' );
+		if ( ! list || ! nav || ! first || ! prev || ! next || ! last ) {
+			return;
+		}
+		var still = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		var max = function () {
+			return list.scrollWidth - list.clientWidth;
+		};
+		// Disabled at each end, so a button never seems to do nothing.
+		var update = function () {
+			nav.hidden = max() < 2;
+			first.disabled = prev.disabled = list.scrollLeft < 2;
+			next.disabled = last.disabled = list.scrollLeft > max() - 2;
+		};
+		var go = function ( left ) {
+			list.scrollTo( { left: Math.max( 0, Math.min( max(), left ) ), behavior: still ? 'auto' : 'smooth' } );
+		};
+		// One tile and the gap after it; the row snaps to each tile's start.
+		var tile = function () {
+			var a = list.children[ 0 ];
+			var b = list.children[ 1 ];
+			return a && b ? b.getBoundingClientRect().left - a.getBoundingClientRect().left : list.clientWidth;
+		};
+		first.addEventListener( 'click', function () {
+			go( 0 );
+		} );
+		prev.addEventListener( 'click', function () {
+			go( list.scrollLeft - tile() );
+		} );
+		next.addEventListener( 'click', function () {
+			go( list.scrollLeft + tile() );
+		} );
+		last.addEventListener( 'click', function () {
+			go( max() );
+		} );
+		list.addEventListener( 'scroll', update, { passive: true } );
+		window.addEventListener( 'resize', update );
+		update();
 	} );
 }() );

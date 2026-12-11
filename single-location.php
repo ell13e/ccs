@@ -66,12 +66,6 @@ while ( have_posts() ) :
 	$ccs_phone     = get_theme_mod( 'ccs_phone', '01622 809 881' );
 	$ccs_phone_tel = $ccs_phone ? preg_replace( '/\s+/', '', $ccs_phone ) : '';
 	$ccs_contact   = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us' ) : home_url( '/contact-us/' );
-	/*
-	 * The hub page, not get_post_type_archive_link( 'service' ): that archive is
-	 * disabled (see template-parts/breadcrumb.php), so "View all services" here
-	 * used to 301 to the homepage.
-	 */
-	$ccs_services_hub = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'home-care-services-kent' ) : home_url( '/home-care-services-kent/' );
 	?>
 
 <main id="main" class="site-main site-main--location" role="main">
@@ -314,21 +308,15 @@ while ( have_posts() ) :
 					)
 				);
 			}
-			get_template_part( 'template-parts/service-cards', null, $ccs_card_args );
-
-			?>
-			<?php
 			/*
-			 * A list of every other service offered here, as seventeen link
-			 * buttons under the cards, was tried on 23 Nov 2026 and removed the
-			 * same day (client: "it arguably looks worse now"). The page text
-			 * says in one sentence that the rest of the services are offered
-			 * here, with one link.
+			 * One row of photo tiles that scrolls sideways (client, 11 Dec 2026).
+			 * Before it: two photo cards over seventeen small icon tiles ("i
+			 * really hate how this looks"); before that, seventeen link buttons
+			 * (23 Nov: "it arguably looks worse now"). Every service is in the
+			 * row, so the "See all our services" button under it went too.
 			 */
+			get_template_part( 'template-parts/service-tiles', null, $ccs_card_args );
 			?>
-			<div class="ccs-section-foot ccs-actions ccs-actions--center">
-				<a class="btn btn-quiet" href="<?php echo esc_url( $ccs_services_hub ); ?>"><?php esc_html_e( 'See all our services', 'ccs-wp-theme' ); ?></a>
-			</div>
 		</div>
 	</section>
 

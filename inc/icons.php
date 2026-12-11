@@ -59,6 +59,12 @@ function ccs_icon( $name, $class = '' ) {
 		'search'   => '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
 		// Switching provider: two arrows passing each other.
 		'switch'   => '<path d="M4 8h14"/><path d="m14.5 4.5 3.5 3.5-3.5 3.5"/><path d="M20 16H6"/><path d="m9.5 12.5-3.5 3.5 3.5 3.5"/>',
+		// Scrolling a row (an area page's services): back to the start, back
+		// one, forward one, forward to the end. Line-only, like the tick.
+		'chevron-left'  => '<path d="m14.5 6-6 6 6 6"/>',
+		'chevron-right' => '<path d="m9.5 6 6 6-6 6"/>',
+		'chevron-first' => '<path d="M6.5 6v12"/><path d="m16.5 6-6 6 6 6"/>',
+		'chevron-last'  => '<path d="M17.5 6v12"/><path d="m7.5 6 6 6-6 6"/>',
 	);
 
 	if ( ! isset( $paths[ $name ] ) ) {

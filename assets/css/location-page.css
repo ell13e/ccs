@@ -882,3 +882,216 @@
 	line-height: 1.5;
 	color: var(--color-ink-soft);
 }
+
+/* ==========================================================================
+   Services row (client, 11 Dec 2026; template-parts/service-tiles.php)
+   ==========================================================================
+   One row of tall photo tiles that scrolls sideways: the photo, the name on
+   it over a scrim, an arrow in the corner. A part of the next tile shows at
+   the right edge so it is plain there is more. Each tile is one link (rule 1:
+   a separate, actionable object). */
+.svc-rail {
+	--svc-rail-gap: var(--space-md);
+	margin-top: var(--space-lg);
+}
+
+.svc-rail__list {
+	display: flex;
+	gap: var(--svc-rail-gap);
+	margin: 0;
+	/* Room for the focus ring and the tiles' shadow, which overflow clips. */
+	padding: 4px 4px var(--space-sm);
+	list-style: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 4px;
+	scrollbar-width: none;
+}
+
+.svc-rail__list::-webkit-scrollbar {
+	display: none;
+}
+
+/* The row runs on to the right edge of the screen rather than stopping at
+   the container, so the tile it cuts reads as "more this way", not as a
+   clipping mistake. It still starts in line with the heading. 100vw counts
+   the page's scrollbar, so the band clips what would hang past the window
+   (rule 14: no sideways scroll). */
+.location-services {
+	overflow-x: clip;
+}
+
+.svc-rail__list {
+	margin-right: calc(50% - 50vw);
+	padding-right: calc(50vw - 50% + 4px);
+}
+
+.svc-tile {
+	position: relative;
+	/* Phones: one tile and a slice of the next. Desktop: four and a slice. */
+	flex: 0 0 72%;
+	scroll-snap-align: start;
+	aspect-ratio: 3 / 4;
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+	background-color: var(--color-background);
+	box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 600px) {
+	.svc-tile {
+		flex-basis: calc((100% - 2 * var(--svc-rail-gap)) / 2.4);
+	}
+}
+
+@media (min-width: 1024px) {
+	.svc-tile {
+		flex-basis: calc((100% - 4 * var(--svc-rail-gap)) / 4.4);
+	}
+}
+
+.svc-tile__link {
+	position: absolute;
+	inset: 0;
+	display: block;
+	color: #fff;
+	text-decoration: none;
+	border-radius: inherit;
+}
+
+.svc-tile__link:focus-visible {
+	outline: 3px solid var(--color-primary);
+	outline-offset: -3px;
+}
+
+.svc-tile__media,
+.svc-tile__media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.svc-tile__media img {
+	object-fit: cover;
+	transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.svc-tile__link:hover .svc-tile__media img {
+	transform: scale(1.04);
+}
+
+/* The scrim keeps the white name legible on any photo (rule 4: a gradient
+   that does a job). Plum-ink, not black. */
+.svc-tile__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(43, 35, 71, 0.82) 0%, rgba(43, 35, 71, 0.35) 32%, rgba(43, 35, 71, 0) 55%);
+}
+
+.svc-tile__icon {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background-color: var(--color-band-tint);
+	color: var(--color-primary);
+}
+
+.svc-tile__icon svg {
+	width: 3.5rem;
+	height: 3.5rem;
+}
+
+.svc-tile__name {
+	position: absolute;
+	right: 1.125rem;
+	bottom: 1.125rem;
+	left: 1.125rem;
+	font-family: var(--font-family-heading);
+	font-size: var(--text-lg);
+	line-height: 1.25;
+	color: #fff;
+}
+
+.svc-tile__arrow {
+	position: absolute;
+	top: 0.875rem;
+	right: 0.875rem;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.92);
+	/* The price tag's shadow, so the circle holds on a pale sky. */
+	box-shadow: 0 2px 8px rgba(43, 35, 71, 0.12);
+	color: var(--color-primary);
+	font-size: 1.125rem;
+	line-height: 1;
+	transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.svc-tile__link:hover .svc-tile__arrow {
+	transform: translateX(2px);
+}
+
+/* The starting price, where a service has one, as the same tag the
+   homepage's cards carry; above the link so it doesn't block a tap. */
+.svc-tile .svc-card__tag {
+	top: 0.875rem;
+	left: 0.875rem;
+	z-index: 1;
+	pointer-events: none;
+}
+
+/* To the start, back one, forward one, to the end; shown by interactive.js.
+   Under the row, centred: the client didn't want anything beside the
+   heading. 44px for this audience. */
+.svc-rail__nav {
+	display: flex;
+	justify-content: center;
+	gap: var(--space-xs);
+	margin-top: var(--space-md);
+}
+
+.svc-rail__nav[hidden] {
+	display: none;
+}
+
+.svc-rail__btn {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid var(--color-hairline);
+	border-radius: 50%;
+	background-color: var(--color-background);
+	color: var(--color-primary);
+	line-height: 1;
+	cursor: pointer;
+	transition: background-color var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out);
+}
+
+.svc-rail__btn:hover:not(:disabled) {
+	background-color: var(--color-primary);
+	color: #fff;
+}
+
+.svc-rail__btn svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.svc-rail__btn:focus-visible {
+	outline: 3px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
+.svc-rail__btn:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
