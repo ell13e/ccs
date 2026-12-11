@@ -282,6 +282,23 @@
 	transition: background-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
 }
 
+/* Phones: the floating buttons give way while a form is under them (client,
+   9 Dec 2026, first on the care finder, then "do the same on the other
+   pages"). They sat on top of answers, fields and send buttons. The script
+   in footer.php sets the class while any form in the page's main content is
+   in the bottom quarter of the screen; they fade back once it has scrolled
+   away. The phone number is still in the menu. */
+@media (max-width: 767px) {
+	body.floats-aside .mobile-call-fab,
+	body.floats-aside .back-to-top,
+	body.floats-aside .snow-controls {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity var(--duration-normal) var(--ease-out), visibility var(--duration-normal) var(--ease-out);
+	}
+}
+
 .mobile-call-fab:hover {
 	background-color: var(--color-primary-dark);
 	box-shadow: var(--shadow-prominent);

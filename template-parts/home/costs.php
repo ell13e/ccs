@@ -11,8 +11,8 @@
  * real differentiator, since neither Bluebird Care nor Home Instead publishes
  * rates at all.
  *
- * Figures are the 1 Sept 2026 to 31 Aug 2027 schedule (assets/_Care Services
- * Fees - 2026.pdf), editable in the Customizer. Since Nov 2026 every published
+ * Figures are the 1 Sept 2026 to 31 Aug 2027 schedule (the client's "Care
+ * Services Fees 2026 - 2027", checked 10 Dec 2026), editable in the Customizer. Since Nov 2026 every published
  * rate is shown, with the note that the real figure is a personalised quote:
  * the client asked for the reasoning behind not quoting a single price to be
  * clear, and a full table answers "what could I be charged?" outright.

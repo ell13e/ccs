@@ -49,8 +49,10 @@ From a few hours to a day, overnight or for several days, as regular breaks
 (weekly or fortnightly), or as holiday cover for a regular carer.
 
 **Can you help at short notice?**
-Emergency respite care is one of the options we offer. **Please confirm** how
-quickly you can usually start in an emergency, so the answer can say so.
+**Needs rewriting.** On 7 Dec 2026 Ellie said the company does not do fast
+care: carers are matched to each person, which takes time, and "Emergency
+respite care" came off the Respite Care page. This answer should say that
+honestly and point to the council for help that has to start at once.
 
 **Will their routine carry on while I'm away?**
 We learn the routines, preferences and needs of the person you care for before

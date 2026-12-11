@@ -277,7 +277,8 @@ class CCS_Theme_Customizer {
 
 	/**
 	 * Default fee schedule: the 1 September 2026 to 31 August 2027 rates
-	 * (assets/_Care Services Fees - 2026.pdf), newline separated.
+	 * (the client's "Care Services Fees 2026 - 2027", checked 10 Dec 2026),
+	 * newline separated.
 	 *
 	 * @return string
 	 */

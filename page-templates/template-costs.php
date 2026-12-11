@@ -195,6 +195,15 @@ $ccs_pay_ways = array(
 								</li>
 							<?php endforeach; ?>
 						</ul>
+						<?php
+						// Under the night rates (client, 10 Dec 2026, from the 2026 to 2027
+						// fee schedule). Not in the "also charged" strip: that shows four
+						// figures, and this is a rule about when a rate applies, not a charge.
+						$ccs_sleep_note = trim( (string) ccs_copy( 'costs_sleep_in_note' ) );
+						?>
+						<?php if ( '' !== $ccs_sleep_note ) : ?>
+							<p class="rate-finder__rule"><?php echo esc_html( $ccs_sleep_note ); ?></p>
+						<?php endif; ?>
 					</div>
 
 					<?php if ( $ccs_extras ) : ?>

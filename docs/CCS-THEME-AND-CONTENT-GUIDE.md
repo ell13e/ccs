@@ -191,7 +191,6 @@ Caring for a loved one is rewarding, but it’s also exhausting. Everyone needs 
 - Short breaks (a few hours to a day)
 - Extended respite (overnight or multiple days)
 - Regular scheduled breaks (weekly, fortnightly)
-- Emergency respite care
 - Holiday cover for regular carers
 
 **Seamless Continuity of Care**  

@@ -69,6 +69,7 @@ function ccs_primary_menu_spec() {
 				'label'    => __( 'Resources', 'ccs-wp-theme' ),
 				'page'     => 'resources',
 				'children' => array(
+					array( 'label' => __( 'Finding what fits', 'ccs-wp-theme' ), 'page' => 'which-care', 'desc' => __( 'A few questions to see which care fits', 'ccs-wp-theme' ) ),
 					array( 'label' => __( 'Care guides', 'ccs-wp-theme' ), 'page' => 'care-guides', 'desc' => __( 'Practical guides for families', 'ccs-wp-theme' ) ),
 					array( 'label' => __( 'FAQs', 'ccs-wp-theme' ), 'page' => 'faqs', 'desc' => __( 'Answers to common questions', 'ccs-wp-theme' ) ),
 					array( 'label' => __( 'Referral information', 'ccs-wp-theme' ), 'page' => 'referral-information', 'desc' => __( 'For professionals referring to us', 'ccs-wp-theme' ) ),

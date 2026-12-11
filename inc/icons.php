@@ -38,6 +38,8 @@ function ccs_icon( $name, $class = '' ) {
 	static $paths = array(
 		// Services.
 		'home'     => '<path d="M3.5 10.5 12 3.5l8.5 7" fill="none"/><path d="M5.5 9.3 12 4l6.5 5.3V20h-13Z" fill="currentColor"/><path d="M12 17.2s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8Z" style="fill:var(--ccs-icon-cut,#fff);stroke:none"/>',
+		// Personal care: washing and dressing (10 Dec 2026). It had the house, the same as domiciliary care, and the two often show side by side.
+		'shirt'    => '<path d="M8.6 3.6 3.2 6.4 2 10.6l3.4 1.3V20.5h13.2v-8.6l3.4-1.3-1.2-4.2-5.4-2.8a3.4 3.4 0 0 1-6.8 0Z" fill="currentColor"/><path d="M12 17.6s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8Z" style="fill:var(--ccs-icon-cut,#fff);stroke:none"/>',
 		'cup'      => '<path d="M4.5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9.5Z" fill="currentColor"/><path d="M15.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.7"/><path d="M8 3.5c0 1 1 1.4 1 2.4S8 7.3 8 7.3"/><path d="M11.5 3.5c0 1 1 1.4 1 2.4s-1 1.4-1 1.4"/>',
 		'pulse'    => '<path d="M19.4 12.9 12 20.2l-7.4-7.3a4.6 4.6 0 0 1 7.4-5.4 4.6 4.6 0 0 1 7.4 5.4Z" fill="currentColor"/><path d="M6.2 12.5h2l1.4-2.4 2.3 4.6 1.5-2.2h4.4" style="stroke:var(--ccs-icon-cut,#fff)"/>',
 		// Proof points.
@@ -54,6 +56,8 @@ function ccs_icon( $name, $class = '' ) {
 		'mail'     => '<rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="currentColor"/><path d="m6.5 8.5 5.5 4.2 5.5-4.2" style="stroke:var(--ccs-icon-cut,#fff)"/>',
 		'pin'      => '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" style="fill:var(--ccs-icon-cut,#fff);stroke:none"/>',
 		'check'    => '<path d="m5 12.5 4.2 4.2L19 7"/>',
+		'close'    => '<path d="m6.5 6.5 11 11"/><path d="m17.5 6.5-11 11"/>',
+		'plus'     => '<path d="M12 5.5v13"/><path d="M5.5 12h13"/>',
 		'print'    => '<path d="M7 8.5v-5h10v5" fill="none"/><rect x="3.5" y="8.5" width="17" height="8.5" rx="2" fill="currentColor"/><path d="M7 14h10v6.5H7Z" style="fill:var(--ccs-icon-cut,#fff)"/>',
 		// Search field: a lens, line-only like the tick.
 		'search'   => '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',

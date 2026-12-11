@@ -62,6 +62,7 @@ require_once THEME_DIR . '/inc/area-local-support.php';
 require_once THEME_DIR . '/inc/articles-2026-11.php';
 require_once THEME_DIR . '/inc/article-keelie-2026-11.php';
 require_once THEME_DIR . '/inc/care-finder.php';
+require_once THEME_DIR . '/inc/care-finder-email.php';
 require_once THEME_DIR . '/inc/internal-links.php';
 require_once THEME_DIR . '/inc/forms.php';
 require_once THEME_DIR . '/inc/content-updates.php';
@@ -99,6 +100,15 @@ new CCS_Theme_Activation();
  * Appearance → CCS Theme Setup: welcome message, quick start checklist, theme info, Reset Demo Content, server requirements.
  */
 new CCS_Welcome_Screen();
+
+/**
+ * Appearance → Care finder map: the care finder's questions drawn as a tree,
+ * worked out from the live questions (inc/care-finder.php).
+ */
+if ( is_admin() ) {
+	require_once THEME_DIR . '/inc/admin/class-care-finder-map.php';
+	new CCS_Care_Finder_Map();
+}
 
 // The old consultation form (shortcode [ccs_consultation_form], list
 // "Consultation Enquiries") was removed in Nov 2026: no page showed it, and

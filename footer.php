@@ -207,6 +207,24 @@ if ( ! empty( $ccs_fab_contact['phone'] ) ) :
 	window.addEventListener('load', updateVisibility);
 	btn.addEventListener('click', scrollToTop);
 })();
+// On a phone the floating buttons (call, back to top, the snow controls)
+// step aside while a form is under them, in the bottom quarter of the
+// screen, so they never cover a field or a send button (footer.css).
+(function() {
+	if (!window.IntersectionObserver) return;
+	var forms = document.querySelectorAll('main form');
+	if (!forms.length) return;
+	var under = [];
+	var watch = new IntersectionObserver(function(entries) {
+		entries.forEach(function(entry) {
+			var at = under.indexOf(entry.target);
+			if (entry.isIntersecting && at < 0) under.push(entry.target);
+			if (!entry.isIntersecting && at > -1) under.splice(at, 1);
+		});
+		document.body.classList.toggle('floats-aside', under.length > 0);
+	}, { rootMargin: '-75% 0px 0px 0px' });
+	Array.prototype.forEach.call(forms, function(form) { watch.observe(form); });
+})();
 </script>
 
 <?php

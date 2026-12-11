@@ -203,7 +203,6 @@ class CCS_Theme_Activation {
 <li>Short breaks (a few hours to a day)</li>
 <li>Extended respite (overnight or multiple days)</li>
 <li>Regular scheduled breaks (weekly, fortnightly)</li>
-<li>Emergency respite care</li>
 <li>Holiday cover for regular carers</li>
 </ul>
 <h2>Seamless Continuity of Care</h2>
@@ -842,6 +841,10 @@ class CCS_Theme_Activation {
 <h2>What we ask</h2>
 <p>Kindness and reliability first — we can teach the rest. You will need the right to work in the UK and to pass an enhanced DBS check, which we pay for. A driving licence and access to a car help considerably given the area we cover, though not every round requires one.</p>
 <p>No previous care experience is needed. Several of our team came from retail, hospitality and warehouse work, and some of the best carers we have started with no qualifications at all.</p>
+
+<h2>Students, age and placements</h2>
+<p>Students are welcome. We’re happy to recruit and train students looking for part-time work or flexible hours, and nursing students on our team already fit their shifts around university and placements.</p>
+<p>You need to be 18 or over to work with us. We don’t offer placements or work experience at the moment, because of our clients’ complex needs and the supervision a placement needs on site. We don’t offer apprenticeships yet, but may in future.</p>
 
 <h2>Support while you are working</h2>
 <p>You shadow an experienced carer before working alone, for as long as it takes rather than a fixed number of shifts. There is always someone on call out of hours — a real person with access to the client\'s care plan, not an answering service. You get regular one-to-one supervision, and if a call goes badly you can ring the office and talk it through the same day.</p>

@@ -2,16 +2,22 @@
 /**
  * Template Name: Which Care
  *
- * Four radio questions in one form card (rule 1: a form is its own thing),
+ * The questions in one form card (rule 1: a form is its own thing). They
+ * form a tree (inc/care-finder.php): who, what prompted this, a normal
+ * week, nights, a clinical layer and an optional condition search,
  * then, once answered, the matching services as the site's usual service
- * cards. The CTA band below carries the free consultation, so the result
- * has no button of its own (rule 8), only a quiet "Print or save" link
- * (client picked the sketch, 2 Dec 2026). The result needs no script; the
+ * cards. The result has one filled button, "Book a free consultation"
+ * (9 Dec 2026, see the note at the foot of the result), and a quiet "Print
+ * or save" link (client picked the sketch, 2 Dec 2026). The result needs no script; the
  * print link does, and stays hidden without one. See inc/care-finder.php.
+ * Since 7 Dec 2026 the result is the last screen of the card itself.
+ * With script the questions show one at a time (inner-pages.js, block 6).
  *
- * Questions are optional: whatever is answered narrows the suggestion, and
- * nothing answered still shows the consultation, since "we don't know" is
- * exactly what that call is for.
+ * With the script, the three choice questions each need an answer before
+ * Next (each offers a "not sure" or covers everyone); the typed condition is
+ * optional. Without it the server still accepts any mix: whatever is
+ * answered narrows the suggestion, and nothing answered shows the
+ * consultation, since "we don't know" is exactly what that call is for.
  *
  * @package CCS_WP_Theme
  */
@@ -26,11 +32,36 @@ $ccs_cf_q        = ccs_care_finder_questions();
 $ccs_cf_answers  = ccs_care_finder_answers();
 // phpcs:ignore WordPress.Security.NonceVerification.Missing -- read-only form, nothing is stored.
 $ccs_cf_sent     = isset( $_POST['found'] );
-$ccs_cf_cond     = $ccs_cf_sent ? ccs_care_finder_condition_text() : '';
-$ccs_cf_match    = ccs_care_finder_match_conditions( $ccs_cf_cond );
+$ccs_cf_conds    = $ccs_cf_sent ? ccs_care_finder_condition_items() : array();
+$ccs_cf_cond     = implode( ', ', $ccs_cf_conds );
+$ccs_cf_match    = ccs_care_finder_match_items( $ccs_cf_conds );
 $ccs_cf_services = $ccs_cf_sent ? ccs_care_finder_services( $ccs_cf_answers, $ccs_cf_match['services'] ) : array();
 // Something typed that matched nothing: never a "no", an invitation to talk.
-$ccs_cf_unknown  = '' !== $ccs_cf_cond && ! $ccs_cf_match['matched'];
+$ccs_cf_unknown  = $ccs_cf_match['unknown'];
+$ccs_cf_cond_q   = __( 'Has a condition been diagnosed?', 'ccs-wp-theme' );
+$ccs_cf_who      = isset( $ccs_cf_answers['who'] ) ? $ccs_cf_answers['who'] : '';
+$ccs_cf_why      = 'pro' === $ccs_cf_who || ! isset( $ccs_cf_answers['why'] ) ? '' : $ccs_cf_answers['why'];
+$ccs_cf_child    = $ccs_cf_sent && 'child' === $ccs_cf_who;
+$ccs_cf_contact  = ccs_get_contact_info();
+$ccs_cf_phone    = trim( (string) $ccs_cf_contact['phone'] );
+$ccs_cf_hours    = trim( (string) get_theme_mod( 'ccs_office_hours', 'Mon–Fri 9am–5pm' ) );
+$ccs_cf_closed   = ccs_care_finder_office_closed( $ccs_cf_hours );
+/*
+ * Routes that end early, each with a result of its own (client's plan, 7
+ * Dec 2026): a professional, switching provider, an emergency, end of life,
+ * and somewhere we do not reach. '' is the usual result.
+ */
+$ccs_cf_exit     = $ccs_cf_sent ? ccs_care_finder_exit( $ccs_cf_answers ) : '';
+// The phone number comes first for end of life, in the clinical list too.
+// Care needed within days gets an honest line about matching, not speed.
+$ccs_cf_end      = 'end' === $ccs_cf_exit || ( $ccs_cf_sent && isset( $ccs_cf_answers['extra'] ) && in_array( 'end', (array) $ccs_cf_answers['extra'], true ) );
+$ccs_cf_crisis   = $ccs_cf_sent && '' === $ccs_cf_exit && isset( $ccs_cf_answers['soon'] ) && 'days' === $ccs_cf_answers['soon'];
+if ( in_array( $ccs_cf_exit, array( 'pro', 'switch', 'urgent', 'out' ), true ) ) {
+	$ccs_cf_services = array();
+}
+$ccs_cf_notes    = $ccs_cf_sent && in_array( $ccs_cf_exit, array( '', 'end' ), true ) ? ccs_care_finder_notes( $ccs_cf_answers ) : array();
+// The weekly estimate and the email box: the usual result only (client, 10 Dec 2026, her campaign).
+$ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs_care_finder_estimate( $ccs_cf_answers ) : null;
 ?>
 
 <main id="main" class="site-main site-main--care-finder" role="main">
@@ -42,117 +73,560 @@ $ccs_cf_unknown  = '' !== $ccs_cf_cond && ! $ccs_cf_match['matched'];
 
 		<section class="ccs-section care-finder" aria-label="<?php esc_attr_e( 'Questions', 'ccs-wp-theme' ); ?>">
 			<div class="container">
-				<form class="care-finder__form ccs-surface ccs-surface--pad-lg" method="post" action="<?php echo esc_url( get_permalink() . '#care-finder-result' ); ?>">
-					<input type="hidden" name="found" value="1">
-					<?php foreach ( $ccs_cf_q as $ccs_cf_name => $ccs_cf_question ) : ?>
-						<fieldset class="ccs-field ccs-choices">
-							<legend class="ccs-field__label"><?php echo esc_html( $ccs_cf_question['legend'] ); ?></legend>
-							<?php foreach ( $ccs_cf_question['options'] as $ccs_cf_value => $ccs_cf_option ) : ?>
-								<label class="ccs-choice">
-									<input type="radio" name="<?php echo esc_attr( $ccs_cf_name ); ?>" value="<?php echo esc_attr( $ccs_cf_value ); ?>" <?php checked( isset( $ccs_cf_answers[ $ccs_cf_name ] ) && $ccs_cf_answers[ $ccs_cf_name ] === $ccs_cf_value ); ?>>
-									<span><?php echo esc_html( $ccs_cf_option[0] ); ?></span>
-								</label>
-							<?php endforeach; ?>
-						</fieldset>
-						<?php if ( 'when' === $ccs_cf_name ) : ?>
-							<div class="ccs-field care-finder__cond">
-								<label for="care-finder-cond" class="ccs-field__label"><?php esc_html_e( 'Is a condition shaping the care?', 'ccs-wp-theme' ); ?></label>
-								<p id="care-finder-cond-hint" class="ccs-field__hint"><?php esc_html_e( 'Start typing to see suggestions, or describe it in your own words. Leave it blank if none, or if you’re not sure.', 'ccs-wp-theme' ); ?></p>
-								<input type="text" id="care-finder-cond" name="cond" class="ccs-field__input" list="care-finder-conditions" autocomplete="off" maxlength="100" aria-describedby="care-finder-cond-hint" value="<?php echo esc_attr( $ccs_cf_cond ); ?>">
-								<datalist id="care-finder-conditions">
-									<?php foreach ( array_keys( ccs_care_finder_conditions() ) as $ccs_cf_label ) : ?>
-										<option value="<?php echo esc_attr( $ccs_cf_label ); ?>"></option>
-									<?php endforeach; ?>
-								</datalist>
-							</div>
-						<?php endif; ?>
-					<?php endforeach; ?>
-					<div class="care-finder__foot">
-						<button type="submit" class="btn btn-primary"><?php esc_html_e( 'Show the care that fits', 'ccs-wp-theme' ); ?></button>
-						<p class="care-finder__note"><?php esc_html_e( 'Answer as many as you can. Your answers aren’t stored or sent to our team.', 'ccs-wp-theme' ); ?></p>
-					</div>
-				</form>
-			</div>
-		</section>
-
-		<?php if ( $ccs_cf_sent ) : ?>
-			<section class="ccs-section ccs-section--tint care-finder-result" id="care-finder-result" aria-labelledby="care-finder-result-heading" tabindex="-1">
-				<div class="container">
-					<header class="ccs-head">
-						<h2 id="care-finder-result-heading" class="ccs-title">
-							<?php
-							echo $ccs_cf_services && ! $ccs_cf_unknown
-								? esc_html__( 'Care that may fit', 'ccs-wp-theme' )
-								: esc_html__( 'Let’s talk it through', 'ccs-wp-theme' );
-							?>
-						</h2>
-						<p class="ccs-lede">
-							<?php
-							if ( $ccs_cf_unknown ) {
-								esc_html_e( 'We don’t have a page for that, but it doesn’t mean we can’t help. Tell us about it in a free consultation and we’ll say honestly whether we’re the right fit.', 'ccs-wp-theme' );
-								if ( $ccs_cf_services ) {
-									echo ' ' . esc_html__( 'Meanwhile, these fit your other answers.', 'ccs-wp-theme' );
+				<?php if ( $ccs_cf_sent ) : ?>
+			<?php
+			/*
+			 * The result is a screen of the questionnaire, not a section
+			 * further down the page (client, 7 Dec 2026: "I don't like the
+			 * results jump whatsoever"). inner-pages.js sends the answers
+			 * without leaving the page, takes this block from the reply and
+			 * shows it in the card as the last screen. Without the script
+			 * the page reloads with this block as a card above the questions.
+			 */
+			?>
+			<div class="care-finder__result ccs-surface ccs-surface--pad-lg" id="care-finder-result" aria-labelledby="care-finder-result-heading" tabindex="-1">
+					<header class="care-finder__result-head">
+						<?php
+						$ccs_cf_url   = static function ( $slug ) {
+							return function_exists( 'ccs_page_url' ) ? ccs_page_url( $slug ) : home_url( '/' . $slug . '/' );
+						};
+						$ccs_cf_call  = '' !== $ccs_cf_phone
+							? '<a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $ccs_cf_phone ) ) . '">' . esc_html( $ccs_cf_phone ) . '</a>' . ( '' !== $ccs_cf_hours ? ' (' . esc_html( $ccs_cf_hours ) . ')' : '' )
+							: '';
+						$ccs_cf_links = array(); // label => [address, one line about it], shown as rows under the lede.
+						$ccs_cf_extra = '';      // A second sentence, when the office is shut.
+						if ( 'pro' === $ccs_cf_exit ) {
+							$ccs_cf_head  = __( 'Referring someone to us', 'ccs-wp-theme' );
+							$ccs_cf_lede  = esc_html__( 'We take referrals from care and health professionals. Everything you need is on one page.', 'ccs-wp-theme' );
+							$ccs_cf_links = array(
+								__( 'Referral information', 'ccs-wp-theme' ) => array( $ccs_cf_url( 'referral-information' ), __( 'Who we support, how to refer and what we need from you.', 'ccs-wp-theme' ) ),
+							);
+						} elseif ( 'switch' === $ccs_cf_exit ) {
+							$ccs_cf_head  = __( 'Changing care provider', 'ccs-wp-theme' );
+							$ccs_cf_lede  = esc_html__( 'If the care you have isn’t working for you, you can move to us.', 'ccs-wp-theme' );
+							$ccs_cf_links = array(
+								__( 'How switching works', 'ccs-wp-theme' ) => array( $ccs_cf_url( 'switch-to-us' ), __( 'How a change of provider works, and what we take care of for you.', 'ccs-wp-theme' ) ),
+							);
+						} elseif ( 'urgent' === $ccs_cf_exit ) {
+							$ccs_cf_head = __( 'Get help now', 'ccs-wp-theme' );
+							$ccs_cf_lede = esc_html__( 'If someone’s life is at risk, call 999 now. For urgent medical or mental health help that is not life-threatening, call NHS 111. We are not an emergency service.', 'ccs-wp-theme' );
+						} elseif ( 'out' === $ccs_cf_exit ) {
+							// Rewritten in the site's voice (client, 7 Dec 2026): warm and
+							// direct, "you" and "we", no directory-speak.
+							$ccs_cf_head  = __( 'We might be a little too far away', 'ccs-wp-theme' );
+							$ccs_cf_lede  = esc_html__( 'Our carers look after people at home across Kent and Medway, so we may not be able to get to you. If you’re near the border, it’s still worth asking. If we’re too far, you don’t have to start from scratch.', 'ccs-wp-theme' );
+							$ccs_cf_links = array(
+								__( 'Areas we cover', 'ccs-wp-theme' )          => array( (string) get_post_type_archive_link( 'location' ), __( 'See whether your town is one our carers reach.', 'ccs-wp-theme' ) ),
+								__( 'Care Quality Commission', 'ccs-wp-theme' ) => array( 'https://www.cqc.org.uk/', __( 'The regulator lists every registered care provider near you.', 'ccs-wp-theme' ) ),
+								__( 'Find your council', 'ccs-wp-theme' )       => array( 'https://www.gov.uk/find-local-council', __( 'Your council can help you find care too. This link goes to GOV.UK.', 'ccs-wp-theme' ) ),
+							);
+							if ( '' === $ccs_cf_links[ __( 'Areas we cover', 'ccs-wp-theme' ) ][0] ) {
+								unset( $ccs_cf_links[ __( 'Areas we cover', 'ccs-wp-theme' ) ] );
+							}
+						} else {
+							$ccs_cf_head = $ccs_cf_services && ! $ccs_cf_unknown ? __( 'Care that may fit', 'ccs-wp-theme' ) : __( 'Let’s talk it through', 'ccs-wp-theme' );
+							if ( $ccs_cf_end && '' !== $ccs_cf_call ) {
+								$ccs_cf_head = 'end' === $ccs_cf_exit ? __( 'Care at the end of life', 'ccs-wp-theme' ) : $ccs_cf_head;
+								/* translators: %s: phone number as a link, with office hours. */
+								$ccs_cf_lede = sprintf( esc_html__( 'At a time like this it usually helps to speak to someone. Call us on %s and we’ll talk through what is needed, at your pace.', 'ccs-wp-theme' ), $ccs_cf_call );
+								if ( $ccs_cf_closed ) {
+									$ccs_cf_extra = __( 'Our office is closed at the moment. If you need help before it opens, the GP, district nurse or hospice team already involved can advise, or call NHS 111.', 'ccs-wp-theme' );
 								}
+							} elseif ( $ccs_cf_crisis && '' !== $ccs_cf_call ) {
+								/*
+								 * Honest about speed (client, 7 Dec 2026: "we don't do
+								 * 'fast' care... we work on the basis of matching care
+								 * staff with clients"). The first wording promised
+								 * "the quickest way is to ring us". No timescale is
+								 * given here either way: none has been agreed.
+								 */
+								/* translators: %s: phone number as a link, with office hours. */
+								$ccs_cf_lede = sprintf( esc_html__( 'We don’t rush care into place. We match each person with carers they’ll genuinely get on with, and that takes a little time. If care is needed within days, call us on %s and we’ll tell you honestly whether we can help in time.', 'ccs-wp-theme' ), $ccs_cf_call );
+								$ccs_cf_extra = __( 'If we can’t, your council’s adult social care team is the place to ask about help that has to start straight away.', 'ccs-wp-theme' );
+								if ( $ccs_cf_closed ) {
+									$ccs_cf_extra .= ' ' . __( 'Our office is closed at the moment. If someone is at risk of harm, call 999.', 'ccs-wp-theme' );
+								}
+							} elseif ( $ccs_cf_child && ! $ccs_cf_services ) {
+								$ccs_cf_lede = esc_html__( 'We support children and young people as well as adults. Tell us about your child in a free consultation and we’ll say honestly whether we’re the right fit.', 'ccs-wp-theme' );
+							} elseif ( $ccs_cf_unknown ) {
+								$ccs_cf_lede = esc_html__( 'We don’t have a page about every condition, but that doesn’t mean we can’t help. Tell us about it in a free consultation and we’ll say honestly whether we’re the right fit.', 'ccs-wp-theme' ) . ( $ccs_cf_services ? ' ' . esc_html__( 'Meanwhile, these fit your other answers.', 'ccs-wp-theme' ) : '' );
 							} else {
-								echo $ccs_cf_services
+								$ccs_cf_lede = $ccs_cf_services
 									? esc_html__( 'A starting point, not a decision. Many people have more than one of these, and a free consultation is where we work out the mix.', 'ccs-wp-theme' )
 									: esc_html__( 'That’s fine. Not knowing what you need is what the free consultation is for.', 'ccs-wp-theme' );
+								// Planning ahead: the same result, without any hurry in it.
+								if ( 'planning' === $ccs_cf_why && $ccs_cf_services ) {
+									$ccs_cf_lede = esc_html__( 'There’s no rush. This is the care that may fit when the time comes, and you can come back to it whenever you’re ready.', 'ccs-wp-theme' );
+								}
 							}
-							?>
-						</p>
+						}
+						?>
+						<?php
+						/*
+						 * Answer first (client's pick of three sketches, 10 Dec 2026,
+						 * after "the formatting of the output page sucks"): the first
+						 * care that fits and the weekly figure in one heading, the
+						 * rest of the care in the line under it. The detail (the
+						 * working, worth knowing) folds away below.
+						 */
+						$ccs_cf_head_html = esc_html( $ccs_cf_head );
+						if ( $ccs_cf_estimate && $ccs_cf_services && ! $ccs_cf_unknown && 'child' !== ( isset( $ccs_cf_answers['who'] ) ? $ccs_cf_answers['who'] : '' ) ) {
+							$ccs_cf_first = get_the_title( $ccs_cf_services[0] );
+							$ccs_cf_rest  = array_map( 'get_the_title', array_slice( $ccs_cf_services, 1 ) );
+							$ccs_cf_also  = '';
+							if ( $ccs_cf_rest ) {
+								$ccs_cf_last = array_pop( $ccs_cf_rest );
+								/* translators: %s: other kinds of care, as a list. */
+								$ccs_cf_also = sprintf( __( 'With %s alongside.', 'ccs-wp-theme' ), ( $ccs_cf_rest ? implode( ', ', $ccs_cf_rest ) . ' ' . __( 'and', 'ccs-wp-theme' ) . ' ' : '' ) . $ccs_cf_last );
+							}
+							if ( ! $ccs_cf_estimate['health'] && ! empty( $ccs_cf_estimate['total'] ) ) {
+								$ccs_cf_head_html = sprintf(
+									/* translators: 1: kind of care, 2: weekly range, in plum. */
+									esc_html__( '%1$s, around %2$s a week', 'ccs-wp-theme' ),
+									esc_html( $ccs_cf_first ),
+									'<span class="ccs-accent">' . esc_html( $ccs_cf_estimate['total'] ) . '</span>'
+								);
+								$ccs_cf_lede = esc_html( trim( $ccs_cf_also . ' ' . __( 'A rough idea to think with, not a price. The real figure is worked out with you after a free consultation.', 'ccs-wp-theme' ) ) );
+							} elseif ( $ccs_cf_estimate['health'] ) {
+								/* translators: %s: kind of care. */
+								$ccs_cf_head_html = esc_html( sprintf( __( '%s may fit', 'ccs-wp-theme' ), $ccs_cf_first ) );
+								$ccs_cf_lede      = esc_html( trim( $ccs_cf_also . ' ' . __( 'Care for health needs is worked out with you, so there’s no figure here. The NHS may pay for some or all of it through NHS Continuing Healthcare, and we can help you check.', 'ccs-wp-theme' ) ) );
+							}
+						}
+						?>
+						<h2 id="care-finder-result-heading" class="ccs-title"><?php echo $ccs_cf_head_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, above. ?></h2>
+						<p class="ccs-lede"><?php echo $ccs_cf_lede; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, above. ?></p>
+						<?php if ( '' !== $ccs_cf_extra ) : ?>
+							<p class="ccs-lede care-finder-result__closed"><?php echo esc_html( $ccs_cf_extra ); ?></p>
+						<?php endif; ?>
+						<?php
+						/*
+						 * With no services to list, the notes follow the opening
+						 * line as plain paragraphs. Under their own "Worth
+						 * knowing" heading they made a second heading-and-a-line
+						 * pair straight after the first, with a gap between that
+						 * belonged to neither (client, 9 Dec 2026: "what on
+						 * earth is this spacing").
+						 */
+						?>
+						<?php if ( $ccs_cf_notes && ! $ccs_cf_services ) : ?>
+							<?php foreach ( $ccs_cf_notes as $ccs_cf_note ) : ?>
+								<p class="ccs-lede"><?php echo esc_html( $ccs_cf_note ); ?></p>
+							<?php endforeach; ?>
+						<?php endif; ?>
 					</header>
 					<?php
+					/*
+					 * Where a route that ends early points: the same rows as
+					 * the services below, a name and a line saying what is
+					 * there (client, 9 Dec 2026, on a row of bare links over
+					 * a second row of bare links: "ugly af"). One list, one
+					 * pattern on every result (rule 13).
+					 */
+					?>
+					<?php if ( $ccs_cf_links ) : ?>
+						<ul class="care-finder__services care-finder__services--links">
+							<?php foreach ( $ccs_cf_links as $ccs_cf_label => $ccs_cf_link ) : ?>
+								<li>
+									<a href="<?php echo esc_url( $ccs_cf_link[0] ); ?>">
+										<strong><?php echo esc_html( $ccs_cf_label ); ?></strong>
+										<span><?php echo esc_html( $ccs_cf_link[1] ); ?></span>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+					<?php
 					if ( $ccs_cf_services ) {
-						get_template_part( 'template-parts/service-cards', null, array( 'services' => $ccs_cf_services ) );
-						$ccs_cf_contact = ccs_get_contact_info();
-						$ccs_cf_hours   = get_theme_mod( 'ccs_office_hours', 'Mon–Fri 9am–5pm' );
 						?>
-						<p class="care-finder-print-link" data-ccs-print hidden>
-							<button type="button" class="ccs-text-link"><?php echo ccs_icon( 'print' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?><?php esc_html_e( 'Print or save these results', 'ccs-wp-theme' ); ?></button>
-						</p>
+						<?php // Each care that fits is a link to its page, so each is a tile with its icon (rule 1: a link to another page; option A, 10 Dec 2026). ?>
+						<ul class="care-finder__services care-finder__services--tiles" data-ccs-exception="rule 1: each tile is a link to that service's page">
+							<?php foreach ( $ccs_cf_services as $ccs_cf_service ) : ?>
+								<li>
+									<a href="<?php echo esc_url( get_permalink( $ccs_cf_service ) ); ?>">
+										<?php if ( function_exists( 'ccs_service_icon' ) ) : ?>
+											<span class="care-finder__service-icon" aria-hidden="true"><?php echo ccs_icon( ccs_service_icon( $ccs_cf_service->post_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?></span>
+										<?php endif; ?>
+										<strong><?php echo esc_html( get_the_title( $ccs_cf_service ) ); ?></strong>
+										<?php if ( has_excerpt( $ccs_cf_service ) ) : ?>
+											<span><?php echo esc_html( wp_strip_all_tags( get_the_excerpt( $ccs_cf_service ) ) ); ?></span>
+										<?php endif; ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
 						<?php // The printed page: hidden on screen, and the only thing that prints (inner-pages.css). ?>
+						<?php
+						/*
+						 * Redesigned 7 Dec 2026 (client, on the first version: "it
+						 * works but god is it shit"; it was two bullet lists and a
+						 * line). Now a one-page summary a family can bring to the
+						 * consultation: logo and date, the answers as a table, each
+						 * service with its one-line description, and the ways to
+						 * get in touch in a tinted panel.
+						 */
+						$ccs_cf_logo = '/assets/images/brand/ccs-logo-long.png';
+						$ccs_cf_site = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+						$ccs_cf_mail = isset( $ccs_cf_contact['email'] ) ? trim( (string) $ccs_cf_contact['email'] ) : '';
+						?>
 						<div class="care-finder-print">
-							<p class="care-finder-print__from"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
+							<div class="care-finder-print__top">
+								<?php if ( file_exists( get_template_directory() . $ccs_cf_logo ) ) : ?>
+									<img class="care-finder-print__logo" src="<?php echo esc_url( get_template_directory_uri() . $ccs_cf_logo ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="234" height="40">
+								<?php else : ?>
+									<p class="care-finder-print__from"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
+								<?php endif; ?>
+								<div class="care-finder-print__meta">
+									<p class="care-finder-print__date"><?php echo esc_html( wp_date( 'j F Y' ) ); ?></p>
+								</div>
+							</div>
 							<p class="care-finder-print__title"><?php esc_html_e( 'Care that may fit', 'ccs-wp-theme' ); ?></p>
+							<p class="care-finder-print__lede"><?php esc_html_e( 'A starting point, not a decision. Many people have more than one of these, and a free consultation is where we work out the mix.', 'ccs-wp-theme' ); ?></p>
 							<?php if ( $ccs_cf_answers || '' !== $ccs_cf_cond ) : ?>
 								<p class="care-finder-print__head"><?php esc_html_e( 'Your answers', 'ccs-wp-theme' ); ?></p>
-								<ul>
+								<dl class="care-finder-print__answers">
 									<?php foreach ( $ccs_cf_q as $ccs_cf_name => $ccs_cf_question ) : ?>
-										<?php if ( isset( $ccs_cf_answers[ $ccs_cf_name ] ) ) : ?>
-											<li><?php echo esc_html( $ccs_cf_question['legend'] . ' ' . $ccs_cf_question['options'][ $ccs_cf_answers[ $ccs_cf_name ] ][0] ); ?></li>
-										<?php endif; ?>
-										<?php if ( 'when' === $ccs_cf_name && '' !== $ccs_cf_cond ) : ?>
-											<li><?php echo esc_html( __( 'Is a condition shaping the care?', 'ccs-wp-theme' ) . ' ' . $ccs_cf_cond ); ?></li>
+										<?php if ( isset( $ccs_cf_answers[ $ccs_cf_name ] ) && ccs_care_finder_applies( $ccs_cf_question, $ccs_cf_answers ) ) : ?>
+											<?php
+											$ccs_cf_said = array();
+											foreach ( (array) $ccs_cf_answers[ $ccs_cf_name ] as $ccs_cf_value ) {
+												$ccs_cf_said[] = $ccs_cf_question['options'][ $ccs_cf_value ][0];
+											}
+											?>
+											<div><dt><?php echo esc_html( ccs_care_finder_legend( $ccs_cf_question, $ccs_cf_answers ) ); ?></dt><dd><?php echo esc_html( implode( ', ', $ccs_cf_said ) ); ?></dd></div>
 										<?php endif; ?>
 									<?php endforeach; ?>
-								</ul>
+									<?php if ( '' !== $ccs_cf_cond ) : ?>
+										<div><dt><?php echo esc_html( $ccs_cf_cond_q ); ?></dt><dd><?php echo esc_html( $ccs_cf_cond ); ?></dd></div>
+									<?php endif; ?>
+								</dl>
 							<?php endif; ?>
 							<p class="care-finder-print__head"><?php esc_html_e( 'Care to ask about', 'ccs-wp-theme' ); ?></p>
-							<ul>
+							<ul class="care-finder-print__services">
 								<?php foreach ( $ccs_cf_services as $ccs_cf_service ) : ?>
-									<li><?php echo esc_html( get_the_title( $ccs_cf_service ) ); ?></li>
+									<li>
+										<strong><?php echo esc_html( get_the_title( $ccs_cf_service ) ); ?></strong>
+										<?php if ( has_excerpt( $ccs_cf_service ) ) : ?>
+											<span><?php echo esc_html( wp_strip_all_tags( get_the_excerpt( $ccs_cf_service ) ) ); ?></span>
+										<?php endif; ?>
+									</li>
 								<?php endforeach; ?>
 							</ul>
-							<?php if ( '' !== trim( (string) $ccs_cf_contact['phone'] ) ) : ?>
-								<p class="care-finder-print__call">
-									<?php
-									echo esc_html(
-										'' !== trim( (string) $ccs_cf_hours )
-											/* translators: 1: phone number, 2: office hours. */
-											? sprintf( __( 'To talk it through, call %1$s (%2$s).', 'ccs-wp-theme' ), $ccs_cf_contact['phone'], $ccs_cf_hours )
-											/* translators: %s: phone number. */
-											: sprintf( __( 'To talk it through, call %s.', 'ccs-wp-theme' ), $ccs_cf_contact['phone'] )
-									);
-									?>
-								</p>
+							<?php if ( $ccs_cf_notes ) : ?>
+								<p class="care-finder-print__head"><?php esc_html_e( 'Worth knowing', 'ccs-wp-theme' ); ?></p>
+								<div class="care-finder-print__notes">
+									<?php foreach ( $ccs_cf_notes as $ccs_cf_note ) : ?>
+										<p><?php echo esc_html( $ccs_cf_note ); ?></p>
+									<?php endforeach; ?>
+								</div>
 							<?php endif; ?>
+							<div class="care-finder-print__contact">
+								<p class="care-finder-print__contact-head"><?php esc_html_e( 'Talk it through, free', 'ccs-wp-theme' ); ?></p>
+								<?php if ( '' !== $ccs_cf_phone ) : ?>
+									<p class="care-finder-print__phone"><?php echo esc_html( $ccs_cf_phone ); ?></p>
+								<?php endif; ?>
+								<p class="care-finder-print__ways">
+									<?php foreach ( array_filter( array( $ccs_cf_hours, $ccs_cf_mail, $ccs_cf_site ) ) as $ccs_cf_way ) : ?>
+										<span><?php echo esc_html( $ccs_cf_way ); ?></span>
+									<?php endforeach; ?>
+								</p>
+							</div>
 						</div>
 						<?php
 					}
 					?>
-				</div>
-			</section>
-		<?php endif; ?>
+					<?php
+					/*
+					 * The detail, folded away under the answer (option A): how the
+					 * figure was worked out, and the things worth knowing. Native
+					 * <details>, so it opens by keyboard and without the script.
+					 * Without a single figure (a few hours' break, charged by the
+					 * hour) the rates show open, as they are the answer.
+					 */
+					$ccs_cf_has_total = $ccs_cf_estimate && ! $ccs_cf_estimate['health'] && ! empty( $ccs_cf_estimate['total'] );
+					?>
+					<?php if ( ( $ccs_cf_estimate && ! $ccs_cf_estimate['health'] ) || ( $ccs_cf_notes && $ccs_cf_services ) ) : ?>
+						<div class="care-finder-folds">
+							<?php if ( $ccs_cf_estimate && ! $ccs_cf_estimate['health'] ) : ?>
+								<details class="care-finder-fold"<?php echo $ccs_cf_has_total ? '' : ' open'; ?>>
+									<summary><?php esc_html_e( 'How we worked it out', 'ccs-wp-theme' ); ?></summary>
+									<div class="care-finder-fold__body care-finder-estimate">
+										<dl class="care-finder-estimate__lines">
+											<?php foreach ( $ccs_cf_estimate['lines'] as $ccs_cf_line ) : ?>
+												<div><dt><?php echo esc_html( $ccs_cf_line[0] ); ?></dt><dd><?php echo esc_html( $ccs_cf_line[1] ); ?></dd></div>
+											<?php endforeach; ?>
+										</dl>
+										<p><?php echo esc_html( implode( ' ', $ccs_cf_estimate['working'] ) ); ?></p>
+										<?php if ( ! $ccs_cf_has_total ) : ?>
+											<p><?php esc_html_e( 'A rough idea to think with, not a price. The real figure is worked out with you after a free consultation.', 'ccs-wp-theme' ); ?></p>
+										<?php endif; ?>
+									</div>
+								</details>
+							<?php endif; ?>
+							<?php if ( $ccs_cf_notes && $ccs_cf_services ) : ?>
+								<details class="care-finder-fold">
+									<summary><?php esc_html_e( 'Worth knowing', 'ccs-wp-theme' ); ?></summary>
+									<div class="care-finder-fold__body">
+										<?php foreach ( $ccs_cf_notes as $ccs_cf_note ) : ?>
+											<p><?php echo esc_html( $ccs_cf_note ); ?></p>
+										<?php endforeach; ?>
+									</div>
+								</details>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
+					<?php if ( $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ) : ?>
+						<?php
+						/*
+						 * Email me my results (client, 10 Dec 2026: "it should get
+						 * their email", as in her Finding what fits campaign: the ask
+						 * comes after the result, never before). Not a <form>: with the
+						 * script this block sits inside the questions form, so the
+						 * fields have no names and inner-pages.js sends them itself.
+						 * Hidden until that script is there. Two separate boxes
+						 * (consent is not bundled): one to send the email, one to let
+						 * us follow up, and only the second keeps their details.
+						 */
+						$ccs_cf_privacy = get_privacy_policy_url();
+						$ccs_cf_keep    = array_merge( $ccs_cf_answers, array( 'conds' => $ccs_cf_conds ) );
+						?>
+						<div class="care-finder-email has-doodle" data-ccs-finder-email hidden
+							data-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+							data-nonce="<?php echo esc_attr( wp_create_nonce( 'ccs_finder_email' ) ); ?>"
+							data-answers="<?php echo esc_attr( wp_json_encode( $ccs_cf_keep ) ); ?>"
+							data-sending="<?php esc_attr_e( 'Sending…', 'ccs-wp-theme' ); ?>">
+							<?php echo ccs_doodle( 'envelope', 'doodle--beside' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?>
+							<h3 class="care-finder-email__head"><?php esc_html_e( 'Email me my results', 'ccs-wp-theme' ); ?></h3>
+							<p class="care-finder-email__lede"><?php esc_html_e( 'The care, the estimate and how we worked it out, to come back to or share with family.', 'ccs-wp-theme' ); ?></p>
+							<?php // Short at first (option A): the address and Send. The rest opens once they start, from inner-pages.js. ?>
+							<div class="care-finder-email__start">
+								<div class="ccs-field">
+									<label class="ccs-field__label" for="cf-email-address"><?php esc_html_e( 'Email', 'ccs-wp-theme' ); ?></label>
+									<input class="ccs-field__input" id="cf-email-address" data-field="email" type="email" autocomplete="email" maxlength="120">
+								</div>
+								<button type="button" class="btn btn-quiet care-finder-email__send" data-ccs-finder-send><?php esc_html_e( 'Send my results', 'ccs-wp-theme' ); ?></button>
+							</div>
+							<div class="care-finder-email__more" data-ccs-finder-more>
+							<div class="care-finder-email__row">
+								<div class="ccs-field">
+									<label class="ccs-field__label" for="cf-email-first"><?php esc_html_e( 'First name', 'ccs-wp-theme' ); ?></label>
+									<input class="ccs-field__input" id="cf-email-first" data-field="first_name" type="text" autocomplete="given-name" maxlength="60">
+								</div>
+								<div class="ccs-field">
+									<label class="ccs-field__label" for="cf-email-last"><?php esc_html_e( 'Last name', 'ccs-wp-theme' ); ?></label>
+									<input class="ccs-field__input" id="cf-email-last" data-field="last_name" type="text" autocomplete="family-name" maxlength="60">
+								</div>
+							</div>
+							<div class="ccs-field">
+								<label class="ccs-field__label" for="cf-email-phone"><?php esc_html_e( 'Phone', 'ccs-wp-theme' ); ?> <span class="ccs-field__optional"><?php esc_html_e( '(optional)', 'ccs-wp-theme' ); ?></span></label>
+								<input class="ccs-field__input" id="cf-email-phone" data-field="phone" type="tel" autocomplete="tel" maxlength="30">
+							</div>
+							<label class="ccs-choice ccs-choice--tick">
+								<input type="checkbox" data-field="send_consent">
+								<span><?php esc_html_e( 'Yes, email me my results.', 'ccs-wp-theme' ); ?></span>
+							</label>
+							<label class="ccs-choice ccs-choice--tick">
+								<input type="checkbox" data-field="followup_consent">
+								<span><?php esc_html_e( 'It’s OK for Continuity of Care Services to get in touch about home care.', 'ccs-wp-theme' ); ?> <span class="ccs-field__optional"><?php esc_html_e( '(optional)', 'ccs-wp-theme' ); ?></span></span>
+							</label>
+							<input type="text" data-field="_company" class="screen-reader-text" tabindex="-1" autocomplete="off" aria-hidden="true">
+							<p class="care-finder-email__small">
+								<?php esc_html_e( 'We only keep your details if you tick the second box.', 'ccs-wp-theme' ); ?>
+								<?php if ( $ccs_cf_privacy ) : ?>
+									<a href="<?php echo esc_url( $ccs_cf_privacy ); ?>"><?php esc_html_e( 'Privacy notice', 'ccs-wp-theme' ); ?></a>
+								<?php endif; ?>
+							</p>
+							</div>
+							<p class="care-finder-email__msg" role="status" aria-live="polite"></p>
+						</div>
+					<?php endif; ?>
+					<?php // The same foot on every result: what it costs, and a way to begin again (client's plan, 7 Dec 2026). ?>
+					<?php // One row of quiet links closes every result. Print or save sits here too (7 Dec 2026): on its own line it made a fourth block with its own gaps. ?>
+					<div class="care-finder-result__foot">
+						<?php if ( 'urgent' !== $ccs_cf_exit && 'pro' !== $ccs_cf_exit ) : ?>
+							<a class="ccs-text-link" href="<?php echo esc_url( $ccs_cf_url( 'costs-and-funding' ) ); ?>"><?php esc_html_e( 'What care costs, and help with paying', 'ccs-wp-theme' ); ?></a>
+						<?php endif; ?>
+						<a class="ccs-text-link" href="<?php echo esc_url( get_permalink() ); ?>"><?php esc_html_e( 'Start again', 'ccs-wp-theme' ); ?></a>
+					</div>
+					<?php
+					/*
+					 * The result's own action (9 Dec 2026). When the result was a
+					 * section of the page the CTA band below carried the booking;
+					 * now it is a screen of the card, the band is a scroll away
+					 * and the card's foot held only a quiet Back. The moment
+					 * someone sees what may fit is the moment to offer the
+					 * conversation, so the one filled button (rule 8) sits where
+					 * Next was: inner-pages.js moves it into the card's foot.
+					 * Only on results that lead to a consultation; the routes
+					 * that point elsewhere (a referral, 999, another provider,
+					 * "no rush") keep their own links and no button.
+					 */
+					?>
+					<?php if ( in_array( $ccs_cf_exit, array( '', 'end' ), true ) ) : ?>
+						<p class="care-finder-result__action">
+							<a class="btn btn-primary care-finder-result__book" href="<?php echo esc_url( $ccs_cf_url( 'contact-us' ) ); ?>"><?php esc_html_e( 'Book a free consultation', 'ccs-wp-theme' ); ?></a>
+						</p>
+					<?php endif; ?>
+			</div>
+				<?php endif; ?>
+				<?php
+				/*
+				 * data-ccs-steps: inner-pages.js shows one question at a time,
+				 * with Back and Next (client picked the sketch, 7 Dec
+				 * 2026). The markup is unchanged, so without the script this
+				 * is still the one form of four questions, and it still posts.
+				 */
+				?>
+				<form class="care-finder__form ccs-surface ccs-surface--pad-lg has-doodle" method="post" action="<?php echo esc_url( get_permalink() . '#care-finder-result' ); ?>"
+					data-ccs-steps
+					<?php /* translators: 1: this question's number, 3: the name of the stage it belongs to. */ ?>
+					data-count="<?php esc_attr_e( 'Question %1$s · %3$s', 'ccs-wp-theme' ); ?>"
+					data-back="<?php esc_attr_e( 'Back', 'ccs-wp-theme' ); ?>"
+					data-next="<?php esc_attr_e( 'Next', 'ccs-wp-theme' ); ?>"
+					data-continue="<?php esc_attr_e( 'Continue', 'ccs-wp-theme' ); ?>"
+					data-busy="<?php esc_attr_e( 'One moment…', 'ccs-wp-theme' ); ?>"
+					data-need-one="<?php esc_attr_e( 'Choose an answer to continue.', 'ccs-wp-theme' ); ?>"
+					data-need-any="<?php esc_attr_e( 'Choose at least one answer to continue.', 'ccs-wp-theme' ); ?>">
+					<input type="hidden" name="found" value="1">
+					<?php
+					// A result kept from before a refresh: hide the questions before
+					// they paint, so the first question never flashes up while the
+					// footer script loads and puts the result back (inner-pages.js
+					// removes the class). Without that script nothing is kept.
+					?>
+					<script>try{var k=JSON.parse(sessionStorage.getItem('ccsFindingWhatFits')||'null');if(k&&k.result){document.currentScript.parentNode.classList.add('is-restoring');}}catch(e){}</script>
+					<?php // Puzzle pieces on the card's corner: finding what fits (client, 10 Dec 2026: "where are our fun little doodles"). ?>
+					<?php echo ccs_doodle( 'puzzle-pieces', 'doodle--corner' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?>
+					<?php foreach ( $ccs_cf_q as $ccs_cf_name => $ccs_cf_question ) : ?>
+						<?php
+						$ccs_cf_multi  = ! empty( $ccs_cf_question['multi'] );
+						$ccs_cf_chosen = isset( $ccs_cf_answers[ $ccs_cf_name ] ) ? (array) $ccs_cf_answers[ $ccs_cf_name ] : array();
+						$ccs_cf_hint   = isset( $ccs_cf_question['hint'] ) ? $ccs_cf_question['hint'] : '';
+						?>
+						<?php if ( 'visits' === $ccs_cf_name ) : ?>
+							<?php
+							/*
+							 * A pause before the cost questions (client, 10 Dec 2026:
+							 * "a oh hey we think it's xyz care type break in questioning
+							 * before the questions to determine cost"). Not a question:
+							 * inner-pages.js shows it before the first of the cost
+							 * questions on the route, asks the page what fits so far,
+							 * and names it. Hidden without the script, which never
+							 * reaches it.
+							 */
+							?>
+							<div class="care-finder__pause" data-pause data-stage="<?php esc_attr_e( 'A normal week', 'ccs-wp-theme' ); ?>" hidden
+								data-one="<?php /* translators: %s: a kind of care. */ esc_attr_e( 'It sounds like %s may fit', 'ccs-wp-theme' ); ?>"
+								data-and="<?php esc_attr_e( 'and', 'ccs-wp-theme' ); ?>"
+								data-none="<?php esc_attr_e( 'We’re getting a picture of what may fit', 'ccs-wp-theme' ); ?>">
+								<?php echo ccs_doodle( 'lightbulb', 'care-finder__pause-doodle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?>
+								<h2 class="care-finder__pause-head" data-pause-head data-working="<?php esc_attr_e( 'Working out what fits…', 'ccs-wp-theme' ); ?>"><?php esc_html_e( 'Working out what fits…', 'ccs-wp-theme' ); ?></h2>
+								<p class="care-finder__pause-text"><?php esc_html_e( 'Next, a few quick questions about how much help would make a difference. That’s how we work out a rough weekly cost for you.', 'ccs-wp-theme' ); ?></p>
+							</div>
+						<?php endif; ?>
+						<?php // data-q and data-when let inner-pages.js follow the tree; data-me is the wording when the care is for the person answering. ?>
+						<fieldset class="ccs-field ccs-choices" data-q="<?php echo esc_attr( $ccs_cf_name ); ?>" data-stage="<?php echo esc_attr( isset( $ccs_cf_question['stage'] ) ? $ccs_cf_question['stage'] : '' ); ?>"<?php echo ! empty( $ccs_cf_question['when'] ) ? ' data-when="' . esc_attr( wp_json_encode( $ccs_cf_question['when'] ) ) . '"' : ''; ?><?php echo '' !== $ccs_cf_hint ? ' aria-describedby="care-finder-' . esc_attr( $ccs_cf_name ) . '-hint"' : ''; ?>>
+							<legend class="ccs-field__label"<?php echo ! empty( $ccs_cf_question['legend_me'] ) ? ' data-me="' . esc_attr( $ccs_cf_question['legend_me'] ) . '" data-other="' . esc_attr( $ccs_cf_question['legend'] ) . '"' : ''; ?>><?php echo esc_html( ccs_care_finder_legend( $ccs_cf_question, $ccs_cf_answers ) ); ?></legend>
+							<?php if ( '' !== $ccs_cf_hint ) : ?>
+								<p id="care-finder-<?php echo esc_attr( $ccs_cf_name ); ?>-hint" class="ccs-field__hint"><?php echo esc_html( $ccs_cf_hint ); ?></p>
+							<?php endif; ?>
+							<?php // One wrapper for the answers, so they can share a height and a gap (inner-pages.css). ?>
+							<div class="care-finder__answers">
+							<?php foreach ( $ccs_cf_question['options'] as $ccs_cf_value => $ccs_cf_option ) : ?>
+								<label class="ccs-choice">
+									<input type="<?php echo $ccs_cf_multi ? 'checkbox' : 'radio'; ?>" name="<?php echo esc_attr( $ccs_cf_name . ( $ccs_cf_multi ? '[]' : '' ) ); ?>" value="<?php echo esc_attr( $ccs_cf_value ); ?>" <?php checked( in_array( $ccs_cf_value, $ccs_cf_chosen, true ) ); ?>>
+									<span><?php echo esc_html( $ccs_cf_option[0] ); ?></span>
+								</label>
+							<?php endforeach; ?>
+							</div>
+							<?php if ( 'where' === $ccs_cf_name ) : ?>
+								<?php
+								/*
+								 * For someone who is not sure: type a postcode or a
+								 * town and the script says whether it is in Kent or
+								 * Medway and picks the answer above. The box has no
+								 * name, so what is typed is never sent. Hidden until
+								 * the script is there to answer.
+								 */
+								?>
+								<div class="care-finder__check" data-ccs-area-check hidden
+									data-areas="<?php echo esc_attr( wp_json_encode( ccs_care_finder_areas() ) ); ?>"
+									<?php /* translators: %s: the postcode district or place typed. */ ?>
+									data-in="<?php esc_attr_e( '%s is in Kent or Medway.', 'ccs-wp-theme' ); ?>"
+									<?php /* translators: %s: the postcode district typed. */ ?>
+									data-out="<?php esc_attr_e( '%s is outside Kent and Medway.', 'ccs-wp-theme' ); ?>"
+									data-unknown="<?php esc_attr_e( 'We don’t recognise that place. Try the postcode.', 'ccs-wp-theme' ); ?>">
+									<label for="care-finder-area" class="ccs-field__hint"><?php esc_html_e( 'Not sure? Type the postcode or the town and we’ll check.', 'ccs-wp-theme' ); ?></label>
+									<input type="text" id="care-finder-area" class="ccs-field__input" autocomplete="off" maxlength="40">
+									<p class="care-finder__check-msg" aria-live="polite"></p>
+								</div>
+							<?php endif; ?>
+							<?php // A message tied to one answer; the script shows it only while that answer is chosen. ?>
+							<?php foreach ( isset( $ccs_cf_question['alerts'] ) ? $ccs_cf_question['alerts'] : array() as $ccs_cf_value => $ccs_cf_alert ) : ?>
+								<p class="care-finder__alert" data-for="<?php echo esc_attr( $ccs_cf_value ); ?>" role="alert"><?php echo esc_html( $ccs_cf_alert ); ?></p>
+							<?php endforeach; ?>
+						</fieldset>
+					<?php endforeach; ?>
+					<?php
+					/*
+					 * The condition question is last: it is the optional one, and
+					 * the only one that needs a keyboard. Plain, it is a text box
+					 * with the browser's own suggestions for the conditions we
+					 * have a page for. inner-pages.js (block 7) turns it into a
+					 * picker: its own suggestion list under the box, drawn from
+					 * the names in the script tag, and each condition added as a
+					 * tag, so several can be given (client, 7 Dec 2026). The
+					 * browser's list did not show at all in some browsers.
+					 */
+					?>
+					<div class="ccs-field care-finder__cond" data-stage="<?php esc_attr_e( 'Health', 'ccs-wp-theme' ); ?>" data-when="<?php echo esc_attr( wp_json_encode( ccs_care_finder_search_when() ) ); ?>" data-ccs-conditions
+						data-chosen="<?php echo esc_attr( wp_json_encode( $ccs_cf_conds ) ); ?>"
+						<?php /* translators: %s: what the visitor typed. */ ?>
+						data-own="<?php esc_attr_e( 'Add “%s” in your own words', 'ccs-wp-theme' ); ?>"
+						<?php /* translators: %s: a condition. */ ?>
+						data-remove="<?php esc_attr_e( 'Remove %s', 'ccs-wp-theme' ); ?>"
+						<?php /* translators: %s: a condition. */ ?>
+						data-added="<?php esc_attr_e( '%s added', 'ccs-wp-theme' ); ?>"
+						<?php /* translators: %s: a condition. */ ?>
+						data-removed="<?php esc_attr_e( '%s removed', 'ccs-wp-theme' ); ?>"
+						data-chosen-label="<?php esc_attr_e( 'Conditions added', 'ccs-wp-theme' ); ?>">
+						<label for="care-finder-cond" class="ccs-field__label"><?php echo esc_html( $ccs_cf_cond_q ); ?></label>
+						<p id="care-finder-cond-hint" class="ccs-field__hint"><?php esc_html_e( 'Search for a condition, or describe it in your own words. Add as many as apply, or leave this blank.', 'ccs-wp-theme' ); ?></p>
+						<input type="text" id="care-finder-cond" name="cond" class="ccs-field__input" list="care-finder-conditions" autocomplete="off" maxlength="100" aria-describedby="care-finder-cond-hint" value="<?php echo esc_attr( $ccs_cf_cond ); ?>">
+						<datalist id="care-finder-conditions">
+							<?php foreach ( array_keys( ccs_care_finder_conditions() ) as $ccs_cf_label ) : ?>
+								<option value="<?php echo esc_attr( $ccs_cf_label ); ?>"></option>
+							<?php endforeach; ?>
+						</datalist>
+						<script type="application/json" class="care-finder__names"><?php echo wp_json_encode( ccs_care_finder_condition_names(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON, tags and ampersands hex-encoded. ?></script>
+						<template class="care-finder__icons"><?php echo ccs_icon( 'close' ) . ccs_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?></template>
+					</div>
+					<div class="care-finder__foot">
+						<button type="submit" class="btn btn-primary"><?php esc_html_e( 'Show the care that fits', 'ccs-wp-theme' ); ?></button>
+					</div>
+				</form>
+				<?php
+				/*
+				 * The card's small print, under it: the privacy promise, then the
+				 * line required by the licence the condition names are reused
+				 * under (inc/care-finder.php). The promise was a loose line under
+				 * the buttons, which left them off-centre in the card's foot
+				 * (client, 7 Dec 2026: "weird spacing").
+				 */
+				?>
+				<p class="care-finder__licence">
+					<?php
+					// "Your answers aren't stored or sent" came out (client, 10 Dec 2026): the results can now be emailed, and kept if the family agrees.
+					printf(
+						/* translators: %s: the licence's name, as a link. */
+						esc_html__( 'The list of conditions contains public sector information licensed under the %s.', 'ccs-wp-theme' ),
+						'<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">' . esc_html__( 'Open Government Licence v3.0', 'ccs-wp-theme' ) . '</a>'
+					);
+					?>
+				</p>
+			</div>
+		</section>
+
 		<?php
 	endwhile;
 	?>

@@ -96,7 +96,7 @@ needs assessment](https://www.kent.gov.uk/social-care-and-health/adult-social-ca
 **3. Talk to a home care provider.** Help at home can be a short visit a few
 times a week or more regular support, and it can change as needs change. If
 you're not sure what kind of care would fit, our
-[Which care is right for us?](/resources/which-care/) questions take a couple
+[Finding what fits](/resources/which-care/) questions take a couple
 of minutes.
 
 ### How we can help

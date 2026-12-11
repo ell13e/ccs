@@ -41,7 +41,7 @@ function ccs_more_services_2026_11c() {
 		'personal-care'        => array(
 			'title'   => 'Personal Care',
 			'group'   => 'everyday',
-			'icon'    => 'home',
+			'icon'    => 'shirt',
 			'excerpt' => 'Help with washing, dressing and getting ready for the day, given with patience and respect for how you like things done.',
 			'content' => "<p>Personal care is the most private kind of help, so it is given by carers you get to know, at your pace and in the way you prefer. We provide personal care at home across Maidstone and Kent.</p>\n" . $list( array( 'Washing, bathing and showering', 'Dressing and getting ready for the day', 'Help with the toilet and continence care', 'Shaving, hair, skin and mouth care', 'Getting in and out of bed safely' ) ),
 		),
@@ -600,12 +600,22 @@ function ccs_services_menu_extras( $html, $args ) {
 	}
 	$hub     = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'home-care-services-kent' ) : home_url( '/home-care-services-kent/' );
 	$contact = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us' ) : home_url( '/contact-us/' );
-	$line    = preg_split( '/(?<=\?)\s+/', ccs_copy( 'services_cta_line' ), 2 );
-	$feature = '<li class="nav-feature"><a class="nav-feature__link" href="' . esc_url( $hub ) . '"><span class="nav-feature__title">' . esc_html__( 'Your team. Your time.', 'ccs-wp-theme' ) . ' <em>' . esc_html__( 'Your life.', 'ccs-wp-theme' ) . '</em></span><span class="nav-feature__text">' . esc_html__( 'From everyday help at home to complex and specialist care, across Maidstone and Kent.', 'ccs-wp-theme' ) . '</span><span class="nav-feature__cue">' . esc_html__( 'See all our services', 'ccs-wp-theme' ) . ' <span aria-hidden="true">&rarr;</span></span></a></li>';
-	// The question alone, as a link (client, Nov 2026: a shorter line). It was the question, a second sentence and a button.
-	// It answers the question with the care finder (client, 25 Nov 2026: "should that not link from here?"); contact if that page is missing.
-	$finder  = function_exists( 'ccs_care_finder_url' ) ? ccs_care_finder_url() : '';
-	$help    = '<li class="nav-help"><a class="nav-help__link" href="' . esc_url( $finder ? $finder : $contact ) . '">' . esc_html( $line[0] ) . '</a></li>';
+	/*
+	 * The photo panel invites people to Finding what fits, the care finder
+	 * (client, 10 Dec 2026: the small "Not sure which care you need?" link
+	 * at the foot deserved the big block). The foot row now carries "See all
+	 * our services", which the panel used to. Without the finder page the
+	 * panel keeps its old wording and goes to the services hub.
+	 */
+	$finder = function_exists( 'ccs_care_finder_url' ) ? ccs_care_finder_url() : '';
+	if ( $finder ) {
+		$feature = '<li class="nav-feature nav-feature--finder"><a class="nav-feature__link" href="' . esc_url( $finder ) . '"><span class="nav-feature__title">' . esc_html__( 'Which care', 'ccs-wp-theme' ) . ' <em>' . esc_html__( 'fits you?', 'ccs-wp-theme' ) . '</em></span><span class="nav-feature__text">' . esc_html__( 'You don’t need to know any care terms. We’ll suggest where to start.', 'ccs-wp-theme' ) . '</span><span class="nav-feature__cue">' . esc_html__( 'Answer a few short questions', 'ccs-wp-theme' ) . ' <span aria-hidden="true">&rarr;</span></span></a></li>';
+		$help    = '<li class="nav-help"><a class="nav-help__link" href="' . esc_url( $hub ) . '">' . esc_html__( 'See all our services', 'ccs-wp-theme' ) . '</a></li>';
+	} else {
+		$feature = '<li class="nav-feature"><a class="nav-feature__link" href="' . esc_url( $hub ) . '"><span class="nav-feature__title">' . esc_html__( 'Your team. Your time.', 'ccs-wp-theme' ) . ' <em>' . esc_html__( 'Your life.', 'ccs-wp-theme' ) . '</em></span><span class="nav-feature__text">' . esc_html__( 'From everyday help at home to complex and specialist care, across Maidstone and Kent.', 'ccs-wp-theme' ) . '</span><span class="nav-feature__cue">' . esc_html__( 'See all our services', 'ccs-wp-theme' ) . ' <span aria-hidden="true">&rarr;</span></span></a></li>';
+		$line    = preg_split( '/(?<=\?)\s+/', ccs_copy( 'services_cta_line' ), 2 );
+		$help    = '<li class="nav-help"><a class="nav-help__link" href="' . esc_url( $contact ) . '">' . esc_html( $line[0] ) . '</a></li>';
+	}
 
 	$html = preg_replace( '#(nav-mega--services[^>]*>\s*<a[^>]*>.*?</a>.*?<ul class="sub-menu">)#s', '$1' . $feature, $html, 1 );
 	$html = preg_replace( '#(<li[^>]*class="[^"]*nav-secondary)#', $help . '$1', $html, 1 );

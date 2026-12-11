@@ -127,7 +127,7 @@ you towards a more suitable service.
 
 A first conversation with our Maidstone office is free, takes about twenty
 minutes, and there's nothing to sign. If it helps, our short
-[Which care is right for us?](/resources/which-care/) questions are a good
+[Finding what fits](/resources/which-care/) questions are a good
 place to start.
 
 **[Book a free consultation](/contact-us/)** or call **01622 809 881**.

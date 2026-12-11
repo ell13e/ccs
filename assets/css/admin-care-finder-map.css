@@ -1,0 +1,530 @@
+/* Appearance → Care finder map (inc/admin/class-care-finder-map.php).
+   One page read from top to bottom: a lane for each stage, the stage's
+   questions side by side in the order asked, and beside each answer what
+   it does. Brand colours: plum for the lane's name, mint for a service,
+   lilac for a route that ends early. */
+
+.cfm-intro {
+	max-width: 62rem;
+	font-size: 14px;
+}
+
+.cfm-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	margin: 12px 0 20px;
+}
+
+.cfm-legend li {
+	margin: 0;
+}
+
+.cfm-flow {
+	max-width: 1400px;
+}
+
+/* A lane: its name down the left, its cards to the right, and a line down
+   the left edge that joins one lane to the next. */
+.cfm-lane {
+	position: relative;
+	display: grid;
+	grid-template-columns: 11rem minmax(0, 1fr);
+	gap: 0 24px;
+	padding: 0 0 28px;
+}
+
+.cfm-lane::before {
+	content: "";
+	position: absolute;
+	top: 36px;
+	bottom: 0;
+	left: 17px;
+	border-left: 2px solid #c9c3e0;
+}
+
+.cfm-lane--end::before {
+	display: none;
+}
+
+.cfm-lane__name {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	align-self: start;
+	font-size: 15px;
+	color: #2b2347;
+}
+
+.cfm-lane__name span {
+	position: relative;
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: #564298;
+	font-size: 15px;
+	color: #fff;
+}
+
+.cfm-lane__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 16px;
+	align-items: start;
+}
+
+.cfm-card {
+	padding: 16px 18px;
+	border: 1px solid #dcd8ea;
+	border-radius: 10px;
+	background: #fff;
+	color: #2b2347;
+}
+
+.cfm-card p {
+	margin: 0;
+}
+
+.cfm-card__kind {
+	font-size: 11px;
+	font-weight: 600;
+	color: #6b6780;
+}
+
+.cfm-card__q {
+	margin: 2px 0 0;
+	font-size: 15px;
+	line-height: 1.35;
+}
+
+.cfm-card__only {
+	margin-top: 6px !important;
+	font-size: 12px;
+	color: #6b6780;
+}
+
+.cfm-answers,
+.cfm-ends {
+	margin: 12px 0 0;
+}
+
+.cfm-answers,
+.cfm-legend {
+	padding: 0;
+	list-style: none;
+}
+
+.cfm-answers li {
+	margin: 0;
+	padding: 8px 0;
+	border-top: 1px solid #ebe8f4;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.cfm-answers__label {
+	display: block;
+}
+
+.cfm-answers__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.cfm-answers__tags:not(:empty) {
+	margin-top: 4px;
+}
+
+.cfm-tag {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: #ecebf0;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	color: #4a4660;
+}
+
+.cfm-tag--service {
+	background: #d6efea;
+	color: #1f5a50;
+}
+
+.cfm-tag--exit {
+	background: #564298;
+	color: #fff;
+}
+
+.cfm-card--result {
+	border-color: #5aa99b;
+	background: #eef8f6;
+}
+
+.cfm-card--exit {
+	border-color: #564298;
+	background: #f6f4fb;
+}
+
+.cfm-card--result p:last-child {
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+.cfm-ends {
+	padding-left: 18px;
+	list-style: disc;
+	font-size: 13px;
+}
+
+.cfm-ends li {
+	margin: 0 0 4px;
+}
+
+@media (max-width: 960px) {
+	.cfm-lane {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	.cfm-lane::before {
+		display: none;
+	}
+}
+
+/* "The route": one line down the page (the client's mock-up, 9 Dec 2026).
+   Questions are white boxes with a plum edge; answers that end early are
+   mint boxes to the right; the fork by who is two columns that join again.
+   The lines are borders on the rows, so there is no script and no SVG. */
+.cfm-h {
+	margin: 28px 0 4px;
+	font-size: 18px;
+}
+
+.cfm-sub {
+	max-width: 62rem;
+	margin: 0 0 12px;
+	color: #50575e;
+}
+
+.cfm-spine {
+	--cfm-line: 2px solid #b9b1d9;
+	box-sizing: border-box;
+	max-width: 900px;
+	padding: 32px 28px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #faf9fd;
+}
+
+.cfm-row,
+.cfm-fork {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	padding-top: 44px;
+}
+
+.cfm-row:first-child {
+	padding-top: 0;
+}
+
+.cfm-row--mid {
+	grid-template-columns: 1fr;
+	justify-items: center;
+}
+
+.cfm-row--mid > .cfm-q {
+	width: 50%;
+}
+
+.cfm-q {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	display: flex;
+	align-items: baseline;
+	align-self: start;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid #c9c3e0;
+	border-left: 4px solid #564298;
+	border-radius: 10px;
+	background: #fff;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #2b2347;
+}
+
+.cfm-q span {
+	flex: none;
+	font-size: 11px;
+	color: #564298;
+}
+
+.cfm-q--result {
+	border-color: #332659;
+	background: #332659;
+	color: #fff;
+}
+
+.cfm-q--result span {
+	color: #d9d2f0;
+}
+
+/* The line into a box from the one above, and its arrowhead. */
+.cfm-row:not(:first-child) > .cfm-q::before {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	height: 44px;
+	margin-left: -1px;
+	border-left: var(--cfm-line);
+}
+
+.cfm-row:not(:first-child) > .cfm-q::after,
+.cfm-col > .cfm-q::after {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	margin-left: -6px;
+	border: 6px solid transparent;
+	border-bottom-width: 0;
+	border-top-color: #9d92c9;
+}
+
+/* A question with endings beside it can be shorter than they are: the line
+   runs the full height of its row, behind the box, so it still reaches the
+   next question. */
+.cfm-row--left::after {
+	content: "";
+	position: absolute;
+	top: 44px;
+	bottom: 0;
+	left: 25%;
+	margin-left: -1px;
+	border-left: var(--cfm-line);
+}
+
+.cfm-row--left:first-child::after {
+	top: 0;
+}
+
+/* Where the line changes column: half way down it turns a corner. */
+.cfm-row--mid.cfm-row--from-left > .cfm-q::before,
+.cfm-row--left.cfm-row--from-mid > .cfm-q::before,
+.cfm-row--from-fork > .cfm-q::before {
+	height: 22px;
+}
+
+.cfm-row--mid.cfm-row--from-left::before,
+.cfm-row--left.cfm-row--from-mid::before,
+.cfm-row--from-fork::before,
+.cfm-fork::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 25%;
+	box-sizing: border-box;
+	width: 25%;
+	height: 22px;
+	border-bottom: var(--cfm-line);
+	border-left: var(--cfm-line);
+	border-bottom-left-radius: 8px;
+}
+
+.cfm-row--left.cfm-row--from-mid::before {
+	border-right: var(--cfm-line);
+	border-bottom: 0;
+	border-left: 0;
+	border-top: var(--cfm-line);
+	border-radius: 0 8px 0 0;
+}
+
+.cfm-row--from-fork::before {
+	width: 50%;
+	border-right: var(--cfm-line);
+	border-radius: 0 0 8px 8px;
+}
+
+/* The fork: a stub down from the box above, a bar across, a line down each
+   column behind its boxes, which runs on to the bar that joins them. */
+.cfm-fork::before {
+	top: 22px;
+	width: 50%;
+	border-top: var(--cfm-line);
+	border-right: var(--cfm-line);
+	border-bottom: 0;
+	border-radius: 8px 8px 0 0;
+}
+
+.cfm-fork::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	height: 22px;
+	margin-left: -1px;
+	border-left: var(--cfm-line);
+}
+
+.cfm-col {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	padding: 0 20px;
+}
+
+.cfm-col::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	margin-left: -1px;
+	border-left: var(--cfm-line);
+}
+
+.cfm-col__who,
+.cfm-col__if {
+	position: relative;
+	z-index: 1;
+	align-self: center;
+	max-width: 100%;
+	margin: 0;
+	padding: 4px 10px;
+	background: #faf9fd;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #50575e;
+	text-align: center;
+}
+
+.cfm-col__who {
+	margin-bottom: 14px;
+	font-weight: 600;
+	color: #2b2347;
+}
+
+.cfm-col__if {
+	margin: 18px 0 14px;
+}
+
+/* Answers that end the questions: mint boxes on a line from the question. */
+.cfm-outs {
+	position: relative;
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0 0 0 56px;
+	list-style: none;
+}
+
+.cfm-outs::after {
+	content: "";
+	position: absolute;
+	top: 24px;
+	left: 0;
+	width: 28px;
+	border-top: var(--cfm-line);
+}
+
+.cfm-outs li {
+	position: relative;
+	margin: 0;
+	padding: 9px 14px;
+	border: 1px solid #acd1c6;
+	border-radius: 10px;
+	background: #e9f5f1;
+	color: #173b35;
+}
+
+.cfm-outs li::before {
+	content: "";
+	position: absolute;
+	top: 24px;
+	right: 100%;
+	width: 28px;
+	border-top: var(--cfm-line);
+}
+
+.cfm-outs li:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 24px;
+	bottom: -36px;
+	left: -29px;
+	border-left: var(--cfm-line);
+}
+
+.cfm-outs small,
+.cfm-outs strong {
+	display: block;
+	line-height: 1.4;
+}
+
+.cfm-outs small {
+	font-size: 12px;
+}
+
+.cfm-outs strong {
+	font-size: 14px;
+}
+
+.cfm-note {
+	position: absolute;
+	top: 52px;
+	left: calc(75% + 16px);
+	width: calc(25% - 16px);
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #50575e;
+}
+
+@media (max-width: 782px) {
+	.cfm-row,
+	.cfm-fork {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cfm-row--mid > .cfm-q {
+		width: 100%;
+	}
+
+	.cfm-outs {
+		margin-top: 12px;
+		padding-left: 28px;
+	}
+
+	.cfm-outs::after,
+	.cfm-row--left::after,
+	.cfm-row::before,
+	.cfm-fork::before,
+	.cfm-fork::after {
+		display: none;
+	}
+
+	.cfm-col {
+		padding: 0;
+	}
+
+	.cfm-col + .cfm-col {
+		margin-top: 24px;
+	}
+
+	.cfm-note {
+		position: static;
+		width: auto;
+		margin-top: 8px;
+	}
+}

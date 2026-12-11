@@ -542,6 +542,29 @@ function ccs_link_about_services_line_2026_11() {
 add_action( 'init', 'ccs_link_about_services_line_2026_11', 50 );
 
 /**
+ * The Respite Care page no longer offers "Emergency respite care" (client,
+ * 7 Dec 2026: "we don't do 'fast' care... we work on the basis of matching
+ * care staff with clients"). New sites never get the line (it is gone from
+ * the starting content); here it is taken off a page that already has it,
+ * once, and only that one list item.
+ */
+function ccs_remove_emergency_respite_2026_12() {
+	if ( get_option( 'ccs_remove_emergency_respite_2026_12' ) ) {
+		return;
+	}
+	$found = get_posts( array( 'name' => 'respite-care', 'post_type' => 'service', 'post_status' => 'any', 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	update_option( 'ccs_remove_emergency_respite_2026_12', 1, false );
+	$new = preg_replace( '#\s*<li>\s*Emergency respite care\s*</li>#i', '', $found[0]->post_content );
+	if ( is_string( $new ) && $new !== $found[0]->post_content ) {
+		wp_update_post( wp_slash( array( 'ID' => $found[0]->ID, 'post_content' => $new ) ) );
+	}
+}
+add_action( 'init', 'ccs_remove_emergency_respite_2026_12', 50 );
+
+/**
  * The news article about the summer party at Lainey's Care Farm is not
  * wanted (client, 24 Nov 2026: "I don't need the Lainey's article"). New
  * sites no longer get it; on a site that already has it, it goes to the bin
@@ -956,6 +979,10 @@ function ccs_content_update_steps() {
 		'ccs_heat_seo_2026_12',
 		'ccs_about_and_switch_links_2026_12',
 		'ccs_hsc_jobs_students_2026_12',
+		'ccs_hsc_jobs_limits_2026_12',
+		'ccs_working_with_us_students_2026_12',
+		'ccs_finding_what_fits_2026_12',
+		'ccs_finding_what_fits_menu_2026_12',
 	);
 }
 
@@ -1223,7 +1250,7 @@ function ccs_signs_article_content() {
 <h2>What to do next</h2>
 <p><strong>1. See the GP</strong> if you’re worried about memory, mood or health. They can check for things that are treatable and refer on if needed.</p>
 <p><strong>2. Ask the council for a needs assessment.</strong> It’s free, and anyone can ask for one. Someone from the council asks how your parent is managing everyday tasks and what would help. The NHS says it’s worth having one even if you plan to arrange and pay for care yourself, because it helps you explain what kind of help is needed. In Kent, you can ' . $a( 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/care-and-support/how-to-get-adult-social-care-support/care-needs-assessments', 'ask Kent County Council for a care needs assessment' ) . '.</p>
-<p><strong>3. Talk to a home care provider.</strong> Help at home can be a short visit a few times a week or more regular support, and it can change as needs change. If you’re not sure what kind of care would fit, our ' . $a( home_url( '/resources/which-care/' ), 'Which care is right for us?' ) . ' questions take a couple of minutes.</p>
+<p><strong>3. Talk to a home care provider.</strong> Help at home can be a short visit a few times a week or more regular support, and it can change as needs change. If you’re not sure what kind of care would fit, our ' . $a( home_url( '/resources/which-care/' ), 'Finding what fits' ) . ' questions take a couple of minutes.</p>
 <h2>How we can help</h2>
 <p>If your parent lives in Maidstone or elsewhere in Kent, you can call our Maidstone office for a free first conversation. It takes about twenty minutes, there’s nothing to sign, and no visit is booked unless you want one. You don’t need to have all the answers; tell us what you’ve noticed and we’ll work it out with you.</p>
 <p>If it would help, a senior member of our team will visit at home, usually within a few days, also free. Family are welcome to be there. You can read more about ' . $a( home_url( '/getting-started/' ), 'how getting started works' ) . ' and ' . $a( home_url( '/costs-and-funding/' ), 'what care costs' ) . '.</p>
@@ -1344,7 +1371,7 @@ function ccs_care_home_article_content() {
 </ul>
 <h2>How we can help</h2>
 <p>We provide home care across Maidstone and Kent, so we’ll always talk about care at home. But we’ll also be honest when it isn’t the right fit. If you need a nursing home, or live outside our area, we’ll explain why and point you towards a more suitable service.</p>
-<p>A first conversation with our Maidstone office is free, takes about twenty minutes, and there’s nothing to sign. If it helps, our short ' . $a( home_url( '/resources/which-care/' ), 'Which care is right for us?' ) . ' questions are a good place to start.</p>
+<p>A first conversation with our Maidstone office is free, takes about twenty minutes, and there’s nothing to sign. If it helps, our short ' . $a( home_url( '/resources/which-care/' ), 'Finding what fits' ) . ' questions are a good place to start.</p>
 <p>' . $a( home_url( '/contact-us/' ), 'Book a free consultation' ) . ' or call ' . $a( 'tel:01622809881', '01622 809 881' ) . '.</p>
 <h2>Sources</h2>
 <ul>
@@ -1461,8 +1488,8 @@ function ccs_careers_seo_2026_11() {
  * research notes, round 5). Facts from the National Careers Service, the
  * government's care workforce pathway and Skills for Care (read 30 Nov 2026,
  * linked in the article) and the site's own careers pages. Students, the age
- * limit and no placements or work experience: Mags (recruitment), Dec 2026.
- * Apprenticeships at CCS are left out until confirmed.
+ * limit, no placements, work experience or apprenticeships yet: Mags
+ * (recruitment), Dec 2026.
  *
  * @return string HTML.
  */
@@ -1516,7 +1543,7 @@ function ccs_hsc_jobs_article_content() {
 <li><strong>You can progress.</strong> Carer, senior carer, field supervisor, care coordinator, deputy manager, registered manager. Almost everyone in our office started on the rounds, and we recruit from our own team first.</li>
 <li><strong>If you want to move into nursing</strong>, we’ll support an access route and work around your study.</li>
 <li><strong>Students are welcome.</strong> We’re happy to recruit and train students looking for part-time work or flexible hours. Nursing students on our team already balance shifts around university and placements.</li>
-<li><strong>You need to be 18 or over.</strong> We don’t offer placements or work experience at the moment.</li>
+<li><strong>You need to be 18 or over.</strong> We don’t offer placements or work experience at the moment, because of our clients’ complex needs and the supervision a placement needs on site. We don’t offer apprenticeships yet, but may in future.</li>
 </ul>
 <p>If you already have a level 2 or 3, tell us when you apply. If you don’t, you can still start with us.</p>
 <p>' . $a( home_url( '/careers/current-vacancies/' ), 'See our current vacancies' ) . ', or read more about ' . $a( home_url( '/careers/working-with-us/' ), 'working with us' ) . ' and our ' . $a( home_url( '/careers/professional-development/' ), 'training and progression' ) . '.</p>
@@ -2476,6 +2503,155 @@ function ccs_hsc_jobs_students_2026_12() {
 		}
 	}
 	update_option( 'ccs_hsc_jobs_students_2026_12', '1', false );
+}
+
+/**
+ * January's careers article: why there are no placements or work experience
+ * (clients' complex needs, and the supervision needed on site), and no
+ * apprenticeships yet (Mags's answers, shared by the client 11 Dec 2026).
+ * Swaps the line ccs_hsc_jobs_students_2026_12() added, only while it is
+ * still word for word, so the client's own edits stay.
+ *
+ * @return void
+ */
+function ccs_hsc_jobs_limits_2026_12() {
+	if ( get_option( 'ccs_hsc_jobs_limits_2026_12' ) ) {
+		return;
+	}
+	$old   = '<li><strong>You need to be 18 or over.</strong> We don’t offer placements or work experience at the moment.</li>';
+	$new   = '<li><strong>You need to be 18 or over.</strong> We don’t offer placements or work experience at the moment, because of our clients’ complex needs and the supervision a placement needs on site. We don’t offer apprenticeships yet, but may in future.</li>';
+	$found = get_posts( array( 'name' => 'health-and-social-care-jobs', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+	if ( $found ) {
+		clean_post_cache( $found[0]->ID );
+		$now = get_post( $found[0]->ID );
+		if ( $now && 1 === substr_count( $now->post_content, $old ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $old, $new, $now->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_hsc_jobs_limits_2026_12', '1', false );
+}
+
+/**
+ * Working with us: students, the age limit, no placements or work experience
+ * and no apprenticeships yet (Mags's answers; client, 11 Dec 2026: "add it to
+ * the careers page too"). A section of its own after "What we ask", so it
+ * shows as one more question under "Good to know before you apply" rather
+ * than a new band on the page. Added before "Support while you are working";
+ * skipped if that heading has gone or the section is already there.
+ *
+ * @return void
+ */
+function ccs_working_with_us_students_2026_12() {
+	if ( get_option( 'ccs_working_with_us_students_2026_12' ) ) {
+		return;
+	}
+	$ids    = (array) get_option( 'ccs_careers_page_ids', array() );
+	$page   = ! empty( $ids['working-with-us'] ) ? get_post( $ids['working-with-us'] ) : get_page_by_path( 'careers/working-with-us' );
+	$before = '<h2>Support while you are working</h2>';
+	$add    = '<h2>Students, age and placements</h2>' . "\n" . '<p>Students are welcome. We’re happy to recruit and train students looking for part-time work or flexible hours, and nursing students on our team already fit their shifts around university and placements.</p>' . "\n" . '<p>You need to be 18 or over to work with us. We don’t offer placements or work experience at the moment, because of our clients’ complex needs and the supervision a placement needs on site. We don’t offer apprenticeships yet, but may in future.</p>' . "\n\n";
+	if ( $page instanceof WP_Post ) {
+		clean_post_cache( $page->ID );
+		$now = get_post( $page->ID );
+		if ( $now && 1 === substr_count( $now->post_content, $before ) && false === strpos( $now->post_content, 'Students, age and placements' ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $before, $add . $before, $now->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_working_with_us_students_2026_12', '1', false );
+}
+
+/**
+ * The care finder is called "Finding what fits" (client, 10 Dec 2026), the
+ * name from her campaign. Its address stays /resources/which-care/, which
+ * matches its search phrase and the links already out there. Renames the page
+ * and the two articles' link text, once, only where they still hold the old
+ * wording, so the client's own edits stay.
+ *
+ * @return void
+ */
+function ccs_finding_what_fits_2026_12() {
+	if ( get_option( 'ccs_finding_what_fits_2026_12' ) ) {
+		return;
+	}
+	$old  = 'Which care is right for us?';
+	$page = get_page_by_path( 'resources/which-care' );
+	if ( $page instanceof WP_Post && $old === $page->post_title ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_title' => 'Finding what fits' ) ) );
+	}
+	$posts = get_posts( array( 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => -1, 's' => $old, 'suppress_filters' => true ) );
+	foreach ( $posts as $post ) {
+		clean_post_cache( $post->ID );
+		$now = get_post( $post->ID );
+		if ( $now && false !== strpos( $now->post_content, $old . '</a> questions' ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $old . '</a> questions', 'Finding what fits</a> questions', $now->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_finding_what_fits_2026_12', '1', false );
+}
+
+/**
+ * Finding what fits joins the Resources dropdown, first (client, 10 Dec
+ * 2026). New sites get it from ccs_primary_menu_spec(); here it is added to
+ * a menu that already exists, once, under the Resources item, unless the
+ * client has already linked it there. Waits until the page exists.
+ *
+ * @return void
+ */
+function ccs_finding_what_fits_menu_2026_12() {
+	if ( get_option( 'ccs_finding_what_fits_menu_2026_12' ) || ! function_exists( 'ccs_menu_find' ) ) {
+		return;
+	}
+	$finder    = ccs_menu_find( 'which-care' );
+	$resources = ccs_menu_find( 'resources' );
+	$locations = get_nav_menu_locations();
+	$menu_id   = isset( $locations['primary'] ) ? (int) $locations['primary'] : 0;
+	if ( ! $finder || ! $resources || ! $menu_id ) {
+		return;
+	}
+	$items = wp_get_nav_menu_items( $menu_id );
+	if ( ! is_array( $items ) ) {
+		return;
+	}
+	update_option( 'ccs_finding_what_fits_menu_2026_12', '1', false );
+	$parent = 0;
+	foreach ( $items as $item ) {
+		if ( (int) $item->object_id === (int) $finder->ID ) {
+			return; // Already in the menu.
+		}
+		if ( ! $parent && 0 === (int) $item->menu_item_parent && (int) $item->object_id === (int) $resources->ID ) {
+			$parent = (int) $item->ID;
+		}
+	}
+	if ( ! $parent ) {
+		return; // The client's menu has no Resources item: leave it to them.
+	}
+	$first = 0;
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_item_parent === $parent ) {
+			$first = $first ? min( $first, (int) $item->menu_order ) : (int) $item->menu_order;
+		}
+	}
+	if ( ! $first ) {
+		return;
+	}
+	// Make room: everything from the first Resources item on moves down one.
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_order >= $first ) {
+			wp_update_post( array( 'ID' => (int) $item->ID, 'menu_order' => (int) $item->menu_order + 1 ) );
+		}
+	}
+	wp_update_nav_menu_item(
+		$menu_id,
+		0,
+		array(
+			'menu-item-title'     => 'Finding what fits',
+			'menu-item-object'    => 'page',
+			'menu-item-object-id' => $finder->ID,
+			'menu-item-type'      => 'post_type',
+			'menu-item-status'    => 'publish',
+			'menu-item-parent-id' => $parent,
+			'menu-item-position'  => $first,
+		)
+	);
 }
 
 /**

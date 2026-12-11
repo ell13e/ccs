@@ -36,6 +36,14 @@ class CCS_Email_Notifications {
 	/** Theme mod: social links JSON or comma-separated (e.g. Facebook URL, Twitter URL). */
 	const SETTING_SOCIAL_LINKS = 'ccs_social_links';
 
+	/**
+	 * The running instance, for senders outside this class (the Finding
+	 * what fits email, inc/care-finder-email.php).
+	 *
+	 * @var CCS_Email_Notifications|null
+	 */
+	public static $instance = null;
+
 	/** Brand colours (design-system). */
 	const COLOR_PRIMARY   = '#564298';
 	const COLOR_SECONDARY = '#a8ddd4';
@@ -46,6 +54,7 @@ class CCS_Email_Notifications {
 	 * Constructor: hook into enquiry creation (consultation form + API form).
 	 */
 	public function __construct() {
+		self::$instance = $this;
 		add_action( 'ccs_enquiry_created', array( $this, 'on_enquiry_created' ), 10, 1 );
 		/*
 		 * Service-page call-back requests were saved but never emailed (found
@@ -416,6 +425,45 @@ class CCS_Email_Notifications {
 			$email = get_option( 'admin_email' );
 		}
 		return $name !== '' ? $name . ' <' . $email . '>' : $email;
+	}
+
+	/**
+	 * Send a branded email built elsewhere: the inner HTML is wrapped in the
+	 * same shell and logo as the enquiry emails.
+	 *
+	 * @param string[] $to         Recipients.
+	 * @param string   $subject    Subject.
+	 * @param string   $inner_html Body, already escaped.
+	 * @param string   $plain_body Plain text version.
+	 * @return bool
+	 */
+	public function send_branded( array $to, $subject, $inner_html, $plain_body ) {
+		return $this->send_mail( $to, $subject, $this->wrap_email_html( $this->get_logo_html() . $inner_html ), $plain_body );
+	}
+
+	/**
+	 * Send a complete HTML document built elsewhere, with the site's From
+	 * header (the Finding what fits email has its own layout).
+	 *
+	 * @param string[] $to         Recipients.
+	 * @param string   $subject    Subject.
+	 * @param string   $full_html  Whole HTML document, already escaped.
+	 * @param string   $plain_body Plain text version.
+	 * @return bool
+	 */
+	public function send_document( array $to, $subject, $full_html, $plain_body ) {
+		return $this->send_mail( $to, $subject, $full_html, $plain_body );
+	}
+
+	/**
+	 * Tell the office about a new enquiry without the visitor's thank-you
+	 * email (the Finding what fits email has already gone to them).
+	 *
+	 * @param int $post_id Enquiry post ID.
+	 * @return void
+	 */
+	public function notify_office( $post_id ) {
+		$this->send_admin_notification( $post_id );
 	}
 
 	/**

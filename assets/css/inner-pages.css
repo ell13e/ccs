@@ -2766,6 +2766,14 @@
 	color: var(--color-ink-soft);
 }
 
+/* The sleep-in rule: one quiet line across the card under the rates. */
+.rate-finder__rule {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: var(--text-base);
+	color: var(--color-ink-soft);
+}
+
 .rate-finder__figure {
 	font-family: var(--font-family-heading);
 	font-size: clamp(3rem, 2.2rem + 3.6vw, 4.5rem);
@@ -4531,6 +4539,28 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	margin-bottom: 0.75rem;
 }
 
+/* A question with a hint (tick all that apply): the hint belongs to the
+   question, so it sits close under it, and the answers keep their gap. */
+.care-finder__form .ccs-choices > .ccs-field__label:has(+ .ccs-field__hint),
+.care-finder__cond > .ccs-field__label {
+	margin-bottom: 0.25rem;
+}
+
+.care-finder__cond > .ccs-field__hint {
+	margin-bottom: 0.6rem;
+}
+
+.care-finder__form .ccs-choices > .ccs-field__hint {
+	margin-bottom: 0.85rem;
+}
+
+/* The answers' wrapper: without the stepping script it only restores the
+   field grid's gap, so the plain form is spaced as it always was. */
+.care-finder__answers {
+	display: grid;
+	row-gap: 0.4rem;
+}
+
 .care-finder__foot {
 	display: flex;
 	flex-wrap: wrap;
@@ -4544,13 +4574,987 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	color: var(--color-ink-soft);
 }
 
+/* One question at a time (inner-pages.js adds .is-stepped; without it the
+   rules above are the whole form). Progress is the bar plus its sentence, so
+   colour is never the only signal (rule 22). */
+.care-finder__form.is-stepped {
+	gap: var(--space-lg);
+}
+
+.care-finder__form.is-stepped > [hidden],
+.care-finder__foot > [hidden] {
+	display: none;
+}
+
+.care-finder__form.is-stepped > :focus {
+	outline: none; /* focus is moved here so the question is read out; it is not a control */
+}
+
+/* Progress: the question in words ("Question 5 · A normal week") with a
+   rounded bar under it, inside the card. The client picked the line-and-
+   label sketch (7 Dec 2026) and then, seeing it built: "I like the bar
+   showing progress but I don't like the styling of it being a random line
+   at the top of a card". So the bar is now a part of the card's content,
+   not a stripe on its edge. The words sit above the bar at every width:
+   beside it, the bar's start and length changed with each stage's name,
+   so it shifted sideways between questions. The words carry the meaning,
+   so colour is not the only signal (rule 22). */
+.care-finder__progress,
+.care-finder__form.is-stepped > * {
+	min-width: 0;
+}
+
+.care-finder__progress {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	/* 16px above the question: it introduces it, so it sits closer than
+	   the gap that separates the card's parts. */
+	margin-bottom: calc(1rem - var(--space-lg));
+}
+
+.care-finder__count {
+	order: -1;
+	flex: none;
+	margin: 0;
+	font-size: var(--text-sm);
+	color: var(--color-ink-soft);
+}
+
+.care-finder__line {
+	flex: none;
+	height: 0.375rem;
+	border-radius: 999px;
+	background-color: var(--color-hairline-strong);
+	overflow: hidden;
+}
+
+.care-finder__line span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background-color: var(--color-primary);
+	transition: width var(--duration-normal) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.care-finder__line span {
+		transition: none;
+	}
+}
+
+/* The result needs no progress: it is the end. */
+.care-finder__form.has-result .care-finder__progress {
+	display: none;
+}
+
+/* The question is the heading of its screen, so it takes the heading face. */
+.care-finder__form.is-stepped .ccs-choices > .ccs-field__label,
+.care-finder__form.is-stepped .care-finder__cond > .ccs-field__label {
+	font-family: var(--font-family-heading);
+	font-size: var(--text-xl);
+	font-weight: 500;
+	line-height: 1.25;
+	color: var(--color-ink);
+}
+
+/* 52px rows: the comfortable target for this audience (rule 14). */
+.care-finder__form.is-stepped .ccs-choice {
+	min-height: 3.25rem;
+}
+
+/* One even scale inside the card (client, 7 Dec 2026: "whitespace is good
+   for processing but it's just very unevenly spaced"). There were six
+   different gaps (4, 8, 10, 12, 14, 20px) and one answer taller than the
+   rest. Now there are three steps and nothing in between:
+   8px  ties a caption to its line (bar and count, question and hint);
+   16px sits between a question and its answers, and between answers;
+   24px (32px on wide screens) separates the card's parts.
+   Answers in one question are all the same height, so a label that wraps
+   on a narrow phone makes every row taller, not one. */
+.care-finder__form.is-stepped .ccs-choices,
+.care-finder__form.is-stepped .care-finder__cond {
+	row-gap: 0;
+}
+
+.care-finder__form.is-stepped .ccs-choices > .ccs-field__label,
+.care-finder__form.is-stepped .ccs-choices > .ccs-field__hint,
+.care-finder__form.is-stepped .care-finder__cond > .ccs-field__hint {
+	margin-bottom: 1rem;
+}
+
+.care-finder__form.is-stepped .ccs-choices > .ccs-field__label:has(+ .ccs-field__hint),
+.care-finder__form.is-stepped .care-finder__cond > .ccs-field__label {
+	margin-bottom: 0.5rem;
+}
+
+.care-finder__form.is-stepped .care-finder__answers {
+	display: grid;
+	grid-auto-rows: 1fr;
+	gap: 1rem;
+}
+
+.care-finder__form.is-stepped .care-finder__answers .ccs-choice {
+	margin-top: 0;
+}
+
+.care-finder__form.is-stepped .ccs-choices > .ccs-field__error {
+	margin-top: 1rem;
+}
+
+/* The actions: a hairline closes the question, then Back (quiet) on the
+   left and the one filled button on the right, both 52px (rules 8 and 14),
+   and the privacy note beneath. Two real buttons replaced two underlined
+   links and a small button strung along one line. */
+.care-finder__form.is-stepped .care-finder__foot {
+	justify-content: space-between;
+	gap: 1rem;
+	/* The same space under the hairline as above it and as the card's own
+	   padding below, so the buttons and their note sit centred in the foot
+	   (client, 7 Dec 2026: "weird spacing"; it was 24px above and 32 below). */
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--color-hairline);
+}
+
+.care-finder__form.is-stepped .care-finder__foot .btn {
+	min-height: 3.25rem;
+}
+
+.care-finder__form.is-stepped .care-finder__foot .btn-primary {
+	min-width: 9rem;
+	margin-left: auto;
+}
+
+.care-finder__form.is-stepped .care-finder__note {
+	flex-basis: 100%;
+}
+
+/* Moving between questions brings the card's top back under the sticky
+   header (inner-pages.js), so a shorter question never leaves you looking
+   at whatever was below the card. */
+.care-finder__form.is-stepped {
+	scroll-margin-top: 7rem;
+}
+
+/* Phones: the one filled button is full width and 52px, in thumb reach
+   (rule 14), with Back and Skip as one quiet row beneath it. Three controls
+   strung along one line read as loose ends at this width. */
+@media (max-width: 599px) {
+	/* 20px card padding and 12px row padding on phones: the longest answer
+	   ("Meals, medication or housework") then fits on one line at 375px. */
+	.care-finder__form.is-stepped {
+		gap: 1.5rem;
+		padding: 1.5rem 1.25rem;
+	}
+
+	.care-finder__form.is-stepped .ccs-choice {
+		padding-inline: 0.75rem;
+		gap: 0.625rem;
+	}
+
+	/* The heading face a step smaller, so the longest question stays on one
+	   line at 375px, and a shorter run-in to the buttons: together they keep
+	   Next on the first screen of the seven-answer question. */
+	.care-finder__form.is-stepped .ccs-choices > .ccs-field__label,
+	.care-finder__form.is-stepped .care-finder__cond > .ccs-field__label {
+		font-size: 1.1875rem;
+	}
+
+	.care-finder__form.is-stepped .care-finder__foot {
+		padding-top: 1.5rem;
+	}
+
+	/* The phone gap between parts is 1.5rem, so this leaves 16px. */
+	.care-finder__progress {
+		margin-bottom: -0.5rem;
+	}
+
+	/* The result's button has a longer label than Next ("Book a free
+	   consultation"), which wrapped beside Back. It takes a row of its own,
+	   first, with Back beneath it. */
+	.care-finder__form.is-stepped.has-result .care-finder__foot {
+		flex-wrap: wrap;
+	}
+
+	.care-finder__form.is-stepped.has-result .care-finder__foot .care-finder-result__book {
+		order: -1;
+		flex: 1 0 100%;
+	}
+
+	/* One row on phones too: Back keeps its width, the filled button takes
+	   the rest, so it is the largest thing in thumb reach. */
+	.care-finder__form.is-stepped .care-finder__foot .btn-primary {
+		flex: 1;
+		min-width: 0;
+		padding-inline: 0.75rem;
+	}
+}
+
+/* Desktop (client, 7 Dec 2026, of a 46rem card hard against the left of a
+   wide page with the other half empty and Next below the fold: "this looks
+   shit on desktop"). From 900px the card sits in the middle of the page and
+   is wider, and a question with five or more answers sets them in two
+   columns, so the whole question and its button fit on one screen. Short
+   questions keep one column: three answers in two columns looks broken. */
+@media (min-width: 900px) {
+	/* .care-finder is the section: the extra class outranks the base rules
+	   for these three, wherever they sit in this file. */
+	.care-finder .care-finder__form,
+	.care-finder .care-finder__result,
+	.care-finder .care-finder__licence {
+		max-width: 60rem;
+		margin-inline: auto;
+	}
+
+	.care-finder__form.is-stepped .care-finder__answers:has(.ccs-choice:nth-child(5)) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.care-finder__screen .care-finder__services {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--space-xl);
+	}
+
+	/* Where an early exit points: one to three rows, read down the page.
+	   In two columns a single row sat in half the card. Full width, so its
+	   hairlines line up with the one above Back. */
+	.care-finder__screen .care-finder__services--links {
+		display: block;
+	}
+
+	.care-finder__screen .care-finder-notes {
+		max-width: 46rem;
+	}
+
+	.care-finder__check {
+		max-width: 28rem;
+	}
+}
+
+/* The area check under "Where is the care needed?": a quiet helper, a
+   field, and its answer in words. */
+.care-finder__check {
+	margin-top: 1.5rem;
+}
+
+.care-finder__check[hidden] {
+	display: none;
+}
+
+.care-finder__check label {
+	display: block;
+	margin-bottom: 0.5rem;
+}
+
+.care-finder__check-msg {
+	margin: 0.5rem 0 0;
+	min-height: 1.5em;
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-ink);
+}
+
+/* A message tied to one answer: the emergency numbers. Ink on tint with a
+   plum edge, in the weight of a heading. Not the error red: nothing has
+   gone wrong with the form (rule 7). */
+.care-finder__alert {
+	margin: 1rem 0 0;
+	padding: 0.875rem 1rem;
+	border-left: 4px solid var(--color-primary);
+	border-radius: 0;
+	background-color: var(--color-band-tint);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-ink);
+}
+
+.care-finder__alert[hidden] {
+	display: none;
+}
+
+/* The result's quiet links: where an early exit leads, and the foot every
+   result shares (costs, start again). Links, not buttons: the one filled
+   action on the page is the consultation in the band below (rule 8). */
+.care-finder-result__links,
+.care-finder-result__foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	margin: var(--space-md) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.care-finder-result__foot {
+	margin-top: var(--space-xl);
+}
+
+.care-finder-result__closed {
+	margin-top: 0.75rem;
+}
+
+/* The result's one filled button. In the stepped card the script moves it
+   into the foot beside Back; without the script it closes the result card. */
+.care-finder-result__action {
+	margin: var(--space-lg) 0 0;
+}
+
+/* The questions are what this page is for, so the card sits close under
+   the hero: with the usual section padding it began more than half way
+   down a phone screen, with one answer in view. */
+.site-main--care-finder .care-finder {
+	padding-top: clamp(2rem, 1rem + 4vw, 4rem);
+}
+
+/* The result, as the last screen of the questionnaire card (and, after a
+   plain post without the script, as a card of its own above the questions).
+   Sized for a card, not a page section: a heading one step up from the
+   questions, body text, and the services as a plain list (rule 1). */
+.care-finder__result {
+	max-width: 46rem;
+	margin-bottom: var(--space-lg);
+}
+
+.care-finder__screen:focus,
+.care-finder__result:focus {
+	outline: none;
+}
+
+/* One rhythm for the result (client, 7 Dec 2026: "spacing for the results
+   page sucks"; the gaps ran 20, 28, 32 and 36px with a print link stranded
+   between two of them). Now, as on the question screens:
+   8px   heading to its line of text;
+   32px  (24 on phones) between the parts: intro, services, notes, links,
+         and the hairline above Back. --cf-part holds that step. */
+.care-finder__result,
+.care-finder__screen {
+	--cf-part: var(--space-lg);
+}
+
+/* 16px under the title, not 8: at this size the line beneath sat hard
+   against it, while the next block stood 32px off. */
+.care-finder__result .ccs-title,
+.care-finder__screen .ccs-title {
+	margin: 0 0 1rem;
+	font-size: var(--text-2xl);
+}
+
+.care-finder__result .ccs-lede,
+.care-finder__screen .ccs-lede {
+	max-width: 46rem;
+	margin: 0;
+	font-size: var(--text-base);
+	color: var(--color-ink-soft);
+}
+
+.care-finder__result .ccs-lede + .ccs-lede,
+.care-finder__screen .ccs-lede + .ccs-lede {
+	margin-top: 0.75rem;
+}
+
+.care-finder__services {
+	margin: var(--cf-part) 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--color-hairline-strong);
+}
+
+.care-finder__services li {
+	border-bottom: 1px solid var(--color-hairline-strong);
+}
+
+.care-finder__services a {
+	display: block;
+	padding: 1rem 0;
+	text-decoration: none;
+	color: var(--color-ink);
+}
+
+.care-finder__services strong {
+	display: block;
+	font-family: var(--font-family-heading);
+	font-size: var(--text-lg);
+	font-weight: 500;
+	color: var(--color-primary);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.care-finder__services span {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: var(--text-sm);
+	color: var(--color-ink-soft);
+}
+
+.care-finder__services a:hover strong {
+	color: var(--color-ink);
+}
+
+.care-finder__screen .care-finder-result__links,
+.care-finder__result .care-finder-result__links {
+	margin-top: var(--cf-part);
+}
+
+.care-finder__screen .care-finder-notes,
+.care-finder__result .care-finder-notes {
+	max-width: 46rem;
+	margin-top: var(--cf-part);
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* The links are 44px tall with their text in the middle, so the row is
+   pulled in by the space above and below the text: what the eye sees is
+   then the same step as everywhere else. */
+.care-finder__screen .care-finder-result__foot,
+.care-finder__result .care-finder-result__foot {
+	align-items: center;
+	margin-top: calc(var(--cf-part) - 0.75rem);
+	margin-bottom: -0.75rem;
+}
+
+
+.care-finder-result__foot > * {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
+@media (max-width: 599px) {
+	.care-finder__result,
+	.care-finder__screen {
+		--cf-part: 1.5rem;
+	}
+
+	/* The links stack on a phone: each is already 44px tall, so no gap
+	   between the rows, or they drift apart. */
+	.care-finder__screen .care-finder-result__foot,
+	.care-finder__result .care-finder-result__foot {
+		row-gap: 0;
+	}
+}
+
+/* "Worth knowing" under the result: plain text at reading width, set apart
+   by a hairline, not a card (rule 1: it is not its own thing to act on). */
+.care-finder-notes {
+	max-width: 46rem;
+	margin-top: var(--space-xl);
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--color-hairline-strong);
+}
+
+.care-finder-notes__head {
+	margin: 0 0 0.5rem;
+	font-family: var(--font-family-heading);
+	font-size: var(--text-lg);
+	font-weight: 500;
+	color: var(--color-ink);
+}
+
+.care-finder-notes p {
+	margin: 0;
+	color: var(--color-ink-soft);
+}
+
+.care-finder-notes p + p {
+	margin-top: 0.75rem;
+}
+
+/* =========================================================================
+   Finding what fits, the result, answer first (client's pick of three
+   sketches, 10 Dec 2026, after "the formatting of the output page sucks").
+   The heading carries the care and the weekly figure (the figure in plum
+   with the mint pen line, the page's one accent); the care that fits as
+   linked tiles with their icons; the working and the notes folded away;
+   then a short mint strip asking for an email address.
+   ========================================================================= */
+
+/* The pause before the cost questions (10 Dec 2026): a short, calm
+   screen in the card, the care named in the heading, a lightbulb beside
+   it. Same type as a question, so it reads as part of the journey. */
+.care-finder__pause {
+	position: relative;
+	padding: var(--space-md) 6rem var(--space-md) 0;
+}
+
+.care-finder__pause-head {
+	margin: 0 0 0.75rem;
+	font-family: var(--font-family-heading);
+	font-size: var(--text-2xl);
+	font-weight: 500;
+	line-height: 1.25;
+	color: var(--color-ink);
+	text-wrap: balance;
+}
+
+.care-finder__pause-head {
+	transition: opacity 200ms var(--ease-out);
+}
+
+.care-finder__pause-head.is-swapping {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.care-finder__pause-head {
+		transition: none;
+	}
+}
+
+.care-finder__pause-text {
+	max-width: 36rem;
+	margin: 0;
+	color: var(--color-ink-soft);
+}
+
+.care-finder__pause-doodle {
+	position: absolute;
+	top: var(--space-sm);
+	right: 0;
+	--doodle-w: 4.5rem;
+	rotate: 8deg;
+}
+
+@media (max-width: 34rem) {
+	.care-finder__pause {
+		padding-right: 3.5rem;
+	}
+
+	.care-finder__pause-doodle {
+		--doodle-w: 3rem;
+	}
+}
+
+/* While a refresh brings the result back: the card stays empty and
+   quiet rather than showing the last question (inner-pages.js). */
+.care-finder__form.is-restoring > * {
+	visibility: hidden;
+	/* A safety net: if the script never runs, the questions come back. */
+	animation: care-finder-reveal 0s 3s forwards;
+}
+
+@keyframes care-finder-reveal {
+	to {
+		visibility: visible;
+	}
+}
+
+.care-finder__form.is-restoring {
+	min-height: 24rem;
+}
+
+/* The care that fits: tiles, three across on a wide card. */
+.care-finder__screen .care-finder__services--tiles,
+.care-finder__result .care-finder__services--tiles,
+.care-finder__services--tiles {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+	border-top: 0;
+}
+
+@media (min-width: 40rem) {
+	.care-finder__screen .care-finder__services--tiles,
+	.care-finder__result .care-finder__services--tiles {
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	}
+}
+
+.care-finder__services--tiles li {
+	border: 0;
+}
+
+.care-finder__services--tiles a {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 0.875rem;
+	align-items: start;
+	height: 100%;
+	padding: 1rem 1.125rem;
+	border: 1px solid var(--color-hairline-strong);
+	border-radius: var(--radius-md);
+	background: var(--color-white, #fff);
+	transition: border-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.care-finder__services--tiles a:hover,
+.care-finder__services--tiles a:focus-visible {
+	border-color: var(--color-primary);
+	box-shadow: 0 6px 18px rgba(43, 35, 71, 0.08);
+}
+
+/* Doubled class: ".care-finder__services span" (the description's
+   style) otherwise wins and shrinks the circle to a block in its corner. */
+.care-finder__services .care-finder__service-icon {
+	grid-row: span 2;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: var(--color-band-tint);
+	color: var(--color-primary);
+}
+
+.care-finder__services .care-finder__service-icon .ccs-icon,
+.care-finder__services .care-finder__service-icon svg {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+
+.care-finder__services--tiles strong {
+	font-size: var(--text-lg);
+	text-decoration: none;
+}
+
+.care-finder__services--tiles a:hover strong {
+	color: var(--color-primary);
+	text-decoration: underline;
+}
+
+/* The detail, folded: two quiet rows with hairlines. */
+.care-finder-folds {
+	/* Full width, so its hairlines end where the tiles and the strip do. */
+	margin-top: var(--cf-part, var(--space-lg));
+	border-top: 1px solid var(--color-hairline);
+}
+
+.care-finder-fold {
+	border-bottom: 1px solid var(--color-hairline);
+}
+
+.care-finder-fold > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 44px;
+	padding: 0.5rem 0;
+	font-weight: 600;
+	color: var(--color-primary);
+	cursor: pointer;
+	list-style: none;
+}
+
+.care-finder-fold > summary::-webkit-details-marker {
+	display: none;
+}
+
+.care-finder-fold > summary::after {
+	content: "";
+	flex: none;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.25rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	rotate: 45deg;
+	translate: 0 -0.15rem;
+	transition: rotate var(--duration-normal) var(--ease-out);
+}
+
+.care-finder-fold[open] > summary::after {
+	rotate: 225deg;
+	translate: 0 0.15rem;
+}
+
+.care-finder-fold__body {
+	padding: 0 0 1rem;
+}
+
+.care-finder-fold__body p {
+	margin: 0;
+	color: var(--color-ink-soft);
+}
+
+.care-finder-fold__body p + p {
+	margin-top: 0.75rem;
+}
+
+.care-finder-estimate__lines {
+	margin: 0 0 0.75rem;
+}
+
+.care-finder-estimate__lines > div {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.25rem 1rem;
+	padding: 0.5rem 0;
+}
+
+.care-finder-estimate__lines > div + div {
+	border-top: 1px solid var(--color-hairline);
+}
+
+.care-finder-estimate__lines dt {
+	color: var(--color-ink);
+}
+
+.care-finder-estimate__lines dd {
+	margin: 0;
+	font-weight: 600;
+	color: var(--color-primary);
+}
+
+/* The ask: a mint strip, short until they start. A form, so a box
+   (rule 1). */
+.care-finder-email {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: var(--cf-part, var(--space-lg));
+	padding: 1.25rem 1.5rem 1.5rem;
+	border-radius: var(--radius-md);
+	background: color-mix(in srgb, var(--color-secondary) 24%, #fff);
+}
+
+.care-finder-email[hidden] {
+	display: none;
+}
+
+.care-finder-email__head {
+	margin: 0;
+	padding-right: 5rem;
+	font-family: var(--font-family-heading);
+	font-size: var(--text-lg);
+	font-weight: 500;
+	color: var(--color-ink);
+}
+
+.care-finder-email__lede {
+	margin: -0.5rem 0 0;
+	padding-right: 5rem;
+	color: var(--color-ink-soft);
+}
+
+.care-finder-email > .doodle--beside {
+	display: block;
+	--doodle-w: 4.25rem;
+	top: 0.75rem;
+	right: 1.25rem;
+}
+
+.care-finder-email__start {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.75rem;
+}
+
+.care-finder-email__start .ccs-field {
+	flex: 1 1 16rem;
+	margin: 0;
+}
+
+/* The button stands as tall as the field beside it. */
+.care-finder-email__start .care-finder-email__send {
+	min-height: 3rem;
+}
+
+.care-finder-email__start .ccs-field__input {
+	min-height: 3rem;
+}
+
+.care-finder-email .ccs-field__input {
+	background: #fff;
+}
+
+.care-finder-email__more {
+	display: none;
+	gap: 0.75rem;
+}
+
+.care-finder-email.is-open .care-finder-email__more {
+	display: grid;
+}
+
+/* Open, the one button moves to the end, after the ticks. */
+.care-finder-email.is-open .care-finder-email__start {
+	display: contents;
+}
+
+.care-finder-email.is-open .care-finder-email__send {
+	order: 10;
+	justify-self: start;
+}
+
+.care-finder-email.is-open .care-finder-email__msg {
+	order: 11;
+}
+
+.care-finder-email__row {
+	display: grid;
+	gap: 0.75rem;
+}
+
+@media (min-width: 600px) {
+	.care-finder-email__row {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.care-finder-email .ccs-field {
+	margin: 0;
+}
+
+.care-finder-email .ccs-choice {
+	background: #fff;
+}
+
+.care-finder-email__small {
+	margin: 0;
+	font-size: var(--text-sm);
+	color: var(--color-ink-soft);
+}
+
+.care-finder-email__msg:empty {
+	display: none;
+}
+
+.care-finder-email__msg {
+	margin: 0;
+	font-weight: 600;
+	color: var(--color-ink);
+}
+
+.care-finder-email__msg.is-error {
+	color: var(--color-error, #A83A3A);
+}
+
+@media (max-width: 34rem) {
+	.care-finder-email {
+		padding: 1.125rem 1rem 1.25rem;
+	}
+
+	.care-finder-email > .doodle--beside {
+		--doodle-w: 3.25rem;
+		top: 0.5rem;
+		right: 0.75rem;
+	}
+
+	.care-finder-email__head,
+	.care-finder-email__lede {
+		padding-right: 3.5rem;
+	}
+
+	.care-finder-email__send {
+		width: 100%;
+	}
+}
+
+/* The condition picker (inner-pages.js, block 7): tags for what has been
+   added, the box, and its own suggestion list. Same 8 / 16 scale as the
+   rest of the card. Tags are tint with plum text, like a chosen answer. */
+.care-finder__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+.care-finder__tags[hidden],
+.care-finder__suggest[hidden] {
+	display: none;
+}
+
+.care-finder__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	min-height: 2.75rem;
+	padding: 0 0.25rem 0 1rem;
+	border: 1px solid var(--color-primary);
+	border-radius: 999px;
+	background-color: var(--color-band-tint);
+	font-size: var(--text-base);
+	color: var(--color-ink);
+}
+
+.care-finder__tag button {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--color-primary);
+	cursor: pointer;
+}
+
+.care-finder__tag button:hover {
+	background-color: var(--color-background);
+}
+
+.care-finder__tag .ccs-icon,
+.care-finder__option .ccs-icon {
+	flex: none;
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.care-finder__suggest {
+	margin-top: 0.5rem;
+	border: 1px solid #8C8A99;
+	border-radius: var(--radius-md);
+	background-color: var(--color-background);
+	overflow: hidden;
+}
+
+.care-finder__option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	min-height: 3rem;
+	padding: 0.5rem 0.9rem;
+	font-size: var(--text-base);
+	color: var(--color-ink);
+	cursor: pointer;
+}
+
+.care-finder__option + .care-finder__option {
+	border-top: 1px solid var(--color-hairline);
+}
+
+.care-finder__option .ccs-icon {
+	color: var(--color-primary);
+}
+
+.care-finder__option:hover,
+.care-finder__option[aria-selected="true"] {
+	background-color: var(--color-band-tint);
+}
+
+/* The licence line the condition names are reused under: small and quiet,
+   at the card's width, where the list is used. */
+.care-finder__licence {
+	max-width: 46rem;
+	margin: var(--space-sm) 0 0;
+	/* Centred under the card and inset by its padding, so it reads as the
+	   card's caption. Flush left it lined up with the card's border, not
+	   with anything inside it (client, 7 Dec 2026: "left aligned?"). */
+	padding-inline: var(--space-lg);
+	font-size: var(--text-sm);
+	text-align: center;
+	text-wrap: balance;
+	color: var(--color-ink-soft);
+}
+
 .care-finder-result:focus {
 	outline: none;
 }
 
-/* "Print or save these results": a quiet link, shown by inner-pages.js. */
+/* "Print or save": a quiet link in the result's row of links, shown by
+   inner-pages.js. */
 .care-finder-print-link {
-	margin: var(--space-lg) 0 0;
+	margin: 0;
 }
 
 .care-finder-print-link[hidden] {
@@ -4567,7 +5571,8 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	cursor: pointer;
 }
 
-.care-finder-print-link .ccs-icon {
+.care-finder-print-link .ccs-icon,
+.care-finder-email .ccs-icon {
 	display: inline-block; /* icons are block by default, which put it on its own line */
 	width: 1.25em;
 	height: 1.25em;
@@ -4581,47 +5586,191 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 
 /* On paper: the answers, the care and the number, nothing else. Only once
    there are results; a browser without :has() prints the page as it is. */
+/* The printed summary: A4, one page, the only thing that prints. @page has
+   no margin, which also drops the browser's own date and address lines; the
+   sheet's padding is the margin instead. */
+@page {
+	size: A4;
+	margin: 0;
+}
+
 @media print {
-	body:has(.care-finder-print) > :not(.site-content),
-	body:has(.care-finder-print) .site-main--care-finder > :not(.care-finder-result),
-	body:has(.care-finder-print) .care-finder-result > .container > :not(.care-finder-print) {
+	/* inner-pages.js copies the sheet to the end of <body> while printing. */
+	body.is-printing-finder > :not(.care-finder-print) {
 		display: none !important;
 	}
 
-	body:has(.care-finder-print) .care-finder-result {
+	body.is-printing-finder {
+		margin: 0;
 		padding: 0;
-		background: none !important;
+		background: #fff !important;
 	}
 
-	body:has(.care-finder-print) .care-finder-print {
+	body.is-printing-finder > .care-finder-print {
 		display: block;
-		color: #000;
-		font-size: 12pt;
-		line-height: 1.6;
+		padding: 11mm 18mm 10mm;
+		font-family: var(--font-family);
+		font-size: 10.5pt;
+		line-height: 1.45;
+		color: #2B2347;
+	}
+
+	.care-finder-print p {
+		margin: 0;
+	}
+
+	.care-finder-print__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: 4.5mm;
+		border-bottom: 1.5pt solid #564298;
+	}
+
+	.care-finder-print__logo {
+		width: 62mm;
+		height: auto;
+	}
+
+	.care-finder-print__date {
+		font-size: 10pt;
+		color: #57536B;
 	}
 
 	.care-finder-print__title {
-		margin: 0 0 12pt;
+		margin-top: 6mm !important;
 		font-family: var(--font-family-heading);
-		font-size: 22pt;
-		line-height: 1.2;
+		font-size: 24pt;
+		font-weight: 500;
+		line-height: 1.15;
+	}
+
+	.care-finder-print__lede {
+		max-width: 150mm;
+		margin-top: 2mm !important;
+		font-size: 11pt;
+		color: #57536B;
 	}
 
 	.care-finder-print__head {
-		margin: 14pt 0 4pt;
-		font-weight: var(--font-weight-bold);
+		margin: 6.5mm 0 2.5mm !important;
+		font-family: var(--font-family-heading);
+		font-size: 14pt;
+		font-weight: 500;
+		color: #564298;
 	}
 
-	.care-finder-print ul {
+	.care-finder-print__answers {
 		margin: 0;
-		padding-left: 14pt;
-		list-style: disc;
+		border-top: 0.75pt solid #CFCBE0;
 	}
 
-	.care-finder-print__call {
-		margin: 18pt 0 0;
-		padding-top: 10pt;
-		border-top: 1px solid #000;
+	.care-finder-print__answers > div {
+		display: grid;
+		grid-template-columns: 72mm 1fr;
+		column-gap: 6mm;
+		padding: 1.8mm 0;
+		border-bottom: 0.75pt solid #CFCBE0;
+		break-inside: avoid;
+	}
+
+	.care-finder-print__answers dt {
+		color: #57536B;
+	}
+
+	.care-finder-print__answers dd {
+		margin: 0;
+		font-weight: var(--font-weight-semibold);
+	}
+
+	/* Services two to a row: the name, then its line beneath. One to a row
+	   with the description alongside ran to a second page at five services. */
+	.care-finder-print__services {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 10mm;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 0.75pt solid #CFCBE0;
+	}
+
+	.care-finder-print__services li {
+		padding: 2mm 0;
+		border-bottom: 0.75pt solid #CFCBE0;
+		break-inside: avoid;
+	}
+
+	.care-finder-print__services strong {
+		display: block;
+		font-family: var(--font-family-heading);
+		font-size: 12pt;
+		font-weight: 500;
+	}
+
+	.care-finder-print__services span {
+		display: block;
+		margin-top: 0.5mm;
+		font-size: 9pt;
+		line-height: 1.45;
+		color: #57536B;
+	}
+
+	/* The one tinted panel: the next step. Forced to print its ground, since
+	   browsers drop backgrounds by default. */
+	.care-finder-print__contact {
+		margin-top: 6mm;
+		padding: 4.5mm 8mm;
+		border-radius: 4mm;
+		background-color: #F1EFF7;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		break-inside: avoid;
+	}
+
+	.care-finder-print__contact-head {
+		font-size: 10pt;
+		font-weight: var(--font-weight-semibold);
+		color: #564298;
+	}
+
+	.care-finder-print__phone {
+		font-family: var(--font-family-heading);
+		font-size: 20pt;
+		font-weight: 500;
+		line-height: 1.2;
+	}
+
+	.care-finder-print__ways {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1mm 8mm;
+		margin-top: 1.5mm !important;
+		font-size: 10pt;
+		color: #57536B;
+	}
+
+	.care-finder-print__notes p {
+		font-size: 9.5pt;
+		color: #57536B;
+	}
+
+	.care-finder-print__notes p + p {
+		margin-top: 2mm !important;
+	}
+
+	/* The date and the privacy line sit together, top right: as a footnote
+	   the line alone tipped the longest route onto a second page. */
+	.care-finder-print__meta {
+		max-width: 62mm;
+		text-align: right;
+	}
+
+	.care-finder-print__small {
+		margin-top: 1mm !important;
+		font-size: 8.5pt;
+		line-height: 1.35;
+		color: #57536B;
 	}
 }
 

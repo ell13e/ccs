@@ -1664,6 +1664,14 @@ body.ccs-mobile-nav-open::before {
 		var(--color-band-deepest) url("../images/site-photos/clients-tea-and-cake-ribbon-hat.webp") 62% 30% / cover no-repeat;
 }
 
+/* Finding what fits (client, 10 Dec 2026): a client at her jigsaw, the
+   pieces that fit, for "Which care fits you?". */
+.nav-desktop .nav-feature--finder > .nav-feature__link {
+	background:
+		linear-gradient(to top, rgba(28, 18, 52, 0.92) 0%, rgba(28, 18, 52, 0.55) 40%, rgba(28, 18, 52, 0) 70%),
+		var(--color-band-deepest) url("../images/site-photos/client-jigsaw.webp") 50% 20% / cover no-repeat;
+}
+
 .nav-desktop .nav-feature > .nav-feature__link:hover,
 .nav-desktop .nav-feature > .nav-feature__link:focus-visible {
 	color: #fff;

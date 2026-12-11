@@ -634,31 +634,35 @@
 	object-fit: cover;
 }
 
-/* Under the photo strip, 700 to 1099px: heading left, text and buttons right.
-   The text keeps its 48ch measure, so on its own it filled only the left half
-   of a wide plum card and left the right half empty (client, Nov 2026: "the
-   elements in here look strange at this width"). Same title-left, text-right
-   split as .ccs-head--split (CCS/CLAUDE.md rule 10). */
+/* Under the photo strip, 700 to 1099px: the heading runs across the top, the
+   two paragraphs sit side by side beneath it, and the buttons share a row.
+   History: the text alone kept its 48ch measure and left the right half of
+   the card empty (client, Nov 2026); the first fix put the heading in a
+   left column, which at these widths was about 250px, so it broke into four
+   short lines beside stacked buttons of different widths (client, 7 Dec
+   2026). This fills the width without squeezing anything (rule 10). */
 @media (min-width: 700px) and (max-width: 1099.98px) {
 	.cta-card--photo .cta-card__body {
 		display: grid;
-		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		column-gap: var(--space-2xl);
 		align-items: start;
 	}
 
 	.cta-card--photo .cta-card__body > * {
-		grid-column: 2;
+		grid-column: 1 / -1;
 	}
 
-	.cta-card--photo .cta-card__body > .ccs-title {
-		grid-column: 1;
-		grid-row: 1 / span 4;
-		margin-bottom: 0;
+	.cta-card--photo .cta-card__body > .ccs-lede {
+		grid-column: auto;
+		max-width: none;
+		margin-top: var(--space-md);
 	}
 
-	.cta-card--photo .cta-card__body > .ccs-lede:first-of-type {
-		margin-top: 0;
+	/* One paragraph only (the careers wording): it keeps a reading measure. */
+	.cta-card--photo .cta-card__body > .ccs-lede:first-of-type:last-of-type {
+		grid-column: 1 / -1;
+		max-width: 60ch;
 	}
 }
 
