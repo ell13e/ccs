@@ -475,6 +475,14 @@ function ccs_theme_scripts() {
 		$version,
 		true
 	);
+	// Accessibility menu (template-parts/a11y-menu.php), on every page.
+	wp_enqueue_script(
+		'ccs-a11y-menu',
+		$theme_uri . '/assets/js/a11y-menu.js',
+		array(),
+		$version,
+		true
+	);
 	// Tiny, dependency-free, and a safe no-op on pages with no .video-embed —
 	// cheaper to load everywhere than to thread a per-template conditional.
 	wp_enqueue_script(
@@ -865,3 +873,15 @@ function ccs_disable_emoji() {
 	add_filter( 'emoji_svg_url', '__return_false' );
 }
 add_action( 'init', 'ccs_disable_emoji' );
+
+/**
+ * Apply saved accessibility choices before the page draws (Dec 2026), so
+ * nothing jumps when the menu's script loads at the foot of the page.
+ * Inline, a few bytes; the CSP allows inline scripts (inc/class-security.php).
+ *
+ * @return void
+ */
+function ccs_a11y_early() {
+	echo "<script>try{var p=JSON.parse(localStorage.getItem('ccs-a11y')||'{}')||{},c=document.documentElement.classList;if(p.size==='lg'||p.size==='xl'){c.add('a11y-size-'+p.size);}['font','spacing','links','still'].forEach(function(o){if(p[o]){c.add('a11y-'+o);}});}catch(e){}</script>\n";
+}
+add_action( 'wp_head', 'ccs_a11y_early', 1 );

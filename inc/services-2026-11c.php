@@ -653,3 +653,98 @@ function ccs_shorten_younger_adults_label_2026_11() {
 	}
 }
 add_action( 'init', 'ccs_shorten_younger_adults_label_2026_11', 51 );
+
+/**
+ * The "Conditions we support" list in the services menu (client, 18 Dec 2026).
+ *
+ * - Names without "care" on the end: "Brain injury", "Stroke".
+ * - Three more conditions, each pointing to the page that covers it:
+ *   learning disabilities (Disability care), motor neurone disease (Complex
+ *   care) and autonomic dysreflexia (Spinal injury care, which describes it).
+ * - A last line saying the list is not the limit: care is planned around
+ *   the person.
+ *
+ * Done as the menu is printed, not saved into the menu, so it reaches every
+ * site and a menu the client has rearranged keeps its order otherwise. The
+ * list is alphabetical and split evenly over the two columns.
+ *
+ * @param array    $items Menu items.
+ * @param stdClass $args  Menu arguments.
+ * @return array
+ */
+function ccs_conditions_menu_2026_12( $items, $args ) {
+	$cond = array();
+	foreach ( $items as $i => $item ) {
+		if ( 'service' === $item->object && array_intersect( array( 'nav-col-3', 'nav-col-4' ), (array) $item->classes ) ) {
+			$cond[ $i ] = $item;
+		}
+	}
+	if ( count( $cond ) < 2 ) {
+		return $items;
+	}
+	$extra = array(
+		'disability-care'    => __( 'Learning disabilities', 'ccs-wp-theme' ),
+		'complex-care'       => __( 'Motor neurone disease', 'ccs-wp-theme' ),
+		'spinal-injury-care' => __( 'Autonomic dysreflexia', 'ccs-wp-theme' ),
+	);
+	$model = reset( $cond );
+	$list  = array();
+	foreach ( $cond as $item ) {
+		$item->title = preg_replace( '/\s+care$/iu', '', (string) $item->title );
+		$list[]      = $item;
+	}
+	$fake = -1000;
+	foreach ( $extra as $slug => $label ) {
+		$page = function_exists( 'ccs_menu_find' ) ? ccs_menu_find( $slug, 'service' ) : null;
+		if ( ! $page ) {
+			continue;
+		}
+		$add          = clone $model;
+		$add->ID      = $fake;
+		$add->db_id   = $fake--;
+		$add->title   = $label;
+		$add->url     = get_permalink( $page );
+		$add->object_id = $page->ID;
+		$add->current = false;
+		$add->current_item_ancestor = false;
+		$add->current_item_parent   = false;
+		$list[]       = $add;
+	}
+	usort( $list, static function ( $a, $b ) { return strcasecmp( $a->title, $b->title ); } );
+	$half = (int) ceil( count( $list ) / 2 );
+	foreach ( $list as $n => $item ) {
+		$classes       = array_values( array_filter( (array) $item->classes, static function ( $c ) { return 0 !== strpos( (string) $c, 'nav-col-' ); } ) );
+		$classes[]     = 'nav-col-' . ( $n >= $half ? 4 : 3 );
+		$item->classes = $classes;
+	}
+	$hub          = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'home-care-services-kent' ) : home_url( '/home-care-services-kent/' );
+	$note         = clone $model;
+	$note->ID     = $fake;
+	$note->db_id  = $fake;
+	$note->title  = __( 'Don’t see what you’re looking for? We plan care around each person, so please ask us.', 'ccs-wp-theme' );
+	$note->url    = $hub . '#condition';
+	$note->object = 'custom';
+	$note->type   = 'custom';
+	$note->current = false;
+	$note->classes = array( 'nav-col-span', 'nav-note' ); // Across both condition columns, under the list (client, 18 Dec 2026: "poor layout").
+	$list[]       = $note;
+
+	// Put the new list where the old condition entries were.
+	$out   = array();
+	$first = true;
+	foreach ( $items as $i => $item ) {
+		if ( isset( $cond[ $i ] ) ) {
+			if ( $first ) {
+				$out   = array_merge( $out, $list );
+				$first = false;
+			}
+			continue;
+		}
+		$out[] = $item;
+	}
+	foreach ( $out as $n => $item ) {
+		$item->menu_order = $n + 1;
+	}
+	return $out;
+}
+add_filter( 'wp_nav_menu_objects', 'ccs_conditions_menu_2026_12', 20, 2 );

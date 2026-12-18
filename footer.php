@@ -186,6 +186,12 @@ if ( ! empty( $ccs_fab_contact['phone'] ) ) :
 	</a>
 <?php endif; ?>
 
+<?php
+// Accessibility menu (client, Dec 2026). Above Back to top on tablets and
+// computers: the header row is full there ("Contact us" ran into a button at
+// 1024 to 1279px). On phones it is a row in the menu instead.
+get_template_part( 'template-parts/a11y-menu', null, array( 'class' => 'a11y-menu--float', 'id' => 'float' ) );
+?>
 <button type="button" id="back-to-top" class="back-to-top" aria-label="<?php esc_attr_e( 'Back to top', 'ccs-wp-theme' ); ?>" aria-hidden="true" title="<?php esc_attr_e( 'Back to top', 'ccs-wp-theme' ); ?>">
 	<svg class="back-to-top__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg>
 </button>

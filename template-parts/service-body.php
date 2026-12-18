@@ -566,6 +566,12 @@ $ccs_sb_contact = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us'
 						<?php endforeach; ?>
 					</ul>
 				<?php endif; ?>
+				<?php
+				// Complex care's hourly rate is the highest, so its prices say the NHS may pay (client, Dec 2026).
+				if ( in_array( 'Complex care', $ccs_sb_want, true ) && isset( $ccs_sb_groups['Complex care'] ) ) :
+					?>
+					<p class="cost-call__funding"><?php echo esc_html( ccs_copy( 'service_chc_note' ) ); ?></p>
+				<?php endif; ?>
 				<a class="btn btn-quiet" href="<?php echo esc_url( $ccs_sb_costs ); ?>">
 					<?php echo esc_html( $ccs_sb_lines ? __( 'See every rate and extra charge', 'ccs-wp-theme' ) : __( 'See our published rates', 'ccs-wp-theme' ) ); ?>
 					<span aria-hidden="true">&rarr;</span>

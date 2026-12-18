@@ -209,6 +209,54 @@ function ccs_fee_schedule() {
 }
 
 /**
+ * The lowest hourly rate in a group of the fee schedule ("Help at home",
+ * "Complex care"), as printed ("£36.38"), or '' if the group is missing.
+ *
+ * @param string $group Group name from the schedule.
+ * @return string
+ */
+function ccs_fee_from( $group ) {
+	$rows = ccs_fee_schedule();
+	$low  = null;
+	foreach ( isset( $rows[ $group ] ) ? $rows[ $group ] : array() as $row ) {
+		foreach ( array( $row['weekday'], $row['weekend'] ) as $price ) {
+			$n = (float) preg_replace( '/[^0-9.]/', '', (string) $price );
+			if ( $n > 0 && ( null === $low || $n < $low ) ) {
+				$low = $n;
+			}
+		}
+	}
+	return null === $low ? '' : '£' . number_format( $low, 2 );
+}
+
+/**
+ * Keep "from £X an hour" in the FAQs in step with the rates (client, Dec
+ * 2026: "can be automatically updated dependent on fees"). The FAQ page's
+ * answer names two figures; each is swapped for the lowest current rate of
+ * its group in Customizer > Care Costs, so changing the fees changes the
+ * answer and its FAQ schema. Any other wording the client writes is left as
+ * it is.
+ *
+ * @param string $html Content.
+ * @return string
+ */
+function ccs_live_fees_in_text( $html ) {
+	if ( false === strpos( (string) $html, 'start from £' ) && false === strpos( (string) $html, 'starts from £' ) ) {
+		return $html;
+	}
+	$help    = ccs_fee_from( 'Help at home' );
+	$complex = ccs_fee_from( 'Complex care' );
+	if ( $help ) {
+		$html = preg_replace( '/(domiciliary and respite care start from )£[0-9]+(?:\.[0-9]{2})?/u', '${1}' . $help, $html );
+	}
+	if ( $complex ) {
+		$html = preg_replace( '/(Complex care starts from )£[0-9]+(?:\.[0-9]{2})?/u', '${1}' . $complex, $html );
+	}
+	return $html;
+}
+add_filter( 'the_content', 'ccs_live_fees_in_text', 9 );
+
+/**
  * Charges that apply on top of every rate (Customizer > Care Costs >
  * Additional charges; one per line: what it is | the price).
  *

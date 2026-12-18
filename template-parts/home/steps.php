@@ -3,8 +3,9 @@
  * Homepage "How care starts": three steps, answering what happens when you
  * pick up the phone.
  *
- * Copy rewritten by the client (Nov 2026). The lead-in says care "often
- * starts within a month" of agreeing the plan.
+ * Copy rewritten by the client (Nov 2026). Dec 2026 (client): the lead-in no
+ * longer gives a time to care starting ("within a month"); it says the start
+ * depends on the person and is agreed with them.
  *
  * Ends on a link to the full process rather than a second "Book a free
  * consultation" button: the services band above already asks, and the closing
@@ -81,6 +82,8 @@ $ccs_steps_url = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'getting-star
 				<?php echo esc_html( ccs_copy( 'steps_button' ) ); ?> <span aria-hidden="true">&rarr;</span>
 			</a>
 		</div>
+
+		<?php get_template_part( 'template-parts/finder-panel', null, array( 'class' => 'finder-panel--home' ) ); // Client, Dec 2026: Finding what fits after the steps. ?>
 
 	</div>
 </section>

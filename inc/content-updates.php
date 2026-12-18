@@ -981,8 +981,18 @@ function ccs_content_update_steps() {
 		'ccs_hsc_jobs_students_2026_12',
 		'ccs_hsc_jobs_limits_2026_12',
 		'ccs_working_with_us_students_2026_12',
+		'ccs_carer_article_answers_2026_12',
+		'ccs_getting_started_notice_2026_12',
 		'ccs_finding_what_fits_2026_12',
 		'ccs_finding_what_fits_menu_2026_12',
+		'ccs_careers_notes_2026_12c',
+		'ccs_vacancies_hero_midkent_2026_12',
+		'ccs_referral_work_with_2026_12',
+		'ccs_faq_private_rates_2026_12',
+		'ccs_casey_guide_2026_12',
+		'ccs_faq_same_rates_2026_12',
+		'ccs_faq_same_rates_2026_12b',
+		'ccs_faq_same_rates_2026_12c',
 	);
 }
 
@@ -1890,6 +1900,8 @@ function ccs_carer_article_content() {
 <li><strong>Out of hours, there’s always someone on call</strong> who can see your care plan.</li>
 <li><strong>Every visit is logged</strong>, and family members you agree to can see the notes.</li>
 <li><strong>Every carer is DBS-checked</strong>, we take two references for every carer we recruit, and every carer is trained in safeguarding before their first shift.</li>
+<li><strong>If your carer is running 15 minutes or more late, we ring you</strong> to let you know.</li>
+<li><strong>If you pay for your own care, you sign a contract with us.</strong> If the council or the NHS pays, our contract is with them, so there’s nothing for you to sign.</li>
 </ul>
 <p>A first conversation is free, takes about twenty minutes, and there’s nothing to sign. Ask us anything on this list.</p>
 <p>' . $a( home_url( '/contact-us/' ), 'Book a free consultation' ) . ' or call ' . $a( 'tel:01622809881', '01622 809 881' ) . '. You can also read ' . $a( home_url( '/getting-started/' ), 'how getting started works' ) . '.</p>
@@ -2560,6 +2572,58 @@ function ccs_working_with_us_students_2026_12() {
 }
 
 /**
+ * March's carer article, "How we'd answer": running late (we ring if a carer
+ * will be 15 minutes or more late) and the contract (privately funded clients
+ * sign one; for funded care the contract is with the council or NHS). The
+ * client's answers, 15 Dec 2026; notice to cancel is left out on purpose,
+ * as the site doesn't cover it. Added
+ * after the DBS line, only while that line is word for word and the new ones
+ * are not there yet.
+ *
+ * @return void
+ */
+function ccs_carer_article_answers_2026_12() {
+	if ( get_option( 'ccs_carer_article_answers_2026_12' ) ) {
+		return;
+	}
+	$after = '<li><strong>Every carer is DBS-checked</strong>, we take two references for every carer we recruit, and every carer is trained in safeguarding before their first shift.</li>';
+	$add   = "\n" . '<li><strong>If your carer is running 15 minutes or more late, we ring you</strong> to let you know.</li>' . "\n" . '<li><strong>If you pay for your own care, you sign a contract with us.</strong> If the council or the NHS pays, our contract is with them, so there’s nothing for you to sign.</li>';
+	$found = get_posts( array( 'name' => 'finding-a-carer', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1 ) );
+	if ( $found ) {
+		clean_post_cache( $found[0]->ID );
+		$now = get_post( $found[0]->ID );
+		if ( $now && 1 === substr_count( $now->post_content, $after ) && false === strpos( $now->post_content, 'running 15 minutes or more late' ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $after, $after . $add, $now->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_carer_article_answers_2026_12', '1', false );
+}
+
+/**
+ * Getting started: "and no notice period to agree in advance" comes off the
+ * last section (client, 15 Dec 2026: the site doesn't write about notice to
+ * cancel, and private clients do sign a contract). Only the exact phrase is
+ * removed, so the rest of the client's wording stays as it is.
+ *
+ * @return void
+ */
+function ccs_getting_started_notice_2026_12() {
+	if ( get_option( 'ccs_getting_started_notice_2026_12' ) ) {
+		return;
+	}
+	$page = get_page_by_path( 'getting-started' );
+	$old  = 'before care starts, and no notice period to agree in advance.';
+	if ( $page instanceof WP_Post ) {
+		clean_post_cache( $page->ID );
+		$now = get_post( $page->ID );
+		if ( $now && 1 === substr_count( $now->post_content, $old ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $old, 'before care starts.', $now->post_content ) ) ) );
+		}
+	}
+	update_option( 'ccs_getting_started_notice_2026_12', '1', false );
+}
+
+/**
  * The care finder is called "Finding what fits" (client, 10 Dec 2026), the
  * name from her campaign. Its address stays /resources/which-care/, which
  * matches its search phrase and the links already out there. Renames the page
@@ -2778,3 +2842,303 @@ function ccs_guard_one_time_init_jobs() {
 }
 add_action( 'init', 'ccs_guard_one_time_init_jobs', -1000 );
 
+/**
+ * Careers notes (client, 18 Dec 2026), on Working with us and Professional
+ * development. Sentence by sentence rather than whole pages, because each
+ * site holds its own edited version: a sentence is changed only where it is
+ * still found, so the client's own rewording is left alone.
+ *
+ * - "Contact time" becomes time with the people you support.
+ * - The rota: we recruit for specific clients.
+ * - What we ask: the enhanced DBS is refunded after successful probation, plus
+ *   the other documents the law requires; a paragraph on accessible onboarding.
+ * - Support while you are working: "the client's care plan" reworded.
+ * - The Care Certificate (16 standards, Skills for Care, read 18 Dec 2026)
+ *   already covers safeguarding, basic life support and infection prevention,
+ *   so the mandatory training list no longer repeats them.
+ * - Specialist training adds Peristeen and autonomic dysreflexia; Makaton and
+ *   BSL courses run in the past; "a client's needs are unusual" goes.
+ * - "Where it leads" rewritten so the route reads as steps.
+ * - The Working with us link at the foot of Professional development pointed
+ *   at /working-for-us/, which does not exist.
+ *
+ * @return void
+ */
+function ccs_careers_notes_2026_12c() {
+	if ( get_option( 'ccs_careers_notes_2026_12c' ) ) {
+		return;
+	}
+	$q    = '[\'’]';             // Straight or curly apostrophe.
+	$dash = '\s*(?:—|&#8212;|\(|:|,)\s*'; // Em dash, bracket, colon or comma.
+	$end  = '\s*(?:—|&#8212;|\),?|,)\s*';
+	$pages = array(
+		'working-with-us'          => array(
+			'~We pay for contact time, travel time between calls and mileage\.~' => 'We pay for your time with the people you support, travel time between calls and mileage.',
+			'~We pay for travel time between calls and mileage, not just contact time\.~' => 'We pay for travel time between calls and mileage, as well as your time with the people you support.',
+			'~You are assigned a small group of regular clients and you keep them\.~' => 'We recruit for specific clients, so from the start you are matched to a small group of people, and you keep them.',
+			'~You will need the right to work in the UK and to pass an enhanced DBS check, which we pay for\.~' => 'You will need the right to work in the UK, an enhanced DBS check (we refund the cost once you pass your probation) and the other documents the law requires.',
+			'~(started with no qualifications at all\.</p>)(?![\s\S]*accessible as we can)~' => "$1\n<p>We make onboarding as accessible as we can. Most of the paperwork is on an online platform, so you can go through it in your own time, and it can be provided in accessible formats. If something would make it easier for you, please tell us. Our recruitment team is here to support you throughout, and you can contact them at any point.</p>",
+			'~the client' . $q . 's care plan~' => 'the care plan of the person you are supporting',
+		),
+		'professional-development' => array(
+			'~Everyone completes the Care Certificate' . $dash . 'the 1[56] standards set nationally for anyone new to care' . $end . 'alongside mandatory training in safeguarding adults and children, moving and handling, infection prevention, basic life support, food hygiene, medication administration, and the Mental Capacity Act and Deprivation of Liberty Safeguards\.~' => 'Everyone completes the <a href="https://www.skillsforcare.org.uk/Developing-your-workforce/Care-Certificate/Care-Certificate-standards.aspx">Care Certificate</a>, the 16 standards set nationally for anyone new to care. It already covers safeguarding adults and children, basic life support, infection prevention, and health and safety. Alongside it, you complete mandatory training in moving and handling, medication administration, food hygiene, and the Mental Capacity Act and Deprivation of Liberty Safeguards.',
+			'~catheter and stoma care, tracheostomy awareness,~' => 'catheter and stoma care, bowel care including Peristeen, autonomic dysreflexia, tracheostomy awareness,',
+			'~Where a client' . $q . 's needs are unusual, we arrange training specific to that person before the package starts' . $dash . 'including training delivered by the family, who usually know the routine better than anyone\.</p>~' => "Where someone needs something specific, we arrange training for their care before you start, including training from the family, who usually know the routine better than anyone.</p>\n<p>We have also run courses in Makaton and British Sign Language, so carers can communicate with the people they support in the way that suits them.</p>",
+			'~<p>Carer, senior carer, field supervisor, care coordinator, deputy manager, registered manager\. Almost everyone in our office started on the rounds, and we recruit internally first as a matter of policy\. If you want to move towards nursing, we will support an access route and work around your study\.</p>~' => "<p>Most people start as a carer. From there, the next steps are usually senior carer, then field supervisor or care coordinator, and later deputy manager and registered manager.</p>\n<p>Almost everyone in our office started as a carer, and when a role opens we look within the team first. If you would rather move towards nursing, we will support you onto an access course and fit your shifts around your study.</p>",
+			'~/careers/working-for-us/">Working for us<~' => '/careers/working-with-us/">Working with us<',
+		),
+	);
+	$ids = (array) get_option( 'ccs_careers_page_ids', array() );
+	foreach ( $pages as $slug => $swaps ) {
+		$page = ! empty( $ids[ $slug ] ) ? get_post( $ids[ $slug ] ) : null;
+		if ( ! $page instanceof WP_Post ) {
+			$page = get_page_by_path( 'careers/' . $slug );
+		}
+		if ( ! $page instanceof WP_Post ) {
+			continue;
+		}
+		clean_post_cache( $page->ID );
+		$now = get_post( $page->ID );
+		// The first run of this update (12, same day) emptied Professional
+		// development on a bad pattern; put back the newest revision with text.
+		if ( '' === trim( (string) $now->post_content ) ) {
+			foreach ( wp_get_post_revisions( $now->ID ) as $rev ) {
+				if ( '' !== trim( (string) $rev->post_content ) ) {
+					$now->post_content = $rev->post_content;
+					break;
+				}
+			}
+		}
+		$text = (string) $now->post_content;
+		foreach ( $swaps as $pattern => $with ) {
+			$next = preg_replace( $pattern . 'u', $with, $text, 1 );
+			if ( is_string( $next ) ) { // Never save the empty result of a failed pattern.
+				$text = $next;
+			}
+		}
+		if ( '' !== trim( $text ) && $text !== get_post_field( 'post_content', $now->ID, 'raw' ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => $text ) ) );
+		}
+	}
+	update_option( 'ccs_careers_notes_2026_12c', '1', false );
+}
+
+/**
+ * Current Vacancies hero (client, 18 Dec 2026): the apprenticeships-fair photo
+ * suggested apprenticeships, which we do not offer yet. It becomes Magdalena
+ * and Keelie at our MidKent College careers stand (the client's photo, crop
+ * and resize only). Set only while the page shows the old photo or none, so a
+ * photo the client has chosen is left alone; imported once, found again by
+ * its theme path.
+ *
+ * @return void
+ */
+function ccs_vacancies_hero_midkent_2026_12() {
+	if ( get_option( 'ccs_vacancies_hero_midkent_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_vacancies_hero_midkent_2026_12', '1', false );
+
+	$page = get_page_by_path( 'careers/current-vacancies' );
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+	$current = (int) get_post_thumbnail_id( $page->ID );
+	if ( $current && false === strpos( basename( (string) get_attached_file( $current ) ), 'careers-apprenticeships-fair' ) ) {
+		return;
+	}
+
+	$rel      = 'assets/images/site-photos/careers-midkent-college-fair.webp';
+	$existing = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => 1, 'meta_key' => '_ccs_source_theme_path', 'meta_value' => $rel, 'fields' => 'ids' ) );
+	$att      = $existing ? (int) $existing[0] : 0;
+	if ( ! $att ) {
+		$source = get_template_directory() . '/' . $rel;
+		$upload = wp_upload_dir();
+		if ( ! file_exists( $source ) || ! empty( $upload['error'] ) ) {
+			return;
+		}
+		$dest = trailingslashit( $upload['path'] ) . wp_unique_filename( $upload['path'], wp_basename( $source ) );
+		if ( ! copy( $source, $dest ) ) {
+			return;
+		}
+		$att = wp_insert_attachment(
+			array(
+				'post_mime_type' => 'image/webp',
+				'post_title'     => __( 'Careers: MidKent College careers stand', 'ccs-wp-theme' ),
+				'post_status'    => 'inherit',
+			),
+			$dest
+		);
+		if ( is_wp_error( $att ) || ! $att ) {
+			return;
+		}
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		wp_update_attachment_metadata( $att, wp_generate_attachment_metadata( $att, $dest ) );
+		update_post_meta( $att, '_ccs_source_theme_path', $rel );
+		update_post_meta( $att, '_wp_attachment_image_alt', __( 'Magdalena and Keelie from our team at the Continuity of Care Services careers stand at MidKent College', 'ccs-wp-theme' ) );
+	}
+	set_post_thumbnail( $page->ID, $att );
+}
+
+/**
+ * Referral information, who we work with (client, 18 Dec 2026): case
+ * managers and the Brain Injury Group added. Changed only while the sentence
+ * is still word for word, so the client's own rewording is left alone.
+ *
+ * @return void
+ */
+function ccs_referral_work_with_2026_12() {
+	if ( get_option( 'ccs_referral_work_with_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_referral_work_with_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'referral-information', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$old = 'We work with GPs, social workers, nurses, hospital discharge teams and other health and care professionals';
+	$new = 'We work with GPs, social workers, nurses, case managers, hospital discharge teams, the Brain Injury Group and other health and care professionals';
+	$now = get_post( $found[0]->ID );
+	if ( $now && 1 === substr_count( $now->post_content, $old ) ) {
+		wp_update_post( wp_slash( array( 'ID' => $now->ID, 'post_content' => str_replace( $old, $new, $now->post_content ) ) ) );
+	}
+}
+
+/**
+ * FAQs: "Do private clients pay more to cover council-funded care?" (client,
+ * 18 Dec 2026, from docs/drafts/2026-12-costs-livein-casey.md). Inserted
+ * straight after the cost question, before the next question, so it works
+ * on any site whatever wording the cost answer has. Skipped if the question
+ * is already there or the cost question can't be found.
+ */
+function ccs_faq_private_rates_2026_12() {
+	if ( get_option( 'ccs_faq_private_rates_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_faq_private_rates_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'faqs', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$page = get_post( $found[0]->ID );
+	$html = (string) $page->post_content;
+	if ( '' === trim( $html ) || false !== strpos( $html, 'Do private clients pay more' ) ) {
+		return;
+	}
+	$q = strpos( $html, 'How much does your home care cost?' );
+	if ( false === $q ) {
+		return;
+	}
+	$next = strpos( $html, '<h2', $q );
+	$add  = '<h2>Do private clients pay more to cover council-funded care?</h2>' . "\n"
+		. '<p>Many councils pay less for home care than it costs to provide well, once carers’ travel time, training and supervision are counted. Some providers make up the difference by charging people who pay for themselves more.</p>' . "\n"
+		. '<p>We set our rates from what our care costs us to provide: paying carers properly, including for their travel time, training them, and giving you visits of at least an hour. The rates on our costs page are the rates you pay.</p>' . "\n";
+	$new  = false === $next ? rtrim( $html ) . "\n" . $add : substr( $html, 0, $next ) . $add . substr( $html, $next );
+	if ( '' !== trim( $new ) && $new !== $html ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
+	}
+}
+
+/**
+ * Care guides: the Casey report, and how we work (client, 18 Dec 2026, from
+ * docs/drafts/2026-12-costs-livein-casey.md). Every h2 on the care guides
+ * page is a guide card, so this is added as one more guide at the end. Only
+ * facts already on the site: visits of at least an hour, paid travel time
+ * and mileage, the same small matched team. Links checked 18 Dec 2026.
+ */
+function ccs_casey_guide_2026_12() {
+	if ( get_option( 'ccs_casey_guide_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_casey_guide_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'care-guides', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$page = get_post( $found[0]->ID );
+	$html = (string) $page->post_content;
+	if ( '' === trim( $html ) || false !== strpos( $html, 'Casey report' ) ) {
+		return;
+	}
+	$add = "\n" . '<h2>What the Casey report found, and how we work</h2>' . "\n"
+		. '<p>In December 2026, Baroness Casey’s independent commission on adult social care published its first report. It looked at what care is like for people across England, and much of it is hard reading. It describes:</p>' . "\n"
+		. '<ul>' . "\n"
+		. '<li>care workers who couldn’t finish someone’s care because it wouldn’t fit into a 15-minute visit</li>' . "\n"
+		. '<li>bedtimes set by a carer’s rota rather than by the person</li>' . "\n"
+		. '<li>carers who aren’t paid for travelling between visits</li>' . "\n"
+		. '<li>families who have to explain everything again to a different carer each time</li>' . "\n"
+		. '</ul>' . "\n"
+		. '<p>The report puts much of this down to how care is funded and organised, not to any one provider. But it is a fair list of what to ask any care company about. Here is how we work:</p>' . "\n"
+		. '<ul>' . "\n"
+		. '<li><strong>Visits are at least an hour,</strong> so there’s time to do things properly and to talk.</li>' . "\n"
+		. '<li><strong>Visit times are planned around you:</strong> your routine, your mornings and your bedtime.</li>' . "\n"
+		. '<li><strong>Our carers are paid for their travel time and mileage,</strong> so they aren’t rushing between calls.</li>' . "\n"
+		. '<li><strong>You have the same small team of carers,</strong> matched to you, who know you and your care plan.</li>' . "\n"
+		. '</ul>' . "\n"
+		. '<p>The commission’s final report is due in summer 2027. You can <a href="https://caseycommission.co.uk/publication/independent-commission-on-adult-social-care-interim-report/">read the interim report</a> or <a href="https://caseycommission.co.uk/publication/independent-commission-on-adult-social-care-easy-read/">the Easy Read version</a> on the commission’s website.</p>' . "\n";
+	$new = rtrim( $html ) . "\n" . $add;
+	wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
+}
+
+/**
+ * Private rates FAQ: say the rates are the same whoever pays (client, 18 Dec
+ * 2026: "our rates would stay the same, they are the same across the
+ * board"). One sentence swapped, only if it is there exactly once.
+ */
+function ccs_faq_same_rates_2026_12() {
+	if ( get_option( 'ccs_faq_same_rates_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_faq_same_rates_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'faqs', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$old  = 'The rates on our costs page are the rates you pay.';
+	$new  = 'Our rates are the same whether you pay for your own care or your council pays, and the rates on our costs page are the rates you pay.';
+	$page = get_post( $found[0]->ID );
+	if ( $page && 1 === substr_count( $page->post_content, $old ) ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => str_replace( $old, $new, $page->post_content ) ) ) );
+	}
+}
+
+/**
+ * The same-rates sentence, reworded (client, 18 Dec 2026: "reword").
+ */
+function ccs_faq_same_rates_2026_12b() {
+	if ( get_option( 'ccs_faq_same_rates_2026_12b' ) ) {
+		return;
+	}
+	update_option( 'ccs_faq_same_rates_2026_12b', '1', false );
+	$found = get_posts( array( 'name' => 'faqs', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$old  = 'Our rates are the same whether you pay for your own care or your council pays, and the rates on our costs page are the rates you pay.';
+	$new  = 'Everyone pays the same rates, whether you pay for your care yourself or the council does. What you see on our costs page is what you pay.';
+	$page = get_post( $found[0]->ID );
+	if ( $page && 1 === substr_count( $page->post_content, $old ) ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => str_replace( $old, $new, $page->post_content ) ) ) );
+	}
+}
+
+/**
+ * Drop "What you see on our costs page is what you pay." (client, 18 Dec
+ * 2026). It could read as "nothing else to pay", and the costs page lists
+ * what is also charged.
+ */
+function ccs_faq_same_rates_2026_12c() {
+	if ( get_option( 'ccs_faq_same_rates_2026_12c' ) ) {
+		return;
+	}
+	update_option( 'ccs_faq_same_rates_2026_12c', '1', false );
+	$found = get_posts( array( 'name' => 'faqs', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$old  = ' What you see on our costs page is what you pay.';
+	$page = get_post( $found[0]->ID );
+	if ( $page && 1 === substr_count( $page->post_content, $old ) ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => str_replace( $old, '', $page->post_content ) ) ) );
+	}
+}

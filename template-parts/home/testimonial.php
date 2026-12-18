@@ -22,7 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Each quote links to where it was written; the button goes to Google (client, Dec 2026).
 $ccs_reviews_url = 'https://www.homecare.co.uk/homecare/agency.cfm/id/65432230417';
+$ccs_google_url  = 'https://www.google.com/maps?cid=17570738520478190884';
 
 $ccs_reviews = apply_filters(
 	'ccs_home_reviews',
@@ -165,7 +167,7 @@ $ccs_review_initials = static function ( $name ) {
 		</ul>
 
 		<div class="ccs-section-foot ccs-actions ccs-actions--center">
-			<a class="btn btn-quiet" href="<?php echo esc_url( $ccs_reviews_url ); ?>" target="_blank" rel="noopener noreferrer">
+			<a class="btn btn-quiet" href="<?php echo esc_url( $ccs_google_url ); ?>" target="_blank" rel="noopener noreferrer">
 				<?php echo esc_html( ccs_copy( 'reviews_button' ) ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new window)', 'ccs-wp-theme' ); ?></span>
 			</a>

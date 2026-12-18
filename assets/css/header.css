@@ -1805,3 +1805,20 @@ body.ccs-mobile-nav-open::before {
 	}
 }
 
+
+/* "And more" under the conditions (client, Dec 2026): the list is not the
+   limit. A quieter line than the conditions themselves (rule 8, level 4). */
+.nav-mega--services > .sub-menu > .nav-note > a {
+	font-style: italic;
+	color: var(--color-ink-soft);
+}
+.nav-mega--services > .sub-menu > .nav-note > a::before {
+	display: none;
+}
+/* The note runs across both condition columns, under the list, instead of
+   squeezing into the last one and wrapping onto three lines (client, 18 Dec
+   2026: "poor layout"). */
+.nav-desktop .nav-mega--services > .sub-menu > .nav-note {
+	grid-column: 4 / span 2;
+	margin: 0;
+}

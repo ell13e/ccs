@@ -211,7 +211,7 @@
 	// from scrollY, which the browser does after it has already moved the
 	// text: the colours trailed behind and scrolling looked jerky (client,
 	// 2 Dec 2026). Bands are found by looking: any
-	// element at least 90% of the window wide with a plain, solid
+	// element running edge to edge across the window with a plain, solid
 	// background colour (no image), outside the header and fixed elements.
 	var bands = [];
 	var layer = document.createElement( 'div' );
@@ -220,7 +220,10 @@
 	document.body.insertBefore( layer, canvas );
 	function findBands() {
 		var found = [];
-		var wide = window.innerWidth * 0.9;
+		// Edge to edge only (client, 18 Dec 2026: "snow is not behind any
+		// cards"). At 90% of the window, wide cards on big screens counted as
+		// bands, turned see-through, and the snow showed over them.
+		var wide = document.documentElement.clientWidth - 2;
 		document.querySelectorAll( 'body *' ).forEach( function ( el ) {
 			if ( el === canvas || el.closest( '.site-snow-bands, .site-header, .snow-controls, #wpadminbar' ) ) {
 				return;
@@ -238,7 +241,8 @@
 			if ( parts.length === 4 && parts[3] < 1 ) {
 				return;
 			}
-			if ( el.getBoundingClientRect().width >= wide ) {
+			var r = el.getBoundingClientRect();
+			if ( r.width >= wide && r.left <= 1 ) {
 				found.push( { el: el, colour: colour } );
 			}
 		} );

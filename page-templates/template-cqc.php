@@ -293,9 +293,19 @@ get_header();
 						<h2 class="prompt-card__title"><?php esc_html_e( 'Worried about someone’s care?', 'ccs-wp-theme' ); ?></h2>
 						<p class="prompt-card__text">
 							<?php
+							// Dec 2026 (client): safeguarding comes first, for anyone, not only professionals. Kent's "raise a concern about yourself or someone else" page, read 18 Dec 2026, gives these numbers.
+							printf(
+								/* translators: %s: link to Kent County Council's adult safeguarding page. */
+								esc_html__( 'If you think someone is being abused or neglected, %s or call Kent County Council on 03000 41 61 61 (out of hours 03000 41 91 91). If they are in immediate danger, call 999.', 'ccs-wp-theme' ),
+								'<a href="' . esc_url( 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/adult-safeguarding/how-to-raise-an-adult-safeguarding-concern-about-yourself-or-someone-else' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'report it online', 'ccs-wp-theme' ) . $ccs_cqc_new . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- parts escaped.
+							);
+							?>
+						</p>
+						<p class="prompt-card__text">
+							<?php
 							printf(
 								/* translators: %s: link to the CQC's feedback page. */
-								esc_html__( 'Tell us first, so we can put it right. You can also %s about any care service, including ours.', 'ccs-wp-theme' ),
+								esc_html__( 'For anything else about our care, tell us first, so we can put it right. You can also %s about any care service, including ours.', 'ccs-wp-theme' ),
 								'<a href="' . esc_url( 'https://www.cqc.org.uk/give-feedback-on-care' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'tell the CQC directly', 'ccs-wp-theme' ) . $ccs_cqc_new . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- parts escaped.
 							);
 							?>

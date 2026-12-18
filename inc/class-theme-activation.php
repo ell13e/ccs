@@ -894,7 +894,7 @@ class CCS_Theme_Activation {
 <p>Some people fund their own care, some receive funding from Kent County Council, and some are funded through NHS Continuing Healthcare. We will tell you honestly which is likely to apply and what the process involves, including where you may be entitled to an assessment you have not been offered. Our rates and what they include are set out in the ' . '<a href="' . esc_url( home_url( '/resources/faqs/' ) ) . '">common questions</a>' . '.</p>
 
 <h2>When you are ready</h2>
-<p>There is no obligation at any point before care starts, and no notice period to agree in advance. If you would like to talk it through, ' . '<a href="' . esc_url( home_url( '/contact-us/' ) ) . '">send us a message</a>' . ' or call the office — a conversation costs you nothing and usually makes the next step clearer.</p>',
+<p>There is no obligation at any point before care starts. If you would like to talk it through, ' . '<a href="' . esc_url( home_url( '/contact-us/' ) ) . '">send us a message</a>' . ' or call the office — a conversation costs you nothing and usually makes the next step clearer.</p>',
 		);
 		if ( isset( $content[ $slug ] ) ) {
 			return $content[ $slug ];

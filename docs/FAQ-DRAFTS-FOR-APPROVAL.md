@@ -49,10 +49,13 @@ From a few hours to a day, overnight or for several days, as regular breaks
 (weekly or fortnightly), or as holiday cover for a regular carer.
 
 **Can you help at short notice?**
-**Needs rewriting.** On 7 Dec 2026 Ellie said the company does not do fast
-care: carers are matched to each person, which takes time, and "Emergency
-respite care" came off the Respite Care page. This answer should say that
-honestly and point to the council for help that has to start at once.
+Sometimes. Ring us and we'll always consider it, but it depends on having
+carers free who can support the person you look after. We match carers to
+each person, so care usually takes a little time to set up. If you need help
+that has to start straight away, call your council's adult social care team.
+
+*(Client's answer, 15 Dec 2026: "We would always consider this, providing we
+have staff available that can support." Kept to that: no promise of speed.)*
 
 **Will their routine carry on while I'm away?**
 We learn the routines, preferences and needs of the person you care for before
@@ -72,6 +75,15 @@ Epilepsy and seizure management, spinal injuries and paralysis, tracheostomy
 care, PEG feeding and nutrition support, ventilation support, cerebral palsy,
 brain injuries including acquired brain injury, multiple sclerosis and motor
 neurone disease.
+
+**What if the condition isn't on your list?**
+Ask us. Our care is built around the person, so we train carers in what each
+person needs, and sometimes we recruit carers specifically for one person.
+
+*(Client's answer, 15 Dec 2026, asked about hospital-to-home and reablement,
+mental health support, and MS or MND: "We will support anyone that requires
+support... we are person centred so will always provide training around
+someone's needs. We also hire client specific.")*
 
 **Can you provide care through the night?**
 Yes: night sits and waking nights. A complex sleep-in night is £287.74 on

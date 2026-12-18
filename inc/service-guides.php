@@ -199,7 +199,7 @@ function ccs_service_guide( $slug ) {
 				__( 'Sleep-in night or waking night?', 'ccs-wp-theme' ),
 				array(
 					array( __( 'Sleep-in night', 'ccs-wp-theme' ), __( 'The carer sleeps in your home and gets up if they are needed. It suits someone who usually wakes once or twice.', 'ccs-wp-theme' ) ),
-					array( __( 'Waking night', 'ccs-wp-theme' ), __( 'The carer stays awake all night. It suits someone who needs help or checking often.', 'ccs-wp-theme' ) ),
+					array( __( 'Waking night', 'ccs-wp-theme' ), __( 'The carer stays awake all night. It suits someone who needs help more than twice a night, or someone awake with them throughout.', 'ccs-wp-theme' ) ),
 				),
 			),
 		),

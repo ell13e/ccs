@@ -641,6 +641,7 @@ function ccs_seo_bridge_location_schema( WP_Post $post ) {
 function ccs_seo_bridge_faq_page_schema( WP_Post $post ) {
 	$questions = array();
 	$content   = (string) get_post_field( 'post_content', $post->ID );
+	$content   = function_exists( 'ccs_live_fees_in_text' ) ? ccs_live_fees_in_text( $content ) : $content; // Rates as they are now.
 	if ( '' === $content || ! preg_match_all( '#<h2[^>]*>(.*?)</h2>\s*<p>(.*?)</p>#s', $content, $matches, PREG_SET_ORDER ) ) {
 		return array();
 	}

@@ -31,6 +31,7 @@ $ccs_vac_steps   = array(
 	array( 'title' => ccs_copy( 'vac_step_1_title' ), 'text' => ccs_copy( 'vac_step_1_text' ) ),
 	array( 'title' => ccs_copy( 'vac_step_2_title' ), 'text' => ccs_copy( 'vac_step_2_text' ) ),
 	array( 'title' => ccs_copy( 'vac_step_3_title' ), 'text' => ccs_copy( 'vac_step_3_text' ) ),
+	array( 'title' => ccs_copy( 'vac_step_4_title' ), 'text' => ccs_copy( 'vac_step_4_text' ) ),
 );
 ?>
 
@@ -54,7 +55,7 @@ $ccs_vac_steps   = array(
 		 * for work needs it:
 		 * 1. the open roles themselves, straight under the hero (white: the
 		 *    hero is tint);
-		 * 2. what happens after you apply, as three steps in one card (tint);
+		 * 2. what happens after you apply, as four steps in one card (tint);
 		 * 3. what new starters tell us, from the onboarding survey (white).
 		 * A "no role that fits? send your details" strip came next and was
 		 * removed: the closing card under it says the same thing (user).
@@ -83,9 +84,9 @@ $ccs_vac_steps   = array(
 				 * drawing from the client's packs over each step and a hand-drawn
 				 * arrow between them. It replaced three numbered cells in one card.
 				 */
-				$ccs_vac_art = array( 'letter', 'coffee-cup', 'checklist' );
+				$ccs_vac_art = array( 'letter', 'coffee-cup', 'folder', 'handshake' );
 				?>
-				<ol class="flow-steps" role="list">
+				<ol class="flow-steps flow-steps--four" role="list">
 					<?php foreach ( $ccs_vac_steps as $ccs_vac_i => $ccs_vac_step ) : ?>
 						<li class="flow-step">
 							<?php if ( $ccs_vac_i > 0 ) : ?>

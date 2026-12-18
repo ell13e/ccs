@@ -280,6 +280,8 @@ $ccs_emergency       = $ccs_emergency_on && ( $ccs_emergency_text || $ccs_phone 
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
+			<?php // Accessibility menu on its own row under the contact card (client, Dec 2026: inside the card it looked "weird"). ?>
+			<?php get_template_part( 'template-parts/a11y-menu', null, array( 'class' => 'a11y-menu--inline', 'id' => 'mobile' ) ); ?>
 		</div>
 	</div>
 </header>

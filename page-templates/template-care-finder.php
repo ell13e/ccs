@@ -255,6 +255,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 								</li>
 							<?php endforeach; ?>
 						</ul>
+						<p class="care-finder__disclaimer"><?php echo esc_html( ccs_copy( 'finder_disclaimer' ) ); // Client, Dec 2026. ?></p>
 						<?php // The printed page: hidden on screen, and the only thing that prints (inner-pages.css). ?>
 						<?php
 						/*
@@ -605,6 +606,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 						<button type="submit" class="btn btn-primary"><?php esc_html_e( 'Show the care that fits', 'ccs-wp-theme' ); ?></button>
 					</div>
 				</form>
+				<p class="care-finder__disclaimer care-finder__disclaimer--form"><?php echo esc_html( ccs_copy( 'finder_disclaimer' ) ); // Client, Dec 2026: said before anyone starts, as well as with the result. ?></p>
 				<?php
 				/*
 				 * The card's small print, under it: the privacy promise, then the

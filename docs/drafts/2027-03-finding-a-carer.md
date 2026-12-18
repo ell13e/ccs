@@ -144,6 +144,11 @@ to be asked. Some of our answers:
 - **Every carer is DBS-checked**, we take two references for every carer
   we recruit, and every carer is trained in safeguarding before their first
   shift.
+- **If your carer is running 15 minutes or more late, we ring you** to let
+  you know.
+- **If you pay for your own care, you sign a contract with us.** If the
+  council or the NHS pays, our contract is with them, so there's nothing for
+  you to sign.
 
 A first conversation is free, takes about twenty minutes, and there's
 nothing to sign. Ask us anything on this list.
@@ -193,10 +198,14 @@ number and website). The NHS page's current wording is used instead.
   and shared with agreed family; DBS checks and safeguarding training before
   the first shift; the free first conversation.
 
-**Questions in the list that we don't answer yet.** Families may ask CCS
-these, so it's worth knowing the answers:
-- running late and how clients are told;
-- the contract and notice period.
+**Running late and the contract: answered** by the client on 15 Dec 2026
+and added to "How we'd answer" (theme update
+`ccs_carer_article_answers_2026_12`): we ring if a carer will be 15 minutes
+or more late; privately funded clients sign a contract, and for funded care
+the contract is with the funder.
+
+**Not covered on purpose:** notice to cancel care. The client doesn't want
+the site to write about it (15 Dec 2026).
 
 Minimum visit: the client confirmed on 30 Nov 2026 that visits are a
 minimum of one hour.

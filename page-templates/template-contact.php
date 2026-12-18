@@ -126,6 +126,11 @@ $ccs_next_steps = apply_filters(
 		</div>
 	</section>
 
+	<?php // Client, Dec 2026: Finding what fits on Contact too, before the form. ?>
+	<div class="container container--lg contact-finder">
+		<?php get_template_part( 'template-parts/finder-panel', null, array( 'class' => 'finder-panel--contact' ) ); ?>
+	</div>
+
 	<section class="contact-main" aria-labelledby="contact-form-heading">
 		<div class="contact-main__inner container container--lg">
 

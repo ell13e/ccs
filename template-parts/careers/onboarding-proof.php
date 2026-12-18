@@ -61,7 +61,7 @@ if ( empty( $ccs_op_stats ) && empty( $ccs_op_quotes ) ) {
  */
 $ccs_op_lead = ! empty( $ccs_op_stats ) ? array_shift( $ccs_op_stats ) : null;
 ?>
-<section class="ccs-section ccs-section--flush-bottom careers-proof" aria-labelledby="careers-proof-heading">
+<section id="new-starters" class="ccs-section ccs-section--flush-bottom careers-proof" aria-labelledby="careers-proof-heading">
 	<div class="container container--lg">
 		<div class="ccs-media-split ccs-media-split--flip careers-proof__layout">
 			<div class="careers-proof__text">

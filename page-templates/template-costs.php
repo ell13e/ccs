@@ -49,8 +49,10 @@ $ccs_pay_ways = array(
 		// Asked as families search it (SEO map, Nov 2026: "NHS home care" and
 		// "NHS night carers" are searched 100–1k times a month). Facts from the
 		// NHS page linked below, read 30 Nov 2026.
-		'title' => __( 'Does the NHS pay for home care?', 'ccs-wp-theme' ),
-		'text'  => __( 'For people with ongoing, complex health needs, the NHS may pay for care at home, which we can provide. This is called NHS continuing healthcare: a team of health professionals assesses whether you qualify, based on your needs rather than a diagnosis.', 'ccs-wp-theme' ),
+		// Dec 2026 (client): named as CHC rather than plain "NHS"; the
+		// question stays in the text for the searches above.
+		'title' => __( 'NHS Continuing Healthcare (CHC)', 'ccs-wp-theme' ),
+		'text'  => __( 'Does the NHS pay for home care? For people with complex health needs, it can be funded through Continuing Healthcare (CHC) after an assessment. A team of health professionals decides whether you qualify, based on your needs rather than a diagnosis. If you are funded, we can provide your care.', 'ccs-wp-theme' ),
 		'link'  => array( 'https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/', __( 'Read the NHS guide to continuing healthcare', 'ccs-wp-theme' ) ),
 	),
 );

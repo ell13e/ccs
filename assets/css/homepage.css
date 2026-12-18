@@ -2012,3 +2012,50 @@ a.home-routes__main::after {
 		aspect-ratio: 4 / 5;
 	}
 }
+
+/* Referral strip (client, Dec 2026; redesigned 18 Dec): the kit's strip as
+   a white card at the foot of the news band, on the same tint, so it reads
+   as part of that band rather than a stray line. */
+.home-news:has(+ .home-referral) {
+	padding-bottom: var(--space-2xl, 3rem);
+}
+.home-referral {
+	padding-block: 0 var(--section-pad);
+	background-color: var(--color-band-tint);
+}
+.home-referral + .home-closing-cta {
+	padding-top: var(--section-pad);
+}
+
+/* 900 to 1023px: the strip is three columns, and the CQC widget (moved in
+   as a fourth item below 1024px) wrapped into the first column alone under
+   them (client, 18 Dec 2026: "this viewpoint looks shit"). It takes the
+   whole last row instead, as it does on phones. */
+@media (min-width: 900px) and (max-width: 1023px) {
+	.home-routes__card > .home-routes__cqc {
+		grid-column: 1 / -1;
+		border-left: 0 !important;
+		border-top: 1px solid var(--color-hairline);
+	}
+	.home-routes__cqc .hero-cqc {
+		max-width: 22rem;
+	}
+}
+.home-referral__strip {
+	border: 0;
+	background-color: var(--color-background);
+	box-shadow: var(--shadow-float);
+}
+
+/* The CQC row is not a route link (its links are CQC's own), so it takes no
+   hover tint; and when it spans the last row its corners are the card's
+   bottom two, with the three routes above taking the top corners
+   (client, 18 Dec 2026: lilac block with a stray rounded top corner). */
+.home-routes__item.home-routes__cqc:hover {
+	background-color: transparent;
+}
+@media (min-width: 900px) and (max-width: 1023px) {
+	.home-routes__card > .home-routes__item:first-child { border-radius: var(--radius-2xl) 0 0 0; }
+	.home-routes__card > .home-routes__item:nth-child(3) { border-radius: 0 var(--radius-2xl) 0 0; }
+	.home-routes__card > .home-routes__cqc { border-radius: 0 0 var(--radius-2xl) var(--radius-2xl); }
+}

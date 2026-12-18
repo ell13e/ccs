@@ -114,11 +114,20 @@ function ccs_service_copy( $slug ) {
 							),
 						),
 					),
+					array(
+						// Client, Dec 2026: a bit on Restwell, with a link. Facts as the About page gives them.
+						'heading' => 'A Break Away Together',
+						'paras' => array(
+							'If you would like a break somewhere new, <a href="https://restwellretreats.co.uk/">Restwell Retreats</a> is our accessible holiday home in Whitstable: a single-storey bungalow a short walk from the sea, with a level wet room and a ceiling track hoist. Guests can add home care from us during their stay.',
+						),
+						'items' => array(),
+					),
 				),
 				'faqs' => array(
 					array(
 						'How much notice do you need for respite care?',
-						'We recommend booking planned breaks as early as possible, though we can also arrange urgent respite cover at short notice.',
+						// Dec 2026: no promise of short-notice cover; carers are matched first.
+						'We recommend getting in touch as early as you can. We match carers to the person they will support and introduce them before your break, and that takes time.',
 					),
 					array(
 						'Can I get help paying for respite care?',
@@ -162,7 +171,7 @@ function ccs_service_copy( $slug ) {
 					),
 					array(
 						'Can companionship be combined with housework?',
-						'Yes, visits can include a mix of social time, light housekeeping, and meal preparation.',
+						'Yes, visits can include a mix of social time, light housekeeping, and meal preparation. Our carers help keep things tidy, but they are not professional cleaners.',
 					),
 				),
 			),
@@ -183,7 +192,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Waking Night Care',
-								'A care worker remains awake and alert throughout the night, ideal for individuals who need regular repositioning, frequent personal care, time-critical medication, or supervision due to dementia or complex clinical needs.',
+								'A care worker stays awake and alert all night. This is for people who need help more than twice a night, or someone awake with them throughout: regular repositioning, frequent personal care, time-critical medication, or supervision due to dementia or complex clinical needs.',
 							),
 						),
 					),
@@ -225,6 +234,11 @@ function ccs_service_copy( $slug ) {
 						'How does continuous care compare to a care home?',
 						'Unlike a care home where staff divide their time between many residents, continuous care offers dedicated 1-to-1 attention built entirely around your personal timetable.',
 					),
+					// Client, 18 Dec 2026 (docs/drafts/2026-12-costs-livein-casey.md). We do not offer live-in care.
+					array(
+						'What’s the difference between 24-hour care and live-in care?',
+						'They sound alike, but they work very differently. With 24-hour care, a small team of carers takes turns in shifts, so someone is awake and with you at every hour of the day and night. Every hour is covered and paid, which is why it costs more. This is the care we provide. With live-in care, one carer moves into the home for a week or more. They aren’t working all 24 hours: they work for part of each day, around your routine, and need a proper break each day and a full night’s sleep. The family provides a private bedroom and usually meals. We don’t offer live-in care. If someone needs help several times a night, or needs someone awake with them, live-in care on its own usually isn’t enough, and shifts or a waking night carer are safer. We’re happy to talk it through with you, even if what you need turns out to be something we don’t provide.',
+					),
 				),
 			),
 			'palliative-care' => array(
@@ -236,7 +250,7 @@ function ccs_service_copy( $slug ) {
 					array(
 						'heading' => 'Working Together Around You',
 						'paras' => array(
-							'Following Macmillan best practice, our specially trained care workers collaborate closely with your GP, district nurses, occupational therapists, and local hospice teams to provide seamless wrap-around care:',
+							'Following Macmillan best practice, our specially trained care workers work closely with your GP, district nurses, occupational therapists, and local hospice team, and follow the care and medication they prescribe:',
 						),
 						'items' => array(
 							array(
@@ -264,8 +278,9 @@ function ccs_service_copy( $slug ) {
 						'No. Palliative care can begin months or even years before the end of life to help manage symptoms and maintain quality of life.',
 					),
 					array(
-						'Can palliative care be arranged quickly?',
-						'Yes. We can fast-track assessments and coordinate directly with hospital discharge teams or NHS Fast Track Continuing Healthcare.',
+						// Dec 2026: replaced "Can palliative care be arranged quickly?" (no fast-track promise).
+						'Who decides on medicines and treatment?',
+						'Your GP, nurses and hospice team. They plan your treatment and prescribe your medicines; our care workers follow that plan and tell them about any changes they notice.',
 					),
 				),
 			),
@@ -277,7 +292,10 @@ function ccs_service_copy( $slug ) {
 				'sections' => array(
 					array(
 						'heading' => 'How We Can Help',
-						'paras' => array(),
+						'paras' => array(
+							// Client, Dec 2026: make clear it is not a stream of different people.
+							'Personal care comes from the same small team of carers, people you know, not someone new each visit.',
+						),
 						'items' => array(
 							array(
 								'',
@@ -390,7 +408,11 @@ function ccs_service_copy( $slug ) {
 					),
 					array(
 						'How often is my care plan reviewed?',
-						'We schedule formal reviews at regular intervals and can update your plan at any time at your request.',
+						'Your care plan is a live document. As your needs change, we update it with you, and you can ask for a review at any time.',
+					),
+					array(
+						'What is a care plan, and why does it matter?',
+						'It is more than paperwork. Your care plan sets out how you like things done, your routines, your health needs and what matters to you, so every carer who visits knows you and supports you the same way, without you having to explain yourself each time.',
 					),
 				),
 			),
@@ -428,6 +450,8 @@ function ccs_service_copy( $slug ) {
 						'heading' => 'Person-Centred & Positive Support',
 						'paras' => array(
 							'In line with CQC guidance on person-centred care, and Positive Behaviour Support (PBS) principles where relevant for autistic people or adults with a learning disability, we match you with enthusiastic, like-minded personal assistants who respect your privacy, choices, and right to independence.',
+							// Client, 18 Dec 2026: staff on packages that need it are NAPPI-trained. "Behaviour that challenges" is the term NICE uses.
+							'Sometimes behaviour that challenges is a person’s way of telling us something is wrong. Where someone’s support calls for it, the carers on their team are trained by <a href="https://www.nappiuk.com/">NAPPI UK</a> in Positive Behaviour Support, which focuses on understanding what lies behind the behaviour and avoiding restrictive practice.',
 						),
 						'items' => array(),
 					),
@@ -482,6 +506,11 @@ function ccs_service_copy( $slug ) {
 					),
 				),
 				'faqs' => array(
+					array(
+						// Client, Dec 2026: MND is in the conditions list, which points here.
+						'Do you support people with motor neurone disease?',
+						'Yes. As motor neurone disease progresses, care often moves from everyday help to complex care, such as support with feeding tubes and breathing equipment. We plan it with you and your specialist team, and change it as your needs change.',
+					),
 					array(
 						'How are care workers trained for complex care?',
 						'Every care worker undergoes bespoke, client-specific clinical training and competency sign-off by a qualified clinical lead before working independently.',
@@ -674,7 +703,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Palliative and end-of-life care',
-								'Seamless transition to round-the-clock comfort care if and when needed.',
+								'Help looking into NHS Continuing Healthcare (CHC) funding, if and when it is needed.',
 							),
 						),
 					),
@@ -787,8 +816,9 @@ function ccs_service_copy( $slug ) {
 								'Catheter care, intermittent catheterisation, and established bowel routines.',
 							),
 							array(
-								'Autonomic dysreflexia awareness',
-								'Recognising early triggers and symptoms and responding calmly and swiftly.',
+								'Autonomic dysreflexia',
+								// Client, Dec 2026: named as a condition we support, so said in plain words here.
+								'A sudden, dangerous rise in blood pressure that can happen with a spinal injury at chest level or above. Your carers learn your usual triggers and your own plan for an episode, spot the early signs, and act on the plan straight away.',
 							),
 							array(
 								'Skin integrity and positioning',
@@ -824,7 +854,7 @@ function ccs_service_copy( $slug ) {
 						'items' => array(
 							array(
 								'Structured daily routines',
-								'Gentle prompting and memory strategies to reduce cognitive overload.',
+								'Your rehabilitation team plans your routines; we help you follow them each day, with gentle prompting and memory strategies to reduce cognitive overload.',
 							),
 							array(
 								'Fatigue management',
@@ -836,7 +866,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Rehab teamwork',
-								'Working hand-in-hand with neuro-physiotherapists, occupational therapists, neuropsychologists, and case managers.',
+								'Working hand-in-hand with neuro-physiotherapists, occupational therapists, neuropsychologists, case managers and any other multidisciplinary teams, to help you get as close as you can to life before your injury.',
 							),
 						),
 					),

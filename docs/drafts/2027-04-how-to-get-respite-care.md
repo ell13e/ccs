@@ -2,9 +2,9 @@
 
 **Status:** approved by the client on 30 Nov 2026; added by the theme's one-time update `ccs_respite_article_2027_04`, scheduled for Monday 5 April 2027, 9am UK time (published at once on a site set up after that date).
 **Publish:** Monday 5 April 2027, 9am. Respite searches peak in June to
-August (Google Trends; SEO map, section 6). On the Respite page, care often
-begins within a month of agreeing a plan, so April is when families need to
-start planning a summer break. Carers Week follows in June (2027 dates not
+August (Google Trends; SEO map, section 6). Finding and introducing the
+right carers takes time, and the start date is agreed with each family, so
+April is when families need to start planning a summer break. Carers Week follows in June (2027 dates not
 yet confirmed by Carers Week).
 **Category:** From the team.
 
@@ -198,7 +198,9 @@ nothing to sign.
 **CCS facts.** All are already on the site.
 - **Respite page:** a few hours or a few days; meeting the person
   beforehand wherever possible; learning routines before you step away;
-  regular weekly breaks; holiday cover; care often beginning within a month.
+  regular weekly breaks; holiday cover.
+- **How care starts (Dec 2026):** no set time to care starting; it depends
+  on the person, and the start date is agreed with them.
 - **About page:** the Restwell facts (Whitstable, single-storey, near the
   sea, level wet room, ceiling track hoist, sleeps 5, step-free, care can be
   added, 10% off for the people we support).

@@ -1021,6 +1021,15 @@
 	}
 }
 
+/* Vacancies: four steps (client, Dec 2026), so four across with a tighter gap. */
+@media (min-width: 900px) {
+	.flow-steps--four {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		max-width: 72rem;
+		gap: clamp(1.5rem, 3vw, 3rem);
+	}
+}
+
 .flow-step {
 	position: relative;
 }
@@ -1394,6 +1403,14 @@
 	font-size: var(--text-base);
 	line-height: 1.65;
 	color: var(--color-ink-soft);
+}
+
+/* Complex care only: the NHS funding line between the prices and the link. Plain text, no box (rule 1). */
+.cost-call__funding {
+	margin: calc(-1 * var(--space-sm)) 0 var(--space-lg);
+	font-size: var(--text-base);
+	line-height: 1.65;
+	color: var(--color-ink);
 }
 
 .cost-call__lines {
