@@ -995,7 +995,7 @@ function ccs_content_update_steps() {
 		'ccs_faq_same_rates_2026_12c',
 		'ccs_referral_brain_injury_link_2026_12',
 		'ccs_finder_signoff_not_zoe_2026_12',
-		'ccs_referral_any_professional_2026_12',
+		'ccs_referral_any_professional_2026_12b',
 		'ccs_palliative_not_end_of_life_2026_12',
 		'ccs_faq_chc_2026_12',
 		'ccs_cost_article_chc_2026_12',
@@ -3205,16 +3205,17 @@ function ccs_finder_signoff_not_zoe_2026_12() {
  * Referral information, who we work with: any health or care professional,
  * with the list as examples (Keelie Varney, 22 Dec 2026: "not limited", so
  * that "someone completely different wouldn't think twice about contacting
- * us"). Changed only while the sentence is still word for word, with or
+ * us"). Second wording, chosen by the client the same day; it replaces the
+ * first one or the original, only while that is still word for word, with or
  * without the Brain Injury Group's link.
  *
  * @return void
  */
-function ccs_referral_any_professional_2026_12() {
-	if ( get_option( 'ccs_referral_any_professional_2026_12' ) ) {
+function ccs_referral_any_professional_2026_12b() {
+	if ( get_option( 'ccs_referral_any_professional_2026_12b' ) ) {
 		return;
 	}
-	update_option( 'ccs_referral_any_professional_2026_12', '1', false );
+	update_option( 'ccs_referral_any_professional_2026_12b', '1', false );
 	$found = get_posts( array( 'name' => 'referral-information', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
 	if ( ! $found ) {
 		return;
@@ -3222,11 +3223,16 @@ function ccs_referral_any_professional_2026_12() {
 	$page = get_post( $found[0]->ID );
 	$html = (string) $page->post_content;
 	foreach ( array( '<a href="https://braininjurygroup.co.uk/">Brain Injury Group</a>', 'Brain Injury Group' ) as $group ) {
-		$old = 'We work with GPs, social workers, nurses, case managers, hospital discharge teams, the ' . $group . ' and other health and care professionals across Maidstone and Kent.';
-		$new = 'We work with all kinds of health and care professionals across Maidstone and Kent, including GPs, social workers, nurses, case managers, hospital discharge teams and the ' . $group . '. This isn’t a full list, so please get in touch whatever your role.';
-		if ( 1 === substr_count( $html, $old ) ) {
-			wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => str_replace( $old, $new, $html ) ) ) );
-			return;
+		$new = 'We work with anyone involved in a person’s care, from GPs, nurses and social workers to case managers, hospital discharge teams and the ' . $group . '. Whatever your role, please get in touch.';
+		$was = array(
+			'We work with GPs, social workers, nurses, case managers, hospital discharge teams, the ' . $group . ' and other health and care professionals across Maidstone and Kent.',
+			'We work with all kinds of health and care professionals across Maidstone and Kent, including GPs, social workers, nurses, case managers, hospital discharge teams and the ' . $group . '. This isn’t a full list, so please get in touch whatever your role.',
+		);
+		foreach ( $was as $old ) {
+			if ( 1 === substr_count( $html, $old ) ) {
+				wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => str_replace( $old, $new, $html ) ) ) );
+				return;
+			}
 		}
 	}
 }
