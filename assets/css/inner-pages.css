@@ -1280,6 +1280,24 @@
 	justify-content: flex-start;
 }
 
+/* On Referral information the steps run far longer than the form, and the
+   costs page's rule (stretch both cards, share out the spare height) pulled
+   the fields apart with big empty bands between the rows (client, 22 Dec
+   2026: "weird spacing"). Here the form keeps its own height and stays in
+   view beside the steps, like the other sticky panels on the site. */
+@media (min-width: 1140px) {
+	.referral__card .cost-call__form {
+		position: sticky;
+		top: 7rem;
+		align-self: start;
+	}
+
+	.referral__card .cost-call__form .ccs-form {
+		flex: none;
+		align-content: start;
+	}
+}
+
 .refer-steps {
 	align-self: stretch;
 	margin: 0;

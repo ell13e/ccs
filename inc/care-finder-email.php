@@ -112,12 +112,16 @@ function ccs_finder_email_handle() {
 	}
 
 	$built = ccs_finder_email_build( $first, $services, $estimate, $notes, $keep );
+	// With consent the enquiry is kept first, so the email can carry its
+	// own unsubscribe link (client, 22 Dec 2026).
+	if ( $keep ) {
+		$kept = ccs_finder_email_keep( $first . ' ' . $last, $email, $phone, $built['summary'], $mailer );
+		if ( $kept ) {
+			$built = ccs_finder_email_build( $first, $services, $estimate, $notes, $keep, ccs_finder_unsubscribe_url( $kept, $email ) );
+		}
+	}
 	if ( ! $mailer->send_document( array( $email ), $built['subject'], $built['html'], $built['plain'] ) ) {
 		$fail( ccs_form_message( 'failed' ) );
-	}
-
-	if ( $keep ) {
-		ccs_finder_email_keep( $first . ' ' . $last, $email, $phone, $built['summary'], $mailer );
 	}
 
 	wp_send_json_success(
@@ -144,9 +148,10 @@ function ccs_finder_email_handle() {
  * @param array<string,mixed>|null $estimate From ccs_care_finder_estimate().
  * @param string[]                 $notes    From ccs_care_finder_notes().
  * @param bool                     $keep     Whether they agreed to be contacted.
+ * @param string                   $unsubscribe Unsubscribe address, when they agreed to be contacted.
  * @return array{subject:string, html:string, plain:string, summary:string}
  */
-function ccs_finder_email_build( $first, array $services, $estimate, array $notes, $keep = false ) {
+function ccs_finder_email_build( $first, array $services, $estimate, array $notes, $keep = false, $unsubscribe = '' ) {
 	$c = array(
 		'plum'  => '#564298',
 		'ink'   => '#2B2347',
@@ -208,6 +213,11 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	$body .= $p( esc_html__( 'Here are your results from Finding what fits, kept for you to come back to or share with family.', 'ccs-wp-theme' ), 'margin-bottom:28px;' );
 	$body .= '<h1 style="margin:0 0 14px;font-family:' . $serif . ';font-size:28px;line-height:1.3;font-weight:500;color:' . $c['ink'] . ';">' . $head_html . '</h1>';
 	$body .= $p( esc_html( $lede ), 'margin-bottom:24px;' );
+	// The one action, straight under the answer (client, 22 Dec 2026, after
+	// email layout references: the call to action near the top). The mint
+	// panel at the end keeps it for anyone who reads to the bottom.
+	$body .= '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 28px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';">'
+		. '<a href="' . esc_url( $book ) . '" style="display:inline-block;padding:14px 26px;font-family:' . $sans . ';font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">' . esc_html__( 'Book a free consultation', 'ccs-wp-theme' ) . '</a></td></tr></table>';
 
 	// The care: one bordered row each, the name a link to its page.
 	$summary = array();
@@ -219,8 +229,8 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		$body     .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 10px;border:1px solid ' . $c['line'] . ';border-radius:12px;border-collapse:separate;">'
 			. '<tr><td style="padding:16px 18px;">'
 			. '<a href="' . esc_url( $url ) . '" style="font-family:' . $serif . ';font-size:19px;line-height:1.3;color:' . $c['plum'] . ';text-decoration:none;">' . esc_html( $name ) . '</a>'
-			. ( '' !== $line ? '<p style="margin:6px 0 8px;font-family:' . $sans . ';font-size:14px;line-height:1.55;color:' . $c['soft'] . ';">' . esc_html( $line ) . '</p>' : '' )
-			. '<a href="' . esc_url( $url ) . '" style="font-family:' . $sans . ';font-size:14px;font-weight:600;color:' . $c['plum'] . ';">' . esc_html( sprintf( /* translators: %s: care type. */ __( 'About %s', 'ccs-wp-theme' ), strtolower( $name ) ) ) . '</a>'
+			. ( '' !== $line ? '<p style="margin:6px 0 8px;font-family:' . $sans . ';font-size:16px;line-height:1.55;color:' . $c['soft'] . ';">' . esc_html( $line ) . '</p>' : '' )
+			. '<a href="' . esc_url( $url ) . '" style="font-family:' . $sans . ';font-size:16px;font-weight:600;color:' . $c['plum'] . ';">' . esc_html( sprintf( /* translators: %s: care type. */ __( 'About %s', 'ccs-wp-theme' ), strtolower( $name ) ) ) . '</a>'
 			. '</td></tr></table>';
 	}
 
@@ -231,20 +241,20 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		$body .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 14px;">';
 		foreach ( $estimate['lines'] as $k => $row ) {
 			$top       = $k ? 'border-top:1px solid ' . $c['line'] . ';' : '';
-			$body     .= '<tr><td style="padding:10px 0;' . $top . 'font-family:' . $sans . ';font-size:15px;color:' . $c['ink'] . ';">' . esc_html( $row[0] ) . '</td>'
+			$body     .= '<tr><td style="padding:10px 0;' . $top . 'font-family:' . $sans . ';font-size:16px;color:' . $c['ink'] . ';">' . esc_html( $row[0] ) . '</td>'
 				. '<td align="right" style="padding:10px 0;' . $top . 'font-family:' . $serif . ';font-size:18px;color:' . $c['plum'] . ';white-space:nowrap;">' . esc_html( $row[1] ) . '</td></tr>';
 			$summary[] = $row[0] . ': ' . $row[1];
 		}
 		$body .= '</table>';
-		$body .= '<p style="margin:0 0 10px;font-family:' . $sans . ';font-size:14px;line-height:1.6;color:' . $c['soft'] . ';"><strong style="color:' . $c['ink'] . ';">' . esc_html__( 'How we worked it out:', 'ccs-wp-theme' ) . '</strong> ' . esc_html( implode( ' ', $estimate['working'] ) ) . '</p>';
-		$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:14px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html( $rough ) . ' <a href="' . esc_url( $costs ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'Our rates', 'ccs-wp-theme' ) . '</a></p>';
+		$body .= '<p style="margin:0 0 10px;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';"><strong style="color:' . $c['ink'] . ';">' . esc_html__( 'How we worked it out:', 'ccs-wp-theme' ) . '</strong> ' . esc_html( implode( ' ', $estimate['working'] ) ) . '</p>';
+		$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html( $rough ) . ' <a href="' . esc_url( $costs ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'Our rates', 'ccs-wp-theme' ) . '</a></p>';
 		$body .= '</td></tr></table>';
 	}
 
 	if ( $notes ) {
 		$body .= '<div style="margin:28px 0 0;">' . $h2( __( 'Worth knowing', 'ccs-wp-theme' ) );
 		foreach ( $notes as $note ) {
-			$body .= $p( esc_html( $note ), 'font-size:15px;' );
+			$body .= $p( esc_html( $note ), 'font-size:16px;' );
 		}
 		$body .= '</div>';
 	}
@@ -255,23 +265,50 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	$body .= $p( esc_html__( 'A first conversation is free, takes about twenty minutes, and there’s nothing to sign.', 'ccs-wp-theme' ), 'color:' . $c['ink'] . ';' );
 	$body .= '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';">'
 		. '<a href="' . esc_url( $book ) . '" style="display:inline-block;padding:14px 26px;font-family:' . $sans . ';font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">' . esc_html__( 'Book a free consultation', 'ccs-wp-theme' ) . '</a></td></tr></table>';
-	$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:15px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html__( 'Rather take your time? That’s fine. Your results are here whenever you need them, and you can', 'ccs-wp-theme' ) . ' <a href="' . esc_url( $finder ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'run Finding what fits again', 'ccs-wp-theme' ) . '</a> ' . esc_html__( 'if things change.', 'ccs-wp-theme' ) . '</p>';
+	$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html__( 'Rather take your time? That’s fine. Your results are here whenever you need them, and you can', 'ccs-wp-theme' ) . ' <a href="' . esc_url( $finder ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'run Finding what fits again', 'ccs-wp-theme' ) . '</a> ' . esc_html__( 'if things change.', 'ccs-wp-theme' ) . '</p>';
 	$body .= '</td></tr></table>';
 
 	// Sign-off and PS.
 	$body .= '<p style="margin:28px 0 0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['ink'] . ';">' . esc_html__( 'Best wishes,', 'ccs-wp-theme' ) . '</p>';
 	$body .= '<p style="margin:6px 0 0;font-family:' . $serif . ';font-size:19px;color:' . $c['ink'] . ';">' . esc_html( $sign[0] ) . '</p>';
-	$body .= '<p style="margin:2px 0 0;font-family:' . $sans . ';font-size:14px;line-height:1.5;color:' . $c['soft'] . ';">' . esc_html( trim( $sign[1] . ( '' !== $sign[1] ? ', ' : '' ) . $site ) ) . '</p>';
+	$body .= '<p style="margin:2px 0 0;font-family:' . $sans . ';font-size:16px;line-height:1.5;color:' . $c['soft'] . ';">' . esc_html( trim( $sign[1] . ( '' !== $sign[1] ? ', ' : '' ) . $site ) ) . '</p>';
 	$ps = '';
 	if ( '' !== $phone ) {
 		/* translators: %s: phone number. */
 		$ps    = sprintf( __( 'P.S. If it’s easier to talk it through, call us on %s.', 'ccs-wp-theme' ), $phone );
-		$body .= '<p style="margin:22px 0 0;padding-top:18px;border-top:1px solid ' . $c['line'] . ';font-family:' . $sans . ';font-size:15px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html__( 'P.S. If it’s easier to talk it through, call us on', 'ccs-wp-theme' ) . ' <a href="' . esc_url( $tel ) . '" style="color:' . $c['plum'] . ';font-weight:600;white-space:nowrap;">' . esc_html( $phone ) . '</a>.</p>';
+		$body .= '<p style="margin:22px 0 0;padding-top:18px;border-top:1px solid ' . $c['line'] . ';font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html__( 'P.S. If it’s easier to talk it through, call us on', 'ccs-wp-theme' ) . ' <a href="' . esc_url( $tel ) . '" style="color:' . $c['plum'] . ';font-weight:600;white-space:nowrap;">' . esc_html( $phone ) . '</a>.</p>';
 	}
 
 	$why = $keep
-		? __( 'You asked for your results on our website and said we could get in touch about home care. Reply any time if you’d rather we didn’t.', 'ccs-wp-theme' )
+		? __( 'You asked for your results on our website and said we could get in touch about home care.', 'ccs-wp-theme' )
 		: __( 'You asked for your results on our website. We haven’t kept your details or added you to any list.', 'ccs-wp-theme' );
+
+	// The footer (client, 22 Dec 2026): the office address, the social
+	// links set in the Customizer (text, not icons: inboxes strip SVG), and
+	// an unsubscribe link for anyone who agreed to be contacted.
+	$address = implode( ', ', array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) get_theme_mod( 'ccs_contact_address', "The Maidstone Studios, New Cut Road\nMaidstone, Kent ME14 5NZ" ) ) ) ) ) );
+	$social  = array_filter(
+		array(
+			'Facebook' => (string) get_theme_mod( 'ccs_facebook_url', '' ),
+			'LinkedIn' => (string) get_theme_mod( 'ccs_linkedin_url', '' ),
+		)
+	);
+	$foot_a  = 'color:' . $c['soft'] . ';';
+	$foot    = esc_html( $site ) . ( '' !== $phone ? ' · <a href="' . esc_url( $tel ) . '" style="' . $foot_a . '">' . esc_html( $phone ) . '</a>' : '' ) . ' · <a href="' . esc_url( home_url( '/' ) ) . '" style="' . $foot_a . '">' . esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) . '</a>';
+	if ( '' !== $address ) {
+		$foot .= '<br>' . esc_html( $address );
+	}
+	if ( $social ) {
+		$links = array();
+		foreach ( $social as $net => $href ) {
+			$links[] = '<a href="' . esc_url( $href ) . '" style="' . $foot_a . '">' . esc_html( $net ) . '</a>';
+		}
+		$foot .= '<br>' . implode( ' · ', $links );
+	}
+	$foot .= '<br><br>' . esc_html( $why );
+	if ( $keep && '' !== $unsubscribe ) {
+		$foot .= ' <a href="' . esc_url( $unsubscribe ) . '" style="' . $foot_a . '">' . esc_html__( 'Don’t want any more emails? Unsubscribe', 'ccs-wp-theme' ) . '</a>';
+	}
 
 	$html = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' . esc_html( $subject ) . '</title>'
 		. '<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500&display=swap" rel="stylesheet">'
@@ -284,8 +321,8 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		. '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;">'
 		. '<tr><td style="padding:0 4px 20px;"><a href="' . esc_url( home_url( '/' ) ) . '"><img src="' . esc_url( $logo ) . '" width="190" height="32" alt="' . esc_attr( $site ) . '" style="display:block;width:190px;height:auto;border:0;"></a></td></tr>'
 		. '<tr><td class="ccs-card" style="padding:36px 36px 32px;background:#ffffff;border-radius:16px;">' . str_replace( '<h1 style=', '<h1 class="ccs-h1" style=', $body ) . '</td></tr>'
-		. '<tr><td style="padding:22px 8px 0;font-family:' . $sans . ';font-size:13px;line-height:1.6;color:' . $c['soft'] . ';text-align:center;">'
-		. esc_html( $site ) . ( '' !== $phone ? ' · <a href="' . esc_url( $tel ) . '" style="color:' . $c['soft'] . ';">' . esc_html( $phone ) . '</a>' : '' ) . ' · <a href="' . esc_url( home_url( '/' ) ) . '" style="color:' . $c['soft'] . ';">' . esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) . '</a><br>' . esc_html( $why )
+		. '<tr><td style="padding:22px 8px 0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';text-align:center;">'
+		. $foot
 		. '</td></tr></table>'
 		. '<!--[if mso]></td></tr></table><![endif]-->'
 		. '</td></tr></table></body></html>';
@@ -313,7 +350,14 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	if ( '' !== $ps ) {
 		$plain .= "\n" . $ps . "\n";
 	}
-	$plain .= "\n--\n" . $why . "\n";
+	$plain .= "\n--\n" . $site . ( '' !== $phone ? ' · ' . $phone : '' ) . "\n" . ( '' !== $address ? $address . "\n" : '' );
+	foreach ( $social as $net => $href ) {
+		$plain .= $net . ': ' . $href . "\n";
+	}
+	$plain .= "\n" . $why . "\n";
+	if ( $keep && '' !== $unsubscribe ) {
+		$plain .= __( 'Unsubscribe:', 'ccs-wp-theme' ) . ' ' . $unsubscribe . "\n";
+	}
 
 	return array(
 		'subject' => $subject,
@@ -332,7 +376,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
  * @param string                  $phone   Phone, may be empty.
  * @param string                  $summary The result, one item a line.
  * @param CCS_Email_Notifications $mailer  The mailer.
- * @return void
+ * @return int The enquiry's ID, or 0 if it could not be kept.
  */
 function ccs_finder_email_keep( $name, $email, $phone, $summary, $mailer ) {
 	$post_id = wp_insert_post(
@@ -346,7 +390,7 @@ function ccs_finder_email_keep( $name, $email, $phone, $summary, $mailer ) {
 		true
 	);
 	if ( is_wp_error( $post_id ) ) {
-		return;
+		return 0;
 	}
 	update_post_meta( $post_id, 'enquiry_name', $name );
 	update_post_meta( $post_id, 'enquiry_email', $email );
@@ -356,4 +400,70 @@ function ccs_finder_email_keep( $name, $email, $phone, $summary, $mailer ) {
 	update_post_meta( $post_id, 'enquiry_status', 'new' );
 	update_post_meta( $post_id, 'enquiry_followup_consent', gmdate( 'c' ) );
 	$mailer->notify_office( $post_id );
+	return (int) $post_id;
 }
+
+/**
+ * The secret that proves an unsubscribe link came from our email.
+ *
+ * @param int    $id    Enquiry ID.
+ * @param string $email The address it was sent to.
+ * @return string
+ */
+function ccs_finder_unsubscribe_token( $id, $email ) {
+	return substr( hash_hmac( 'sha256', (int) $id . '|' . strtolower( (string) $email ), wp_salt( 'auth' ) ), 0, 24 );
+}
+
+/**
+ * The unsubscribe address for one enquiry.
+ *
+ * @param int    $id    Enquiry ID.
+ * @param string $email The address it was sent to.
+ * @return string
+ */
+function ccs_finder_unsubscribe_url( $id, $email ) {
+	return add_query_arg(
+		array(
+			'ccs_unsubscribe' => (int) $id,
+			't'               => ccs_finder_unsubscribe_token( $id, $email ),
+		),
+		home_url( '/' )
+	);
+}
+
+/**
+ * Following an unsubscribe link: withdraw the consent to be contacted, note
+ * when, and say so plainly. The enquiry itself stays, so the office still
+ * sees what was asked. A link that doesn't check out changes nothing and
+ * says the same thing, so it can't be used to learn who has enquired.
+ *
+ * @return void
+ */
+function ccs_finder_unsubscribe_handle() {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the token is the check.
+	if ( ! isset( $_GET['ccs_unsubscribe'], $_GET['t'] ) ) {
+		return;
+	}
+	$id    = absint( $_GET['ccs_unsubscribe'] );
+	$token = sanitize_text_field( wp_unslash( (string) $_GET['t'] ) );
+	// phpcs:enable
+	$email = $id && 'enquiry' === get_post_type( $id ) ? (string) get_post_meta( $id, 'enquiry_email', true ) : '';
+	if ( '' !== $email && hash_equals( ccs_finder_unsubscribe_token( $id, $email ), $token ) ) {
+		if ( ! get_post_meta( $id, 'enquiry_unsubscribed', true ) ) {
+			delete_post_meta( $id, 'enquiry_followup_consent' );
+			update_post_meta( $id, 'enquiry_unsubscribed', gmdate( 'c' ) );
+			// In the notes, so the office sees it on the enquiry.
+			$notes = trim( (string) get_post_meta( $id, 'enquiry_notes', true ) );
+			/* translators: %s: date. */
+			$line  = sprintf( __( 'Unsubscribed from emails on %s. Please don’t send them anything more by email.', 'ccs-wp-theme' ), wp_date( 'j F Y' ) );
+			update_post_meta( $id, 'enquiry_notes', '' !== $notes ? $notes . "\n\n" . $line : $line );
+		}
+	}
+	nocache_headers();
+	wp_die(
+		'<h1>' . esc_html__( 'You’re unsubscribed', 'ccs-wp-theme' ) . '</h1><p>' . esc_html__( 'We won’t email you again about your Finding what fits results. The email you already have is yours to keep.', 'ccs-wp-theme' ) . '</p><p><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Back to our website', 'ccs-wp-theme' ) . '</a></p>',
+		esc_html__( 'You’re unsubscribed', 'ccs-wp-theme' ),
+		array( 'response' => 200 )
+	);
+}
+add_action( 'template_redirect', 'ccs_finder_unsubscribe_handle', 1 );

@@ -480,11 +480,19 @@ class CCS_Email_Notifications {
 			return false;
 		}
 
-		$boundary = 'ccs-' . wp_generate_password( 16, false );
-		$headers  = array(
-			'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
+		/*
+		 * Built by PHPMailer, not by hand (22 Dec 2026). The hand-built
+		 * multipart body went out with one quoted-printable encoding over the
+		 * whole message, boundaries and part headers included
+		 * ("charset=3DUTF-8"), which is not valid email: inboxes could show
+		 * garbled text or an empty message. And wp_mail() never read a
+		 * charset from a header that names a boundary, so subjects went out
+		 * as "=??Q?…". Now the HTML is the body, the plain text is PHPMailer's
+		 * AltBody, and PHPMailer builds the parts and encodes each one.
+		 */
+		$headers = array(
+			'Content-Type: text/html; charset=UTF-8',
 			'From: ' . $this->get_from_header(),
-			'MIME-Version: 1.0',
 		);
 
 		$reply_to = get_theme_mod( self::SETTING_REPLY_TO, '' );
@@ -492,10 +500,12 @@ class CCS_Email_Notifications {
 			$headers[] = 'Reply-To: ' . $reply_to;
 		}
 
-		$plain_part = "Content-Type: text/plain; charset=UTF-8\r\n\r\n" . $plain_body;
-		$html_part  = "Content-Type: text/html; charset=UTF-8\r\n\r\n" . $html_body;
-		$body       = "--{$boundary}\r\n{$plain_part}\r\n--{$boundary}\r\n{$html_part}\r\n--{$boundary}--";
-
-		return wp_mail( $to, $subject, $body, $headers );
+		$alt = static function ( $phpmailer ) use ( $plain_body ) {
+			$phpmailer->AltBody = $plain_body;
+		};
+		add_action( 'phpmailer_init', $alt );
+		$sent = wp_mail( $to, $subject, $html_body, $headers );
+		remove_action( 'phpmailer_init', $alt );
+		return $sent;
 	}
 }

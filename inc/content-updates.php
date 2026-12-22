@@ -994,6 +994,7 @@ function ccs_content_update_steps() {
 		'ccs_faq_same_rates_2026_12b',
 		'ccs_faq_same_rates_2026_12c',
 		'ccs_referral_brain_injury_link_2026_12',
+		'ccs_finder_signoff_not_zoe_2026_12',
 	);
 }
 
@@ -3170,5 +3171,27 @@ function ccs_referral_brain_injury_link_2026_12() {
 	$new = str_replace( $old, 'the <a href="https://braininjurygroup.co.uk/">Brain Injury Group</a>', $html );
 	if ( '' !== trim( $new ) && $new !== $html ) {
 		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
+	}
+}
+
+/**
+ * The Finding what fits email was signed "Zoe Commons | Domiciliary Care
+ * Manager", but Zoe has left CCS (client, 22 Dec 2026). A saved value that
+ * still names her is cleared, so the email falls back to the default,
+ * Keelie Varney, Care Manager (client: "probably Keelie"). Any other saved
+ * name is left alone.
+ *
+ * @return void
+ */
+function ccs_finder_signoff_not_zoe_2026_12() {
+	if ( get_option( 'ccs_finder_signoff_not_zoe_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_finder_signoff_not_zoe_2026_12', '1', false );
+	foreach ( array( 'finder_email_from', 'ccs_copy_finder_email_from' ) as $mod ) {
+		$saved = get_theme_mod( $mod, null );
+		if ( is_string( $saved ) && false !== stripos( $saved, 'zoe' ) ) {
+			remove_theme_mod( $mod );
+		}
 	}
 }
