@@ -682,7 +682,7 @@ function ccs_booklet_html( $slug ) {
 				} elseif ( 'compare' === $row[2] && ! empty( $b['compare']['lede'] ) ) {
 					$about = $b['compare']['lede'];
 				} elseif ( 'end' === $row[2] ) {
-					$about = ! empty( $b['ours']['lede'] ) ? $b['ours']['lede'] : __( 'A first conversation is free, takes about twenty minutes, and there’s nothing to sign.', 'ccs-wp-theme' );
+					$about = ! empty( $b['ours']['lede'] ) ? $b['ours']['lede'] : __( 'A first conversation is free, and there’s nothing to sign.', 'ccs-wp-theme' );
 				}
 				?>
 				<li><span class="bk-toc__num"><?php echo (int) $page_of[ $row[2] ] + 1; ?></span><span class="bk-toc__text"><span class="bk-toc__title"><?php echo esc_html( $row[1] ); ?></span><?php if ( '' !== $about ) : ?><span class="bk-toc__about"><?php echo esc_html( $about ); ?></span><?php endif; ?></span></li>
@@ -1278,7 +1278,7 @@ function ccs_booklets_more() {
 		'what-a-care-plan-should-contain' => array(
 			'layout'   => 'sheet', // The plain design the client liked: see care-guide-sheets.php.
 			// Copy researched 22 Dec 2026 (docs/care-guide-copy/what-a-care-plan-should-contain.md), then cut to seven
-			// checks a page after the design review; the notes moved to 'knowing'. Not yet approved by the client.
+			// checks a page after the design review. The client had the 'Worth knowing' notes page removed; those notes are in the copy doc. Not yet approved by the client.
 			'title'    => __( 'What a care plan should contain', 'ccs-wp-theme' ),
 			'accent'   => __( 'care plan', 'ccs-wp-theme' ),
 			'subtitle' => __( 'What a good care plan includes, so every carer knows the person, and you can check it’s right.', 'ccs-wp-theme' ),
@@ -1374,18 +1374,6 @@ function ccs_booklets_more() {
 					),
 					'ask' => __( 'What has the person said about the future?', 'ccs-wp-theme' ),
 					'tip' => __( 'Note anything they’ve told you about the care they would, or wouldn’t, want.', 'ccs-wp-theme' ),
-				),
-			),
-			'knowing'  => array(
-				'title' => __( 'Worth knowing', 'ccs-wp-theme' ),
-				'about' => __( 'Six things that help when you’re reading a care plan.', 'ccs-wp-theme' ),
-				'items' => array(
-					array( __( '“This is me”', 'ccs-wp-theme' ), __( 'For someone living with dementia, the Alzheimer’s Society’s free “This is me” leaflet is a simple way to set down who they are.', 'ccs-wp-theme' ) ),
-					array( __( 'Records', 'ccs-wp-theme' ), __( 'A record of each visit should be kept, and the person offered a copy. They can also ask for a copy of all their care records, and should normally get it within a month.', 'ccs-wp-theme' ) ),
-					array( __( 'Help with medicines', 'ccs-wp-theme' ), __( 'Carers should only give the help with medicines that is written into the plan, and should record it every time.', 'ccs-wp-theme' ) ),
-					array( __( 'Reviews', 'ccs-wp-theme' ), __( 'National guidance says a plan should be reviewed within six weeks of care starting, then at least once a year.', 'ccs-wp-theme' ) ),
-					array( __( 'If someone might go missing', 'ccs-wp-theme' ), __( 'Kent Police run the Herbert Protocol for people with dementia. You fill in a profile online, on the Safe and Found website.', 'ccs-wp-theme' ) ),
-					array( __( 'Who decides', 'ccs-wp-theme' ), __( 'The law assumes a person can make their own decisions unless it’s shown that they can’t. A health and welfare attorney can only decide when the person can’t. Registering one costs £92 and takes 8 to 10 weeks.', 'ccs-wp-theme' ) ),
 				),
 			),
 			'ours'     => array(

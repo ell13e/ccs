@@ -46,7 +46,7 @@
 .bs-start::before { content: ""; position: absolute; inset: 0 0 auto; height: 86mm; background: var(--tint); }
 .bs-start__top { height: 60mm; }
 .bs .bs-steps { display: grid; gap: 13mm; margin-top: 18mm; }
-.bs-steps h3, .bs-points h3 { font-family: "Lora", serif; font-weight: 700; font-size: 21pt; line-height: 1.2; }
+.bs-steps h3 { font-family: "Lora", serif; font-weight: 700; font-size: 21pt; line-height: 1.2; }
 .bs .bs-steps p { margin-top: 4mm; }
 /* The note follows the steps; it is not pushed to the foot, which left a hole. */
 .bs.bs-start .bs-note { margin-top: 16mm; }
@@ -66,16 +66,13 @@
 .bs-lines { margin-top: auto; }
 .bs-lines span { display: block; height: 13.5mm; border-bottom: 0.25mm solid var(--line); }
 
-/* Worth knowing: the notes that used to interrupt the checklists, as the
-   same numbered rows as Before you start, a little tighter so six fit. */
-.bs .bs-steps--tight { gap: 6mm; margin-top: 11mm; }
-.bs-steps--tight h3 { font-size: 18pt; }
-.bs .bs-steps--tight p { margin-top: 2mm; }
-
-/* How we work: Before you start's layout with four rows, then the small
-   print at the foot with clear space above it. */
-.bs.bs-ours .bs-steps { gap: 8mm; margin-top: 14mm; }
-.bs.bs-ours .bs-steps p { margin-top: 3mm; }
+/* How we work: the opening line set large in the tinted top, then four
+   facts in one column with plum headings (no numbers: they are not steps),
+   and the small print at the foot. */
+.bs.bs-ours .bs-lede { font-family: "Lora", serif; font-size: 21pt; line-height: 1.35; }
+.bs-points { display: grid; gap: 9mm; margin-top: 16mm; }
+.bs-points h3 { font-family: "Lora", serif; font-weight: 700; font-size: 18pt; line-height: 1.25; color: var(--plum); }
+.bs .bs-points p { margin-top: 2.5mm; }
 .bs.bs-ours .bs-note { margin-top: auto; padding-top: 9mm; font-size: 11.5pt; }
 .bs.bs-ours .bs-note + .bs-note { margin-top: 2.5mm; padding-top: 0; }
 
@@ -89,7 +86,7 @@
 .bs.bs-back .bs-title { font-weight: 400; font-size: 40pt; line-height: 1.1; white-space: nowrap; }
 .bs.bs-back .bs-lede { margin-top: 4mm; font-size: 15pt; }
 .bs-back__call { display: flex; flex-direction: column; align-items: center; }
-.bs .bs-back__call .bs-back__phone { order: 1; font-family: "Lora", serif; font-weight: 600; font-size: 44pt; line-height: 1.1; color: var(--mint); white-space: nowrap; }
+.bs .bs-back__call .bs-back__phone { order: 1; font-family: "Lora", serif; font-weight: 600; font-size: 44pt; line-height: 1.1; color: #fff; white-space: nowrap; }
 .bs .bs-back__call .bs-back__hours { order: 2; margin-top: 1mm; font-size: 14pt; line-height: 1.4; }
 .bs-back__call figure { order: 3; box-sizing: border-box; width: 26mm; height: 26mm; margin-top: 12mm; padding: 2mm; border-radius: 2mm; background: #fff; }
 .bs-back__call figure img { display: block; width: 100%; height: 100%; }
@@ -110,3 +107,9 @@
 .bs-back--split .bs-back__call { margin-top: 8.20mm; }
 .bs-back--split .bs-back__call figure { margin-top: 11.50mm; }
 .bs-back--split .bs-back__logo { margin-top: 16.20mm; }
+
+/* TRIAL: flat plum bands at the top and foot of the inside pages. */
+.bs:not(.bs-cover):not(.bs-back) { box-shadow: inset 0 7mm 0 var(--plum); }
+.bs:not(.bs-cover):not(.bs-back)::after { content: ""; position: absolute; inset: auto 0 0; height: 19mm; background: var(--plum); }
+.bs.bs-start::before { top: 7mm; height: 79mm; }
+.bs .bs-foot { z-index: 1; bottom: 7.2mm; color: #fff; }

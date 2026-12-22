@@ -121,12 +121,15 @@ function ccs_booklet_sheet_pages( $b, $h ) {
 <section class="bk-sheet bs bs-knowing" data-page="knowing">
 	<div class="bs-main bs-fit">
 		<h2 class="bs-title"><?php echo esc_html( $b['knowing']['title'] ); ?></h2>
-		<?php // The same numbered rows as Before you start (client: the two-column version was "ugly"). ?>
-		<ol class="bs-steps bs-steps--tight">
-			<?php foreach ( $b['knowing']['items'] as $n => $item ) : ?>
-			<li><span class="bs-big"><?php echo esc_html( $num( $n + 1 ) ); ?></span><div><h3><?php echo esc_html( $item[0] ); ?></h3><p><?php echo esc_html( $item[1] ); ?></p></div></li>
+		<?php // No numbers: these are facts, not steps. Heading in a left column, text beside it, and one fact set large in a tinted band at the foot (guide design research, 22 Dec 2026). ?>
+		<div class="bs-labels">
+			<?php foreach ( $b['knowing']['items'] as $item ) : ?>
+			<div><h3><?php echo esc_html( $item[0] ); ?></h3><p><?php echo esc_html( $item[1] ); ?></p></div>
 			<?php endforeach; ?>
-		</ol>
+		</div>
+		<?php if ( ! empty( $b['knowing']['pull'] ) ) : ?>
+		<p class="bs-pull"><?php echo esc_html( $b['knowing']['pull'] ); ?></p>
+		<?php endif; ?>
 	</div>
 	<?php echo $foot( 'knowing' ); ?>
 </section>
@@ -138,12 +141,12 @@ function ccs_booklet_sheet_pages( $b, $h ) {
 			<h2 class="bs-title"><?php echo esc_html( $b['ours']['title'] ); ?></h2>
 			<p class="bs-lede"><?php echo esc_html( $b['ours']['lede'] ); ?></p>
 		</div>
-		<?php // Numbered like Before you start. A version without numbers was tried and the client called it ugly. ?>
-		<ol class="bs-steps">
-			<?php foreach ( $b['ours']['points'] as $n => $pt ) : ?>
-			<li><span class="bs-big"><?php echo esc_html( $num( $n + 1 ) ); ?></span><div><h3><?php echo esc_html( $pt[0] ); ?></h3><p><?php echo esc_html( $pt[1] ); ?></p></div></li>
+		<?php // No numbers: four facts with plum headings in one column under a large opening line. The client chose this from three rendered options (22 Dec 2026). ?>
+		<div class="bs-points">
+			<?php foreach ( $b['ours']['points'] as $pt ) : ?>
+			<div><h3><?php echo esc_html( $pt[0] ); ?></h3><p><?php echo esc_html( $pt[1] ); ?></p></div>
 			<?php endforeach; ?>
-		</ol>
+		</div>
 		<p class="bs-note"><strong><?php esc_html_e( 'Where the facts in this guide come from:', 'ccs-wp-theme' ); ?></strong> <?php echo esc_html( implode( '; ', $b['sources'] ) . '.' ); ?></p>
 		<p class="bs-note"><?php echo esc_html( $h['brand'] . ', ' . $h['address'] . '.' ); ?> <?php /* translators: %s: month and year. */ echo esc_html( sprintf( __( 'Information checked %s. This guide is general information, not advice about a particular person’s care.', 'ccs-wp-theme' ), $b['checked'] ) ); ?></p>
 	</div>
