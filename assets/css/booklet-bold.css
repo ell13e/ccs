@@ -1,0 +1,126 @@
+/* The bold care guide layout (inc/care-guide-bold.php). Loaded after
+   booklet.css. Flat colour pages, one looping line, large drawings. Brand
+   colours only: plum, deep plum, lilac and white grounds, with mint as the
+   accent and never a page colour (client, 22 Dec 2026). Every text and
+   ground pair is at least 4.5:1; body text is 13pt. */
+
+.bb { --margin: 18mm; --line-c: var(--mint); color: var(--ink); font-size: 13pt; line-height: 1.5; }
+.bb > * { position: absolute; }
+.bb h1, .bb h2, .bb h3, .bb p, .bb ol, .bb figure { margin: 0; padding: 0; color: inherit; }
+.bb p, .bb li, .bb th, .bb td { font-size: 13pt; line-height: 1.5; }
+.bb h1, .bb h2, .bb h3, .bb-num, .bb-phone, .bb-circle__big, .bb-savings__big, .bb-end__phone { font-family: "Lora", serif; font-weight: 600; }
+.bb h2 { left: var(--margin); font-size: 38pt; line-height: 1.05; }
+.bb h3 { font-size: 17pt; line-height: 1.25; }
+.bb .bb-lede { font-size: 16pt; font-weight: 600; line-height: 1.45; }
+.bb-line { color: var(--line-c); overflow: visible; }
+.bb-art { object-fit: contain; }
+
+.bb--plum { background: var(--plum); color: #fff; }
+.bb--deep { background: #332659; color: #fff; }
+.bb--pop { background: var(--pop); color: #fff; }
+.bb--lilac { background: #dcd5f0; }
+.bb--white { background: #fff; }
+.bb--lilac h2, .bb--white h2, .bb--lilac h3, .bb--white h3 { color: var(--plum); }
+
+.bb-foot { left: var(--margin); right: var(--margin); bottom: 10mm; display: flex; justify-content: space-between; font-size: 10pt; line-height: 1.2; }
+.bb-foot span:last-child { font-family: "Lora", serif; font-weight: 600; font-size: 13pt; }
+
+.bb-points { display: grid; gap: 6mm; }
+.bb-points h3 { margin-bottom: 1mm; }
+.bb .bb-phone { font-size: 24pt; line-height: 1.25; white-space: nowrap; }
+.bb-circle { display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 50%; background: var(--plum); color: #fff; text-align: center; }
+.bb .bb-circle h3 { color: #fff; }
+
+/* Cover */
+.bb-cover__logo { top: 18mm; left: var(--margin); width: 58mm; }
+.bb-cover h1 { top: 50mm; left: var(--margin); width: 170mm; font-size: 68pt; line-height: 1; }
+.bb .bb-cover__sub { top: 128mm; left: var(--margin); width: 88mm; font-size: 16pt; line-height: 1.45; }
+.bb-cover__line { top: 170mm; left: -34mm; width: 176mm; }
+.bb-cover__art { right: 14mm; bottom: 14mm; height: 138mm; }
+.bb .bb-cover__foot { left: var(--margin); bottom: 14mm; font-weight: 600; }
+
+/* At a glance: the four routes, then a deep band with where to start. */
+.bb-glance { --line-c: #fff; }
+.bb-glance__line { top: 4mm; right: -46mm; width: 104mm; transform: scaleX(-1); }
+.bb-glance h2 { top: 24mm; }
+.bb-glance > .bb-lede { top: 44mm; left: var(--margin); width: 150mm; }
+.bb-grid { top: 74mm; left: var(--margin); right: var(--margin); display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 14mm; }
+.bb .bb-num { font-size: 40pt; line-height: 1; color: var(--plum); }
+.bb-grid h3 { margin: 1mm 0; font-size: 19pt; }
+.bb .bb-grid__who { margin-top: 1mm; font-weight: 600; }
+.bb-start { left: 0; right: 0; bottom: 0; height: 86mm; padding: 10mm var(--margin) 0; box-sizing: border-box; background: #332659; color: #fff; }
+.bb .bb-start h3 { margin-bottom: 5mm; font-size: 24pt; color: var(--mint); }
+.bb-start ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9mm; list-style: none; counter-reset: n; }
+.bb-start li { counter-increment: n; }
+.bb-start li::before, .bb-nhs li::before { content: counter(n); display: grid; place-items: center; width: 11mm; height: 11mm; margin-bottom: 3mm; border-radius: 50%; background: var(--mint); font-family: "Lora", serif; font-weight: 600; font-size: 16pt; line-height: 1; color: var(--ink); }
+.bb-glance .bb-foot { color: #fff; }
+
+/* Help from the council */
+.bb-council h2 { top: 26mm; width: 76mm; font-size: 34pt; line-height: 1.1; }
+.bb-council .bb-text { top: 28mm; left: 96mm; width: 96mm; display: grid; gap: 7mm; }
+.bb-council__art { left: -12mm; bottom: 24mm; width: 116mm; }
+.bb-council__line { top: 139mm; left: 44mm; height: 70mm; transform: rotate(18deg); }
+.bb-council .bb-circle { right: 14mm; bottom: 26mm; width: 70mm; height: 70mm; padding: 0 8mm; box-sizing: border-box; }
+.bb .bb-circle__big { margin-bottom: 1mm; font-size: 32pt; line-height: 1.05; }
+.bb-council .bb-circle p:last-child { font-size: 12pt; line-height: 1.4; }
+
+/* Savings and your home */
+.bb-savings { --line-c: var(--pop); }
+.bb-savings h2 { top: 26mm; font-size: 28pt; }
+.bb .bb-savings__big { top: 46mm; left: 15mm; font-size: 150pt; line-height: 1; letter-spacing: -0.02em; color: var(--mint); }
+.bb .bb-savings__say { top: 108mm; left: var(--margin); width: 124mm; font-size: 21pt; line-height: 1.35; }
+.bb-savings__line { top: 126mm; right: -52mm; width: 150mm; }
+.bb-savings__more { left: var(--margin); right: var(--margin); bottom: 27mm; }
+.bb-savings__more .bb-lede { width: 120mm; }
+.bb-savings__more .bb-points { grid-template-columns: repeat(3, 1fr); gap: 8mm; margin: 7mm 0; }
+.bb-savings h3 { color: var(--mint); }
+
+/* Attendance Allowance: lilac, with the photo across the foot and the
+   helpline in a circle that sits over its corner. */
+.bb-allowance h2 { top: 24mm; }
+.bb-allowance > .bb-lede { top: 44mm; left: var(--margin); width: 140mm; }
+.bb-allowance .bb-points { top: 76mm; left: var(--margin); right: var(--margin); grid-template-columns: repeat(3, 1fr); gap: 8mm; }
+.bb-allowance > .bb-tip { top: 128mm; left: var(--margin); width: 96mm; }
+.bb-allowance__photo { left: 0; bottom: 22mm; width: 210mm; height: 122mm; object-fit: cover; }
+.bb-allowance .bb-circle { right: 12mm; top: 126mm; width: 80mm; height: 80mm; }
+.bb-allowance .bb-circle p { font-size: 12pt; }
+.bb-allowance .bb-circle .bb-phone { font-size: 23pt; }
+
+/* NHS Continuing Healthcare */
+.bb-nhs h2 { top: 26mm; width: 120mm; }
+.bb-nhs > .bb-lede { top: 60mm; left: var(--margin); width: 108mm; }
+.bb-nhs__art { top: 16mm; right: 4mm; width: 76mm; }
+.bb-nhs__line { top: 150mm; left: 12mm; height: 172mm; transform: rotate(180deg); }
+.bb-nhs ol { top: 90mm; left: 84mm; width: 108mm; gap: 5mm; list-style: none; counter-reset: n; }
+.bb-nhs li { counter-increment: n; display: grid; grid-template-columns: 11mm 1fr; column-gap: 5mm; }
+.bb-nhs li::before { grid-row: 1 / 3; }
+.bb-nhs .bb-foot { left: 84mm; }
+.bb-nhs__foot { left: 84mm; width: 108mm; bottom: 24mm; display: grid; gap: 5mm; }
+
+/* Keeping track */
+.bb-track h2 { top: 26mm; }
+.bb-track > .bb-lede { top: 47mm; left: var(--margin); width: 130mm; }
+.bb-track__line { top: 12mm; right: -22mm; width: 70mm; }
+.bb-track table { top: 72mm; left: var(--margin); width: 174mm; border-collapse: collapse; table-layout: fixed; }
+.bb-track th, .bb-track td { padding: 3mm 3mm 0; border: 0.3mm solid var(--line); text-align: left; vertical-align: top; font-weight: 600; line-height: 1.35; }
+.bb-track thead th { padding: 0 3mm 2.5mm; border-width: 0 0 0.3mm; color: var(--plum); }
+.bb-track thead td { width: 50mm; border-width: 0 0 0.3mm; }
+.bb-track tbody tr { height: 24mm; }
+.bb-track tbody th { padding-left: 0; border-left: 0; }
+.bb-track tbody td:last-child { border-right: 0; }
+.bb-track > .bb-tip { left: var(--margin); right: var(--margin); bottom: 22mm; }
+
+/* How we can help */
+.bb-end h2 { top: 26mm; }
+.bb-end__ours { top: 48mm; left: var(--margin); width: 104mm; display: grid; gap: 3mm; }
+.bb-end__art { top: 30mm; right: 4mm; width: 78mm; }
+.bb-end__line { top: 187mm; right: -2mm; height: 66mm; }
+.bb-end__call { top: 126mm; left: var(--margin); width: 124mm; }
+.bb-end__call h3 { margin-bottom: 2mm; font-size: 27pt; }
+.bb .bb-end__phone { margin-top: 4mm; font-size: 52pt; line-height: 1.1; white-space: nowrap; color: var(--mint); }
+.bb .bb-end__web { margin-top: 5mm; }
+.bb-end__web strong { font-size: 14.5pt; }
+.bb-end__qr { right: 20mm; top: 136mm; text-align: center; font-weight: 600; font-size: 12pt; }
+.bb-end__qr img { width: 34mm; height: 34mm; margin-bottom: 2mm; padding: 2.5mm; border-radius: 3mm; background: #fff; }
+.bb-end__small { left: var(--margin); right: 62mm; bottom: 20mm; display: grid; gap: 1.5mm; }
+.bb .bb-end__small p { font-size: 10pt; line-height: 1.4; }

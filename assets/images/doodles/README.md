@@ -138,3 +138,12 @@ library, the download may need registering against this project in that account.
 | wheelbarrow.webp | Gardening Doodle Illustration Elements | 20 | 360x305 | heavier, rounded |
 | window.webp | Morning Routine Doodle Illustration Elements | 15 | 286x360 | near as drawn |
 | wool.webp | Cozy Winter Doodle Illustration Elements | 24 | 360x252 | near as drawn |
+
+## print/ (booklets)
+
+The printable care guide booklets use `print/<name>.png`: the same drawings taken
+again from the pack's own artboard PNG, at the line weight as drawn (not
+thickened), recoloured to plum, cropped, and about twice the web size so they stay
+sharp in print. Drawings drawn in grey in the pack were lifted to full plum so
+the set matches. Added 22 Dec 2026 after the client said the booklet doodles
+were too thick.

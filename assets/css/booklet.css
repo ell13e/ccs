@@ -1,0 +1,688 @@
+/*
+ * Care guide booklets (inc/care-guide-booklets.php), printed to A4 PDF.
+ *
+ * Rebuilt 22 Dec 2026 on the ebook template the client loved ("USE THIS AS
+ * DESIGN INSPO"). An earlier pass kept only its frame and title bands, in
+ * dark plum, and looked "NOTHING like" it. What makes the template itself:
+ * a light, bright main colour used in big blocks; photos on almost every
+ * page; a large bold serif in white on the colour; pages built from blocks
+ * (photo with a title tab over it, round photo with stacked tags, number
+ * squares, tinted panels); a few handwritten words; a colour bar footer
+ * with spaced capitals.
+ *
+ * In CCS colours: the template's pink is --pop, a lighter step of the brand
+ * plum (white text on it is 4.98:1, so it passes for any size); its peach
+ * is the brand mint; its pale pink is the lilac tint. Photos are the
+ * licensed stock set the site already uses, cropped only. The client's
+ * doodles sit in a white circle on each section photo. The handwriting is
+ * her Sketchbook Doodle font, a few words at a time.
+ *
+ * Every page is a fixed A4 sheet with no printer margins.
+ */
+
+@font-face { font-family: "Open Sans"; src: url("../fonts/open-sans-latin.woff2") format("woff2"); font-weight: 300 800; font-style: normal; }
+@font-face { font-family: "Lora"; src: url("../fonts/lora-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+@font-face { font-family: "Sketchbook Doodle"; src: url("../fonts/sketchbook-doodle.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+
+:root {
+	--pop: #7563b6;
+	--plum: #564298;
+	--ink: #2b2347;
+	--ink-soft: #5b5670;
+	--tint: #f1eff7;
+	--mint: #a8ddd4;
+	--mint-tint: #e3f4f1;
+	--line: #cdc7de;
+}
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body.bk {
+	margin: 0;
+	font-family: "Open Sans", sans-serif;
+	font-size: 12pt;
+	line-height: 1.55;
+	color: var(--ink);
+	background: #fff;
+}
+
+@media screen {
+	body.bk { background: #e9e6f0; padding: 24px 0; }
+	.bk-sheet { margin: 0 auto 24px; box-shadow: 0 2px 12px rgba(43, 35, 71, 0.12); }
+}
+
+p, h1, h2, h3 { margin: 0; }
+
+img { display: block; }
+
+.bk-fill { width: 100%; height: 100%; object-fit: cover; }
+.bk-fill-contain { width: 100%; height: 100%; object-fit: contain; }
+
+.bk-hand { font-family: "Sketchbook Doodle", "Lora", serif; font-weight: 400; line-height: 1.05; }
+
+/* One A4 page. */
+.bk-sheet {
+	position: relative;
+	width: 210mm;
+	height: 297mm;
+	overflow: hidden;
+	background: #fff;
+	break-after: page;
+}
+
+.bk-sheet:last-child { break-after: auto; }
+
+.bk-body {
+	position: absolute;
+	top: 20mm;
+	left: 20mm;
+	right: 20mm;
+	bottom: 22mm;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+/* Footer: the template's colour bar, name left, page number right. */
+.bk-foot {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 12mm;
+	padding: 0 20mm;
+	background: var(--pop);
+	font-size: 10pt;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #fff;
+}
+
+/* Type. */
+.bk-display { margin: 0 0 8mm; font-family: "Lora", serif; font-weight: 600; font-size: 36pt; line-height: 1.05; color: var(--plum); }
+.bk-kicker { margin: 0 0 1mm; font-size: 28pt; color: var(--pop); }
+.bk-caps { margin: 6mm 0 3mm; font-size: 10.5pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--plum); }
+.bk-lede { margin: 0 0 4mm; font-size: 13pt; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.bk-p { margin: 0 0 3mm; color: var(--ink-soft); }
+
+/* Cover: photo full bleed, the colour block over its top with a slanted
+   edge, a round badge on the slant, a colour bar at the foot. */
+.bk-cover__photo { position: absolute; top: 100mm; left: 0; width: 100%; height: 185mm; object-fit: cover; }
+.bk-cover__block {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 158mm;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 30mm 22mm 34mm;
+	background: var(--pop);
+	clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+	text-align: center;
+	color: #fff;
+}
+.bk-cover__logo { position: absolute; top: 16mm; left: 50%; width: 56mm; margin-left: -28mm; }
+.bk-cover__hand { margin: 6mm 0 3mm; font-size: 30pt; color: var(--mint); }
+.bk-cover__title { margin: 0 0 5mm; font-family: "Lora", serif; font-weight: 600; font-size: 40pt; line-height: 1.05; }
+.bk-cover__sub { max-width: 140mm; font-size: 13pt; line-height: 1.45; }
+.bk-cover__badge {
+	position: absolute;
+	top: 128mm;
+	right: 20mm;
+	display: grid;
+	place-items: center;
+	width: 38mm;
+	height: 38mm;
+	padding: 5mm;
+	border: 1.6mm solid #fff;
+	border-radius: 50%;
+	background: var(--mint);
+	font-weight: 600;
+	font-size: 11pt;
+	line-height: 1.25;
+	letter-spacing: 0.06em;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--ink);
+}
+.bk-cover__bar {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 14mm;
+	padding: 0 20mm;
+	background: var(--pop);
+	font-size: 10.5pt;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #fff;
+}
+
+/* Contents: a tall photo strip down the left, the list on a tinted page. */
+.bk-toc-page { background: var(--tint); }
+.bk-toc-page__side { position: absolute; top: 0; left: 0; bottom: 12mm; width: 64mm; }
+.bk-toc-page__body { left: 78mm; top: 26mm; }
+.bk-toc { margin: 0; padding: 0; list-style: none; }
+.bk-toc li {
+	display: grid;
+	grid-template-columns: 11mm 1fr;
+	gap: 0 4mm;
+	align-items: center;
+	margin-bottom: 3mm;
+	padding: 2.5mm 4mm 2.5mm 2.5mm;
+	border-radius: 2mm;
+	background: #fff;
+	font-size: 12.5pt;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.bk-toc__num { display: grid; place-items: center; width: 11mm; height: 11mm; border-radius: 50%; background: var(--pop); font-family: "Lora", serif; font-weight: 600; color: #fff; }
+
+/* Welcome page: round photo, stacked tags, a signature. */
+.bk-welcome .bk-body { top: 14mm; }
+.bk-welcome__top { display: flex; flex-direction: column; align-items: center; margin-bottom: 6mm; }
+.bk-round { width: 52mm; height: 52mm; overflow: hidden; border: 2mm solid var(--mint); border-radius: 50%; }
+.bk-tags { display: flex; flex-direction: column; align-items: center; margin-top: -7mm; }
+.bk-tag { display: inline-block; padding: 1.5mm 6mm 2mm; background: var(--pop); font-family: "Lora", serif; font-weight: 600; font-size: 22pt; line-height: 1.1; color: #fff; transform: rotate(-2deg); }
+.bk-tag--mint { margin-bottom: -1mm; padding: 1mm 5mm; background: var(--mint); font-family: "Sketchbook Doodle", serif; font-weight: 400; font-size: 20pt; color: var(--plum); transform: rotate(-4deg) translateX(-8mm); }
+.bk-sign { margin: 0; font-size: 20pt; color: var(--pop); }
+
+/* Numbered steps: the template's number squares beside tinted rows. */
+.bk-steps { margin: 0 0 4mm; padding: 0; list-style: none; counter-reset: step; }
+.bk-steps li { position: relative; display: flex; align-items: center; min-height: 11mm; margin: 0 0 2mm; padding: 1.5mm 5mm 1.5mm 17mm; background: var(--tint); line-height: 1.4; counter-increment: step; }
+.bk-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; bottom: 0; display: grid; place-items: center; width: 12mm; background: var(--mint); font-family: "Lora", serif; font-weight: 600; font-size: 16pt; color: var(--plum); }
+
+/* Tip: a mint panel with a handwritten label. */
+.bk-tip { margin-top: auto; padding: 3mm 6mm 4mm; border-left: 2mm solid var(--pop); background: var(--mint-tint); line-height: 1.45; }
+.bk-tip__label { margin: 0 0 0.5mm; font-size: 22pt; color: var(--plum); }
+
+/* Section pages: a photo across the top, the title on a colour tab over
+   its lower edge, the guide's doodle in a white circle. */
+.bk-hero { position: absolute; top: 0; left: 0; right: 0; height: 100mm; }
+.bk-hero__photo { position: absolute; top: 0; left: 0; width: 100%; height: 78mm; object-fit: cover; }
+.bk-hero__tab {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 150mm;
+	padding: 5mm 12mm 6mm 20mm;
+	background: var(--pop);
+	color: #fff;
+}
+.bk-hero__hand { margin: 0 0 1mm; font-size: 22pt; color: var(--mint); }
+.bk-hero__title { font-family: "Lora", serif; font-weight: 600; font-size: 25pt; line-height: 1.1; }
+.bk-hero__art {
+	position: absolute;
+	right: 18mm;
+	bottom: 2mm;
+	width: 36mm;
+	height: 36mm;
+	padding: 6mm;
+	border: 1.2mm solid var(--mint);
+	border-radius: 50%;
+	background: #fff;
+}
+.bk-sec .bk-body { top: 107mm; }
+.bk-why { font-size: 12.5pt; }
+
+/* The checkbox, for things to tick. */
+.bk-box { flex: none; width: 4.6mm; height: 4.6mm; margin-top: 1mm; border: 0.35mm solid var(--plum); border-radius: 0.8mm; background: #fff; }
+
+/* Questions: on a tinted bar, with lines underneath. */
+.bk-qs { margin: 0; padding: 0; list-style: none; }
+.bk-qs li { margin: 0 0 3.5mm; break-inside: avoid; }
+.bk-q { display: flex; gap: 4mm; padding: 2.5mm 4mm; background: var(--tint); font-weight: 600; line-height: 1.4; }
+.bk-rules { display: block; }
+.bk-rules span { display: block; height: 8mm; border-bottom: 0.25mm solid var(--line); }
+.bk-qs .bk-rules { margin: 0 2mm; }
+
+/* Things to tick, two to a row, on tinted cells. */
+.bk-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin: 0 0 5mm; padding: 0; list-style: none; }
+.bk-checks li { display: flex; gap: 3mm; padding: 2.5mm 3.5mm; background: var(--tint); line-height: 1.4; }
+
+/* Points: lead-in in plum on its own line, then the text. */
+.bk-points { margin: 0 0 4mm; }
+.bk-points p { margin: 0 0 3.5mm; color: var(--ink-soft); }
+.bk-points strong { display: block; color: var(--plum); }
+
+.bk-write { margin: 1mm 0 5mm; }
+.bk-write__prompt { font-weight: 600; color: var(--plum); }
+
+/* Plain pages (side by side): a colour band across the top. */
+.bk-band { position: absolute; top: 0; left: 0; right: 0; height: 46mm; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 20mm 8mm; background: var(--pop); color: #fff; }
+.bk-band__hand { margin: 0 0 1mm; font-size: 24pt; color: var(--mint); }
+.bk-band__title { font-family: "Lora", serif; font-weight: 600; font-size: 30pt; line-height: 1.05; }
+.bk-plain .bk-body { top: 56mm; }
+
+.bk-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11pt; }
+.bk-table th, .bk-table td { height: 15mm; padding: 2mm 3mm; border: 0.3mm solid var(--line); text-align: left; vertical-align: top; }
+.bk-table thead th { height: auto; padding: 3mm; background: var(--pop); font-weight: 600; color: #fff; }
+.bk-table thead th:first-child { width: 34%; background: #fff; border-top-color: #fff; border-left-color: #fff; }
+.bk-table tbody th { background: var(--tint); font-weight: 600; }
+
+/* Last page: a shorter photo header, a list, then the closing panel with
+   a button-style line, like the template's "Thank you" page. */
+.bk-hero--short { height: 80mm; }
+.bk-hero--short .bk-hero__photo { height: 60mm; }
+.bk-end .bk-body { top: 87mm; }
+.bk-list { margin: 0 0 5mm; padding-left: 5mm; }
+.bk-list li { margin: 0 0 1.5mm; padding-left: 1mm; color: var(--ink-soft); line-height: 1.45; }
+.bk-list li::marker { color: var(--pop); }
+
+.bk-cta { padding: 6mm 9mm 7mm; background: var(--pop); color: #fff; }
+.bk-cta p { color: #fff; }
+.bk-cta__hand { margin: 0 0 1mm; font-size: 24pt; color: var(--mint); }
+.bk-cta__title { margin: 0 0 2mm; font-family: "Lora", serif; font-weight: 600; font-size: 22pt; line-height: 1.1; }
+.bk-cta__row { display: flex; align-items: center; justify-content: space-between; gap: 6mm; margin-top: 4mm !important; }
+.bk-cta__phone { display: flex; flex-direction: column; font-family: "Lora", serif; font-weight: 600; font-size: 22pt; line-height: 1.15; }
+.bk-cta small { font-family: "Open Sans", sans-serif; font-size: 10pt; font-weight: 400; }
+.bk-cta__btn { display: flex; flex-direction: column; padding: 2.5mm 7mm 3mm; border-radius: 10mm; background: var(--mint); font-weight: 600; line-height: 1.3; color: var(--ink); }
+
+.bk-small { margin-top: auto; padding-top: 4mm; font-size: 10pt; line-height: 1.45; color: var(--ink-soft); }
+.bk-small p + p { margin-top: 1.5mm; }
+
+/* Section pages after the first render: a shorter photo header so the
+   questions and the tip fit without shrinking the writing lines. */
+.bk-sec .bk-hero { height: 86mm; }
+.bk-sec .bk-hero__photo { height: 64mm; }
+.bk-sec .bk-body { top: 93mm; }
+
+/* ------------------------------------------------------------------
+   Unslop polish (22 Dec 2026). The client chose to keep the template's
+   look (capitals in the bars, colour blocks, a photo per page) and fix
+   the craft only:
+   - Weights: 600 at most; hierarchy from size and colour.
+   - Spacing on one millimetre scale (2, 3, 4, 6, 8, 12); every tinted
+     row (contents, steps, questions, ticks) padded and spaced the same.
+   - Corners: square for anything that runs to the page edge (photos,
+     colour blocks, bars), 2mm for every panel and row on the page,
+     round only for badges and the button.
+   - No tilted tags; no filler words ("Inside this guide", "a few words",
+     "All in one place").
+   - Empty bands closed: contents rows set larger, the welcome tip follows
+     the steps, the comparison table rows are taller.
+   ------------------------------------------------------------------ */
+.bk-toc li,
+.bk-steps li,
+.bk-q,
+.bk-checks li { padding: 3mm 4mm; border-radius: 2mm; line-height: 1.4; }
+.bk-toc li { min-height: 16mm; margin-bottom: 3mm; padding-left: 3mm; font-size: 13pt; }
+.bk-steps li { margin-bottom: 2mm; padding-left: 16mm; overflow: hidden; }
+.bk-steps li::before { width: 12mm; }
+.bk-checks { gap: 2mm; }
+.bk-qs li { margin-bottom: 4mm; }
+.bk-tip { border-left: 0; border-radius: 2mm; padding: 3mm 6mm 4mm; }
+.bk-cta { border-radius: 2mm; padding: 6mm 8mm 8mm; }
+.bk-tag { transform: none; }
+.bk-tags { margin-top: -6mm; }
+.bk-welcome .bk-tip { margin-top: 6mm; }
+.bk-plain .bk-table th, .bk-plain .bk-table td { height: 17mm; }
+.bk-plain .bk-table thead th { height: auto; }
+.bk-toc-page__body { top: 24mm; }
+.bk-display { margin-bottom: 8mm; }
+
+/* ------------------------------------------------------------------
+   Pass against the client's list of AI tells in booklets (22 Dec 2026).
+   - Not every chunk in a box: questions, ticks, steps and the contents
+     are set with type, space and hairlines. Boxes are kept for the two
+     things that are their own object: the closing panel and the
+     comparison table.
+   - The tip is not a callout box under every page: a handwritten label
+     and a mint rule above it.
+   - Colour has jobs: lavender is the guide's structure (bars, tabs, page
+     numbers, step numbers); mint is the handwritten voice and the one
+     thing to do (the button, the cover badge, the tip rule).
+   - One size per job: the line under every heading is 13pt.
+   - Rhythm: every other section page is mirrored.
+   - Print care: no single words left alone on a line, no hyphenation.
+   ------------------------------------------------------------------ */
+p, li, td, th { text-wrap: pretty; orphans: 2; widows: 2; hyphens: manual; }
+
+.bk-toc li { min-height: 0; margin: 0; padding: 4mm 0; border-radius: 0; border-bottom: 0.3mm solid var(--line); background: none; }
+.bk-toc li:first-child { border-top: 0.3mm solid var(--line); }
+
+.bk-q { padding: 0; border-radius: 0; background: none; }
+.bk-qs .bk-rules { margin: 0 0 0 8.6mm; }
+.bk-qs li { margin-bottom: 5mm; }
+
+.bk-checks { gap: 0 8mm; }
+.bk-checks li { padding: 2.5mm 0; border-radius: 0; border-bottom: 0.3mm solid var(--line); background: none; }
+
+.bk-steps li { min-height: 10mm; padding: 1mm 0 1mm 14mm; border-radius: 0; background: none; overflow: visible; }
+.bk-steps li::before { top: 0.5mm; bottom: auto; width: 9mm; height: 9mm; border-radius: 2mm; background: var(--tint); font-size: 14pt; color: var(--pop); }
+
+.bk-tip { padding: 3mm 0 0; border-radius: 0; border-top: 0.8mm solid var(--mint); background: none; }
+.bk-tip__label { color: var(--pop); }
+
+.bk-why, .bk-lede { font-size: 13pt; }
+
+/* Mirrored section pages: the title tab on the right, the doodle left. */
+.bk-sec--alt .bk-hero__tab { left: auto; right: 0; padding: 5mm 20mm 6mm 12mm; }
+.bk-sec--alt .bk-hero__art { right: auto; left: 18mm; }
+
+/* Lines only where someone writes (client, 22 Dec 2026: "hairlines
+   EVERYWHER?"). The contents, the ticks and the tip are grouped by space
+   alone; ruled lines stay on the writing space and in the comparison
+   table, where they do a job. */
+.bk-toc li, .bk-toc li:first-child { padding: 3mm 0; border: 0; }
+.bk-checks { gap: 3mm 8mm; }
+.bk-checks li { padding: 0; border: 0; }
+.bk-tip { padding-top: 0; border-top: 0; }
+
+/* Eyebrows cut back (client, 22 Dec 2026: "too many eyebrows ... some
+   are fine but you don't need them everywhere"). Two per booklet, each
+   once: "A care guide for families" on the cover and "Whenever you're
+   ready" on the closing panel. The section counts and "Thank you for
+   reading" are gone; the how-to heading is a plain
+   heading, not spaced capitals; "Tip:" leads into its sentence. */
+.bk-h3 { margin: 6mm 0 3mm; font-family: "Lora", serif; font-weight: 600; font-size: 14pt; line-height: 1.25; color: var(--plum); }
+.bk-tip strong { color: var(--pop); }
+
+/* ------------------------------------------------------------------
+   Spacing (client, 22 Dec 2026: "spacinh"). Section pages had their
+   content packed into the top half, an empty band, and the tip alone at
+   the foot. Now:
+   - Writing space grows to fill the page: the lines under questions and
+     prompts are drawn as ruled space that takes up what's left, so the
+     empty band becomes room to write.
+   - The tip follows the content instead of sitting at the foot.
+   - Space shows grouping: 2mm inside a group (a question and its lines,
+     the rows of a tick list), 8mm between groups (the lede, the list,
+     a prompt, the tip).
+   ------------------------------------------------------------------ */
+.bk-tip { margin-top: 8mm; }
+
+.bk-why, .bk-sec .bk-lede { margin-bottom: 8mm; }
+
+/* Ruled space that fills: 8mm lines drawn as a background. */
+.bk-qs { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.bk-qs li { flex: 1 1 0; display: flex; flex-direction: column; min-height: 26mm; margin: 0 0 6mm; }
+.bk-qs li:last-child { margin-bottom: 0; }
+.bk-q { margin-bottom: 2mm; }
+.bk-qs .bk-rules, .bk-write .bk-rules {
+	flex: 1 1 auto;
+	min-height: 16mm;
+	background: repeating-linear-gradient(to bottom, transparent 0, transparent 7.75mm, var(--line) 7.75mm, var(--line) 8mm);
+}
+.bk-qs .bk-rules span, .bk-write .bk-rules span { display: none; }
+
+.bk-write { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 30mm; margin: 0; }
+.bk-write__prompt { margin-bottom: 2mm; }
+
+.bk-checks { gap: 4mm 8mm; margin: 0 0 8mm; }
+.bk-points { margin-bottom: 8mm; }
+.bk-points p { margin-bottom: 4mm; }
+
+/* Before you start: a larger photo, and room between its groups. */
+.bk-welcome .bk-body { top: 16mm; }
+.bk-round { width: 72mm; height: 72mm; }
+.bk-welcome__top { margin-bottom: 10mm; }
+.bk-welcome .bk-p { margin-bottom: 4mm; }
+.bk-sign { margin: 2mm 0 0; }
+.bk-welcome .bk-h3 { margin: 12mm 0 4mm; }
+.bk-steps li { margin-bottom: 3mm; }
+.bk-welcome .bk-tip { margin-top: 10mm; }
+
+/* Ruled space, drawn as real lines: the background version printed
+   unevenly. The block takes the space left and hides lines that don't fit. */
+.bk-qs .bk-rules, .bk-write .bk-rules { flex: 1 1 0; overflow: hidden; background: none; }
+.bk-qs .bk-rules span, .bk-write .bk-rules span { display: block; height: 8mm; border-bottom: 0.25mm solid var(--line); }
+
+/* ------------------------------------------------------------------
+   Photo headers in the page flow (client, 22 Dec 2026: "weird gaps
+   between page title and picture"). The tab used to sit at a fixed
+   height, so a one-line title left a white strip under the photo and a
+   two-line title covered more of it. Now the tab always overlaps the
+   photo by 12mm, and the content always starts 8mm below the tab.
+   ------------------------------------------------------------------ */
+.bk-sec, .bk-end { display: flex; flex-direction: column; }
+.bk-sec .bk-hero, .bk-end .bk-hero { position: relative; flex: none; height: auto; }
+.bk-sec .bk-hero__photo, .bk-end .bk-hero__photo { position: relative; display: block; height: 66mm; }
+.bk-end .bk-hero__photo { height: 56mm; }
+.bk-hero__tab { position: relative; left: auto; bottom: auto; margin-top: -12mm; }
+.bk-sec--alt .bk-hero__tab { right: auto; margin-left: auto; }
+.bk-hero__art { top: 40mm; bottom: auto; }
+.bk-sec .bk-body, .bk-end .bk-body {
+	position: relative;
+	top: auto;
+	left: auto;
+	right: auto;
+	bottom: auto;
+	flex: 1 1 0;
+	min-height: 0;
+	margin: 8mm 20mm 20mm;
+}
+
+/* Before you start: a bigger photo, and the page centred top to bottom
+   so the space is shared above and below instead of all at the foot. */
+.bk-welcome .bk-body { top: 14mm; justify-content: center; }
+.bk-round { width: 84mm; height: 84mm; }
+
+/* ------------------------------------------------------------------
+   Client review, 22 Dec 2026.
+   - A date is written in a box with day, month and year cells, then
+     ruled lines for notes, so the page has no unfinished space.
+   - Tick lists: every row is the height of the tallest, so a two-line
+     item in one column doesn't leave uneven gaps in the other.
+   ------------------------------------------------------------------ */
+.bk-date { margin: 0 0 8mm; }
+.bk-date__box { display: flex; width: 90mm; height: 14mm; margin: 0; border: 0.3mm solid var(--line); border-radius: 2mm; }
+.bk-date__box span { flex: 1 1 0; display: flex; align-items: flex-end; padding: 0 0 1.5mm 2.5mm; font-size: 10pt; color: var(--ink-soft); }
+.bk-date__box span + span { border-left: 0.3mm solid var(--line); }
+.bk-date__box span:last-child { flex-grow: 1.4; }
+
+.bk-checks { grid-auto-rows: 1fr; align-items: start; }
+
+/* Photo focal points (client review, 22 Dec 2026: a header strip cut a
+   carer's face across the mouth). Each photo is cropped around its faces
+   in every frame it fills: the wide headers, the cover, the round photo
+   and the contents strip. Cropping only, no change to the photo. */
+.bk-sheet img[src*="/at-the-dressing-table."] { object-position: 50% 35%; }
+.bk-sheet img[src*="/baking-at-the-table."] { object-position: 50% 25%; }
+.bk-sheet img[src*="/baking-together."] { object-position: 50% 10%; }
+.bk-sheet img[src*="/bedside-visit."] { object-position: 50% 35%; }
+.bk-sheet img[src*="/guitar-at-home."] { object-position: 50% 30%; }
+.bk-sheet img[src*="/help-with-tablets."] { object-position: 50% 25%; }
+.bk-sheet img[src*="/laughing-in-the-park."] { object-position: 50% 30%; }
+.bk-sheet img[src*="/laughing-on-the-patio."] { object-position: 50% 30%; }
+.bk-sheet img[src*="/mother-and-daughter-walk."] { object-position: 50% 30%; }
+.bk-sheet img[src*="/settling-in-for-the-night."] { object-position: 50% 30%; }
+.bk-sheet img[src*="/spare-tea-on-the-sofa."] { object-position: 50% 45%; }
+.bk-sheet img[src*="/stroll-in-the-park."] { object-position: 50% 35%; }
+.bk-sheet img[src*="/tea-outside."] { object-position: 50% 20%; }
+.bk-sheet img[src*="/unpacking-the-shopping."] { object-position: 50% 25%; }
+.bk-sheet img[src*="/walking-frame-in-the-park."] { object-position: 50% 20%; }
+.bk-sheet img[src*="/watering-the-plants."] { object-position: 50% 15%; }
+.bk-sheet img[src*="/wheelchair-and-chess."] { object-position: 50% 48%; }
+.bk-sheet img[src*="/woman-with-her-dog."] { object-position: 50% 10%; }
+
+/* The web address is what someone types from paper: 11pt, not small
+   print (client review, 22 Dec 2026). */
+.bk-cta__btn { padding: 3mm 7mm 3.5mm; border-radius: 12mm; }
+.bk-cta__btn small { font-size: 11pt; font-weight: 400; letter-spacing: 0; }
+
+/* ------------------------------------------------------------------
+   Client review, 22 Dec 2026 (second round).
+   ------------------------------------------------------------------ */
+
+/* Contents: each section carries its one-line summary, and the list is
+   spread down the whole panel, so the page is a real table of contents
+   rather than a short list over an empty half. */
+.bk-toc-page__body { display: flex; flex-direction: column; }
+.bk-toc { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; margin-top: 4mm; }
+.bk-toc li { align-items: flex-start; padding: 0; }
+.bk-toc__num { flex: none; margin-top: -0.5mm; }
+.bk-toc__text { display: flex; flex-direction: column; gap: 1mm; }
+.bk-toc__title { font-family: "Lora", serif; font-weight: 600; font-size: 14pt; line-height: 1.25; color: var(--ink); }
+.bk-toc__about { font-size: 10.5pt; line-height: 1.45; color: var(--ink-soft); }
+
+/* Before you start: one left edge, photo and title included, so the top
+   and the text below read as one page. */
+.bk-welcome__top { align-items: flex-start; }
+.bk-tags { align-items: flex-start; margin-left: 6mm; }
+
+/* How we work: the doodle balances the right of the header, as on the
+   section pages. */
+.bk-end .bk-hero__art { top: 30mm; }
+
+/* Date cells: labels in the top corner, so the writing space is clear. */
+.bk-date__box span { align-items: flex-start; padding: 1.2mm 0 0 2.5mm; }
+
+/* Handwriting is kept for the team's sign-off, where it reads as a
+   signature. The cover line and the closing panel line are set in the
+   body face, so the script isn't stacked on the serif. */
+.bk-cover__hand, .bk-cta__hand { font-family: "Open Sans", sans-serif; font-weight: 600; line-height: 1.3; }
+.bk-cover__hand { font-size: 14pt; }
+.bk-cta__hand { margin-bottom: 1.5mm; font-size: 12pt; }
+
+/* The cover logo larger, so the fine "of" resolves on the plum. */
+.bk-cover__logo { width: 76mm; margin-left: -38mm; top: 14mm; }
+
+/* Closing panel: a printed line with the address, not a web button. */
+.bk-cta__web { margin: 4mm 0 0; padding-top: 3.5mm; border-top: 0.3mm solid rgba(255,255,255,.35); font-size: 11.5pt; line-height: 1.45; color: #fff; }
+.bk-cta__web strong { font-weight: 600; color: var(--mint); }
+
+/* A short contents list is spread no wider than 34mm an entry, so six
+   entries don't float apart; a long one still fills the panel. */
+.bk-toc { flex-grow: 0; height: min(100%, calc(var(--rows) * 34mm)); }
+
+/* The contents strip is narrow: centre it on the person, not the gap
+   between two people. */
+.bk-toc-page__side img[src*="/help-with-tablets."] { object-position: 74% 50%; }
+.bk-toc-page__side img[src*="/baking-together."] { object-position: 78% 20%; }
+.bk-toc-page__side img[src*="/wheelchair-and-chess."] { object-position: 48% 50%; }
+
+/* QR code on the closing panel: on a white square (its own quiet zone
+   is inside the image), top right, with a plain caption. The text keeps
+   clear of it. 32mm square; each booklet's code is checked to decode
+   to the booking page. */
+.bk-cta { position: relative; padding-right: 48mm; }
+.bk-cta__qr { position: absolute; top: 6mm; right: 8mm; width: 32mm; margin: 0; text-align: center; }
+.bk-cta__qr-img { display: block; width: 32mm; height: 32mm; border-radius: 1.5mm; background: #fff; }
+.bk-cta__qr figcaption { margin-top: 2mm; font-size: 10.5pt; font-weight: 600; color: #fff; }
+
+/* Client review, 22 Dec 2026 (third round). */
+
+/* Before you start: the photo and its title on the left, the welcome and
+   sign-off beside it, so the top of the page is used edge to edge. */
+.bk-welcome__head { display: grid; grid-template-columns: 70mm 1fr; gap: 9mm; align-items: center; margin-bottom: 4mm; }
+.bk-welcome__head .bk-welcome__top { margin: 0; }
+.bk-welcome__head .bk-round { width: 70mm; height: 70mm; }
+.bk-welcome__head .bk-tags { margin-left: 4mm; }
+.bk-welcome__words .bk-lede { margin-top: 0; }
+
+/* The web address in the closing panel: white, larger and bold, so it
+   reads as easily as the phone number in dim light. */
+.bk-cta__web { font-size: 12pt; }
+.bk-cta__web strong { display: block; margin-top: 0.5mm; font-size: 13pt; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 0.5mm; text-underline-offset: 1mm; }
+.bk-welcome__head .bk-tags { display: block; }
+.bk-welcome__head .bk-tag { display: inline-block; white-space: nowrap; }
+
+/* ==================================================================
+   Full client review, 22 Dec 2026. The things a family member does
+   (read an instruction, tick, write, find a tip) were among the
+   smallest, lightest things on the page. They get the size and weight;
+   the photos, strips and doodles stay as they are.
+   ================================================================== */
+
+/* Practical text: larger, and in ink rather than grey. */
+body.bk { font-size: 12.5pt; }
+.bk-tip p { font-size: 12.5pt; line-height: 1.5; color: var(--ink); }
+.bk-tip strong { font-weight: 600; }
+
+/* Lines and boxes dark enough to survive a greyscale home print. */
+:root { --line: #a99fc4; }
+.bk-box { width: 6mm; height: 6mm; margin-top: 0.2mm; border-width: 0.45mm; border-color: var(--plum); border-radius: 1mm; }
+
+/* Checklists: bigger boxes, larger labels, more room between items. */
+.bk-checks { gap: 5mm 8mm; margin-bottom: 7mm; }
+.bk-checks li { gap: 3.5mm; font-size: 12.5pt; line-height: 1.4; }
+.bk-q { gap: 3.5mm; font-size: 12.5pt; }
+.bk-qs .bk-rules { margin-left: 9.5mm; }
+
+/* The tip now sits above the writing space. */
+.bk-sec .bk-tip { margin: 0 0 7mm; }
+.bk-sec .bk-points + .bk-tip { margin-top: 0; }
+
+/* Review date: a clear label, taller cells for handwriting, kept right
+   under the checklist item it belongs to. */
+.bk-date { margin: -2mm 0 8mm; }
+.bk-date .bk-write__prompt { margin-bottom: 2mm; font-family: "Lora", serif; font-size: 14pt; color: var(--plum); }
+.bk-date__box { width: 110mm; height: 20mm; border-width: 0.45mm; border-color: var(--plum); }
+.bk-date__box span + span { border-left-width: 0.45mm; border-left-color: var(--plum); }
+
+/* Mirrored title strips stop short of the edge they would share with the
+   facing page, so two subjects never read as one banner. */
+.bk-sec--alt .bk-hero__tab { margin-right: 12mm; }
+
+/* Before you start: heading, introduction, then the steps as the main
+   feature; photo and sign-off together at the foot. */
+.bk-welcome .bk-body { top: 20mm; justify-content: flex-start; display: flex; flex-direction: column; }
+.bk-welcome .bk-display { margin-bottom: 6mm; }
+.bk-welcome__how { margin: 9mm 0 5mm; font-family: "Lora", serif; font-weight: 600; font-size: 20pt; line-height: 1.2; color: var(--plum); }
+.bk-steps--main li { min-height: 14mm; margin-bottom: 5mm; padding: 2mm 0 2mm 19mm; font-size: 14pt; line-height: 1.4; color: var(--ink); }
+.bk-steps--main li::before { top: 0; width: 13mm; height: 13mm; border-radius: 2mm; background: var(--pop); font-size: 18pt; color: #fff; }
+.bk-welcome .bk-tip { margin-top: 6mm; }
+.bk-welcome__sign { display: flex; align-items: center; gap: 6mm; margin-top: auto; }
+.bk-welcome__sign .bk-round { flex: none; width: 34mm; height: 34mm; border-width: 1mm; }
+.bk-welcome__sign .bk-sign { margin: 0; font-size: 18pt; }
+
+/* Contents: the full width of the page for the entries. */
+.bk-toc-page__body { left: 24mm; right: 24mm; top: 24mm; }
+.bk-toc li { gap: 6mm; }
+.bk-toc__num { width: 13mm; height: 13mm; font-size: 14pt; }
+.bk-toc__title { font-size: 17pt; }
+.bk-toc__about { font-size: 12.5pt; color: var(--ink); }
+.bk-toc { height: min(100%, calc(var(--rows) * 36mm)); }
+
+/* Cover: the title breaks into even lines, the subtitle is larger, the
+   badge quieter. */
+.bk-cover__title { text-wrap: balance; }
+.bk-cover__sub { font-size: 14pt; }
+.bk-cover__badge { width: 28mm; height: 28mm; font-size: 9pt; }
+
+/* Closing panel: shorter copy, so the hours and address can be larger. */
+.bk-cta small { font-size: 12pt; }
+.bk-cta__web strong { font-size: 14pt; }
+.bk-cover__badge { width: 32mm; height: 32mm; padding: 3mm; font-size: 8.5pt; line-height: 1.25; }
+.bk-welcome .bk-display { font-size: 40pt; margin-bottom: 8mm; }
+.bk-welcome .bk-lede { font-size: 15pt; line-height: 1.5; margin-bottom: 5mm; }
+.bk-welcome .bk-p { font-size: 13pt; line-height: 1.6; color: var(--ink); }
+.bk-welcome__how { margin-top: 14mm; font-size: 22pt; }
+.bk-steps--main li { min-height: 16mm; margin-bottom: 7mm; font-size: 15pt; }
+.bk-steps--main li::before { width: 15mm; height: 15mm; font-size: 20pt; }
+.bk-steps--main li { padding-left: 22mm; }
+.bk-welcome .bk-tip { margin-top: 8mm; }
+.bk-welcome .bk-tip p { font-size: 13.5pt; }
+.bk-welcome__sign .bk-round { width: 40mm; height: 40mm; }
+.bk-welcome__sign .bk-sign { font-size: 22pt; }
+.bk-welcome__how { margin-top: 10mm; }
+.bk-steps--main li { margin-bottom: 5mm; }
+.bk-welcome__sign { padding-top: 6mm; }
+/* A start page with more to say (four steps, or a long introduction)
+   steps down one size, so it still fits. */
+.bk-welcome--long .bk-display { font-size: 34pt; margin-bottom: 6mm; }
+.bk-welcome--long .bk-lede { font-size: 13.5pt; }
+.bk-welcome--long .bk-p { font-size: 12.5pt; }
+.bk-welcome--long .bk-welcome__how { margin-top: 8mm; font-size: 19pt; }
+.bk-welcome--long .bk-steps--main li { min-height: 13mm; margin-bottom: 3.5mm; font-size: 13pt; }
+.bk-welcome--long .bk-steps--main li::before { width: 13mm; height: 13mm; font-size: 17pt; }
+.bk-welcome--long .bk-tip p { font-size: 12.5pt; }
+.bk-welcome--long .bk-welcome__sign .bk-round { width: 32mm; height: 32mm; }
+.bk-tip strong { color: var(--plum); } /* darker: "Tip:" printed pale in greyscale */

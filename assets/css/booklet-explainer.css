@@ -1,0 +1,138 @@
+/* Explainer guides (inc/care-guide-booklets.php, 'layout' => 'explainer').
+   Loaded after booklet.css. For guides that explain rather than list things
+   to check: whole photos, solid title blocks, a comparison page, and one
+   page for notes (client, 22 Dec 2026). Layout ideas from the client's two
+   Etsy references; structure only. */
+
+/* Text is ink, not grey: this is the content. */
+.bk-explainer .bk-list li, .bk-explainer .bk-small { color: var(--ink); }
+.bk-explainer .bk-lede { margin: 0; font-size: 13.5pt; line-height: 1.5; }
+.bk-explainer .bk-tip { margin: 0; }
+.bx-doodle { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* The title block: the cover's purple, the same on every kind of care. */
+.bx-title { width: fit-content; margin: 0; padding: 3mm 7mm 3.6mm; background: var(--pop); font-family: "Lora", serif; font-weight: 600; font-size: 24pt; line-height: 1.15; color: #fff; }
+.bx-band { position: absolute; inset: 0 0 auto; height: 42mm; display: flex; align-items: flex-end; padding: 0 20mm 9mm; background: var(--pop); }
+.bx-band h2 { margin: 0; font-family: "Lora", serif; font-weight: 600; font-size: 34pt; line-height: 1.05; color: #fff; }
+
+.bx-points { display: grid; gap: 4mm; }
+.bx-point h3 { margin: 0 0 0.5mm; font-family: "Lora", serif; font-weight: 600; font-size: 14pt; line-height: 1.3; color: var(--plum); }
+.bx-point p { margin: 0; line-height: 1.5; color: var(--ink); }
+
+/* At a glance */
+.bx-glance .bk-body, .bx-notes .bk-body { top: 53mm; justify-content: space-between; }
+.bx-table { width: 100%; border-collapse: collapse; }
+.bx-table th, .bx-table td { padding: 5mm 3mm; text-align: left; vertical-align: middle; font-size: 12pt; line-height: 1.4; color: var(--ink); }
+.bx-table thead th { padding: 0 3mm 2.5mm; font-weight: 600; color: var(--plum); }
+.bx-table tbody tr:nth-child(odd) { background: var(--tint); }
+.bx-table tbody th { width: 34mm; font-family: "Lora", serif; font-weight: 600; font-size: 14pt; line-height: 1.25; }
+.bx-table__art { width: 22mm; }
+.bx-table__art .bx-doodle { width: 17mm; height: 17mm; }
+.bx-table .bx-table__page { width: 14mm; font-family: "Lora", serif; font-weight: 600; font-size: 17pt; text-align: center; color: var(--plum); }
+
+/* Care at home: the photo whole, then text beside a tinted list. */
+.bx-lead__photo { position: absolute; inset: 0 0 auto; width: 100%; height: 122mm; object-fit: cover; }
+.bx-lead .bk-body { inset: 122mm 0 12mm; display: grid; grid-template-columns: 1fr 72mm; }
+.bx-lead__main { display: flex; flex-direction: column; gap: 6mm; padding: 0 10mm 0 20mm; }
+.bx-lead__main .bx-title { margin: -9mm 0 0 -20mm; padding-left: 20mm; }
+.bx-lead__side { padding: 10mm 9mm; background: var(--tint); }
+.bx-lead__side h3 { margin: 0 0 6mm; font-family: "Lora", serif; font-weight: 600; font-size: 17pt; line-height: 1.2; color: var(--plum); }
+.bx-lead__side ul { display: grid; gap: 6mm; margin: 0; padding: 0; list-style: none; }
+.bx-lead__side li { display: grid; grid-template-columns: 17mm 1fr; gap: 5mm; align-items: center; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.bx-lead__side .bx-doodle { height: 17mm; }
+
+/* Two kinds to a page, photo and text swapping sides. */
+.bx-halves .bk-body { inset: 0 0 12mm; display: grid; grid-template-rows: 1fr 1fr; }
+.bx-half { position: relative; display: grid; grid-template-columns: 80mm 1fr; min-height: 0; }
+.bx-half:nth-child(even) { grid-template-columns: 1fr 80mm; background: var(--tint); }
+.bx-half:nth-child(even) .bx-half__photo { order: 2; }
+.bx-half__photo { width: 80mm; height: 142.5mm; object-fit: cover; }
+.bx-half__text { display: flex; flex-direction: column; justify-content: center; gap: 5mm; padding: 8mm 18mm 8mm 12mm; }
+.bx-half:nth-child(even) .bx-half__text { padding: 8mm 12mm 8mm 20mm; }
+.bx-half .bx-title { font-size: 21pt; }
+.bx-half:nth-child(odd) .bx-title { position: relative; margin-left: -20mm; }
+.bx-half:nth-child(even) .bx-title { margin-left: -20mm; padding-left: 20mm; }
+.bx-half.bx-half--text { grid-template-columns: 1fr; }
+.bx-half.bx-half--text .bx-half__text { padding-right: 20mm; }
+.bx-half--text .bx-points { grid-template-columns: 1fr 1fr; gap: 5mm 10mm; }
+.bx-half--text .bx-point:nth-child(3) { grid-column: 1 / -1; }
+
+/* Notes */
+.bx-note p { margin: 0; font-weight: 600; font-size: 13pt; color: var(--ink); }
+.bx-note .bk-rules { display: block; margin: 0; }
+.bx-note .bk-rules span { display: block; height: 9mm; border-bottom: 0.25mm solid var(--line); }
+
+/* Last page: a taller photo with nothing over the faces. */
+.bk-explainer .bk-end .bk-hero__photo { height: 92mm; }
+.bk-explainer .bk-end .bk-hero__art { display: none; }
+.bk-explainer .bk-end .bk-hero__tab { width: fit-content; padding-right: 12mm; }
+.bk-explainer .bk-list li { margin-bottom: 2.5mm; }
+
+/* Crops for these frames, set by eye. */
+.bk-sheet .bx-lead__photo[src*="/at-the-dressing-table."] { object-position: 50% 30%; }
+.bk-sheet .bx-half__photo[src*="/bedside-visit."] { object-position: 48% 50%; }
+.bk-sheet .bx-half__photo[src*="/wheelchair-and-chess."] { object-position: 62% 50%; }
+.bk-sheet .bx-half__photo[src*="/help-with-tablets."] { object-position: 61% 0; }
+
+/* Fit: nothing shrinks or clips quietly, so the build's overflow check sees it. */
+.bk-explainer .bk-body > * { flex-shrink: 0; }
+.bx-title { position: relative; z-index: 1; }
+.bx-table { table-layout: fixed; }
+.bx-table__art { width: 21mm; }
+.bx-table tbody th { width: auto; }
+.bx-table thead td { width: 22mm; padding: 0; }
+.bx-table thead th:nth-child(2) { width: 37mm; }
+.bx-table thead th:last-child { width: 15mm; }
+.bx-table th, .bx-table td { padding: 3.6mm 2.5mm; }
+.bx-lead__photo { height: 143mm; }
+.bx-lead .bk-body { inset: 143mm 0 12mm; overflow: visible; }
+.bx-half { overflow: visible; }
+.bx-half__photo { height: 100%; }
+.bx-halves[data-page="kinds-3"] .bk-body { grid-template-rows: 160mm 1fr; }
+.bk-explainer .bk-end .bk-hero__photo { height: 76mm; }
+.bk-explainer .bk-end .bk-lede { margin-bottom: 3mm; }
+
+/* Cover: white small text (mint on this purple is only 3.3:1), a readable
+   badge, and the photo set lower so the carer's head clears the block. */
+.bk-explainer .bk-cover__hand { color: #fff; }
+.bk-explainer .bk-cover__badge { font-size: 9.5pt; letter-spacing: 0; text-transform: none; }
+.bk-explainer .bk-cover__photo { top: 114mm; height: 171mm; }
+
+/* Key figures and contacts (Paying for care in Kent). The figures and phone
+   numbers are what people come back to the guide for, so they lead. */
+.bx-figure p, .bx-contact p { margin: 0; line-height: 1.45; color: var(--ink); }
+.bk-explainer .bx-figure__big { margin: 0 0 2mm; font-family: "Lora", serif; font-weight: 600; font-size: 34pt; line-height: 1.05; color: var(--plum); }
+.bx-lead__side .bx-figure + .bx-contact { margin-top: 12mm; }
+.bk-explainer .bx-contact h3 { margin: 0 0 1mm; font-family: "Lora", serif; font-weight: 600; font-size: 14pt; line-height: 1.25; color: var(--plum); }
+.bk-explainer .bx-contact__phone { font-family: "Lora", serif; font-weight: 600; font-size: 20pt; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+.bx-contact__web { font-weight: 600; font-size: 11pt; }
+
+.bx-start h3 { margin: 0 0 2.5mm; font-family: "Lora", serif; font-weight: 600; font-size: 17pt; line-height: 1.2; color: var(--plum); }
+.bx-start ol { display: grid; gap: 1.5mm; margin: 0; padding-left: 6mm; }
+.bx-start li { padding-left: 1.5mm; line-height: 1.45; color: var(--ink); }
+.bx-start li::marker { font-family: "Lora", serif; font-weight: 600; color: var(--plum); }
+
+.bx-track .bk-body { top: 53mm; gap: 6mm; }
+.bx-track .bk-table tbody td, .bx-track .bk-table tbody th { height: 26mm; color: var(--ink); }
+
+.bx-lead__art { width: 34mm; height: 34mm; margin-bottom: 8mm; }
+.bx-lead__side { padding-right: 6mm; }
+/* A figure in the photo's place: tint, so the page is not another block of ink. */
+.bx-lead__figure { position: absolute; inset: 0 0 auto; height: 118mm; display: flex; align-items: center; justify-content: space-between; padding: 0 24mm 6mm 20mm; background: var(--mint-tint); }
+.bx-lead__figure > div { width: 104mm; }
+.bk-explainer .bx-lead__figure p { margin: 0; font-size: 15pt; line-height: 1.45; color: var(--ink); }
+.bk-explainer .bx-lead__figure .bx-figure__big { margin-bottom: 4mm; font-size: 64pt; line-height: 1; color: var(--plum); }
+.bx-lead__jar { width: 44mm; height: 58mm; object-fit: contain; }
+.bx-lead[data-page="pay-1"] .bk-body { inset: 118mm 0 12mm; }
+.bx-lead[data-page="pay-3"] .bx-lead__photo { height: 112mm; }
+.bx-lead[data-page="pay-3"] .bk-body { inset: 112mm 0 12mm; }
+.bx-lead[data-page="pay-3"] .bx-title { white-space: nowrap; }
+.bk-sheet .bx-lead__photo[src*="/tea-outside."] { object-position: 0 20%; }
+.bk-sheet.bk-cover img[src*="/stroll-in-the-park."] { object-position: 54% 0; }
+.bk-sheet .bx-lead__photo[src*="/spare-tea-on-the-sofa."] { object-position: 60% 30%; }
+.bk-sheet .bx-lead__photo[src*="/woman-with-her-dog."] { object-position: 50% 0; }
+.bk-sheet .bx-half__photo[src*="/tea-outside."] { object-position: 12% 50%; }
+.bk-sheet.bk-end img[src*="/stroll-in-the-park."] { object-position: 50% 30%; }
+.bx-lead .bk-body { grid-template-columns: minmax(0, 1fr) 72mm; }
+.bx-lead__side .bx-lead__art { width: 34mm; height: 30mm; margin-bottom: 7mm; }
+.bx-lead__side .bx-lead__art .bx-doodle { height: 100%; object-position: 0 50%; }
