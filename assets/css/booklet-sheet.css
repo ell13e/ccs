@@ -1,0 +1,112 @@
+/* The plain care guide design (inc/care-guide-sheets.php). Loaded after
+   booklet.css. Measured from the care plan guide the client supplied and
+   liked (22 Dec 2026): white pages, 24mm side margins, titles 26mm from the
+   top, very large bold Lora titles, plum numbers and prompts, Open Sans body
+   at 14pt. No bands, lines or drawings inside. */
+
+@font-face { font-family: "Lora"; src: url("../fonts/lora-italic-latin.woff2") format("woff2"); font-weight: 400 700; font-style: italic; }
+
+.bs { --m: 24mm; color: var(--ink); background: #fff; }
+.bs h1, .bs h2, .bs h3, .bs p, .bs ol, .bs ul, .bs figure { margin: 0; padding: 0; list-style: none; color: inherit; }
+.bs p, .bs li { font-size: 14pt; line-height: 1.5; }
+
+.bs-main { position: absolute; inset: 26mm var(--m) 26mm; display: flex; flex-direction: column; overflow: hidden; }
+.bs .bs-title { font-family: "Lora", serif; font-weight: 700; font-size: 43pt; line-height: 1.08; }
+.bs .bs-lede { margin-top: 9mm; font-size: 14.5pt; }
+.bs-big { font-family: "Lora", serif; font-weight: 700; font-size: 30pt; line-height: 1; color: var(--plum); }
+.bs-foot { position: absolute; left: var(--m); right: var(--m); bottom: 13mm; display: flex; justify-content: space-between; font-weight: 600; font-size: 10.5pt; line-height: 1.2; color: var(--plum); }
+
+/* Cover: title, illustration, plum band. The page takes the illustration's
+   own near-white so no edge shows around it. */
+.bs-cover { background: #f9f9fb; text-align: center; }
+.bs-cover h1 { position: absolute; top: 27mm; left: 20mm; right: 20mm; font-family: "Lora", serif; font-weight: 400; font-size: 58pt; line-height: 1.23; }
+/* The underline is the client's own drawn stroke at its drawn proportions,
+   placed as in her guide (measured from her PDF): it starts 0.17em before
+   the phrase and runs 0.28em past it, its top sits just under the baseline
+   so the descender of the "p" crosses it, and the words print over it. */
+.bs-cover h1 em, .bs-back h2 em { font-style: italic; color: var(--plum); white-space: nowrap; padding: 0 0.28em 0.02em 0.17em; margin: 0 -0.28em 0 -0.17em; background: url("../images/guides/underline.svg") no-repeat 0 100% / 100% auto; }
+.bs .bs-cover__sub { position: absolute; top: 86mm; left: 34mm; right: 34mm; font-size: 16pt; line-height: 1.45; }
+.bs-cover__art { position: absolute; left: 0; bottom: 33mm; width: 210mm; height: 140mm; object-fit: cover; }
+.bs-cover__band { position: absolute; inset: auto 0 0; height: 33mm; display: grid; place-items: center; background: var(--plum); }
+.bs-cover__band img { width: 74mm; }
+/* Spark marks beside the two heads, placed as in the client's guide. */
+.bs-spark { position: absolute; }
+.bs-spark--left { left: 15mm; bottom: 158mm; width: 16mm; }
+.bs-spark--right { right: 13mm; bottom: 160mm; width: 20mm; }
+.bs-back .bs-spark--left { bottom: 165mm; }
+.bs-back .bs-spark--right { bottom: 167mm; }
+
+/* Contents. Entry titles are Lora, like the headings they point to. */
+.bs .bs-toc { display: grid; gap: 7mm; margin-top: 14mm; }
+.bs-toc li, .bs-steps li { display: grid; grid-template-columns: 24mm 1fr; align-items: start; }
+.bs-toc h3 { font-family: "Lora", serif; font-weight: 700; font-size: 17pt; line-height: 1.25; }
+.bs .bs-toc p { margin-top: 2mm; }
+
+/* Before you start and How we work share one tinted top, the same height. */
+.bs-start::before { content: ""; position: absolute; inset: 0 0 auto; height: 86mm; background: var(--tint); }
+.bs-start__top { height: 60mm; }
+.bs .bs-steps { display: grid; gap: 13mm; margin-top: 18mm; }
+.bs-steps h3, .bs-points h3 { font-family: "Lora", serif; font-weight: 700; font-size: 21pt; line-height: 1.2; }
+.bs .bs-steps p { margin-top: 4mm; }
+/* The note follows the steps; it is not pushed to the foot, which left a hole. */
+.bs.bs-start .bs-note { margin-top: 16mm; }
+
+/* Checklist pages: one fixed layout. Seven rows, then the question, a hint
+   with room for two lines, and five writing lines at the foot. */
+.bs.bs-check .bs-lede { white-space: nowrap; }
+.bs .bs-checks { display: grid; grid-auto-rows: 7.4mm; gap: 6.4mm; margin-top: 10mm; }
+.bs-checks li { display: grid; grid-template-columns: 5.6mm 1fr; column-gap: 6mm; align-items: start; white-space: nowrap; }
+.bs-box { width: 5.6mm; height: 5.6mm; margin-top: 0.9mm; box-sizing: border-box; border: 0.35mm solid var(--plum); border-radius: 0.7mm; }
+.bs .bs-checks .bs-date { display: flex; align-items: flex-end; gap: 6mm; }
+.bs-date span { width: 62mm; margin-bottom: 1.4mm; border-bottom: 0.25mm solid var(--line); }
+.bs .bs-note { margin-top: 6mm; font-size: 12.5pt; line-height: 1.45; }
+.bs .bs-note + .bs-note { margin-top: 2.5mm; }
+.bs .bs-ask { margin-top: 12mm; font-family: "Lora", serif; font-weight: 700; font-size: 18pt; line-height: 1.25; color: var(--plum); white-space: nowrap; }
+.bs .bs-hint { margin-top: 3mm; min-height: 12.8mm; font-size: 12.5pt; line-height: 1.45; }
+.bs-lines { margin-top: auto; }
+.bs-lines span { display: block; height: 13.5mm; border-bottom: 0.25mm solid var(--line); }
+
+/* Worth knowing: the notes that used to interrupt the checklists, as the
+   same numbered rows as Before you start, a little tighter so six fit. */
+.bs .bs-steps--tight { gap: 6mm; margin-top: 11mm; }
+.bs-steps--tight h3 { font-size: 18pt; }
+.bs .bs-steps--tight p { margin-top: 2mm; }
+
+/* How we work: Before you start's layout with four rows, then the small
+   print at the foot with clear space above it. */
+.bs.bs-ours .bs-steps { gap: 8mm; margin-top: 14mm; }
+.bs.bs-ours .bs-steps p { margin-top: 3mm; }
+.bs.bs-ours .bs-note { margin-top: auto; padding-top: 9mm; font-size: 11.5pt; }
+.bs.bs-ours .bs-note + .bs-note { margin-top: 2.5mm; padding-top: 0; }
+
+/* Back page, redesigned 22 Dec 2026 after the half-white, half-plum split
+   kept failing. One calm plum page; the illustration is a framed picture
+   and the only rich thing on it; the contact details are one tight group.
+   Spacing is in steps of 4mm. The client chose the split form below. */
+.bs-back { background: var(--plum); color: #fff; }
+.bs-back__art { position: absolute; top: 16mm; left: 16mm; width: 178mm; height: 118.67mm; object-fit: cover; border-radius: 4mm; }
+.bs-back__text { position: absolute; top: 151mm; bottom: 16mm; left: var(--m); right: var(--m); display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+.bs.bs-back .bs-title { font-weight: 400; font-size: 40pt; line-height: 1.1; white-space: nowrap; }
+.bs.bs-back .bs-lede { margin-top: 4mm; font-size: 15pt; }
+.bs-back__call { display: flex; flex-direction: column; align-items: center; }
+.bs .bs-back__call .bs-back__phone { order: 1; font-family: "Lora", serif; font-weight: 600; font-size: 44pt; line-height: 1.1; color: var(--mint); white-space: nowrap; }
+.bs .bs-back__call .bs-back__hours { order: 2; margin-top: 1mm; font-size: 14pt; line-height: 1.4; }
+.bs-back__call figure { order: 3; box-sizing: border-box; width: 26mm; height: 26mm; margin-top: 12mm; padding: 2mm; border-radius: 2mm; background: #fff; }
+.bs-back__call figure img { display: block; width: 100%; height: 100%; }
+.bs .bs-back__call .bs-back__web { order: 4; margin-top: 3mm; font-weight: 600; font-size: 13pt; line-height: 1.3; white-space: nowrap; }
+.bs-back__logo { width: 46mm; }
+
+/* Split: the earlier layout (illustration whole across the top, edge to edge,
+   plum below) with the centred stack from "framed" beneath it (client's
+   choice, 22 Dec 2026). */
+.bs-back--split::before { content: ""; position: absolute; inset: 0 0 auto; height: 140mm; background: #fefefe; }
+.bs-back--split .bs-back__art { top: 0; left: 0; width: 210mm; height: 140mm; border-radius: 0; }
+.bs-back--split .bs-back__text { top: 140mm; bottom: 0; justify-content: flex-start; padding-top: 14.20mm; }
+/* Spacing by group, not equal gaps (client: "consider spacing"). Measured on
+   the print, between the ink of each group: 16mm under the picture; 12mm
+   between heading, phone and QR code, so they read as one block; 16.5mm
+   before the logo, a sign-off, which leaves it 13mm from the foot like the
+   footers inside. The values below are what give those gaps. */
+.bs-back--split .bs-back__call { margin-top: 8.20mm; }
+.bs-back--split .bs-back__call figure { margin-top: 11.50mm; }
+.bs-back--split .bs-back__logo { margin-top: 16.20mm; }

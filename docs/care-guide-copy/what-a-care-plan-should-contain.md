@@ -1,6 +1,13 @@
 # What a care plan should contain: guide copy
 
-Draft for approval, 22 December 2026. Nothing here is in the guide yet.
+Draft for approval, 22 December 2026.
+
+**Update, same day:** this copy is now built into the guide (`inc/care-guide-booklets.php`), cut down after a design review. Where the two differ, the guide is the current version. What changed:
+- Each checklist has seven rows. Cut: "What they want care to help them keep doing", "The part family and friends play", "Where medicines are kept", "What happens if family give a dose". "Help with eating and drinking, and how much" is merged back into "Help with washing, dressing and eating".
+- Reworded to fit one line: "Who gives each medicine: carer, family or the person"; "Any lasting power of attorney for health and welfare"; "Any DNACPR or ReSPECT form" and "Where those forms are kept" (split in two); the opening line of Decisions and wishes is "The plan should record who decides, and what's been decided."
+- The "Worth knowing" notes are on one page of their own, as six numbered items. Two pairs were merged: "Records" (the record of each visit, and asking to see care records) and "Who decides" (their decision first, and attorneys).
+- Two questions had a line under them that didn't fit the question. "When things change" now asks "What needs to change?" with "A care plan should change as needs change. You don't have to wait for the next review to ask." "Decisions and wishes" keeps its question, with "Note anything they've told you about the care they would, or wouldn't, want."
+- "How we work" has four headings: "A plan that changes with you", "The same small team", "Times that suit your day", "Working with your clinical team".
 
 - **Research notes:** `docs/research/care-guides/choosing-provider-and-care-plans.md` (Guide B).
 - **Layout:** cover, at a glance, five topic pages with tick lists, and the last page. Eight pages.

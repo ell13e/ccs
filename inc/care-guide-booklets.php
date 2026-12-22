@@ -536,8 +536,20 @@ function ccs_booklet_html( $slug ) {
 	$explainer = 'explainer' === ( $b['layout'] ?? '' );
 	$bold      = 'bold' === ( $b['layout'] ?? '' );
 	$guide     = 'guide' === ( $b['layout'] ?? '' );
+	$sheet     = 'sheet' === ( $b['layout'] ?? '' );
 	if ( $explainer || $bold ) {
 		$pages = array_merge( array( 'cover' ), array_keys( $b['inside'] ), array( 'end' ) );
+	}
+	if ( $sheet ) {
+		$pages = array( 'cover', 'contents', 'start' );
+		foreach ( array_keys( $b['sections'] ) as $k ) {
+			$pages[] = 'section-' . $k;
+		}
+		if ( ! empty( $b['knowing'] ) ) {
+			$pages[] = 'knowing';
+		}
+		$pages[] = 'ours';
+		$pages[] = 'end';
 	}
 	if ( $guide ) {
 		$pages = array( 'cover', 'glance' );
@@ -617,6 +629,9 @@ function ccs_booklet_html( $slug ) {
 <?php if ( $explainer ) : ?>
 <link rel="stylesheet" href="<?php echo esc_url( $dir . '/assets/css/booklet-explainer.css?v=' . filemtime( get_template_directory() . '/assets/css/booklet-explainer.css' ) ); ?>">
 <?php endif; ?>
+<?php if ( $sheet ) : ?>
+<link rel="stylesheet" href="<?php echo esc_url( $dir . '/assets/css/booklet-sheet.css?v=' . filemtime( get_template_directory() . '/assets/css/booklet-sheet.css' ) ); ?>">
+<?php endif; ?>
 <?php if ( $guide ) : ?>
 <link rel="stylesheet" href="<?php echo esc_url( $dir . '/assets/css/booklet-guide.css?v=' . filemtime( get_template_directory() . '/assets/css/booklet-guide.css' ) ); ?>">
 <?php endif; ?>
@@ -628,6 +643,8 @@ function ccs_booklet_html( $slug ) {
 
 <?php if ( $bold ) : ?>
 <?php ccs_booklet_bold_pages( $b, array_merge( compact( 'img', 'photo', 'page_of', 'brand', 'phone', 'hours', 'address', 'rating' ), array( 'book' => ccs_booklet_display_url( $book ) ) ) ); ?>
+<?php elseif ( $sheet ) : ?>
+<?php ccs_booklet_sheet_pages( $b, array_merge( compact( 'img', 'photo', 'page_of', 'brand', 'phone', 'hours', 'address', 'rating' ), array( 'book' => ccs_booklet_display_url( $book ) ) ) ); ?>
 <?php elseif ( $guide ) : ?>
 <?php ccs_booklet_guide_pages( $b, array_merge( compact( 'img', 'photo', 'page_of', 'brand', 'phone', 'hours', 'address', 'rating' ), array( 'book' => ccs_booklet_display_url( $book ) ) ) ); ?>
 <?php else : ?>
@@ -827,7 +844,7 @@ function ccs_booklet_html( $slug ) {
 /* Marks any page whose content runs past its space, for the build script.
    Waits for the fonts: text measured in a fallback font gives wrong sizes. */
 document.fonts.ready.then( function () {
-document.body.dataset.overflow = [].map.call( document.querySelectorAll( '.bk-body, .bx-half__text, .bx-lead__main, .bx-lead__side, .bg-fit' ), function ( el ) {
+document.body.dataset.overflow = [].map.call( document.querySelectorAll( '.bk-body, .bx-half__text, .bx-lead__main, .bx-lead__side, .bg-fit, .bs-fit' ), function ( el ) {
 	return el.scrollHeight > el.clientHeight + 2 ? el.closest( '.bk-sheet' ).dataset.page : '';
 } ).filter( Boolean ).join( ' ' );
 /* Bold layout: its blocks are placed by hand, so check that no text leaves
@@ -1259,99 +1276,135 @@ function ccs_booklets_more() {
 			),
 		),
 		'what-a-care-plan-should-contain' => array(
+			'layout'   => 'sheet', // The plain design the client liked: see care-guide-sheets.php.
+			// Copy researched 22 Dec 2026 (docs/care-guide-copy/what-a-care-plan-should-contain.md), then cut to seven
+			// checks a page after the design review; the notes moved to 'knowing'. Not yet approved by the client.
 			'title'    => __( 'What a care plan should contain', 'ccs-wp-theme' ),
+			'accent'   => __( 'care plan', 'ccs-wp-theme' ),
 			'subtitle' => __( 'What a good care plan includes, so every carer knows the person, and you can check it’s right.', 'ccs-wp-theme' ),
+			'cover_image' => 'guides/care-plan-cover.jpg',
+			'back_image'  => 'guides/care-plan-back.jpg',
 			'doodle'   => 'clipboard',
-			'cover'    => 'drawn',
-			'strip'    => array( 'clipboard', 'pen-and-ink', 'tea-cup', 'calendar', 'notebook' ),
 			'checked'  => __( 'December 2026', 'ccs-wp-theme' ),
-			'intro'    => array(
-				__( 'A care plan tells every carer what to do, in what order, and what “normal” looks like for the person they’re helping.', 'ccs-wp-theme' ),
-				__( 'There should be a copy in the home, and you should be able to understand it without a care background. Use this guide to check what’s there, and what’s missing.', 'ccs-wp-theme' ),
+			'start_about' => __( 'How to use this guide to check a care plan.', 'ccs-wp-theme' ),
+			'start_lede'  => __( 'A care plan tells every carer what to do, in what order, and what “normal” looks like for the person they’re helping.', 'ccs-wp-theme' ),
+			'steps'    => array(
+				array( __( 'Find the care plan', 'ccs-wp-theme' ), __( 'The person should be given a copy they can read. If it’s kept on a phone or tablet, ask how you can see it.', 'ccs-wp-theme' ) ),
+				array( __( 'Check it together', 'ccs-wp-theme' ), __( 'The person should help write their plan, and agree to it. Tick what’s there, and note anything missing or wrong.', 'ccs-wp-theme' ) ),
+				array( __( 'Raise the gaps', 'ccs-wp-theme' ), __( 'Bring your notes to the next review, or sooner if they matter.', 'ccs-wp-theme' ) ),
 			),
-			'how_title' => __( 'How to use this guide', 'ccs-wp-theme' ),
-			'how'      => array(
-				__( 'Read through the care plan with this guide beside it.', 'ccs-wp-theme' ),
-				__( 'Tick what’s there, and note anything missing or wrong.', 'ccs-wp-theme' ),
-				__( 'Raise the gaps at the next review, or sooner if they matter.', 'ccs-wp-theme' ),
-			),
-			'how_tip'  => __( 'The person whose plan it is should help write it, and agree to it.', 'ccs-wp-theme' ),
+			'start_note' => array( __( 'Two plans?', 'ccs-wp-theme' ), __( 'If the council arranges the care, it writes a care and support plan, and the care company writes its own. This guide is about the care company’s.', 'ccs-wp-theme' ) ),
 			'sections' => array(
 				array(
-					'icon' => 'people',
-					'doodle' => 'heart-hand',
 					'title' => __( 'The person', 'ccs-wp-theme' ),
+					'about' => __( 'Who they are, and what matters to them.', 'ccs-wp-theme' ),
 					'why' => __( 'A good plan describes the person first, then the help they need.', 'ccs-wp-theme' ),
 					'checks' => array(
 						__( 'What they like to be called', 'ccs-wp-theme' ),
 						__( 'Their routine, and what matters to them', 'ccs-wp-theme' ),
 						__( 'Likes and dislikes, including food and drink', 'ccs-wp-theme' ),
+						__( 'Religion, culture and anything they don’t eat', 'ccs-wp-theme' ),
 						__( 'How they communicate', 'ccs-wp-theme' ),
 						__( 'Family, history and interests', 'ccs-wp-theme' ),
 						__( 'What they can still do for themselves', 'ccs-wp-theme' ),
 					),
-					'write' => array( __( 'Anything important that isn’t there?', 'ccs-wp-theme' ), 6 ),
+					'ask' => __( 'What’s important that isn’t there?', 'ccs-wp-theme' ),
 					'tip' => __( 'Check it has the small things: how they take their tea, which side of the bed, the radio station they like.', 'ccs-wp-theme' ),
 				),
 				array(
-					'icon' => 'clock',
-					'doodle' => 'alarm-clock',
 					'title' => __( 'Each visit', 'ccs-wp-theme' ),
+					'about' => __( 'What happens, in what order, and how to do it safely.', 'ccs-wp-theme' ),
 					'why' => __( 'Carers need to know what happens at each visit, and in what order.', 'ccs-wp-theme' ),
 					'checks' => array(
 						__( 'Visit times, and how long each lasts', 'ccs-wp-theme' ),
 						__( 'What happens at each visit, step by step', 'ccs-wp-theme' ),
 						__( 'Help with washing, dressing and eating', 'ccs-wp-theme' ),
-						__( 'Moving safely, and any equipment', 'ccs-wp-theme' ),
+						__( 'Moving safely: the equipment, and how many carers it takes', 'ccs-wp-theme' ),
+						__( 'How needs differ between day and night', 'ccs-wp-theme' ),
 						__( 'What “normal” looks like, so changes get noticed', 'ccs-wp-theme' ),
 						__( 'What to write down after each visit', 'ccs-wp-theme' ),
 					),
-					'write' => array( __( 'Anything that doesn’t match what really happens?', 'ccs-wp-theme' ), 6 ),
+					'ask' => __( 'Does anything not match what really happens?', 'ccs-wp-theme' ),
 					'tip' => __( 'Ask to see the visit notes. They show whether the plan is being followed.', 'ccs-wp-theme' ),
 				),
 				array(
-					'icon' => 'pulse',
-					'doodle' => 'stethoscope',
 					'title' => __( 'Medicines and health', 'ccs-wp-theme' ),
+					'about' => __( 'What, when, and who does what.', 'ccs-wp-theme' ),
 					'why' => __( 'Medicines need to be clear: what, when, and who does what.', 'ccs-wp-theme' ),
 					'checks' => array(
 						__( 'Each medicine, its dose and time', 'ccs-wp-theme' ),
-						__( 'Whether carers give it or remind', 'ccs-wp-theme' ),
+						__( 'Who gives each medicine: carer, family or the person', 'ccs-wp-theme' ),
+						__( 'Who orders and collects prescriptions', 'ccs-wp-theme' ),
 						__( 'Allergies', 'ccs-wp-theme' ),
 						__( 'Health conditions, and what to watch for', 'ccs-wp-theme' ),
 						__( 'Other professionals involved', 'ccs-wp-theme' ),
 						__( 'Who to tell about a change', 'ccs-wp-theme' ),
 					),
-					'write' => array( __( 'Questions about medicines:', 'ccs-wp-theme' ), 6 ),
+					'ask' => __( 'What questions do you have about medicines?', 'ccs-wp-theme' ),
 					'tip' => __( 'Check whether the plan says carers give medicines or only remind. It’s an important difference.', 'ccs-wp-theme' ),
 				),
 				array(
-					'icon' => 'phone',
-					'doodle' => 'speech-bubble',
 					'title' => __( 'When things change', 'ccs-wp-theme' ),
+					'about' => __( 'Who to ring, and what to do if a visit is missed.', 'ccs-wp-theme' ),
 					'why' => __( 'The plan should say what to do when things don’t go as planned.', 'ccs-wp-theme' ),
 					'checks' => array(
-						__( 'Who to contact, and when', 'ccs-wp-theme' ),
+						__( 'Who to contact, and when, including evenings and weekends', 'ccs-wp-theme' ),
 						__( 'What to do in an emergency', 'ccs-wp-theme' ),
-						__( 'What happens if a visit is missed', 'ccs-wp-theme' ),
+						__( 'What happens if a visit is late or missed', 'ccs-wp-theme' ),
 						__( 'Risks, and how they’re reduced', 'ccs-wp-theme' ),
-						__( 'When the plan will be reviewed', 'ccs-wp-theme' ),
+						__( 'The date of the first review, and the next', 'ccs-wp-theme' ),
 						__( 'How to ask for a change', 'ccs-wp-theme' ),
 					),
-					'date'  => __( 'The date of the next review', 'ccs-wp-theme' ),
-					'write' => array( __( 'Anything to raise at the review:', 'ccs-wp-theme' ), 6 ),
-					'tip' => __( 'A care plan should change as needs change, not wait for the next review.', 'ccs-wp-theme' ),
+					'date' => __( 'Date of next review', 'ccs-wp-theme' ),
+					'ask' => __( 'What needs to change?', 'ccs-wp-theme' ),
+					'tip' => __( 'A care plan should change as needs change. You don’t have to wait for the next review to ask.', 'ccs-wp-theme' ),
+				),
+				array(
+					'title' => __( 'Decisions and wishes', 'ccs-wp-theme' ),
+					'about' => __( 'Who decides, and what the person has already decided.', 'ccs-wp-theme' ),
+					'why' => __( 'The plan should record who decides, and what’s been decided.', 'ccs-wp-theme' ),
+					'checks' => array(
+						__( 'The person’s consent to their care', 'ccs-wp-theme' ),
+						__( 'Any lasting power of attorney for health and welfare', 'ccs-wp-theme' ),
+						__( 'Any advance decision to refuse treatment', 'ccs-wp-theme' ),
+						__( 'Any DNACPR or ReSPECT form', 'ccs-wp-theme' ),
+						__( 'Where those forms are kept', 'ccs-wp-theme' ),
+						__( 'Wishes for the future, if they want to record them', 'ccs-wp-theme' ),
+						__( 'Who is allowed to see the plan', 'ccs-wp-theme' ),
+					),
+					'ask' => __( 'What has the person said about the future?', 'ccs-wp-theme' ),
+					'tip' => __( 'Note anything they’ve told you about the care they would, or wouldn’t, want.', 'ccs-wp-theme' ),
+				),
+			),
+			'knowing'  => array(
+				'title' => __( 'Worth knowing', 'ccs-wp-theme' ),
+				'about' => __( 'Six things that help when you’re reading a care plan.', 'ccs-wp-theme' ),
+				'items' => array(
+					array( __( '“This is me”', 'ccs-wp-theme' ), __( 'For someone living with dementia, the Alzheimer’s Society’s free “This is me” leaflet is a simple way to set down who they are.', 'ccs-wp-theme' ) ),
+					array( __( 'Records', 'ccs-wp-theme' ), __( 'A record of each visit should be kept, and the person offered a copy. They can also ask for a copy of all their care records, and should normally get it within a month.', 'ccs-wp-theme' ) ),
+					array( __( 'Help with medicines', 'ccs-wp-theme' ), __( 'Carers should only give the help with medicines that is written into the plan, and should record it every time.', 'ccs-wp-theme' ) ),
+					array( __( 'Reviews', 'ccs-wp-theme' ), __( 'National guidance says a plan should be reviewed within six weeks of care starting, then at least once a year.', 'ccs-wp-theme' ) ),
+					array( __( 'If someone might go missing', 'ccs-wp-theme' ), __( 'Kent Police run the Herbert Protocol for people with dementia. You fill in a profile online, on the Safe and Found website.', 'ccs-wp-theme' ) ),
+					array( __( 'Who decides', 'ccs-wp-theme' ), __( 'The law assumes a person can make their own decisions unless it’s shown that they can’t. A health and welfare attorney can only decide when the person can’t. Registering one costs £92 and takes 8 to 10 weeks.', 'ccs-wp-theme' ) ),
 				),
 			),
 			'ours'     => array(
 				'title' => __( 'How we work', 'ccs-wp-theme' ),
 				'lede' => __( 'Every person we support has their own care plan.', 'ccs-wp-theme' ),
 				'points' => array(
-					__( 'Your care plan is a live document, updated with you as things change.', 'ccs-wp-theme' ),
-					__( 'You have the same small team of carers, matched to you, who know you and your care plan.', 'ccs-wp-theme' ),
-					__( 'Visit times are planned around you: your routine, your mornings and your bedtime.', 'ccs-wp-theme' ),
-					__( 'For health needs, we follow the care and medication the clinical team prescribes.', 'ccs-wp-theme' ),
+					array( __( 'A plan that changes with you', 'ccs-wp-theme' ), __( 'Your care plan is a live document, updated with you as things change.', 'ccs-wp-theme' ) ),
+					array( __( 'The same small team', 'ccs-wp-theme' ), __( 'You have the same small team of carers, matched to you, who know you and your care plan.', 'ccs-wp-theme' ) ),
+					array( __( 'Times that suit your day', 'ccs-wp-theme' ), __( 'Visit times are planned around you: your routine, your mornings and your bedtime.', 'ccs-wp-theme' ) ),
+					array( __( 'Working with your clinical team', 'ccs-wp-theme' ), __( 'For health needs, we follow the care and medication the clinical team prescribes.', 'ccs-wp-theme' ) ),
 				),
+			),
+			'sources'  => array(
+				__( 'NICE guidelines NG21 and NG67', 'ccs-wp-theme' ),
+				__( 'Care Quality Commission', 'ccs-wp-theme' ),
+				__( 'Mental Capacity Act 2005', 'ccs-wp-theme' ),
+				__( 'GOV.UK', 'ccs-wp-theme' ),
+				__( 'Information Commissioner’s Office', 'ccs-wp-theme' ),
+				__( 'Kent Police', 'ccs-wp-theme' ),
 			),
 		),
 		'coming-out-of-hospital' => array(

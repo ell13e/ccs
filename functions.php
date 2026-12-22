@@ -67,6 +67,7 @@ require_once THEME_DIR . '/inc/care-finder-followups.php';
 require_once THEME_DIR . '/inc/care-chat.php';
 require_once THEME_DIR . '/inc/care-guide-bold.php';
 require_once THEME_DIR . '/inc/care-guide-pages.php';
+require_once THEME_DIR . '/inc/care-guide-sheets.php';
 require_once THEME_DIR . '/inc/care-guide-booklets.php';
 require_once THEME_DIR . '/inc/internal-links.php';
 require_once THEME_DIR . '/inc/forms.php';
