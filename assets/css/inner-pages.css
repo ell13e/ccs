@@ -4818,6 +4818,7 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	   for these three, wherever they sit in this file. */
 	.care-finder .care-finder__form,
 	.care-finder .care-finder__result,
+	.care-finder .care-finder__disclaimer--form,
 	.care-finder .care-finder__licence {
 		max-width: 60rem;
 		margin-inline: auto;
@@ -5562,6 +5563,21 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	text-align: center;
 	text-wrap: balance;
 	color: var(--color-ink-soft);
+}
+
+/* The disclaimer under the questions is the card's other caption: the
+   same width, inset and centring as the licence line, so the two read as
+   one block of small print (client, 18 Dec 2026: it sat flush left at the
+   container's edge with the licence line centred under it). */
+.care-finder .care-finder__disclaimer--form {
+	max-width: 46rem;
+	margin-top: var(--space-md);
+	padding-inline: var(--space-lg);
+	text-align: center;
+	text-wrap: balance;
+}
+.care-finder .care-finder__disclaimer--form + .care-finder__licence {
+	margin-top: var(--space-2xs, 0.25rem);
 }
 
 .care-finder-result:focus {

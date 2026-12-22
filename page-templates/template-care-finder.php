@@ -170,6 +170,17 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 						 * working, worth knowing) folds away below.
 						 */
 						$ccs_cf_head_html = esc_html( $ccs_cf_head );
+						/*
+						 * The line that answers their situation stays first (every
+						 * path run, 18 Dec 2026): care within days, end of life and
+						 * planning ahead each have their own opening line, and the
+						 * figure's line used to replace it. Within days that left
+						 * "If we can't, your council's…" starting mid-thought; at
+						 * the end of life it lost the phone number. Now the figure's
+						 * line follows as a second paragraph ($ccs_cf_lede2).
+						 */
+						$ccs_cf_keep_lede = ( $ccs_cf_end && '' !== $ccs_cf_call ) || ( $ccs_cf_crisis && '' !== $ccs_cf_call ) || ( 'planning' === $ccs_cf_why && $ccs_cf_services );
+						$ccs_cf_lede2     = '';
 						if ( $ccs_cf_estimate && $ccs_cf_services && ! $ccs_cf_unknown && 'child' !== ( isset( $ccs_cf_answers['who'] ) ? $ccs_cf_answers['who'] : '' ) ) {
 							$ccs_cf_first = get_the_title( $ccs_cf_services[0] );
 							$ccs_cf_rest  = array_map( 'get_the_title', array_slice( $ccs_cf_services, 1 ) );
@@ -186,11 +197,21 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 									esc_html( $ccs_cf_first ),
 									'<span class="ccs-accent">' . esc_html( $ccs_cf_estimate['total'] ) . '</span>'
 								);
-								$ccs_cf_lede = esc_html( trim( $ccs_cf_also . ' ' . __( 'A rough idea to think with, not a price. The real figure is worked out with you after a free consultation.', 'ccs-wp-theme' ) ) );
+								$ccs_cf_fig = esc_html( trim( $ccs_cf_also . ' ' . __( 'A rough idea to think with, not a price. The real figure is worked out with you after a free consultation.', 'ccs-wp-theme' ) ) );
+								if ( $ccs_cf_keep_lede ) {
+									$ccs_cf_lede2 = $ccs_cf_fig;
+								} else {
+									$ccs_cf_lede = $ccs_cf_fig;
+								}
 							} elseif ( $ccs_cf_estimate['health'] ) {
 								/* translators: %s: kind of care. */
 								$ccs_cf_head_html = esc_html( sprintf( __( '%s may fit', 'ccs-wp-theme' ), $ccs_cf_first ) );
-								$ccs_cf_lede      = esc_html( trim( $ccs_cf_also . ' ' . __( 'Care for health needs is worked out with you, so there’s no figure here. The NHS may pay for some or all of it through NHS Continuing Healthcare, and we can help you check.', 'ccs-wp-theme' ) ) );
+								$ccs_cf_fig       = esc_html( trim( $ccs_cf_also . ' ' . __( 'Care for health needs is worked out with you, so there’s no figure here. The NHS may pay for some or all of it through NHS Continuing Healthcare, and we can help you check.', 'ccs-wp-theme' ) ) );
+								if ( $ccs_cf_keep_lede ) {
+									$ccs_cf_lede2 = $ccs_cf_fig;
+								} else {
+									$ccs_cf_lede = $ccs_cf_fig;
+								}
 							}
 						}
 						?>
@@ -198,6 +219,9 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 						<p class="ccs-lede"><?php echo $ccs_cf_lede; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, above. ?></p>
 						<?php if ( '' !== $ccs_cf_extra ) : ?>
 							<p class="ccs-lede care-finder-result__closed"><?php echo esc_html( $ccs_cf_extra ); ?></p>
+						<?php endif; ?>
+						<?php if ( '' !== $ccs_cf_lede2 ) : ?>
+							<p class="ccs-lede"><?php echo $ccs_cf_lede2; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, above. ?></p>
 						<?php endif; ?>
 						<?php
 						/*
@@ -398,7 +422,18 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 							data-sending="<?php esc_attr_e( 'Sending…', 'ccs-wp-theme' ); ?>">
 							<?php echo ccs_doodle( 'envelope', 'doodle--beside' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?>
 							<h3 class="care-finder-email__head"><?php esc_html_e( 'Email me my results', 'ccs-wp-theme' ); ?></h3>
-							<p class="care-finder-email__lede"><?php esc_html_e( 'The care, the estimate and how we worked it out, to come back to or share with family.', 'ccs-wp-theme' ); ?></p>
+							<?php
+							// Say only what the email will hold (every path run, 18 Dec 2026:
+							// it promised an estimate on results that have none).
+							if ( $ccs_cf_estimate && ! $ccs_cf_estimate['health'] ) {
+								$ccs_cf_email_lede = __( 'The care, the estimate and how we worked it out, to come back to or share with family.', 'ccs-wp-theme' );
+							} elseif ( $ccs_cf_estimate && $ccs_cf_estimate['health'] ) {
+								$ccs_cf_email_lede = __( 'The care that may fit and how it can be paid for, to come back to or share with family.', 'ccs-wp-theme' );
+							} else {
+								$ccs_cf_email_lede = __( 'The care that may fit and what’s worth knowing, to come back to or share with family.', 'ccs-wp-theme' );
+							}
+							?>
+							<p class="care-finder-email__lede"><?php echo esc_html( $ccs_cf_email_lede ); ?></p>
 							<?php // Short at first (option A): the address and Send. The rest opens once they start, from inner-pages.js. ?>
 							<div class="care-finder-email__start">
 								<div class="ccs-field">

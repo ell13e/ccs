@@ -993,6 +993,7 @@ function ccs_content_update_steps() {
 		'ccs_faq_same_rates_2026_12',
 		'ccs_faq_same_rates_2026_12b',
 		'ccs_faq_same_rates_2026_12c',
+		'ccs_referral_brain_injury_link_2026_12',
 	);
 }
 
@@ -3140,5 +3141,34 @@ function ccs_faq_same_rates_2026_12c() {
 	$page = get_post( $found[0]->ID );
 	if ( $page && 1 === substr_count( $page->post_content, $old ) ) {
 		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => str_replace( $old, '', $page->post_content ) ) ) );
+	}
+}
+
+/**
+ * Referral information: "the Brain Injury Group" links to the organisation
+ * itself (client, 22 Dec 2026, "this is what I meant": braininjurygroup.co.uk,
+ * the same address as its logo in the homepage's partners strip). Only while
+ * the name is in the page once and not already a link.
+ *
+ * @return void
+ */
+function ccs_referral_brain_injury_link_2026_12() {
+	if ( get_option( 'ccs_referral_brain_injury_link_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_referral_brain_injury_link_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'referral-information', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$page = get_post( $found[0]->ID );
+	$html = (string) $page->post_content;
+	$old  = 'the Brain Injury Group';
+	if ( 1 !== substr_count( $html, $old ) || false !== stripos( $html, 'braininjurygroup.co.uk' ) ) {
+		return;
+	}
+	$new = str_replace( $old, 'the <a href="https://braininjurygroup.co.uk/">Brain Injury Group</a>', $html );
+	if ( '' !== trim( $new ) && $new !== $html ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
 	}
 }
