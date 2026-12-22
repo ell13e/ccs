@@ -7,14 +7,14 @@
  * care". Copy approved from docs/drafts/2026-12-finder-followups.md.
  *
  * - Email 1, "any questions?", a note from a named person.
- * - Email 2, one guide that fits their answers: NHS funding for health
+ * - Email 2, one guide that fits their answers: CHC funding for health
  *   needs, after a hospital stay, a break for a family carer, or what
  *   happens at a free consultation.
  * - Email 3, the last one, saying so.
  *
  * Days 3, 10 and 21 after they asked; 7, 30 and 60 when they're planning
- * ahead. Never when care is needed within days or the result is about the
- * end of life: those families get a phone call from the office, not emails.
+ * ahead. Never when care is needed within days (we can't take that on) or someone
+ * has a life-limiting illness (an automatic email could land at a terrible time).
  *
  * The series stops for good, with a line in the enquiry's notes, when they
  * unsubscribe, when the office moves the enquiry on from "new" (contacted,
@@ -50,7 +50,7 @@ function ccs_finder_followup_plan( $first, array $answers, array $services ) {
 	$extra = isset( $answers['extra'] ) ? (array) $answers['extra'] : array();
 	$soon  = isset( $answers['soon'] ) ? (string) $answers['soon'] : '';
 
-	// Within days or the end of life: a person phones, no automatic emails.
+	// Within days or a life-limiting illness: no automatic emails.
 	$skip = 'days' === $soon || in_array( 'end', $extra, true ) || 'end' === $why;
 
 	if ( 'child' !== $who && array_intersect( $extra, array( 'equip', 'nurse' ) ) ) {
@@ -186,14 +186,15 @@ function ccs_finder_followup_build( $id, $step ) {
 					? sprintf( __( 'A few days ago you used Finding what fits on our website, and it suggested %s as a place to start.', 'ccs-wp-theme' ), $care )
 					: __( 'A few days ago you used Finding what fits on our website.', 'ccs-wp-theme' ),
 			),
-			array( __( 'Results like these often raise more questions than they answer. What would a normal visit look like? Could we work around the help family already give? What would it really cost?', 'ccs-wp-theme' ) ),
+			array( __( 'You might be wondering what a normal visit looks like, or whether we could work around the help family already give.', 'ccs-wp-theme' ) ),
 			array( __( 'If anything is on your mind, just reply to this email and someone in our office will get back to you. There’s no question too small.', 'ccs-wp-theme' ) ),
 		);
 	} elseif ( 2 === $step && 'health' === $guide ) {
-		$subject = __( 'Could the NHS pay for some of this care?', 'ccs-wp-theme' );
-		$preview = __( 'NHS Continuing Healthcare, in plain words.', 'ccs-wp-theme' );
+		// Named as CHC, not "the NHS" (client's note, 18 Dec 2026).
+		$subject = __( 'Could Continuing Healthcare pay for this care?', 'ccs-wp-theme' );
+		$preview = __( 'CHC funding, in plain words.', 'ccs-wp-theme' );
 		$paras   = array(
-			array( __( 'When someone has complex health needs, the NHS may pay for some or all of their care at home. It’s called NHS Continuing Healthcare, and it’s decided by an assessment, not by income or savings.', 'ccs-wp-theme' ) ),
+			array( __( 'When someone has complex health needs, Continuing Healthcare (CHC) may pay for their care at home. It’s funding from the NHS, and it’s decided by an assessment, not by income or savings.', 'ccs-wp-theme' ) ),
 			array( __( 'Not everyone qualifies, and the process can take time. We can help you check whether it’s worth asking for, and talk through what happens either way.', 'ccs-wp-theme' ) ),
 			$book_p,
 			array( __( 'There’s more about paying for care on our {link}.', 'ccs-wp-theme' ), array( __( 'costs and funding page', 'ccs-wp-theme' ), $url( 'costs-and-funding' ) ) ),
@@ -203,7 +204,7 @@ function ccs_finder_followup_build( $id, $step ) {
 		$preview = __( 'The first weeks are free. Here’s what comes after.', 'ccs-wp-theme' );
 		$paras   = array(
 			array( __( 'Short-term care to help someone recover after leaving hospital is free, usually for up to 6 weeks. It’s arranged by the hospital discharge team, a GP surgery or the council, not by us.', 'ccs-wp-theme' ) ),
-			array( __( 'If help is still needed after that, that’s where we come in. It’s worth talking about before those weeks run out, so nobody is left without support when they end.', 'ccs-wp-theme' ) ),
+			array( __( 'If care is still needed afterwards, we may be able to help. It’s worth talking about before those weeks run out, so nobody is left without support when they end.', 'ccs-wp-theme' ) ),
 			$book_p,
 		);
 	} elseif ( 2 === $step && 'carer' === $guide ) {
@@ -211,7 +212,7 @@ function ccs_finder_followup_build( $id, $step ) {
 		$subject = __( 'A break for you, too', 'ccs-wp-theme' );
 		$preview = __( 'Support for the person who does the looking after.', 'ccs-wp-theme' );
 		$paras   = array(
-			array( __( 'If you help look after someone, you can ask the council for a free carer’s assessment. It looks at what support you need, not just them.', 'ccs-wp-theme' ) ),
+			array( __( 'If you help look after someone, you can ask the council for a free carer’s assessment. It’s about what would help you, not only the person you look after.', 'ccs-wp-theme' ) ),
 			array( __( 'Respite care means someone you both trust steps in, for a few hours, a day or longer, so you can rest, see friends or simply sleep.', 'ccs-wp-theme' ) ),
 			$book_p,
 		);
@@ -233,7 +234,6 @@ function ccs_finder_followup_build( $id, $step ) {
 		$finder  = function_exists( 'ccs_care_finder_url' ) && ccs_care_finder_url() ? ccs_care_finder_url() : home_url( '/' );
 		$paras   = array(
 			array( __( 'This is the last email we’ll send about your results. Whenever you’re ready, now or months from now, they’re still in your inbox, and you can {link} if things change.', 'ccs-wp-theme' ), array( __( 'run Finding what fits again', 'ccs-wp-theme' ), $finder ) ),
-			array( __( 'When you’d like to talk it through, we’re here.', 'ccs-wp-theme' ) ),
 			$book_p,
 		);
 	}
@@ -293,7 +293,7 @@ function ccs_finder_followup_build( $id, $step ) {
 
 	$doc = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' . esc_html( $subject ) . '</title></head>'
 		. '<body style="margin:0;padding:0;background:#ffffff;">'
-		. '<div style="display:none;max-height:0;overflow:hidden;">' . esc_html( $preview ) . '</div>'
+		. '<div style="display:none;max-height:0;overflow:hidden;">' . esc_html( $preview ) . ( function_exists( 'ccs_finder_email_preview_pad' ) ? ccs_finder_email_preview_pad() : '' ) . '</div>'
 		. '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="padding:28px 20px;">'
 		. '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;"><tr><td>' . $html . '</td></tr></table>'
 		. '</td></tr></table></body></html>';
@@ -387,7 +387,8 @@ function ccs_finder_followups_run( $now = null, $force = false ) {
 		$step  = $sent + 1;
 		$built = ccs_finder_followup_build( $id, $step );
 		$reply = function_exists( 'ccs_contact_email' ) ? ccs_contact_email() : '';
-		if ( $mailer->send_document( array( $email ), $built['subject'], $built['html'], $built['plain'], $reply ) ) {
+		$unsub = function_exists( 'ccs_finder_unsubscribe_url' ) ? ccs_finder_unsubscribe_url( $id, $email ) : '';
+		if ( $mailer->send_document( array( $email ), $built['subject'], $built['html'], $built['plain'], $reply, $unsub ) ) {
 			update_post_meta( $id, 'ccs_followup_sent', (string) $step );
 			update_post_meta( $id, 'ccs_followup_last', (string) $now );
 			/* translators: 1: email number, 2: subject. */

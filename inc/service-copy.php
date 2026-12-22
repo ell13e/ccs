@@ -235,9 +235,9 @@ function ccs_service_copy( $slug ) {
 				),
 			),
 			'palliative-care' => array(
-				'title' => 'Holistic, Dignified Palliative Care at Home',
+				'title' => 'Palliative Care at Home, at Your Pace',
 				'intro' => array(
-					'Being diagnosed with a serious or life-limiting illness brings emotional and practical challenges for the whole family. Our palliative care service is focused on comfort, dignity, and helping you live as fully and peacefully as possible in the familiarity of your own home.',
+					'Being diagnosed with a serious or life-limiting illness brings emotional and practical challenges for the whole family. Our carers help you stay comfortable at home, and keep doing the things that matter to you.',
 				),
 				'sections' => array(
 					array(
@@ -260,7 +260,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'',
-								'Calm, respectful end-of-life care when the time comes',
+								'Companionship from carers you get to know',
 							),
 						),
 					),
@@ -509,8 +509,8 @@ function ccs_service_copy( $slug ) {
 						'Every care worker undergoes bespoke, client-specific clinical training and competency sign-off by a qualified clinical lead before working independently.',
 					),
 					array(
-						'Can complex care be funded by the NHS?',
-						'Many clients with complex, ongoing clinical needs qualify for NHS Continuing Healthcare (CHC) or a Personal Health Budget. We can guide you through the process.',
+						'Can complex care be funded through Continuing Healthcare (CHC)?',
+						'Many clients with complex, ongoing clinical needs qualify for CHC funding or a Personal Health Budget. We can guide you through the process.',
 					),
 				),
 			),
@@ -695,7 +695,7 @@ function ccs_service_copy( $slug ) {
 								'Stepping in so partners and family members can rest and simply spend quality time together, rather than being full-time carers.',
 							),
 							array(
-								'Palliative and end-of-life care',
+								'Palliative care',
 								'Help looking into NHS Continuing Healthcare (CHC) funding, if and when it is needed.',
 							),
 						),
@@ -746,7 +746,7 @@ function ccs_service_copy( $slug ) {
 					// One funding question (client, Nov 2026: "combine?"). It joins what was a section of its own, "Understanding NHS funding for nursing care", to the general answer every service page ends on, which this replaces here. Same facts as both.
 					array(
 						'How can nursing care be paid for?',
-						'If you have a complex primary health need, the NHS can fund a complete package of nursing and personal care in your own home, free at the point of delivery. This is called NHS Continuing Healthcare (CHC). Otherwise some people pay for their own care, and others have part or all of it paid by Kent County Council after a free needs assessment. Our Costs page lists every rate, and we can talk the options through with you.',
+						'If you have a complex primary health need, Continuing Healthcare (CHC) can fund a complete package of nursing and personal care in your own home, free at the point of delivery. It’s funding from the NHS, decided by an assessment. Otherwise some people pay for their own care, and others have part or all of it paid by Kent County Council after a free needs assessment. Our Costs page lists every rate, and we can talk the options through with you.',
 					),
 				),
 			),

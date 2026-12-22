@@ -24,20 +24,21 @@ function classify(array $a, array $conds){
   $who=$a['who']??''; $why=('pro'===$who||!isset($a['why']))?'':$a['why'];
   $child='child'===$who; $exit=ccs_care_finder_exit($a);
   $services=ccs_care_finder_services($a,$m['services']);
-  $end='end'===$exit||(isset($a['extra'])&&in_array('end',(array)$a['extra'],true));
+  $end=false; // End of life is its own ending since 22 Dec 2026.
   $crisis=''===$exit&&isset($a['soon'])&&'days'===$a['soon'];
-  if(in_array($exit,['pro','switch','urgent','out'],true)) $services=[];
-  $notes=in_array($exit,['','end'],true)?ccs_care_finder_notes($a):[];
+  if(in_array($exit,['pro','switch','urgent','end','out'],true)) $services=[];
+  $notes=''===$exit?ccs_care_finder_notes($a):[];
   $est=''===$exit&&$services?ccs_care_finder_estimate($a):null;
   $extra='';
   if($exit==='pro'){$head='Referring someone to us';$lede='pro';}
   elseif($exit==='switch'){$head='Changing care provider';$lede='switch';}
   elseif($exit==='urgent'){$head='Get help now';$lede='urgent';}
+  elseif($exit==='end'){$head='Care at the end of life';$lede='end: GP, district nurse or hospice';}
   elseif($exit==='out'){$head='We might be a little too far away';$lede='out';}
   else{
     $head=$services&&!$unknown?'Care that may fit':'Let’s talk it through';
     if($end){ $head=$exit==='end'?'Care at the end of life':$head; $lede='end: call us';}
-    elseif($crisis){ $lede='within days: we don’t rush, call us'; $extra='If we can’t, your council…';}
+    elseif($crisis){ $lede='within days: can’t start that soon'; $extra='If care can wait…';}
     elseif($child&&!$services){ $lede='child: tell us in a consultation';}
     elseif($unknown){ $lede='unknown condition: tell us'.($services?' + these fit your other answers':'');}
     else{ $lede=$services?'starting point, not a decision':'That’s fine. Not knowing is what the consultation is for';
@@ -57,7 +58,7 @@ function classify(array $a, array $conds){
   $p=[];
   if(!$services&&!$links&&$exit!=='urgent') $p[]='NOTHING: no care, no links, no cost, no email';
   $email_lede=!$email?'':($fold_est?'estimate':($est&&$est['health']?'paid for':'worth knowing'));
-  if($lost&&$lost!==$lede&&in_array($lost,['within days: we don’t rush, call us','end: call us'],true)) $p[]='LOST MESSAGE: "'.$lost.'" replaced by the figure'.($extra?' (its follow-on line is left hanging)':' (the office-closed line is left hanging when the office is shut)');
+  if($lost&&$lost!==$lede&&in_array($lost,['within days: can’t start that soon'],true)) $p[]='LOST MESSAGE: "'.$lost.'" replaced by the figure'.($extra?' (its follow-on line is left hanging)':' (the office-closed line is left hanging when the office is shut)');
   if($lost==='planning: no rush') $p[]='lost "no rush" planning line';
   if($svc===''&&$exit===''&&!$unknown&&!$child) {}
   $shape=json_encode(['exit'=>$exit,'head'=>$head,'lede'=>$lede,'extra'=>$extra,'services'=>$svc,'cost'=>$fold_est?($est['total']?'weekly figure':'hourly rates only'):($est&&$est['health']?'none (health)':'none'),'email'=>$email_lede,'lede2'=>$lede2,'book'=>$book,'notes'=>count($notes)],JSON_UNESCAPED_UNICODE);

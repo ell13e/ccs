@@ -78,7 +78,7 @@ class CCS_Care_Finder_Map {
 			'pro'      => __( 'Link to Referral information', 'ccs-wp-theme' ),
 			'switch'   => __( 'Link to Switch to us', 'ccs-wp-theme' ),
 			'urgent'   => __( '999 and NHS 111, no services', 'ccs-wp-theme' ),
-			'end'      => __( 'Phone number first, then Palliative Care', 'ccs-wp-theme' ),
+			'end'      => __( 'GP, district nurse and hospice, then Palliative Care', 'ccs-wp-theme' ),
 			'out'      => __( 'Links to Areas, the CQC and the council finder', 'ccs-wp-theme' ),
 		);
 	}
@@ -99,7 +99,7 @@ class CCS_Care_Finder_Map {
 				'urgent'   => __( 'Shows 999 and 111 at once', 'ccs-wp-theme' ),
 			),
 			'soon'   => array(
-				'days' => __( 'Says we match carers, not rush', 'ccs-wp-theme' ),
+				'days' => __( 'Says we can’t start within days, and who can help', 'ccs-wp-theme' ),
 			),
 			'week'   => array(
 				'livein' => __( 'Says we don’t offer live-in care', 'ccs-wp-theme' ),
@@ -185,7 +185,7 @@ class CCS_Care_Finder_Map {
 			'pro'    => __( 'Referral information', 'ccs-wp-theme' ),
 			'switch' => __( 'Switch to us', 'ccs-wp-theme' ),
 			'urgent' => __( '999 and NHS 111', 'ccs-wp-theme' ),
-			'end'    => __( 'Call the office, then Palliative Care', 'ccs-wp-theme' ),
+			'end'    => __( 'GP, district nurse or hospice', 'ccs-wp-theme' ),
 			'out'    => __( 'We might be too far away', 'ccs-wp-theme' ),
 		);
 	}

@@ -1,13 +1,14 @@
-# Finding what fits: follow-up emails (draft, 22 Dec 2026)
+# Finding what fits: follow-up emails (22 Dec 2026)
 
-For Ellie to approve before anything is built. Nothing here is on the site.
+Built. The wording below matches `inc/care-finder-followups.php`; change both together.
 
 ## Who gets them
 
 Only people who ticked "It's OK for Continuity of Care Services to get in
 touch about home care" after emailing themselves their results. Not sent
-when care is needed within days or the result is about end of life: the
-office phones those families instead.
+when care is needed within days (CCS can't start that soon) or someone has a
+life-limiting illness (an automatic email could land at a terrible time).
+Nobody phones them instead: the site doesn't say anyone will.
 
 Planning ahead: the same three emails at day 7, 30 and 60 instead of 3, 10
 and 21.
@@ -32,7 +33,7 @@ From the cheat sheets Ellie shared:
 - Plain text look for all three (client, 22 Dec 2026, a plain email from a
   founder as the example): no banner, photo, logo header or button. Short
   paragraphs, the one action as a plain link written out in a sentence, and a
-  personal sign-off: "Keelie and the team at Continuity of Care Services".
+  personal sign-off: name, role and phone on their own lines.
   A small footer still carries the address, phone and unsubscribe link,
   because every marketing email needs them.
 
@@ -43,24 +44,21 @@ Words in [brackets] are filled in from their result.
 ## Email 1: day 3, "any questions?"
 
 **Subject:** Any questions about your results, [first name]? (up to 49 characters with a long name; drops the name if it would go over 50)
-**Preview line:** Reply to this email and I'll answer it myself.
-
 > Hi [first name],
 >
 > A few days ago you used Finding what fits on our website, and it suggested
 > [first kind of care] as a place to start.
 >
-> Results like these often raise more questions than they answer. What would
-> a normal visit look like? Could we work around the help family already
-> give? What would it really cost?
+> You might be wondering what a normal visit looks like, or whether we could
+> work around the help family already give.
 >
-> If anything is on your mind, just reply to this email and I, or someone
-> else in our office, will get back to you. There's no question too small.
+> If anything is on your mind, just reply to this email and someone in our
+> office will get back to you. There's no question too small.
 >
 > Best wishes,
-> Keelie and the team at Continuity of Care Services
-> [phone] · Mon to Fri, 9am to 5pm
-> [phone] · Mon to Fri, 9am to 5pm
+> [name]
+> [role]
+> [phone]
 
 Signed with the name from Customize > Page wording (the same as the results
 email): Keelie Varney, Care Manager (Ellie, 22 Dec 2026: "probably Keelie").
@@ -76,14 +74,14 @@ in this order. Each ends with the same sign-off as email 1.
 
 ### 2a. A health need was ticked (feeding tube, nursing tasks, end of life)
 
-**Subject:** Could the NHS pay for some of this care? (39)
-**Heading:** Care for health needs can be NHS-funded
+**Subject:** Could Continuing Healthcare pay for this care? (46)
+**Heading:** CHC funding, in plain words
 
 > Hi [first name],
 >
-> When someone has complex health needs, the NHS may pay for some or all of
-> their care at home. It's called NHS Continuing Healthcare, and it's decided
-> by an assessment, not by income or savings.
+> When someone has complex health needs, Continuing Healthcare (CHC) may pay
+> for their care at home. It's funding from the NHS, and it's decided by an
+> assessment, not by income or savings.
 >
 > Not everyone qualifies, and the process can take time. We can help you
 > check whether it's worth asking for, and talk through what happens either
@@ -104,7 +102,7 @@ in this order. Each ends with the same sign-off as email 1.
 > usually for up to 6 weeks. It's arranged by the hospital discharge team, a
 > GP surgery or the council, not by us.
 >
-> If help is still needed after that, that's where we come in. It's worth
+> If care is still needed afterwards, we may be able to help. It's worth
 > talking about before those weeks run out, so nobody is left without
 > support when they end.
 >
@@ -118,7 +116,8 @@ in this order. Each ends with the same sign-off as email 1.
 > Hi [first name],
 >
 > If you help look after someone, you can ask the council for a free carer's
-> assessment. It looks at what support you need, not just them.
+> assessment. It's about what would help you, not only the
+> person you look after.
 >
 > Respite care means someone you both trust steps in, for a few hours, a day
 > or longer, so you can rest, see friends or simply sleep.
@@ -161,12 +160,12 @@ finder's notes (nhs.uk, read 7 Dec 2026).
 > ready, now or months from now, they're still in your inbox, and you can
 > run Finding what fits again if things change.
 >
-> When you'd like to talk it through, we're here.
->
 > If you'd like to talk it through, you can book a free consultation here: [link]
 >
 > Best wishes,
-> Keelie and the team at Continuity of Care Services
+> [name]
+> [role]
+> [phone]
 
 ---
 
@@ -177,8 +176,8 @@ all follow-ups, until Keelie agrees to sign (Ellie emailed to ask, 22 Dec).
 To switch: the `finder_email_from` default in `inc/home-content.php`.
 
 1. Keelie signs ("probably"): confirm with her before these go live.
-2. Should replies go to Keelie or the main office inbox? Email 1 says "I, or
-   someone else in our office, will get back to you", which holds either way.
+2. Should replies go to Keelie or the main office inbox? Email 1
+   says "someone in our office will get back to you", which holds either way.
 
 ## Built (22 Dec 2026)
 

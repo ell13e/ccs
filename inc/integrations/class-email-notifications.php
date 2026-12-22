@@ -450,10 +450,11 @@ class CCS_Email_Notifications {
 	 * @param string   $full_html  Whole HTML document, already escaped.
 	 * @param string   $plain_body Plain text version.
 	 * @param string   $reply_to   Optional Reply-To address for this email.
+	 * @param string   $unsubscribe Optional unsubscribe address, for the inbox's own unsubscribe button.
 	 * @return bool
 	 */
-	public function send_document( array $to, $subject, $full_html, $plain_body, $reply_to = '' ) {
-		return $this->send_mail( $to, $subject, $full_html, $plain_body, $reply_to );
+	public function send_document( array $to, $subject, $full_html, $plain_body, $reply_to = '', $unsubscribe = '' ) {
+		return $this->send_mail( $to, $subject, $full_html, $plain_body, $reply_to, $unsubscribe );
 	}
 
 	/**
@@ -476,7 +477,7 @@ class CCS_Email_Notifications {
 	 * @param string $plain_body Plain text body.
 	 * @return bool
 	 */
-	private function send_mail( array $to, $subject, $html_body, $plain_body, $reply_to_override = '' ) {
+	private function send_mail( array $to, $subject, $html_body, $plain_body, $reply_to_override = '', $unsubscribe = '' ) {
 		if ( empty( $to ) ) {
 			return false;
 		}
@@ -499,6 +500,13 @@ class CCS_Email_Notifications {
 		$reply_to = is_email( $reply_to_override ) ? $reply_to_override : get_theme_mod( self::SETTING_REPLY_TO, '' );
 		if ( is_email( $reply_to ) ) {
 			$headers[] = 'Reply-To: ' . $reply_to;
+		}
+
+		// Gmail and Outlook show their own Unsubscribe beside the sender when
+		// these are set (RFC 8058): one press, no page to open.
+		if ( '' !== $unsubscribe ) {
+			$headers[] = 'List-Unsubscribe: <' . esc_url_raw( $unsubscribe ) . '>';
+			$headers[] = 'List-Unsubscribe-Post: List-Unsubscribe=One-Click';
 		}
 
 		$alt = static function ( $phpmailer ) use ( $plain_body ) {

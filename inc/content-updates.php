@@ -995,6 +995,10 @@ function ccs_content_update_steps() {
 		'ccs_faq_same_rates_2026_12c',
 		'ccs_referral_brain_injury_link_2026_12',
 		'ccs_finder_signoff_not_zoe_2026_12',
+		'ccs_referral_any_professional_2026_12',
+		'ccs_palliative_not_end_of_life_2026_12',
+		'ccs_faq_chc_2026_12',
+		'ccs_cost_article_chc_2026_12',
 	);
 }
 
@@ -3193,5 +3197,144 @@ function ccs_finder_signoff_not_zoe_2026_12() {
 		if ( is_string( $saved ) && false !== stripos( $saved, 'zoe' ) ) {
 			remove_theme_mod( $mod );
 		}
+	}
+}
+
+/**
+ * Referral information, who we work with: any health or care professional,
+ * with the list as examples (Keelie Varney, 22 Dec 2026: "not limited", so
+ * that "someone completely different wouldn't think twice about contacting
+ * us"). Changed only while the sentence is still word for word, with or
+ * without the Brain Injury Group's link.
+ *
+ * @return void
+ */
+function ccs_referral_any_professional_2026_12() {
+	if ( get_option( 'ccs_referral_any_professional_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_referral_any_professional_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'referral-information', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$page = get_post( $found[0]->ID );
+	$html = (string) $page->post_content;
+	foreach ( array( '<a href="https://braininjurygroup.co.uk/">Brain Injury Group</a>', 'Brain Injury Group' ) as $group ) {
+		$old = 'We work with GPs, social workers, nurses, case managers, hospital discharge teams, the ' . $group . ' and other health and care professionals across Maidstone and Kent.';
+		$new = 'We work with all kinds of health and care professionals across Maidstone and Kent, including GPs, social workers, nurses, case managers, hospital discharge teams and the ' . $group . '. This isn’t a full list, so please get in touch whatever your role.';
+		if ( 1 === substr_count( $html, $old ) ) {
+			wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => str_replace( $old, $new, $html ) ) ) );
+			return;
+		}
+	}
+}
+
+/**
+ * Palliative Care no longer offers end of life care or a "rapid response"
+ * (client, 22 Dec 2026: palliative care yes, but not for someone in their
+ * last weeks, and never fast care). Each piece changes only while it still
+ * holds the old wording.
+ *
+ * @return void
+ */
+function ccs_palliative_not_end_of_life_2026_12() {
+	if ( get_option( 'ccs_palliative_not_end_of_life_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_palliative_not_end_of_life_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'palliative-care', 'post_type' => 'service', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$id   = $found[0]->ID;
+	$html = (string) $found[0]->post_content;
+	$new  = str_replace(
+		array( 'our palliative and end-of-life care focuses', '24/7 on-call availability and rapid response' ),
+		array( 'our palliative care focuses', '24/7 on-call availability' ),
+		$html
+	);
+	if ( '' !== trim( $new ) && $new !== $html ) {
+		wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $new ) ) );
+	}
+	$meta = array(
+		'service_seo_title'        => array( 'Palliative and end of life care at home, Kent', 'Palliative care at home in Kent' ),
+		'service_meta_description' => array( 'End of life and palliative care at home in Kent: help with washing, moving and staying comfortable, alongside your nurses, and support for the family.', 'Palliative care at home in Kent for someone with a life-limiting illness: help with washing, moving and staying comfortable, and support for the family.' ),
+	);
+	foreach ( $meta as $key => $pair ) {
+		if ( trim( (string) get_post_meta( $id, $key, true ) ) === $pair[0] ) {
+			update_post_meta( $id, $key, $pair[1] );
+		}
+	}
+}
+
+/**
+ * FAQs: the funding question names Continuing Healthcare (CHC), not "the
+ * NHS" (client's website notes, 18 Dec 2026, asked again 22 Dec). Each piece
+ * changes only while it still holds the old wording.
+ *
+ * @return void
+ */
+function ccs_faq_chc_2026_12() {
+	if ( get_option( 'ccs_faq_chc_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_faq_chc_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'faqs', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$page = get_post( $found[0]->ID );
+	$html = (string) $page->post_content;
+	$new  = $html;
+	$swap = array(
+		'Could the NHS pay for care at home?' => 'Could Continuing Healthcare (CHC) pay for care at home?',
+		'qualify for NHS Continuing Healthcare. This can fund' => 'qualify for Continuing Healthcare (CHC), which is funding from the NHS. It can pay for',
+	);
+	foreach ( $swap as $from => $to ) {
+		if ( 1 === substr_count( $new, $from ) ) {
+			$new = str_replace( $from, $to, $new );
+		}
+	}
+	if ( $new !== $html ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
+	}
+}
+
+/**
+ * The February costs article names Continuing Healthcare (CHC), not "the
+ * NHS" (client, 22 Dec 2026). The free weeks after hospital aren't CHC, so
+ * they get a heading of their own. Each piece changes only while it still
+ * holds the old wording; the scheduled date is left as it is.
+ *
+ * @return void
+ */
+function ccs_cost_article_chc_2026_12() {
+	if ( get_option( 'ccs_cost_article_chc_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_cost_article_chc_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'how-much-does-home-care-cost', 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$post = $found[0];
+	$html = (string) $post->post_content;
+	$swap = array(
+		'<h3>When the NHS pays</h3>' => '<h3>Continuing Healthcare (CHC)</h3>',
+		'they may qualify for <strong>NHS continuing healthcare</strong>. The NHS says it covers the full cost of care, including care at home.' => 'they may qualify for <strong>Continuing Healthcare (CHC)</strong>. It’s funding from the NHS, and it covers the full cost of care, including care at home.',
+		'<p>After a hospital stay, or to avoid one, the NHS says' => "<h3>Free care after a hospital stay</h3>\n<p>After a hospital stay, or to avoid one, the NHS says",
+	);
+	foreach ( $swap as $from => $to ) {
+		if ( 1 === substr_count( $html, $from ) ) {
+			$html = str_replace( $from, $to, $html );
+		}
+	}
+	$excerpt = str_replace( 'Attendance Allowance, the council and the NHS.', 'Attendance Allowance, the council and Continuing Healthcare (CHC).', (string) $post->post_excerpt );
+	if ( $html !== $post->post_content || $excerpt !== $post->post_excerpt ) {
+		wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $html, 'post_excerpt' => $excerpt ) ) );
+	}
+	if ( 'What home care costs in a typical week, worked out from our published rates, and the help that\'s out there: Attendance Allowance, the council and the NHS.' === get_post_meta( $post->ID, 'ccs_meta_description', true ) ) {
+		update_post_meta( $post->ID, 'ccs_meta_description', 'What home care costs in a typical week, from our published rates, and the help with paying: Attendance Allowance, the council and Continuing Healthcare (CHC).' );
 	}
 }

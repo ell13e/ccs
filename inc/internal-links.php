@@ -101,7 +101,6 @@ function ccs_link_targets() {
 	$aliases = array(
 		'overnight-care'     => array( 'waking night', 'sleep-in night', 'sleeping night' ),
 		'continuous-care'    => array( '24-hour care', 'round-the-clock care' ),
-		'palliative-care'    => array( 'end of life care', 'end-of-life care' ),
 		'parkinsons-care'    => array( "parkinson's" ),
 		'spinal-injury-care' => array( 'spinal cord injury', 'spinal injuries', 'spinal injury' ),
 		'brain-injury-care'  => array( 'acquired brain injury', 'brain injuries', 'brain injury' ),

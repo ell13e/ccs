@@ -100,7 +100,7 @@ function ccs_care_finder_questions() {
 				'ongoing'  => array( __( 'Everyday life is getting harder, or not sure where to start', 'ccs-wp-theme' ), '' ),
 				'hospital' => array( __( 'Coming home from hospital, surgery or a fall', 'ccs-wp-theme' ), '' ),
 				'carer'    => array( __( 'A family carer needs a break, or can no longer cope', 'ccs-wp-theme' ), 'respite-care' ),
-				'end'      => array( __( 'Care at the end of life', 'ccs-wp-theme' ), 'palliative-care' ),
+				'end'      => array( __( 'Care at the end of life', 'ccs-wp-theme' ), '' ),
 				'switch'   => array( __( 'We have care already and want to change provider', 'ccs-wp-theme' ), '' ),
 				'planning' => array( __( 'Planning ahead, nothing urgent yet', 'ccs-wp-theme' ), '' ),
 				'urgent'   => array( __( 'An emergency: someone is in danger or very unwell', 'ccs-wp-theme' ), '' ),
@@ -236,7 +236,7 @@ function ccs_care_finder_questions() {
 			'options' => array(
 				'equip'    => array( __( 'A feeding tube, tracheostomy or ventilator', 'ccs-wp-theme' ), 'complex-care' ),
 				'nurse'    => array( __( 'Wound care, a catheter, a stoma or injections', 'ccs-wp-theme' ), 'nursing-care' ),
-				'end'      => array( __( 'A terminal illness, or the last months of life', 'ccs-wp-theme' ), 'palliative-care' ),
+				'end'      => array( __( 'A life-limiting illness', 'ccs-wp-theme' ), 'palliative-care' ),
 				'dementia' => array( __( 'Dementia, memory loss or confusion', 'ccs-wp-theme' ), 'dementia-care' ),
 				'moving'   => array( __( 'Help to move, or a hoist', 'ccs-wp-theme' ), 'disability-care' ),
 				'unsure'   => array( __( 'None of these', 'ccs-wp-theme' ), '' ),
@@ -298,27 +298,6 @@ function ccs_care_finder_exit( array $answers ) {
 		return 'out';
 	}
 	return '';
-}
-
-/**
- * Whether the office is shut right now, going by the "Mon–Fri 9am–5pm"
- * style hours in the Customizer. Only ever says "closed": it cannot know
- * about bank holidays, so it never promises that anyone is in.
- *
- * @param string $hours The office hours as written.
- * @return bool True when certainly closed; false when open or unknown.
- */
-function ccs_care_finder_office_closed( $hours ) {
-	if ( ! preg_match( '/^Mon\s*[–-]\s*Fri\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*[–-]\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/iu', trim( (string) $hours ), $m ) ) {
-		return false;
-	}
-	$mins = static function ( $h, $min, $half ) {
-		$h = (int) $h % 12 + ( 'pm' === strtolower( $half ) ? 12 : 0 );
-		return $h * 60 + (int) $min;
-	};
-	$now  = new DateTimeImmutable( 'now', new DateTimeZone( 'Europe/London' ) );
-	$at   = (int) $now->format( 'G' ) * 60 + (int) $now->format( 'i' );
-	return (int) $now->format( 'N' ) > 5 || $at < $mins( $m[1], $m[2], $m[3] ) || $at >= $mins( $m[4], $m[5], $m[6] );
 }
 
 /**
@@ -789,7 +768,7 @@ function ccs_care_finder_services( array $answers, array $cond_slugs = array() )
 			$slugs = array_merge( $slugs, (array) $questions[ $name ]['options'][ $value ][1] );
 		}
 	}
-	// End of life leads whatever else was ticked: it is why the family is here.
+	// Palliative care leads whatever else was ticked: it is why the family is here.
 	if ( in_array( 'palliative-care', $slugs, true ) ) {
 		array_unshift( $slugs, 'palliative-care' );
 	}

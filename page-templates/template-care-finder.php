@@ -45,21 +45,18 @@ $ccs_cf_child    = $ccs_cf_sent && 'child' === $ccs_cf_who;
 $ccs_cf_contact  = ccs_get_contact_info();
 $ccs_cf_phone    = trim( (string) $ccs_cf_contact['phone'] );
 $ccs_cf_hours    = trim( (string) get_theme_mod( 'ccs_office_hours', 'Mon–Fri 9am–5pm' ) );
-$ccs_cf_closed   = ccs_care_finder_office_closed( $ccs_cf_hours );
 /*
  * Routes that end early, each with a result of its own (client's plan, 7
  * Dec 2026): a professional, switching provider, an emergency, end of life,
  * and somewhere we do not reach. '' is the usual result.
  */
 $ccs_cf_exit     = $ccs_cf_sent ? ccs_care_finder_exit( $ccs_cf_answers ) : '';
-// The phone number comes first for end of life, in the clinical list too.
 // Care needed within days gets an honest line about matching, not speed.
-$ccs_cf_end      = 'end' === $ccs_cf_exit || ( $ccs_cf_sent && isset( $ccs_cf_answers['extra'] ) && in_array( 'end', (array) $ccs_cf_answers['extra'], true ) );
 $ccs_cf_crisis   = $ccs_cf_sent && '' === $ccs_cf_exit && isset( $ccs_cf_answers['soon'] ) && 'days' === $ccs_cf_answers['soon'];
-if ( in_array( $ccs_cf_exit, array( 'pro', 'switch', 'urgent', 'out' ), true ) ) {
+if ( in_array( $ccs_cf_exit, array( 'pro', 'switch', 'urgent', 'end', 'out' ), true ) ) {
 	$ccs_cf_services = array();
 }
-$ccs_cf_notes    = $ccs_cf_sent && in_array( $ccs_cf_exit, array( '', 'end' ), true ) ? ccs_care_finder_notes( $ccs_cf_answers ) : array();
+$ccs_cf_notes    = $ccs_cf_sent && '' === $ccs_cf_exit ? ccs_care_finder_notes( $ccs_cf_answers ) : array();
 // The weekly estimate and the email box: the usual result only (client, 10 Dec 2026, her campaign).
 $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs_care_finder_estimate( $ccs_cf_answers ) : null;
 ?>
@@ -90,11 +87,8 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 						$ccs_cf_url   = static function ( $slug ) {
 							return function_exists( 'ccs_page_url' ) ? ccs_page_url( $slug ) : home_url( '/' . $slug . '/' );
 						};
-						$ccs_cf_call  = '' !== $ccs_cf_phone
-							? '<a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $ccs_cf_phone ) ) . '">' . esc_html( $ccs_cf_phone ) . '</a>' . ( '' !== $ccs_cf_hours ? ' (' . esc_html( $ccs_cf_hours ) . ')' : '' )
-							: '';
 						$ccs_cf_links = array(); // label => [address, one line about it], shown as rows under the lede.
-						$ccs_cf_extra = '';      // A second sentence, when the office is shut.
+						$ccs_cf_extra = '';      // A second sentence, when one is needed.
 						if ( 'pro' === $ccs_cf_exit ) {
 							$ccs_cf_head  = __( 'Referring someone to us', 'ccs-wp-theme' );
 							$ccs_cf_lede  = esc_html__( 'We take referrals from care and health professionals. Everything you need is on one page.', 'ccs-wp-theme' );
@@ -110,6 +104,23 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 						} elseif ( 'urgent' === $ccs_cf_exit ) {
 							$ccs_cf_head = __( 'Get help now', 'ccs-wp-theme' );
 							$ccs_cf_lede = esc_html__( 'If someone’s life is at risk, call 999 now. For urgent medical or mental health help that is not life-threatening, call NHS 111. We are not an emergency service.', 'ccs-wp-theme' );
+						} elseif ( 'end' === $ccs_cf_exit ) {
+							/*
+							 * CCS gives palliative care, but doesn't take on someone in
+							 * their last weeks (client, 22 Dec 2026). The page never says
+							 * so ("don't say THAT"): it points to the people who can help,
+							 * and to Palliative Care for longer-term support.
+							 */
+							$ccs_cf_head  = __( 'Care at the end of life', 'ccs-wp-theme' );
+							$ccs_cf_lede  = esc_html__( 'We’re sorry you’re facing this. The best people to speak to first are the GP, district nurse or local hospice. They can talk through the care and support available at home, for the person who is ill and for the family.', 'ccs-wp-theme' );
+							$ccs_cf_extra = __( 'If you need medical help or advice when the GP surgery is closed, call NHS 111.', 'ccs-wp-theme' );
+							$ccs_cf_links = array(
+								__( 'Find a hospice', 'ccs-wp-theme' ) => array( 'https://www.hospiceuk.org/hospice-care-finder', __( 'Search by postcode. This link goes to Hospice UK.', 'ccs-wp-theme' ) ),
+							);
+							$ccs_cf_pall = get_page_by_path( 'palliative-care', OBJECT, 'service' );
+							if ( $ccs_cf_pall instanceof WP_Post && 'publish' === $ccs_cf_pall->post_status ) {
+								$ccs_cf_links[ __( 'Palliative care', 'ccs-wp-theme' ) ] = array( (string) get_permalink( $ccs_cf_pall ), __( 'Our longer-term support at home for someone living with a life-limiting illness.', 'ccs-wp-theme' ) );
+							}
 						} elseif ( 'out' === $ccs_cf_exit ) {
 							// Rewritten in the site's voice (client, 7 Dec 2026): warm and
 							// direct, "you" and "we", no directory-speak.
@@ -125,34 +136,22 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 							}
 						} else {
 							$ccs_cf_head = $ccs_cf_services && ! $ccs_cf_unknown ? __( 'Care that may fit', 'ccs-wp-theme' ) : __( 'Let’s talk it through', 'ccs-wp-theme' );
-							if ( $ccs_cf_end && '' !== $ccs_cf_call ) {
-								$ccs_cf_head = 'end' === $ccs_cf_exit ? __( 'Care at the end of life', 'ccs-wp-theme' ) : $ccs_cf_head;
-								/* translators: %s: phone number as a link, with office hours. */
-								$ccs_cf_lede = sprintf( esc_html__( 'At a time like this it usually helps to speak to someone. Call us on %s and we’ll talk through what is needed, at your pace.', 'ccs-wp-theme' ), $ccs_cf_call );
-								if ( $ccs_cf_closed ) {
-									$ccs_cf_extra = __( 'Our office is closed at the moment. If you need help before it opens, the GP, district nurse or hospice team already involved can advise, or call NHS 111.', 'ccs-wp-theme' );
-								}
-							} elseif ( $ccs_cf_crisis && '' !== $ccs_cf_call ) {
+							if ( $ccs_cf_crisis ) {
 								/*
 								 * Honest about speed (client, 7 Dec 2026: "we don't do
 								 * 'fast' care... we work on the basis of matching care
-								 * staff with clients"). The first wording promised
-								 * "the quickest way is to ring us". No timescale is
-								 * given here either way: none has been agreed.
+								 * staff with clients"; 22 Dec 2026: care within days can't
+								 * be taken on, so it no longer asks them to ring and see).
 								 */
-								/* translators: %s: phone number as a link, with office hours. */
-								$ccs_cf_lede = sprintf( esc_html__( 'We don’t rush care into place. We match each person with carers they’ll genuinely get on with, and that takes a little time. If care is needed within days, call us on %s and we’ll tell you honestly whether we can help in time.', 'ccs-wp-theme' ), $ccs_cf_call );
-								$ccs_cf_extra = __( 'If we can’t, your council’s adult social care team is the place to ask about help that has to start straight away.', 'ccs-wp-theme' );
-								if ( $ccs_cf_closed ) {
-									$ccs_cf_extra .= ' ' . __( 'Our office is closed at the moment. If someone is at risk of harm, call 999.', 'ccs-wp-theme' );
-								}
+								$ccs_cf_lede  = esc_html__( 'We match each person with carers they’ll get on with. That takes time, so we can’t start care within days. If help is needed that soon, ask your council’s adult social care team. For someone in hospital, ask the ward about the discharge team.', 'ccs-wp-theme' );
+								$ccs_cf_extra = __( 'If someone is at risk of harm, call 999.', 'ccs-wp-theme' ) . ' ' . ( $ccs_cf_services ? __( 'If care can wait a little longer, this is what may fit.', 'ccs-wp-theme' ) : __( 'If care can wait a little longer, we’re happy to talk it through.', 'ccs-wp-theme' ) );
 							} elseif ( $ccs_cf_child && ! $ccs_cf_services ) {
 								$ccs_cf_lede = esc_html__( 'We support children and young people as well as adults. Tell us about your child in a free consultation and we’ll say honestly whether we’re the right fit.', 'ccs-wp-theme' );
 							} elseif ( $ccs_cf_unknown ) {
 								$ccs_cf_lede = esc_html__( 'We don’t have a page about every condition, but that doesn’t mean we can’t help. Tell us about it in a free consultation and we’ll say honestly whether we’re the right fit.', 'ccs-wp-theme' ) . ( $ccs_cf_services ? ' ' . esc_html__( 'Meanwhile, these fit your other answers.', 'ccs-wp-theme' ) : '' );
 							} else {
 								$ccs_cf_lede = $ccs_cf_services
-									? esc_html__( 'A starting point, not a decision. Many people have more than one of these, and a free consultation is where we work out the mix.', 'ccs-wp-theme' )
+									? esc_html__( 'This is somewhere to start. Many people have more than one of these, and a free consultation is where we work out the mix.', 'ccs-wp-theme' )
 									: esc_html__( 'That’s fine. Not knowing what you need is what the free consultation is for.', 'ccs-wp-theme' );
 								// Planning ahead: the same result, without any hurry in it.
 								if ( 'planning' === $ccs_cf_why && $ccs_cf_services ) {
@@ -172,14 +171,13 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 						$ccs_cf_head_html = esc_html( $ccs_cf_head );
 						/*
 						 * The line that answers their situation stays first (every
-						 * path run, 18 Dec 2026): care within days, end of life and
+						 * path run, 18 Dec 2026): care within days and
 						 * planning ahead each have their own opening line, and the
 						 * figure's line used to replace it. Within days that left
-						 * "If we can't, your council's…" starting mid-thought; at
-						 * the end of life it lost the phone number. Now the figure's
+						 * "If we can't, your council's…" starting mid-thought. Now the figure's
 						 * line follows as a second paragraph ($ccs_cf_lede2).
 						 */
-						$ccs_cf_keep_lede = ( $ccs_cf_end && '' !== $ccs_cf_call ) || ( $ccs_cf_crisis && '' !== $ccs_cf_call ) || ( 'planning' === $ccs_cf_why && $ccs_cf_services );
+						$ccs_cf_keep_lede = $ccs_cf_crisis || ( 'planning' === $ccs_cf_why && $ccs_cf_services );
 						$ccs_cf_lede2     = '';
 						if ( $ccs_cf_estimate && $ccs_cf_services && ! $ccs_cf_unknown && 'child' !== ( isset( $ccs_cf_answers['who'] ) ? $ccs_cf_answers['who'] : '' ) ) {
 							$ccs_cf_first = get_the_title( $ccs_cf_services[0] );
@@ -197,7 +195,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 									esc_html( $ccs_cf_first ),
 									'<span class="ccs-accent">' . esc_html( $ccs_cf_estimate['total'] ) . '</span>'
 								);
-								$ccs_cf_fig = esc_html( trim( $ccs_cf_also . ' ' . __( 'A rough idea to think with, not a price. The real figure is worked out with you after a free consultation.', 'ccs-wp-theme' ) ) );
+								$ccs_cf_fig = esc_html( trim( $ccs_cf_also . ' ' . __( 'This is a rough guide. We’ll work out the real figure with you after a free consultation.', 'ccs-wp-theme' ) ) );
 								if ( $ccs_cf_keep_lede ) {
 									$ccs_cf_lede2 = $ccs_cf_fig;
 								} else {
@@ -206,7 +204,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 							} elseif ( $ccs_cf_estimate['health'] ) {
 								/* translators: %s: kind of care. */
 								$ccs_cf_head_html = esc_html( sprintf( __( '%s may fit', 'ccs-wp-theme' ), $ccs_cf_first ) );
-								$ccs_cf_fig       = esc_html( trim( $ccs_cf_also . ' ' . __( 'Care for health needs is worked out with you, so there’s no figure here. The NHS may pay for some or all of it through NHS Continuing Healthcare, and we can help you check.', 'ccs-wp-theme' ) ) );
+								$ccs_cf_fig       = esc_html( trim( $ccs_cf_also . ' ' . __( 'Care for health needs is worked out with you, so there’s no figure here. Continuing Healthcare (CHC) may pay for it, and we can help you check.', 'ccs-wp-theme' ) ) );
 								if ( $ccs_cf_keep_lede ) {
 									$ccs_cf_lede2 = $ccs_cf_fig;
 								} else {
@@ -306,7 +304,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 								</div>
 							</div>
 							<p class="care-finder-print__title"><?php esc_html_e( 'Care that may fit', 'ccs-wp-theme' ); ?></p>
-							<p class="care-finder-print__lede"><?php esc_html_e( 'A starting point, not a decision. Many people have more than one of these, and a free consultation is where we work out the mix.', 'ccs-wp-theme' ); ?></p>
+							<p class="care-finder-print__lede"><?php esc_html_e( 'This is somewhere to start. Many people have more than one of these, and a free consultation is where we work out the mix.', 'ccs-wp-theme' ); ?></p>
 							<?php if ( $ccs_cf_answers || '' !== $ccs_cf_cond ) : ?>
 								<p class="care-finder-print__head"><?php esc_html_e( 'Your answers', 'ccs-wp-theme' ); ?></p>
 								<dl class="care-finder-print__answers">
@@ -383,7 +381,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 										</dl>
 										<p><?php echo esc_html( implode( ' ', $ccs_cf_estimate['working'] ) ); ?></p>
 										<?php if ( ! $ccs_cf_has_total ) : ?>
-											<p><?php esc_html_e( 'A rough idea to think with, not a price. The real figure is worked out with you after a free consultation.', 'ccs-wp-theme' ); ?></p>
+											<p><?php esc_html_e( 'This is a rough guide. We’ll work out the real figure with you after a free consultation.', 'ccs-wp-theme' ); ?></p>
 										<?php endif; ?>
 									</div>
 								</details>
@@ -479,7 +477,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 					<?php // The same foot on every result: what it costs, and a way to begin again (client's plan, 7 Dec 2026). ?>
 					<?php // One row of quiet links closes every result. Print or save sits here too (7 Dec 2026): on its own line it made a fourth block with its own gaps. ?>
 					<div class="care-finder-result__foot">
-						<?php if ( 'urgent' !== $ccs_cf_exit && 'pro' !== $ccs_cf_exit ) : ?>
+						<?php if ( ! in_array( $ccs_cf_exit, array( 'urgent', 'pro', 'end' ), true ) ) : ?>
 							<a class="ccs-text-link" href="<?php echo esc_url( $ccs_cf_url( 'costs-and-funding' ) ); ?>"><?php esc_html_e( 'What care costs, and help with paying', 'ccs-wp-theme' ); ?></a>
 						<?php endif; ?>
 						<a class="ccs-text-link" href="<?php echo esc_url( get_permalink() ); ?>"><?php esc_html_e( 'Start again', 'ccs-wp-theme' ); ?></a>
@@ -498,7 +496,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 					 * "no rush") keep their own links and no button.
 					 */
 					?>
-					<?php if ( in_array( $ccs_cf_exit, array( '', 'end' ), true ) ) : ?>
+					<?php if ( '' === $ccs_cf_exit ) : ?>
 						<p class="care-finder-result__action">
 							<a class="btn btn-primary care-finder-result__book" href="<?php echo esc_url( $ccs_cf_url( 'contact-us' ) ); ?>"><?php esc_html_e( 'Book a free consultation', 'ccs-wp-theme' ); ?></a>
 						</p>
@@ -530,7 +528,7 @@ $ccs_cf_estimate = $ccs_cf_sent && '' === $ccs_cf_exit && $ccs_cf_services ? ccs
 					// footer script loads and puts the result back (inner-pages.js
 					// removes the class). Without that script nothing is kept.
 					?>
-					<script>try{var k=JSON.parse(sessionStorage.getItem('ccsFindingWhatFits')||'null');if(k&&k.result){document.currentScript.parentNode.classList.add('is-restoring');}}catch(e){}</script>
+					<script>try{var k=JSON.parse(sessionStorage.getItem('ccsFindingWhatFits')||'null');if((k&&k.result)||/^#who=[a-z]+$/.test(location.hash)){document.currentScript.parentNode.classList.add('is-restoring');}}catch(e){}</script>
 					<?php // Puzzle pieces on the card's corner: finding what fits (client, 10 Dec 2026: "where are our fun little doodles"). ?>
 					<?php echo ccs_doodle( 'puzzle-pieces', 'doodle--corner' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?>
 					<?php foreach ( $ccs_cf_q as $ccs_cf_name => $ccs_cf_question ) : ?>

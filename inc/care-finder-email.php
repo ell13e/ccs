@@ -111,16 +111,21 @@ function ccs_finder_email_handle() {
 		$fail( ccs_form_message( 'failed' ) );
 	}
 
-	$built = ccs_finder_email_build( $first, $services, $estimate, $notes, $keep );
+	$days  = isset( $answers['soon'] ) && 'days' === $answers['soon'];
+	$built = ccs_finder_email_build( $first, $services, $estimate, $notes, $keep, '', $days );
+	$unsub = '';
 	// With consent the enquiry is kept first, so the email can carry its
 	// own unsubscribe link (client, 22 Dec 2026).
 	if ( $keep ) {
 		$kept = ccs_finder_email_keep( $first . ' ' . $last, $email, $phone, $built['summary'], $mailer, ccs_finder_followup_plan( $first, $answers, $services ) );
 		if ( $kept ) {
-			$built = ccs_finder_email_build( $first, $services, $estimate, $notes, $keep, ccs_finder_unsubscribe_url( $kept, $email ) );
+			$unsub = ccs_finder_unsubscribe_url( $kept, $email );
+			$built = ccs_finder_email_build( $first, $services, $estimate, $notes, $keep, $unsub, $days );
 		}
 	}
-	if ( ! $mailer->send_document( array( $email ), $built['subject'], $built['html'], $built['plain'] ) ) {
+	// Replies go to the office inbox, as the follow-ups' do.
+	$reply = function_exists( 'ccs_contact_email' ) ? ccs_contact_email() : '';
+	if ( ! $mailer->send_document( array( $email ), $built['subject'], $built['html'], $built['plain'], $reply, $unsub ) ) {
 		$fail( ccs_form_message( 'failed' ) );
 	}
 
@@ -133,6 +138,16 @@ function ccs_finder_email_handle() {
 }
 
 /**
+ * Blank characters after the hidden preview line, so inboxes don't fill the
+ * space left over with the start of the email ("Hi Sam, Here are...").
+ *
+ * @return string
+ */
+function ccs_finder_email_preview_pad() {
+	return str_repeat( '&#847;&zwnj;&nbsp;', 60 );
+}
+
+/**
  * The email itself, laid out like the result page (client, 10 Dec 2026:
  * "make the email itself look as good as the page"): the logo on the lilac
  * ground, a white card that opens with the answer (the care and the weekly
@@ -140,8 +155,9 @@ function ccs_finder_email_handle() {
  * rows that link to their pages, the estimate on a tint panel with its
  * working, the notes, a mint panel with Book a free consultation and the
  * slower way, then the sign-off and a PS. Built from tables with inline
- * styles, because that is what email programs read; Lora where the reader
- * has it, Georgia otherwise. No icons: SVG is stripped by most inboxes.
+ * styles, because that is what email programs read; Lora from our own
+ * site where the email program loads fonts (never from Google, which would
+ * see each opening), Georgia otherwise. No icons: SVG is stripped by most inboxes.
  *
  * @param string                   $first    First name.
  * @param WP_Post[]                $services Matched services.
@@ -149,9 +165,10 @@ function ccs_finder_email_handle() {
  * @param string[]                 $notes    From ccs_care_finder_notes().
  * @param bool                     $keep     Whether they agreed to be contacted.
  * @param string                   $unsubscribe Unsubscribe address, when they agreed to be contacted.
+ * @param bool                     $days     Whether care is needed within days.
  * @return array{subject:string, html:string, plain:string, summary:string}
  */
-function ccs_finder_email_build( $first, array $services, $estimate, array $notes, $keep = false, $unsubscribe = '' ) {
+function ccs_finder_email_build( $first, array $services, $estimate, array $notes, $keep = false, $unsubscribe = '', $days = false ) {
 	$c = array(
 		'plum'  => '#564298',
 		'ink'   => '#2B2347',
@@ -172,8 +189,8 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	$sign    = ccs_finder_email_signoff();
 	$site    = get_bloginfo( 'name' );
 	$logo    = get_template_directory_uri() . '/assets/images/brand/ccs-logo-long.png';
-	$rough   = __( 'A rough idea to think with, not a price. The real figure is worked out with you after a free consultation.', 'ccs-wp-theme' );
-	$health  = __( 'Care for health needs is worked out with you, so there’s no figure here. The NHS may pay for some or all of it through NHS Continuing Healthcare, and we can help you check.', 'ccs-wp-theme' );
+	$rough   = __( 'This is a rough guide. We’ll work out the real figure with you after a free consultation.', 'ccs-wp-theme' );
+	$health  = __( 'Care for health needs is worked out with you, so there’s no figure here. Continuing Healthcare (CHC) may pay for it, and we can help you check.', 'ccs-wp-theme' );
 
 	// The answer, as on the page: the first care and the weekly figure.
 	$first_care = get_the_title( $services[0] );
@@ -199,7 +216,17 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		/* translators: %s: care type. */
 		$head_text = sprintf( __( '%s may fit', 'ccs-wp-theme' ), $first_care );
 		$head_html = esc_html( $head_text );
-		$lede      = trim( $also . ' ' . ( $estimate && $estimate['health'] ? $health : __( 'A starting point, not a decision. A free consultation is where we work out the mix.', 'ccs-wp-theme' ) ) );
+		$lede      = trim( $also . ' ' . ( $estimate && $estimate['health'] ? $health : __( 'This is somewhere to start. A free consultation is where we work out the mix.', 'ccs-wp-theme' ) ) );
+	}
+
+	// Care needed within days: say what the page says first, that we can't
+	// start that soon and who can help, instead of leading with a price and
+	// a booking button (review, 22 Dec 2026).
+	if ( $days ) {
+		$subject   = __( 'Your results from Finding what fits', 'ccs-wp-theme' );
+		$head_text = __( 'Care that may fit', 'ccs-wp-theme' );
+		$head_html = esc_html( $head_text );
+		$lede      = __( 'We match each person with carers they’ll get on with. That takes time, so we can’t start care within days. If help is needed that soon, ask your council’s adult social care team. For someone in hospital, ask the ward about the discharge team. If someone is at risk of harm, call 999. If care can wait a little longer, this is what may fit.', 'ccs-wp-theme' );
 	}
 
 	$p  = static function ( $text, $extra = '' ) use ( $c, $sans ) {
@@ -216,7 +243,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	// The one action, straight under the answer (client, 22 Dec 2026, after
 	// email layout references: the call to action near the top). The mint
 	// panel at the end keeps it for anyone who reads to the bottom.
-	$body .= '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 28px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';">'
+	$body .= $days ? '' : '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 28px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';mso-padding-alt:14px 26px;">'
 		. '<a href="' . esc_url( $book ) . '" style="display:inline-block;padding:14px 26px;font-family:' . $sans . ';font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">' . esc_html__( 'Book a free consultation', 'ccs-wp-theme' ) . '</a></td></tr></table>';
 
 	// The care: one bordered row each, the name a link to its page.
@@ -239,15 +266,16 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		$body .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 0;background:' . $c['tint'] . ';border-radius:12px;border-collapse:separate;"><tr><td style="padding:20px 22px;">';
 		$body .= $h2( __( 'What it may cost each week', 'ccs-wp-theme' ) );
 		$body .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 14px;">';
+		// On a phone the figure drops under its label (.ccs-row): side by side, a long label was squeezed to a word a line.
 		foreach ( $estimate['lines'] as $k => $row ) {
 			$top       = $k ? 'border-top:1px solid ' . $c['line'] . ';' : '';
-			$body     .= '<tr><td style="padding:10px 0;' . $top . 'font-family:' . $sans . ';font-size:16px;color:' . $c['ink'] . ';">' . esc_html( $row[0] ) . '</td>'
-				. '<td align="right" style="padding:10px 0;' . $top . 'font-family:' . $serif . ';font-size:18px;color:' . $c['plum'] . ';white-space:nowrap;">' . esc_html( $row[1] ) . '</td></tr>';
+			$body     .= '<tr><td class="ccs-row" style="padding:10px 12px 10px 0;' . $top . 'font-family:' . $sans . ';font-size:16px;line-height:1.4;color:' . $c['ink'] . ';">' . esc_html( $row[0] ) . '</td>'
+				. '<td class="ccs-row ccs-row--fig" align="right" style="padding:10px 0;' . $top . 'font-family:' . $serif . ';font-size:18px;color:' . $c['plum'] . ';white-space:nowrap;">' . esc_html( $row[1] ) . '</td></tr>';
 			$summary[] = $row[0] . ': ' . $row[1];
 		}
 		$body .= '</table>';
 		$body .= '<p style="margin:0 0 10px;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';"><strong style="color:' . $c['ink'] . ';">' . esc_html__( 'How we worked it out:', 'ccs-wp-theme' ) . '</strong> ' . esc_html( implode( ' ', $estimate['working'] ) ) . '</p>';
-		$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html( $rough ) . ' <a href="' . esc_url( $costs ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'Our rates', 'ccs-wp-theme' ) . '</a></p>';
+		$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . ( $days ? esc_html( $rough ) . ' ' : '' ) . '<a href="' . esc_url( $costs ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'See all our rates', 'ccs-wp-theme' ) . '</a></p>';
 		$body .= '</td></tr></table>';
 	}
 
@@ -263,7 +291,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	$body .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:24px 0 0;background:' . $c['mint'] . ';border-radius:12px;border-collapse:separate;"><tr><td style="padding:22px 22px 24px;">';
 	$body .= $h2( __( 'When you’re ready', 'ccs-wp-theme' ) );
 	$body .= $p( esc_html__( 'A first conversation is free, takes about twenty minutes, and there’s nothing to sign.', 'ccs-wp-theme' ), 'color:' . $c['ink'] . ';' );
-	$body .= '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';">'
+	$body .= '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';mso-padding-alt:14px 26px;">'
 		. '<a href="' . esc_url( $book ) . '" style="display:inline-block;padding:14px 26px;font-family:' . $sans . ';font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">' . esc_html__( 'Book a free consultation', 'ccs-wp-theme' ) . '</a></td></tr></table>';
 	$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html__( 'Rather take your time? That’s fine. Your results are here whenever you need them, and you can', 'ccs-wp-theme' ) . ' <a href="' . esc_url( $finder ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'run Finding what fits again', 'ccs-wp-theme' ) . '</a> ' . esc_html__( 'if things change.', 'ccs-wp-theme' ) . '</p>';
 	$body .= '</td></tr></table>';
@@ -310,12 +338,16 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		$foot .= ' <a href="' . esc_url( $unsubscribe ) . '" style="' . $foot_a . '">' . esc_html__( 'Don’t want any more emails? Unsubscribe', 'ccs-wp-theme' ) . '</a>';
 	}
 
+	// Adds to the subject beside it in the inbox, rather than repeating it.
+	$preview = '' !== $total && ! $days
+		? __( 'How we worked it out, and what to do next.', 'ccs-wp-theme' )
+		: __( 'What it covers, and what to do next.', 'ccs-wp-theme' );
+
 	$html = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' . esc_html( $subject ) . '</title>'
-		. '<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500&display=swap" rel="stylesheet">'
-		. '<style>@media (max-width:620px){.ccs-card{padding:26px 20px !important}.ccs-h1{font-size:24px !important}}</style></head>'
+		. '<style>@font-face{font-family:Lora;font-weight:400 700;src:url(' . esc_url( get_template_directory_uri() . '/assets/fonts/lora-latin.woff2' ) . ') format("woff2")}@media (max-width:620px){.ccs-card{padding:26px 20px !important}.ccs-h1{font-size:24px !important}.ccs-row{display:block !important;padding:10px 0 0 !important}.ccs-row--fig{text-align:left !important;border-top:0 !important;padding:2px 0 10px !important}}</style></head>'
 		. '<body style="margin:0;padding:0;background:' . $c['tint'] . ';">'
 		// The preview line inboxes show beside the subject.
-		. '<div style="display:none;max-height:0;overflow:hidden;">' . esc_html( $head_text . '. ' . __( 'Your results, kept for you.', 'ccs-wp-theme' ) ) . '</div>'
+		. '<div style="display:none;max-height:0;overflow:hidden;">' . esc_html( $preview ) . ccs_finder_email_preview_pad() . '</div>'
 		. '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:' . $c['tint'] . ';"><tr><td align="center" style="padding:28px 12px 36px;">'
 		. '<!--[if mso]><table width="600" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'
 		. '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;">'
@@ -339,7 +371,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		foreach ( $estimate['lines'] as $row ) {
 			$plain .= $row[0] . ': ' . $row[1] . "\n";
 		}
-		$plain .= __( 'How we worked it out:', 'ccs-wp-theme' ) . ' ' . implode( ' ', $estimate['working'] ) . "\n" . $rough . "\n";
+		$plain .= __( 'How we worked it out:', 'ccs-wp-theme' ) . ' ' . implode( ' ', $estimate['working'] ) . "\n" . ( $days ? $rough . "\n" : '' ) . __( 'See all our rates:', 'ccs-wp-theme' ) . ' ' . $costs . "\n";
 	}
 	if ( $notes ) {
 		$plain .= "\n" . strtoupper( __( 'Worth knowing', 'ccs-wp-theme' ) ) . "\n" . implode( "\n", $notes ) . "\n";

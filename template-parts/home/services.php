@@ -276,26 +276,50 @@ $ccs_service_icons = array( 'home', 'cup', 'pulse' );
 			$ccs_cta_lede = ccs_copy( 'finder_panel_text' );
 		}
 		?>
+		<?php if ( $ccs_finder_url ) : ?>
+			<?php
+			/*
+			 * The first question itself, ready to answer (client's pick of three
+			 * sketches, 22 Dec 2026, after the one-line strip "needs
+			 * redesigning"). The answers come from the finder, so the two always
+			 * match. Each opens the questions with that answer given: it travels
+			 * after a "#", which stays in the browser and is never sent to us
+			 * (inner-pages.js). Without the script they start at the beginning.
+			 */
+			$ccs_ask     = ccs_care_finder_questions();
+			$ccs_ask_ref = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'referral-information' ) : '';
+			?>
+			<div class="home-ask">
+				<div class="home-ask__text">
+					<h3 class="home-ask__title"><?php echo esc_html( $ccs_cta_title ); ?></h3>
+					<p class="home-ask__lede"><?php echo esc_html( $ccs_cta_lede ); ?></p>
+				</div>
+				<div class="home-ask__question">
+					<p class="home-ask__label" id="home-ask-label"><?php echo esc_html( $ccs_ask['who']['legend'] ); ?></p>
+					<ul class="home-ask__answers" role="list" aria-labelledby="home-ask-label">
+						<?php foreach ( $ccs_ask['who']['options'] as $ccs_ask_value => $ccs_ask_option ) : ?>
+							<?php // A professional's only next step is the referral page, so go straight there. ?>
+							<li><a class="home-ask__answer" href="<?php echo esc_url( 'pro' === $ccs_ask_value && $ccs_ask_ref ? $ccs_ask_ref : $ccs_finder_url . '#who=' . $ccs_ask_value ); ?>"><span><?php echo esc_html( $ccs_ask_option[0] ); ?></span> <span class="home-ask__arrow" aria-hidden="true">&rarr;</span></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+				<p class="home-ask__book"><a href="<?php echo esc_url( $contact_url ); ?>" class="ccs-text-link"><?php esc_html_e( 'Or book a free consultation', 'ccs-wp-theme' ); ?></a></p>
+			</div>
+		<?php else : ?>
 		<div class="ccs-strip home-services__strip">
 			<span class="ccs-badge" aria-hidden="true"><?php echo ccs_icon( 'question' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?></span>
 			<div class="ccs-strip__text">
 				<h3 class="ccs-strip__title"><?php echo esc_html( $ccs_cta_title ); ?></h3>
 				<p class="ccs-strip__lede">
 					<?php echo esc_html( $ccs_cta_lede ); ?>
-					<?php if ( $ccs_costs_link && ! $ccs_finder_url ) : ?>
+					<?php if ( $ccs_costs_link ) : ?>
 						<a href="<?php echo esc_url( $ccs_costs_link ); ?>"><?php esc_html_e( 'See our rates and ways to pay', 'ccs-wp-theme' ); ?></a>
 					<?php endif; ?>
 				</p>
 			</div>
-			<?php if ( $ccs_finder_url ) : ?>
-				<div class="ccs-strip__action home-services__ways">
-					<a href="<?php echo esc_url( $ccs_finder_url ); ?>" class="btn btn-primary"><?php echo esc_html( ccs_copy( 'finder_panel_button' ) ); ?></a>
-					<a href="<?php echo esc_url( $contact_url ); ?>" class="ccs-text-link"><?php esc_html_e( 'Or book a free consultation', 'ccs-wp-theme' ); ?></a>
-				</div>
-			<?php else : ?>
-				<a href="<?php echo esc_url( $contact_url ); ?>" class="btn btn-primary ccs-strip__action"><?php esc_html_e( 'Book a free consultation', 'ccs-wp-theme' ); ?></a>
-			<?php endif; ?>
+			<a href="<?php echo esc_url( $contact_url ); ?>" class="btn btn-primary ccs-strip__action"><?php esc_html_e( 'Book a free consultation', 'ccs-wp-theme' ); ?></a>
 		</div>
+		<?php endif; ?>
 
 	</div>
 </section>

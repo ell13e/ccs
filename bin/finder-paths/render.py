@@ -1,7 +1,7 @@
 import json,sys,re,html as H,ssl,urllib.request,urllib.parse,concurrent.futures as cf,random
 URL='https://continuitycareservices.local/resources/which-care/'
 ctx=ssl.create_default_context(); ctx.check_hostname=False; ctx.verify_mode=ssl.CERT_NONE
-PH={'within days':'We don’t rush care into place','end: call us':'At a time like this','starting point':'A starting point, not a decision','rough idea':'A rough idea to think with','health needs':'Care for health needs is worked out','planning: no rush':'There’s no rush','That’s fine':'That’s fine. Not knowing','child:':'We support children','unknown condition':'We don’t have a page about every condition','pro':'We take referrals','switch':'If the care you have','urgent':'call 999 now','out':'Our carers look after people'}
+PH={'within days':'We match each person with carers','end: GP':'We’re sorry you’re facing this','starting point':'This is somewhere to start','rough idea':'This is a rough guide','health needs':'Care for health needs is worked out','planning: no rush':'There’s no rush','That’s fine':'That’s fine. Not knowing','child:':'We support children','unknown condition':'We don’t have a page about every condition','pro':'We take referrals','switch':'If the care you have','urgent':'call 999 now','out':'Our carers look after people'}
 def t(x): return H.unescape(re.sub(r'<[^>]+>','',x)).strip()
 def post(a,conds):
     f=[('found','1')]
@@ -27,7 +27,7 @@ def check(item):
     EL={'estimate':'The care, the estimate and how we worked it out','paid for':'The care that may fit and how it can be paid for','worth knowing':'The care that may fit and what’s worth knowing'}
     if s['email'] and EL[s['email']] not in H.unescape(r): errs.append('email lede mismatch')
     if s.get('lede2'):
-        ph2='A rough idea to think with' if s['lede2'].startswith('rough') else 'Care for health needs is worked out'
+        ph2='This is a rough guide' if s['lede2'].startswith('rough') else 'Care for health needs is worked out'
         if not any(ph2 in t(x) for x in led[1:]): errs.append('second line missing')
     if ('care-finder-result__book' in page)!=s['book']: errs.append('book mismatch')
     fold='How we worked it out' in r

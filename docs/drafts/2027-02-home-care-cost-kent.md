@@ -10,7 +10,7 @@ map, section 4.
 | --- | --- | --- |
 | Title (on the page) | How much does home care cost in Kent? Real examples, and help with paying | |
 | SEO title | How much does home care cost in Kent? | 37 |
-| Description | What home care costs in a typical week, worked out from our published rates, and the help that's out there: Attendance Allowance, the council and the NHS. | 154 |
+| Description | What home care costs in a typical week, from our published rates, and the help with paying: Attendance Allowance, the council and Continuing Healthcare (CHC). | 158 |
 | Search phrase | how much does home care cost | |
 | Address | /how-much-does-home-care-cost/ | |
 
@@ -114,12 +114,14 @@ The council has an online estimator, linked below, that gives a rough idea
 of what you'd pay. If the council funds your care, you can take it as a
 direct payment and choose your provider, which can be us.
 
-#### When the NHS pays
+#### Continuing Healthcare (CHC)
 
-If someone has a serious disability or illness, they may qualify for **NHS
-continuing healthcare**. The NHS says it covers the full cost of care,
-including care at home. A team of health professionals assesses whether you
+If someone has a serious disability or illness, they may qualify for
+**Continuing Healthcare (CHC)**. It's funding from the NHS, and it covers the
+full cost of care, including care at home. A team of health professionals assesses whether you
 qualify, based on your needs rather than a particular diagnosis.
+
+#### Free care after a hospital stay
 
 After a hospital stay, or to avoid one, the NHS says you may also get free
 care and support at home for **up to 6 weeks**, called intermediate care or

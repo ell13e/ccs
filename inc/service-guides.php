@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<int, array{q:string,a:string}> Question and plain-text answer.
  */
 function ccs_service_guide_faqs( $slug ) {
-	$funding = __( 'Some people pay for their own care. Others have part or all of it paid by Kent County Council after a free needs assessment, or by the NHS through Continuing Healthcare when the main need is a health need. Attendance Allowance and Personal Independence Payment are not means-tested and can be put towards care. Our Costs page lists every rate, and we can talk the options through with you.', 'ccs-wp-theme' );
+	$funding = __( 'Some people pay for their own care. Others have part or all of it paid by Kent County Council after a free needs assessment, or through Continuing Healthcare (CHC) when the main need is a health need. Attendance Allowance and Personal Independence Payment are not means-tested and can be put towards care. Our Costs page lists every rate, and we can talk the options through with you.', 'ccs-wp-theme' );
 
 	$guides = array(
 		'domiciliary-care'   => array(),
@@ -155,7 +155,7 @@ function ccs_service_guide( $slug ) {
 				__( 'Adults and children with a long-term condition that needs clinical care', 'ccs-wp-theme' ),
 				__( 'People leaving hospital with new equipment, such as a feeding tube', 'ccs-wp-theme' ),
 				__( 'Families who have been managing clinical tasks themselves', 'ccs-wp-theme' ),
-				__( 'People whose care is funded by NHS Continuing Healthcare', 'ccs-wp-theme' ),
+				__( 'People whose care is funded through Continuing Healthcare (CHC)', 'ccs-wp-theme' ),
 			),
 			'compare' => array(
 				__( 'Complex care or everyday home care?', 'ccs-wp-theme' ),

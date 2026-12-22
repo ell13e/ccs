@@ -587,17 +587,100 @@
 	box-shadow: var(--shadow-float);
 }
 
-/* Two ways on: the care finder's button, and a consultation as a quiet link. */
-.home-services__ways {
+/* "Not sure which care you need?": the finder's first question, ready to
+   answer. On phones the consultation link comes after the answers. */
+.home-ask {
 	display: grid;
-	gap: var(--space-xs);
-	justify-items: center;
-	padding-inline: 0;
+	gap: var(--space-lg);
+	margin-top: var(--section-head-gap);
+	padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+	border-radius: var(--radius-2xl);
+	background-color: var(--color-background);
+	box-shadow: var(--shadow-float);
 }
 
-.home-services__ways .btn {
+.home-ask__title {
+	margin: 0;
+	font-family: var(--font-family-heading);
+	font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+	font-weight: var(--font-weight-medium);
+	line-height: 1.2;
+	color: var(--color-ink);
+	text-wrap: balance;
+}
+
+.home-ask__lede {
+	max-width: 34rem;
+	margin: var(--space-sm) 0 0;
+	line-height: 1.65;
+	color: var(--color-ink-soft);
+}
+
+.home-ask__label {
+	margin: 0 0 var(--space-sm);
+	font-size: 1.125rem;
+	font-weight: var(--font-weight-bold);
+	color: var(--color-ink);
+}
+
+.home-ask__answers {
+	display: grid;
+	gap: 0.625rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.home-ask__answer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
 	min-height: 3.25rem;
-	padding-inline: var(--space-lg);
+	padding: 0.625rem 1.25rem;
+	border: 1px solid #8d82b5; /* 3:1 on white (rule 22). */
+	border-radius: 0.875rem;
+	font-weight: var(--font-weight-semibold);
+	line-height: 1.4;
+	color: var(--color-ink);
+	text-decoration: none;
+}
+
+.home-ask__answer:hover,
+.home-ask__answer:focus-visible {
+	border-color: var(--color-primary);
+	background-color: var(--color-band-tint);
+	color: var(--color-ink);
+}
+
+.home-ask__arrow {
+	color: var(--color-primary);
+}
+
+.home-ask__book {
+	margin: 0;
+}
+
+@media (min-width: 860px) {
+	.home-ask {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		grid-template-rows: 1fr auto auto 1fr; /* The words sit centred beside the answers. */
+		gap: 0 clamp(2rem, 5vw, 4rem);
+	}
+
+	.home-ask__text {
+		grid-row: 2;
+	}
+
+	.home-ask__book {
+		grid-row: 3;
+		margin-top: var(--space-md);
+	}
+
+	.home-ask__question {
+		grid-row: 1 / -1;
+		grid-column: 2;
+	}
 }
 
 .home-services__strip .ccs-strip__lede a {

@@ -574,6 +574,25 @@
 			}
 		} );
 
+		// Arriving from the homepage's "Who is the care for?" (#who=me): that
+		// answer is given and the next question is up. A fresh start, so any
+		// kept answers go. The "#" part never leaves the browser, and is
+		// taken off the address so a refresh keeps their place instead.
+		var came = /^#who=([a-z]+)$/.exec( window.location.hash );
+		var first = came && ! given ? form.querySelector( 'input[name="who"][value="' + came[ 1 ] + '"]' ) : null;
+		if ( first ) {
+			first.checked = true;
+			form.classList.remove( 'is-restoring' );
+			reword();
+			alerts();
+			show( route()[ 1 ] || steps[ 0 ], true );
+			// The entry says which question it holds, so Back from the third
+			// question comes to this one, not the first.
+			window.history.replaceState( { ccsStep: steps.indexOf( current ), ccsDepth: 0, ccsResult: false }, '', window.location.pathname + window.location.search );
+			save( false );
+			return;
+		}
+
 		// After a refresh: tick the kept answers, go back to the question
 		// they were on, and fetch the result again if it was showing.
 		var stored = null;
