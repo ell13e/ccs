@@ -360,7 +360,7 @@ function ccs_care_finder_notes( array $answers ) {
 		$notes[] = __( 'Overnight care can mean a carer who sleeps in the home and gets up when needed, or one who stays awake all night. Tell us what the nights are like and we’ll talk through which fits.', 'ccs-wp-theme' );
 	}
 	$notes[] = $me
-		? __( 'A care needs assessment from your council is free, and anyone can ask for one. It is worth asking for alongside talking to us.', 'ccs-wp-theme' )
+		? __( 'A care needs assessment from your council is free, and anyone can ask for one. It’s worth asking for one as well as talking to us.', 'ccs-wp-theme' )
 		: __( 'A care needs assessment from the council is free, and anyone can ask for one. If you help look after them, you can ask for a free carer’s assessment at the same time.', 'ccs-wp-theme' );
 	return $notes;
 }

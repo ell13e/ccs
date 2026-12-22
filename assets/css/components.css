@@ -2830,10 +2830,11 @@ a.card {
 	display: grid;
 	gap: var(--space-md);
 	align-items: center;
-	max-width: 64rem;
-	margin: var(--space-xl) auto 0;
-	padding: var(--space-lg) clamp(1.25rem, 3vw, 2rem);
-	border-radius: var(--radius-lg, 1rem);
+	/* As wide as the cards above and below it, with their corners and padding:
+	   it stopped 80px short each side (client, 22 Dec 2026: "size is weird"). */
+	margin: var(--space-xl) 0 0;
+	padding: var(--card-pad);
+	border-radius: var(--radius-3xl);
 	background: var(--color-band-tint);
 }
 @media (min-width: 768px) {
@@ -2860,6 +2861,8 @@ a.card {
 .finder-panel__btn { justify-self: start; white-space: nowrap; }
 .contact-finder { padding-block: var(--space-xl) 0; }
 .contact-finder .finder-panel { margin-top: 0; }
+/* The same gap below the panel as above it. */
+.contact-finder + .contact-main { padding-top: var(--space-xl); }
 
 /* Accessibility menu (client, Dec 2026). Choices are classes on <html>. */
 html.a11y-size-lg { font-size: 112.5%; }
