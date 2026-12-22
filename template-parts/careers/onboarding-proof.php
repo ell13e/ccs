@@ -17,6 +17,10 @@
  * "24 of 24" beside "25 new starters" read as a mistake (user), so that line
  * was swapped for one all 25 answered: the onboarding materials were
  * extremely (18) or somewhat (7) easy to follow.
+ *
+ * Updated 22 Dec 2026 from the 33-entry export (same two test entries left
+ * out, so 31 new starters): 4.90 is (28 x 5 + 3 x 4) / 31 = 4.903. The
+ * last two comments are from the new entries (user approved).
  * Nothing is rounded up or reworded. Both lists are editable (Customize > Page wording >
  * Careers) so they can be updated when the survey is run again.
  *
