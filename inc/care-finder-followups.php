@@ -187,7 +187,7 @@ function ccs_finder_followup_build( $id, $step ) {
 					: __( 'A few days ago you used Finding what fits on our website.', 'ccs-wp-theme' ),
 			),
 			array( __( 'Results like these often raise more questions than they answer. What would a normal visit look like? Could we work around the help family already give? What would it really cost?', 'ccs-wp-theme' ) ),
-			array( __( 'If anything is on your mind, just reply to this email and I, or someone else in our office, will get back to you. There’s no question too small.', 'ccs-wp-theme' ) ),
+			array( __( 'If anything is on your mind, just reply to this email and someone in our office will get back to you. There’s no question too small.', 'ccs-wp-theme' ) ),
 		);
 	} elseif ( 2 === $step && 'health' === $guide ) {
 		$subject = __( 'Could the NHS pay for some of this care?', 'ccs-wp-theme' );

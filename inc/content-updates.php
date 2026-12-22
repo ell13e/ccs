@@ -3177,9 +3177,9 @@ function ccs_referral_brain_injury_link_2026_12() {
 /**
  * The Finding what fits email was signed "Zoe Commons | Domiciliary Care
  * Manager", but Zoe has left CCS (client, 22 Dec 2026). A saved value that
- * still names her is cleared, so the email falls back to the default,
- * Keelie Varney, Care Manager (client: "probably Keelie"). Any other saved
- * name is left alone.
+ * still names her is cleared, so the email falls back to the default
+ * in inc/home-content.php (the care team, until Keelie agrees to sign). Any
+ * other saved name is left alone.
  *
  * @return void
  */

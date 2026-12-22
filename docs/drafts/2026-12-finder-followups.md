@@ -172,6 +172,10 @@ finder's notes (nhs.uk, read 7 Dec 2026).
 
 ## Questions for Ellie
 
+**Sign-off for now (22 Dec 2026):** "The care team", on the results email and
+all follow-ups, until Keelie agrees to sign (Ellie emailed to ask, 22 Dec).
+To switch: the `finder_email_from` default in `inc/home-content.php`.
+
 1. Keelie signs ("probably"): confirm with her before these go live.
 2. Should replies go to Keelie or the main office inbox? Email 1 says "I, or
    someone else in our office, will get back to you", which holds either way.
