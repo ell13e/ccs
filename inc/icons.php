@@ -119,7 +119,7 @@ function ccs_doodle( $name, $class = '' ) {
 /**
  * A jotted note (Nov 2026): a few words in the handwriting face, tilted a
  * little, with one loose pen underline in mint. For a single fact worth
- * pointing at ("about 20 minutes", "our rating"), never for a sentence.
+ * pointing at ("within a few days", "our rating"), never for a sentence.
  * The underline runs behind the words, whose letters carry an edge in the
  * ground's colour so the line breaks cleanly round a descender.
  *

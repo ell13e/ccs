@@ -75,6 +75,7 @@ require_once THEME_DIR . '/inc/content-updates.php';
 require_once THEME_DIR . '/inc/old-site-redirects.php';
 require_once THEME_DIR . '/inc/seo-bridge.php';
 require_once THEME_DIR . '/inc/coming-soon.php';
+require_once THEME_DIR . '/inc/care-guides-off.php';
 require_once THEME_DIR . '/inc/content-sections.php';
 
 /**

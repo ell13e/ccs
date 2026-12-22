@@ -106,11 +106,12 @@ get_header();
 			 * choice for the client to change: one per step, in order.
 			 */
 			// One jotted fact beside the first two steps, each taken from that
-			// step's own text ("Expect about twenty minutes", "usually within a
-			// few days"). If the client rewrites those steps, change or remove
+			// step's own text ("This first call is free", "usually within a
+			// few days"). The first note was "about 20 minutes" until the client
+			// asked that the site never says how long it takes (22 Dec 2026). If the client rewrites those steps, change or remove
 			// the note for that step number here.
 			$ccs_gs_notes = array(
-				'1' => __( 'about 20 minutes', 'ccs-wp-theme' ),
+				'1' => __( 'the first call is free', 'ccs-wp-theme' ),
 				'2' => __( 'within a few days', 'ccs-wp-theme' ),
 				'3' => __( 'you keep a copy', 'ccs-wp-theme' ),
 				'4' => __( 'you meet them first', 'ccs-wp-theme' ),
@@ -119,7 +120,7 @@ get_header();
 			);
 			// The drawing that sits with each note, from the client's packs (client: liked the first two, "there might need to be some on the others too"). Each note repeats a fact from its step's own text.
 			$ccs_gs_note_doodles = array(
-				'1' => 'alarm-clock',
+				'1' => 'speech-bubble',
 				'2' => 'calendar',
 				'3' => 'clipboard',
 				'4' => 'two-mugs',

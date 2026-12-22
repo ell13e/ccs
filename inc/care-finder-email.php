@@ -278,7 +278,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	}
 
 	// The close: what a first conversation involves, and the phone.
-	$close = __( 'A first conversation is free, takes about twenty minutes, and there’s nothing to sign.', 'ccs-wp-theme' );
+	$close = __( 'A first conversation is free, and there’s nothing to sign.', 'ccs-wp-theme' );
 	$ring  = __( 'If it’s easier to talk, call us on', 'ccs-wp-theme' );
 	$body .= $p(
 		esc_html( $close )

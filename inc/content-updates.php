@@ -1000,6 +1000,8 @@ function ccs_content_update_steps() {
 		'ccs_faq_chc_2026_12',
 		'ccs_cost_article_chc_2026_12',
 		'ccs_working_with_us_itrust_2026_12b',
+		'ccs_no_conversation_length_2026_12',
+		'ccs_care_guides_off_refresh_2026_12',
 	);
 }
 
@@ -3381,4 +3383,62 @@ function ccs_working_with_us_itrust_2026_12b() {
 	if ( is_string( $new ) && 1 === $count ) {
 		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
 	}
+}
+
+/**
+ * The site never says how long the first conversation or a care assessment
+ * takes (client, 22 Dec 2026: "dont say anything about how long it takes").
+ * "About twenty minutes" was in Getting started and at the end of several
+ * articles. This step runs last, so it also cleans the text the earlier steps
+ * put in on a new site; their own wording is left alone because later steps
+ * match against it. Only these exact sentences are changed, in any page,
+ * article or service that has them.
+ *
+ * @return void
+ */
+function ccs_no_conversation_length_2026_12() {
+	if ( get_option( 'ccs_no_conversation_length_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_no_conversation_length_2026_12', '1', false );
+	$q     = "(?:’|'|&#8217;|&rsquo;)";
+	$rules = array(
+		'~, takes about twenty minutes, and there' . $q . 's nothing to sign~u' => ', and there’s nothing to sign',
+		'~It takes about twenty minutes, there' . $q . 's nothing to sign~u'    => 'There’s nothing to sign',
+		'~This first call is free and takes about twenty minutes\.~u'          => 'This first call is free.',
+		'~\s*Expect about twenty minutes\.~u'                                  => '',
+	);
+	$ids = get_posts(
+		array(
+			'post_type'        => 'any',
+			'post_status'      => 'any',
+			's'                => 'twenty minutes',
+			'numberposts'      => -1,
+			'fields'           => 'ids',
+			'suppress_filters' => true,
+		)
+	);
+	foreach ( $ids as $id ) {
+		$html = (string) get_post_field( 'post_content', $id, 'raw' );
+		$new  = preg_replace( array_keys( $rules ), array_values( $rules ), $html );
+		if ( is_string( $new ) && $new !== $html ) {
+			wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $new ) ) );
+		}
+	}
+}
+
+/**
+ * Care guides came off the site on 22 Dec 2026 (inc/care-guides-off.php).
+ * The SEO plugin keeps a plain-text copy of each page for a day; this makes
+ * it rebuild them once, so the Resources copy drops its Care guides section
+ * straight away.
+ *
+ * @return void
+ */
+function ccs_care_guides_off_refresh_2026_12() {
+	if ( get_option( 'ccs_care_guides_off_refresh_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_care_guides_off_refresh_2026_12', '1', false );
+	update_option( 'ccs_seo_md_gen', (int) get_option( 'ccs_seo_md_gen', 1 ) + 1 );
 }

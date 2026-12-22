@@ -157,10 +157,13 @@ function ccs_primary_menu_fallback_items() {
 		array(
 			'title'    => _x( 'Resources', 'Primary nav – Home care guides parent', 'ccs-wp-theme' ),
 			'url'      => ccs_page_url( 'resources' ),
-			'children' => array(
-				array( 'title' => __( 'Care Guides', 'ccs-wp-theme' ), 'url' => ccs_page_url( 'care-guides' ) ),
-				array( 'title' => __( 'FAQs', 'ccs-wp-theme' ), 'url' => ccs_page_url( 'faqs' ) ),
-				array( 'title' => __( 'Referral Information', 'ccs-wp-theme' ), 'url' => ccs_page_url( 'referral-information' ) ),
+			// Care guides are left out while they are off the site: see inc/care-guides-off.php.
+			'children' => array_merge(
+				function_exists( 'ccs_care_guides_live' ) && ! ccs_care_guides_live() ? array() : array( array( 'title' => __( 'Care Guides', 'ccs-wp-theme' ), 'url' => ccs_page_url( 'care-guides' ) ) ),
+				array(
+					array( 'title' => __( 'FAQs', 'ccs-wp-theme' ), 'url' => ccs_page_url( 'faqs' ) ),
+					array( 'title' => __( 'Referral Information', 'ccs-wp-theme' ), 'url' => ccs_page_url( 'referral-information' ) ),
+				)
 			),
 		),
 		array( 'title' => __( 'News & Updates', 'ccs-wp-theme' ), 'url' => ccs_page_url( 'news-and-updates' ) ),

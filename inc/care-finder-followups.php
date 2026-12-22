@@ -244,10 +244,10 @@ function ccs_finder_followup_build( $id, $step ) {
 		}
 	} elseif ( 2 === $step ) {
 		$subject = __( 'What happens at a free consultation', 'ccs-wp-theme' );
-		$preview = __( 'Twenty minutes, free, and nothing to sign.', 'ccs-wp-theme' );
+		$preview = __( 'Free, and nothing to sign.', 'ccs-wp-theme' );
 		$paras   = array(
 			array( __( 'The first step is a conversation with someone in our Maidstone office. We ask what’s happening, what a normal day looks like now and what has changed.', 'ccs-wp-theme' ) ),
-			array( __( 'It takes about twenty minutes and there’s nothing to sign. If we’re not the right fit, we’ll say so and point you somewhere better.', 'ccs-wp-theme' ) ),
+			array( __( 'It’s free and there’s nothing to sign. If we’re not the right fit, we’ll say so and point you somewhere better.', 'ccs-wp-theme' ) ),
 			// As the Getting started page says (step 4).
 			array( __( 'If you go ahead, we match you with a small team of carers, and you meet them before they start.', 'ccs-wp-theme' ) ),
 			array( __( 'When you’re ready, you can {link}.', 'ccs-wp-theme' ), $book ),

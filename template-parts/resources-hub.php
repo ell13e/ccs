@@ -36,6 +36,10 @@ foreach ( $ccs_rh['sections'] as $ccs_rh_i => $ccs_rh_section ) {
 	if ( preg_match_all( '#<p[^>]*>(.*?)</p>#is', $ccs_rh_section['body'], $ccs_rh_ps ) ) {
 		foreach ( $ccs_rh_ps[1] as $ccs_rh_p ) {
 			if ( preg_match( '#^\s*<a\s[^>]*href="([^"]+)"[^>]*>(.*?)</a>\s*(.*)$#is', $ccs_rh_p, $ccs_rh_m ) ) {
+				// Care guides are off the site for now: see inc/care-guides-off.php.
+				if ( function_exists( 'ccs_care_guides_live' ) && ! ccs_care_guides_live() && ccs_is_care_guides_url( $ccs_rh_m[1] ) ) {
+					continue;
+				}
 				$ccs_rh_line   = trim( wp_strip_all_tags( $ccs_rh_m[3] ) );
 				$ccs_rh_rows[] = array(
 					'url'   => $ccs_rh_m[1],

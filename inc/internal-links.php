@@ -117,7 +117,9 @@ function ccs_link_targets() {
 	$targets['care certificate']      = $page( 'professional-development' );
 	$targets['case managers']         = $page( 'referral-information' );
 	$targets['case manager']          = $page( 'referral-information' );
-	$targets['care guides']           = $page( 'care-guides' );
+	if ( ! function_exists( 'ccs_care_guides_live' ) || ccs_care_guides_live() ) { // Off the site for now: see inc/care-guides-off.php.
+		$targets['care guides'] = $page( 'care-guides' );
+	}
 	$targets['join our team']         = $page( 'careers' );
 
 	/*
