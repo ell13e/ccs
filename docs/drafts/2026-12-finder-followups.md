@@ -1,6 +1,11 @@
 # Finding what fits: follow-up emails (22 Dec 2026)
 
-Built. The wording below matches `inc/care-finder-followups.php`; change both together.
+**On hold (Ellie, 22 Dec 2026).** Built, but switched off: nothing sends. To
+start them, set `CCS_FOLLOWUPS_ON` to `true` in `inc/care-finder-followups.php`.
+Anyone who asks for their results during the hold never gets them. The results
+email itself is not affected.
+
+The wording below matches `inc/care-finder-followups.php`; change both together.
 
 ## Who gets them
 
@@ -156,4 +161,4 @@ To switch: the `finder_email_from` default in `inc/home-content.php`.
 
 ## Built (22 Dec 2026)
 
-Built in `inc/care-finder-followups.php` and tested on the Local site: all five emails, each stop rule, the 9am to 6pm window, and unsubscribing from a follow-up. Replies go to the office inbox (`ccs_contact_email()`). Signed by name, role and phone on their own lines (client found the run-on "Keelie and the team at…" line ugly). Every send and stop is written in the enquiry's notes. To switch the emails off without a code change: `add_filter( 'ccs_finder_followups_enabled', '__return_false' );`. Enquiries from before this went live get no follow-ups.
+Built in `inc/care-finder-followups.php` and tested on the Local site: all five emails, each stop rule, the 9am to 6pm window, and unsubscribing from a follow-up. Replies go to the office inbox (`ccs_contact_email()`). Signed by name, role and phone on their own lines (client found the run-on "Keelie and the team at…" line ugly). Every send and stop is written in the enquiry's notes. The `ccs_finder_followups_enabled` filter also switches them on or off. Enquiries from before this went live get no follow-ups.

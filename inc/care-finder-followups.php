@@ -2,6 +2,10 @@
 /**
  * Finding what fits: follow-up emails (client, 22 Dec 2026).
  *
+ * ON HOLD (client, 22 Dec 2026): nothing here sends. To start them, set
+ * CCS_FOLLOWUPS_ON to true. The results email people ask for is separate
+ * and still goes.
+ *
  * Three short, plain emails after the results email, only for people who
  * ticked "It's OK for Continuity of Care Services to get in touch about home
  * care". Copy approved from docs/drafts/2026-12-finder-followups.md.
@@ -34,6 +38,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 const CCS_FOLLOWUP_HOOK = 'ccs_finder_followups_run';
+const CCS_FOLLOWUPS_ON  = false;
+
+/**
+ * Whether the follow-up emails are switched on.
+ *
+ * @return bool
+ */
+function ccs_finder_followups_enabled() {
+	/**
+	 * Turn the follow-up emails on or off without touching this file.
+	 *
+	 * @param bool $enabled Default CCS_FOLLOWUPS_ON.
+	 */
+	return (bool) apply_filters( 'ccs_finder_followups_enabled', CCS_FOLLOWUPS_ON );
+}
 
 /**
  * What the follow-ups need, worked out once from the result when someone
@@ -50,8 +69,10 @@ function ccs_finder_followup_plan( $first, array $answers, array $services ) {
 	$extra = isset( $answers['extra'] ) ? (array) $answers['extra'] : array();
 	$soon  = isset( $answers['soon'] ) ? (string) $answers['soon'] : '';
 
-	// Within days or a life-limiting illness: no automatic emails.
-	$skip = 'days' === $soon || in_array( 'end', $extra, true ) || 'end' === $why;
+	// Within days or a life-limiting illness: no automatic emails. Nor for
+	// anyone who asks while they're on hold: switching them on later must not
+	// send "you recently used" to someone from weeks ago.
+	$skip = ! ccs_finder_followups_enabled() || 'days' === $soon || in_array( 'end', $extra, true ) || 'end' === $why;
 
 	if ( 'child' !== $who && array_intersect( $extra, array( 'equip', 'nurse' ) ) ) {
 		$guide = 'health';
@@ -329,12 +350,7 @@ function ccs_finder_followup_window( $now ) {
  * @return int How many emails were sent.
  */
 function ccs_finder_followups_run( $now = null, $force = false ) {
-	/**
-	 * Turn the follow-up emails off without touching the code.
-	 *
-	 * @param bool $enabled Default true.
-	 */
-	if ( ! apply_filters( 'ccs_finder_followups_enabled', true ) ) {
+	if ( ! ccs_finder_followups_enabled() ) {
 		return 0;
 	}
 	$now = null === $now ? time() : (int) $now;
