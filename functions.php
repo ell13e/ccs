@@ -63,6 +63,7 @@ require_once THEME_DIR . '/inc/articles-2026-11.php';
 require_once THEME_DIR . '/inc/article-keelie-2026-11.php';
 require_once THEME_DIR . '/inc/care-finder.php';
 require_once THEME_DIR . '/inc/care-finder-email.php';
+require_once THEME_DIR . '/inc/care-finder-followups.php';
 require_once THEME_DIR . '/inc/internal-links.php';
 require_once THEME_DIR . '/inc/forms.php';
 require_once THEME_DIR . '/inc/content-updates.php';

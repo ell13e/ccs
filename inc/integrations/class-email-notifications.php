@@ -449,10 +449,11 @@ class CCS_Email_Notifications {
 	 * @param string   $subject    Subject.
 	 * @param string   $full_html  Whole HTML document, already escaped.
 	 * @param string   $plain_body Plain text version.
+	 * @param string   $reply_to   Optional Reply-To address for this email.
 	 * @return bool
 	 */
-	public function send_document( array $to, $subject, $full_html, $plain_body ) {
-		return $this->send_mail( $to, $subject, $full_html, $plain_body );
+	public function send_document( array $to, $subject, $full_html, $plain_body, $reply_to = '' ) {
+		return $this->send_mail( $to, $subject, $full_html, $plain_body, $reply_to );
 	}
 
 	/**
@@ -475,7 +476,7 @@ class CCS_Email_Notifications {
 	 * @param string $plain_body Plain text body.
 	 * @return bool
 	 */
-	private function send_mail( array $to, $subject, $html_body, $plain_body ) {
+	private function send_mail( array $to, $subject, $html_body, $plain_body, $reply_to_override = '' ) {
 		if ( empty( $to ) ) {
 			return false;
 		}
@@ -495,7 +496,7 @@ class CCS_Email_Notifications {
 			'From: ' . $this->get_from_header(),
 		);
 
-		$reply_to = get_theme_mod( self::SETTING_REPLY_TO, '' );
+		$reply_to = is_email( $reply_to_override ) ? $reply_to_override : get_theme_mod( self::SETTING_REPLY_TO, '' );
 		if ( is_email( $reply_to ) ) {
 			$headers[] = 'Reply-To: ' . $reply_to;
 		}

@@ -175,3 +175,7 @@ finder's notes (nhs.uk, read 7 Dec 2026).
 1. Keelie signs ("probably"): confirm with her before these go live.
 2. Should replies go to Keelie or the main office inbox? Email 1 says "I, or
    someone else in our office, will get back to you", which holds either way.
+
+## Built (22 Dec 2026)
+
+Built in `inc/care-finder-followups.php` and tested on the Local site: all five emails, each stop rule, the 9am to 6pm window, and unsubscribing from a follow-up. Replies go to the office inbox (`ccs_contact_email()`). Signed by name, role and phone on their own lines (client found the run-on "Keelie and the team at…" line ugly). Every send and stop is written in the enquiry's notes. To switch the emails off without a code change: `add_filter( 'ccs_finder_followups_enabled', '__return_false' );`. Enquiries from before this went live get no follow-ups.

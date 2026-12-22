@@ -115,7 +115,7 @@ function ccs_finder_email_handle() {
 	// With consent the enquiry is kept first, so the email can carry its
 	// own unsubscribe link (client, 22 Dec 2026).
 	if ( $keep ) {
-		$kept = ccs_finder_email_keep( $first . ' ' . $last, $email, $phone, $built['summary'], $mailer );
+		$kept = ccs_finder_email_keep( $first . ' ' . $last, $email, $phone, $built['summary'], $mailer, ccs_finder_followup_plan( $first, $answers, $services ) );
 		if ( $kept ) {
 			$built = ccs_finder_email_build( $first, $services, $estimate, $notes, $keep, ccs_finder_unsubscribe_url( $kept, $email ) );
 		}
@@ -376,9 +376,10 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
  * @param string                  $phone   Phone, may be empty.
  * @param string                  $summary The result, one item a line.
  * @param CCS_Email_Notifications $mailer  The mailer.
+ * @param array<string,string>    $plan    What the follow-ups need (ccs_finder_followup_plan()).
  * @return int The enquiry's ID, or 0 if it could not be kept.
  */
-function ccs_finder_email_keep( $name, $email, $phone, $summary, $mailer ) {
+function ccs_finder_email_keep( $name, $email, $phone, $summary, $mailer, array $plan = array() ) {
 	$post_id = wp_insert_post(
 		array(
 			'post_type'   => 'enquiry',
@@ -399,6 +400,9 @@ function ccs_finder_email_keep( $name, $email, $phone, $summary, $mailer ) {
 	update_post_meta( $post_id, 'enquiry_message', __( 'Used Finding what fits, was emailed the results and agreed to be contacted about home care.', 'ccs-wp-theme' ) . "\n\n" . $summary );
 	update_post_meta( $post_id, 'enquiry_status', 'new' );
 	update_post_meta( $post_id, 'enquiry_followup_consent', gmdate( 'c' ) );
+	foreach ( $plan as $key => $value ) {
+		update_post_meta( $post_id, 'ccs_followup_' . $key, $value );
+	}
 	$mailer->notify_office( $post_id );
 	return (int) $post_id;
 }
