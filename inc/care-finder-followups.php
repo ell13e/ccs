@@ -57,7 +57,9 @@ function ccs_finder_followup_plan( $first, array $answers, array $services ) {
 		$guide = 'health';
 	} elseif ( 'hospital' === $why ) {
 		$guide = 'hospital';
-	} elseif ( 'carer' === $why ) {
+	} elseif ( 'carer' === $why && 'me' !== $who ) {
+		// "Me" with a carer who needs a break is the person being looked after,
+		// and this guide is written to the one doing the looking after.
 		$guide = 'carer';
 	} else {
 		$guide = 'start';
@@ -170,7 +172,6 @@ function ccs_finder_followup_build( $id, $step ) {
 		return function_exists( 'ccs_page_url' ) ? ccs_page_url( $slug ) : home_url( '/' . $slug . '/' );
 	};
 	$book    = array( __( 'book a free consultation', 'ccs-wp-theme' ), $url( 'contact-us' ) );
-	$book_p  = array( __( 'If you’d like to talk it through, you can {link}.', 'ccs-wp-theme' ), $book );
 
 	// Paragraphs: [text, optional [link label, address] for {link}].
 	if ( 1 === $step ) {
@@ -179,42 +180,43 @@ function ccs_finder_followup_build( $id, $step ) {
 			$subject = __( 'Any questions about your results?', 'ccs-wp-theme' );
 		}
 		$preview = __( 'Reply to this email and we’ll answer it.', 'ccs-wp-theme' );
+		// "Recently", not "a few days ago": it goes on day 7 to people planning ahead.
 		$paras   = array(
 			array(
 				'' !== $care
 					/* translators: %s: kind of care, e.g. Personal Care. */
-					? sprintf( __( 'A few days ago you used Finding what fits on our website, and it suggested %s as a place to start.', 'ccs-wp-theme' ), $care )
-					: __( 'A few days ago you used Finding what fits on our website.', 'ccs-wp-theme' ),
+					? sprintf( __( 'You recently used Finding what fits on our website, and it suggested %s as a place to start.', 'ccs-wp-theme' ), mb_strtolower( $care ) )
+					: __( 'You recently used Finding what fits on our website.', 'ccs-wp-theme' ),
 			),
 			array( __( 'You might be wondering what a normal visit looks like, or whether we could work around the help family already give.', 'ccs-wp-theme' ) ),
-			array( __( 'If anything is on your mind, just reply to this email and someone in our office will get back to you. There’s no question too small.', 'ccs-wp-theme' ) ),
+			array( __( 'Whatever’s on your mind, just reply to this email and someone in our office will get back to you.', 'ccs-wp-theme' ) ),
 		);
 	} elseif ( 2 === $step && 'health' === $guide ) {
 		// Named as CHC, not "the NHS" (client's note, 18 Dec 2026).
 		$subject = __( 'Could Continuing Healthcare pay for this care?', 'ccs-wp-theme' );
 		$preview = __( 'CHC funding, in plain words.', 'ccs-wp-theme' );
 		$paras   = array(
-			array( __( 'When someone has complex health needs, Continuing Healthcare (CHC) may pay for their care at home. It’s funding from the NHS, and it’s decided by an assessment, not by income or savings.', 'ccs-wp-theme' ) ),
+			array( __( 'When someone has complex health needs, Continuing Healthcare (CHC) may pay for care at home. It’s funding from the NHS, and it’s decided by an assessment, not by income or savings.', 'ccs-wp-theme' ) ),
 			array( __( 'Not everyone qualifies, and the process can take time. We can help you check whether it’s worth asking for, and talk through what happens either way.', 'ccs-wp-theme' ) ),
-			$book_p,
+			array( __( 'If you’d like help working out whether to ask for it, you can {link}.', 'ccs-wp-theme' ), $book ),
 			array( __( 'There’s more about paying for care on our {link}.', 'ccs-wp-theme' ), array( __( 'costs and funding page', 'ccs-wp-theme' ), $url( 'costs-and-funding' ) ) ),
 		);
 	} elseif ( 2 === $step && 'hospital' === $guide ) {
 		$subject = __( 'After a hospital stay: what’s free, what isn’t', 'ccs-wp-theme' );
-		$preview = __( 'The first weeks are free. Here’s what comes after.', 'ccs-wp-theme' );
+		$preview = __( 'Some short-term care is free. Here’s what comes after.', 'ccs-wp-theme' );
 		$paras   = array(
 			array( __( 'Short-term care to help someone recover after leaving hospital is free, usually for up to 6 weeks. It’s arranged by the hospital discharge team, a GP surgery or the council, not by us.', 'ccs-wp-theme' ) ),
 			array( __( 'If care is still needed afterwards, we may be able to help. It’s worth talking about before those weeks run out, so nobody is left without support when they end.', 'ccs-wp-theme' ) ),
-			$book_p,
+			array( __( 'To plan what happens next, you can {link}.', 'ccs-wp-theme' ), $book ),
 		);
 	} elseif ( 2 === $step && 'carer' === $guide ) {
 		$respite = get_page_by_path( 'respite-care', OBJECT, 'service' );
 		$subject = __( 'A break for you, too', 'ccs-wp-theme' );
 		$preview = __( 'Support for the person who does the looking after.', 'ccs-wp-theme' );
 		$paras   = array(
-			array( __( 'If you help look after someone, you can ask the council for a free carer’s assessment. It’s about what would help you, not only the person you look after.', 'ccs-wp-theme' ) ),
+			array( __( 'If you help look after someone, you can ask the council for a free carer’s assessment. It looks at what would help you.', 'ccs-wp-theme' ) ),
 			array( __( 'Respite care means someone you both trust steps in, for a few hours, a day or longer, so you can rest, see friends or simply sleep.', 'ccs-wp-theme' ) ),
-			$book_p,
+			array( __( 'If a break would help, you can {link}.', 'ccs-wp-theme' ), $book ),
 		);
 		if ( $respite instanceof WP_Post && 'publish' === $respite->post_status ) {
 			$paras[] = array( __( 'There’s more about {link} on our website.', 'ccs-wp-theme' ), array( __( 'respite care', 'ccs-wp-theme' ), get_permalink( $respite ) ) );
@@ -224,8 +226,10 @@ function ccs_finder_followup_build( $id, $step ) {
 		$preview = __( 'Twenty minutes, free, and nothing to sign.', 'ccs-wp-theme' );
 		$paras   = array(
 			array( __( 'The first step is a conversation with someone in our Maidstone office. We ask what’s happening, what a normal day looks like now and what has changed.', 'ccs-wp-theme' ) ),
-			array( __( 'It’s free, takes about twenty minutes, and there’s nothing to sign. If we’re not the right fit, we’ll say so and point you somewhere better.', 'ccs-wp-theme' ) ),
-			$book_p,
+			array( __( 'It takes about twenty minutes and there’s nothing to sign. If we’re not the right fit, we’ll say so and point you somewhere better.', 'ccs-wp-theme' ) ),
+			// As the Getting started page says (step 4).
+			array( __( 'If you go ahead, we match you with a small team of carers, and you meet them before they start.', 'ccs-wp-theme' ) ),
+			array( __( 'When you’re ready, you can {link}.', 'ccs-wp-theme' ), $book ),
 			array( __( 'The steps after that are on our {link} page.', 'ccs-wp-theme' ), array( __( 'Getting started', 'ccs-wp-theme' ), $url( 'getting-started' ) ) ),
 		);
 	} else {
@@ -234,7 +238,7 @@ function ccs_finder_followup_build( $id, $step ) {
 		$finder  = function_exists( 'ccs_care_finder_url' ) && ccs_care_finder_url() ? ccs_care_finder_url() : home_url( '/' );
 		$paras   = array(
 			array( __( 'This is the last email we’ll send about your results. Whenever you’re ready, now or months from now, they’re still in your inbox, and you can {link} if things change.', 'ccs-wp-theme' ), array( __( 'run Finding what fits again', 'ccs-wp-theme' ), $finder ) ),
-			$book_p,
+			array( __( 'And if you’d rather talk to someone, you can {link}.', 'ccs-wp-theme' ), $book ),
 		);
 	}
 

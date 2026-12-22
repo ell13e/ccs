@@ -173,9 +173,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		'plum'  => '#564298',
 		'ink'   => '#2B2347',
 		'soft'  => '#5B5670',
-		'line'  => '#E4E0EE',
 		'tint'  => '#F1EFF7',
-		'mint'  => '#E3F4F1',
 		'mintd' => '#A8DDD4',
 	);
 	$serif   = "'Lora',Georgia,'Times New Roman',serif";
@@ -184,7 +182,6 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	$phone   = trim( (string) $contact['phone'] );
 	$tel     = (string) $contact['phone_link'];
 	$book    = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us' ) : home_url( '/contact-us/' );
-	$finder  = function_exists( 'ccs_care_finder_url' ) ? ccs_care_finder_url() : home_url( '/' );
 	$costs   = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'costs-and-funding' ) : home_url( '/' );
 	$sign    = ccs_finder_email_signoff();
 	$site    = get_bloginfo( 'name' );
@@ -216,7 +213,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		/* translators: %s: care type. */
 		$head_text = sprintf( __( '%s may fit', 'ccs-wp-theme' ), $first_care );
 		$head_html = esc_html( $head_text );
-		$lede      = trim( $also . ' ' . ( $estimate && $estimate['health'] ? $health : __( 'This is somewhere to start. A free consultation is where we work out the mix.', 'ccs-wp-theme' ) ) );
+		$lede      = trim( $also . ' ' . ( $estimate && $estimate['health'] ? $health : __( 'This is somewhere to start. In a free consultation, we’ll work out what would suit you.', 'ccs-wp-theme' ) ) );
 	}
 
 	// Care needed within days: say what the page says first, that we can't
@@ -226,7 +223,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		$subject   = __( 'Your results from Finding what fits', 'ccs-wp-theme' );
 		$head_text = __( 'Care that may fit', 'ccs-wp-theme' );
 		$head_html = esc_html( $head_text );
-		$lede      = __( 'We match each person with carers they’ll get on with. That takes time, so we can’t start care within days. If help is needed that soon, ask your council’s adult social care team. For someone in hospital, ask the ward about the discharge team. If someone is at risk of harm, call 999. If care can wait a little longer, this is what may fit.', 'ccs-wp-theme' );
+		$lede      = __( 'We match each person with carers they’ll get on with. That takes time, so we can’t start care within days.', 'ccs-wp-theme' ) . "\n\n" . __( 'If help is needed that soon, ask your council’s adult social care team. For someone in hospital, ask the ward about the discharge team. If someone is at risk of harm, call 999.', 'ccs-wp-theme' ) . "\n\n" . __( 'If care can wait a little longer, this is what may fit.', 'ccs-wp-theme' );
 	}
 
 	$p  = static function ( $text, $extra = '' ) use ( $c, $sans ) {
@@ -237,75 +234,62 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 	};
 
 	$body  = $p( esc_html( sprintf( /* translators: %s: first name. */ __( 'Hi %s,', 'ccs-wp-theme' ), $first ) ), 'color:' . $c['ink'] . ';' );
-	$body .= $p( esc_html__( 'Here are your results from Finding what fits, kept for you to come back to or share with family.', 'ccs-wp-theme' ), 'margin-bottom:28px;' );
+	$body .= $p( esc_html__( 'Here are your results from Finding what fits, to keep or share with family.', 'ccs-wp-theme' ), 'margin-bottom:28px;' );
 	$body .= '<h1 style="margin:0 0 14px;font-family:' . $serif . ';font-size:28px;line-height:1.3;font-weight:500;color:' . $c['ink'] . ';">' . $head_html . '</h1>';
-	$body .= $p( esc_html( $lede ), 'margin-bottom:24px;' );
+	$body .= $p( implode( '<br><br>', array_map( 'esc_html', explode( "\n\n", $lede ) ) ), 'margin-bottom:24px;' );
 	// The one action, straight under the answer (client, 22 Dec 2026, after
-	// email layout references: the call to action near the top). The mint
-	// panel at the end keeps it for anyone who reads to the bottom.
+	// email layout references: the call to action near the top). The only
+	// button: with a second one, and boxes round each part, the email read as
+	// heavy (client, 22 Dec 2026), so the rest is plain text on the one card.
 	$body .= $days ? '' : '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 28px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';mso-padding-alt:14px 26px;">'
 		. '<a href="' . esc_url( $book ) . '" style="display:inline-block;padding:14px 26px;font-family:' . $sans . ';font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">' . esc_html__( 'Book a free consultation', 'ccs-wp-theme' ) . '</a></td></tr></table>';
 
-	// The care: one bordered row each, the name a link to its page.
+	// The care: the name, linked to its page, and a line about it.
 	$summary = array();
 	foreach ( $services as $service ) {
 		$name      = get_the_title( $service );
 		$line      = has_excerpt( $service ) ? wp_strip_all_tags( get_the_excerpt( $service ) ) : '';
-		$url       = get_permalink( $service );
 		$summary[] = $name;
-		$body     .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 10px;border:1px solid ' . $c['line'] . ';border-radius:12px;border-collapse:separate;">'
-			. '<tr><td style="padding:16px 18px;">'
-			. '<a href="' . esc_url( $url ) . '" style="font-family:' . $serif . ';font-size:19px;line-height:1.3;color:' . $c['plum'] . ';text-decoration:none;">' . esc_html( $name ) . '</a>'
-			. ( '' !== $line ? '<p style="margin:6px 0 8px;font-family:' . $sans . ';font-size:16px;line-height:1.55;color:' . $c['soft'] . ';">' . esc_html( $line ) . '</p>' : '' )
-			. '<a href="' . esc_url( $url ) . '" style="font-family:' . $sans . ';font-size:16px;font-weight:600;color:' . $c['plum'] . ';">' . esc_html( sprintf( /* translators: %s: care type. */ __( 'About %s', 'ccs-wp-theme' ), strtolower( $name ) ) ) . '</a>'
-			. '</td></tr></table>';
+		$body     .= $p( '<a href="' . esc_url( get_permalink( $service ) ) . '" style="font-weight:600;color:' . $c['plum'] . ';">' . esc_html( $name ) . '</a>' . ( '' !== $line ? '<br>' . esc_html( $line ) : '' ) );
 	}
 
-	// The estimate, on a tint panel with its working.
+	// The estimate. One line of cost is the headline figure again, so it is
+	// only broken down when there is more than one, or no figure up there.
+	$rows = array();
 	if ( $estimate && ! $estimate['health'] && $estimate['lines'] ) {
-		$body .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 0;background:' . $c['tint'] . ';border-radius:12px;border-collapse:separate;"><tr><td style="padding:20px 22px;">';
-		$body .= $h2( __( 'What it may cost each week', 'ccs-wp-theme' ) );
-		$body .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 14px;">';
-		// On a phone the figure drops under its label (.ccs-row): side by side, a long label was squeezed to a word a line.
-		foreach ( $estimate['lines'] as $k => $row ) {
-			$top       = $k ? 'border-top:1px solid ' . $c['line'] . ';' : '';
-			$body     .= '<tr><td class="ccs-row" style="padding:10px 12px 10px 0;' . $top . 'font-family:' . $sans . ';font-size:16px;line-height:1.4;color:' . $c['ink'] . ';">' . esc_html( $row[0] ) . '</td>'
-				. '<td class="ccs-row ccs-row--fig" align="right" style="padding:10px 0;' . $top . 'font-family:' . $serif . ';font-size:18px;color:' . $c['plum'] . ';white-space:nowrap;">' . esc_html( $row[1] ) . '</td></tr>';
+		foreach ( $estimate['lines'] as $row ) {
 			$summary[] = $row[0] . ': ' . $row[1];
 		}
-		$body .= '</table>';
-		$body .= '<p style="margin:0 0 10px;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';"><strong style="color:' . $c['ink'] . ';">' . esc_html__( 'How we worked it out:', 'ccs-wp-theme' ) . '</strong> ' . esc_html( implode( ' ', $estimate['working'] ) ) . '</p>';
-		$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . ( $days ? esc_html( $rough ) . ' ' : '' ) . '<a href="' . esc_url( $costs ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'See all our rates', 'ccs-wp-theme' ) . '</a></p>';
-		$body .= '</td></tr></table>';
+		$rows  = count( $estimate['lines'] ) > 1 || $days || '' === $total ? $estimate['lines'] : array();
+		$body .= '<div style="margin:28px 0 0;">' . $h2( __( 'How we worked out the cost', 'ccs-wp-theme' ) );
+		foreach ( $rows as $row ) {
+			$body .= $p( esc_html( $row[0] ) . ': <strong style="color:' . $c['ink'] . ';white-space:nowrap;">' . esc_html( $row[1] ) . '</strong>', 'margin-bottom:6px;' );
+		}
+		$body .= $p( esc_html( implode( ' ', $estimate['working'] ) . ( $days ? ' ' . $rough : '' ) ) . ' <a href="' . esc_url( $costs ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'See all our rates', 'ccs-wp-theme' ) . '</a>', $rows ? 'margin-top:12px;' : '' );
+		$body .= '</div>';
 	}
 
 	if ( $notes ) {
 		$body .= '<div style="margin:28px 0 0;">' . $h2( __( 'Worth knowing', 'ccs-wp-theme' ) );
 		foreach ( $notes as $note ) {
-			$body .= $p( esc_html( $note ), 'font-size:16px;' );
+			$body .= $p( esc_html( $note ) );
 		}
 		$body .= '</div>';
 	}
 
-	// The two-speed close, on mint: book now, or take your time.
-	$body .= '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:24px 0 0;background:' . $c['mint'] . ';border-radius:12px;border-collapse:separate;"><tr><td style="padding:22px 22px 24px;">';
-	$body .= $h2( __( 'When you’re ready', 'ccs-wp-theme' ) );
-	$body .= $p( esc_html__( 'A first conversation is free, takes about twenty minutes, and there’s nothing to sign.', 'ccs-wp-theme' ), 'color:' . $c['ink'] . ';' );
-	$body .= '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px;"><tr><td style="border-radius:999px;background:' . $c['plum'] . ';mso-padding-alt:14px 26px;">'
-		. '<a href="' . esc_url( $book ) . '" style="display:inline-block;padding:14px 26px;font-family:' . $sans . ';font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">' . esc_html__( 'Book a free consultation', 'ccs-wp-theme' ) . '</a></td></tr></table>';
-	$body .= '<p style="margin:0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html__( 'Rather take your time? That’s fine. Your results are here whenever you need them, and you can', 'ccs-wp-theme' ) . ' <a href="' . esc_url( $finder ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'run Finding what fits again', 'ccs-wp-theme' ) . '</a> ' . esc_html__( 'if things change.', 'ccs-wp-theme' ) . '</p>';
-	$body .= '</td></tr></table>';
+	// The close: what a first conversation involves, and the phone.
+	$close = __( 'A first conversation is free, takes about twenty minutes, and there’s nothing to sign.', 'ccs-wp-theme' );
+	$ring  = __( 'If it’s easier to talk, call us on', 'ccs-wp-theme' );
+	$body .= $p(
+		esc_html( $close )
+		. ( $days ? ' <a href="' . esc_url( $book ) . '" style="color:' . $c['plum'] . ';">' . esc_html__( 'Book a free consultation', 'ccs-wp-theme' ) . '</a>.' : '' )
+		. ( '' !== $phone ? ' ' . esc_html( $ring ) . ' <a href="' . esc_url( $tel ) . '" style="color:' . $c['plum'] . ';font-weight:600;white-space:nowrap;">' . esc_html( $phone ) . '</a>.' : '' ),
+		'margin:28px 0 0;'
+	);
 
-	// Sign-off and PS.
-	$body .= '<p style="margin:28px 0 0;font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['ink'] . ';">' . esc_html__( 'Best wishes,', 'ccs-wp-theme' ) . '</p>';
-	$body .= '<p style="margin:6px 0 0;font-family:' . $serif . ';font-size:19px;color:' . $c['ink'] . ';">' . esc_html( $sign[0] ) . '</p>';
-	$body .= '<p style="margin:2px 0 0;font-family:' . $sans . ';font-size:16px;line-height:1.5;color:' . $c['soft'] . ';">' . esc_html( trim( $sign[1] . ( '' !== $sign[1] ? ', ' : '' ) . $site ) ) . '</p>';
-	$ps = '';
-	if ( '' !== $phone ) {
-		/* translators: %s: phone number. */
-		$ps    = sprintf( __( 'P.S. If it’s easier to talk it through, call us on %s.', 'ccs-wp-theme' ), $phone );
-		$body .= '<p style="margin:22px 0 0;padding-top:18px;border-top:1px solid ' . $c['line'] . ';font-family:' . $sans . ';font-size:16px;line-height:1.6;color:' . $c['soft'] . ';">' . esc_html__( 'P.S. If it’s easier to talk it through, call us on', 'ccs-wp-theme' ) . ' <a href="' . esc_url( $tel ) . '" style="color:' . $c['plum'] . ';font-weight:600;white-space:nowrap;">' . esc_html( $phone ) . '</a>.</p>';
-	}
+	// Sign-off.
+	$body .= $p( esc_html__( 'Best wishes,', 'ccs-wp-theme' ), 'margin:24px 0 0;color:' . $c['ink'] . ';' );
+	$body .= $p( '<strong style="color:' . $c['ink'] . ';">' . esc_html( $sign[0] ) . '</strong>' . ( '' !== $sign[1] ? '<br>' . esc_html( $sign[1] ) : '' ), 'margin:10px 0 0;' );
 
 	$why = $keep
 		? __( 'You asked for your results on our website and said we could get in touch about home care.', 'ccs-wp-theme' )
@@ -322,7 +306,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		)
 	);
 	$foot_a  = 'color:' . $c['soft'] . ';';
-	$foot    = esc_html( $site ) . ( '' !== $phone ? ' · <a href="' . esc_url( $tel ) . '" style="' . $foot_a . '">' . esc_html( $phone ) . '</a>' : '' ) . ' · <a href="' . esc_url( home_url( '/' ) ) . '" style="' . $foot_a . '">' . esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) . '</a>';
+	$foot    = esc_html( $site );
 	if ( '' !== $address ) {
 		$foot .= '<br>' . esc_html( $address );
 	}
@@ -344,7 +328,7 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 		: __( 'What it covers, and what to do next.', 'ccs-wp-theme' );
 
 	$html = '<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' . esc_html( $subject ) . '</title>'
-		. '<style>@font-face{font-family:Lora;font-weight:400 700;src:url(' . esc_url( get_template_directory_uri() . '/assets/fonts/lora-latin.woff2' ) . ') format("woff2")}@media (max-width:620px){.ccs-card{padding:26px 20px !important}.ccs-h1{font-size:24px !important}.ccs-row{display:block !important;padding:10px 0 0 !important}.ccs-row--fig{text-align:left !important;border-top:0 !important;padding:2px 0 10px !important}}</style></head>'
+		. '<style>@font-face{font-family:Lora;font-weight:400 700;src:url(' . esc_url( get_template_directory_uri() . '/assets/fonts/lora-latin.woff2' ) . ') format("woff2")}@media (max-width:620px){.ccs-card{padding:26px 20px !important}.ccs-h1{font-size:24px !important}}</style></head>'
 		. '<body style="margin:0;padding:0;background:' . $c['tint'] . ';">'
 		// The preview line inboxes show beside the subject.
 		. '<div style="display:none;max-height:0;overflow:hidden;">' . esc_html( $preview ) . ccs_finder_email_preview_pad() . '</div>'
@@ -361,28 +345,24 @@ function ccs_finder_email_build( $first, array $services, $estimate, array $note
 
 	// Plain text, in the same order.
 	$plain  = sprintf( /* translators: %s: first name. */ __( 'Hi %s,', 'ccs-wp-theme' ), $first ) . "\n\n";
-	$plain .= __( 'Here are your results from Finding what fits, kept for you to come back to or share with family.', 'ccs-wp-theme' ) . "\n\n";
+	$plain .= __( 'Here are your results from Finding what fits, to keep or share with family.', 'ccs-wp-theme' ) . "\n\n";
 	$plain .= $head_text . "\n" . $lede . "\n\n";
 	foreach ( $services as $service ) {
 		$plain .= '- ' . get_the_title( $service ) . ( has_excerpt( $service ) ? ': ' . wp_strip_all_tags( get_the_excerpt( $service ) ) : '' ) . "\n  " . get_permalink( $service ) . "\n";
 	}
 	if ( $estimate && ! $estimate['health'] && $estimate['lines'] ) {
-		$plain .= "\n" . strtoupper( __( 'What it may cost each week', 'ccs-wp-theme' ) ) . "\n";
-		foreach ( $estimate['lines'] as $row ) {
+		$plain .= "\n" . strtoupper( __( 'How we worked out the cost', 'ccs-wp-theme' ) ) . "\n";
+		foreach ( $rows as $row ) {
 			$plain .= $row[0] . ': ' . $row[1] . "\n";
 		}
-		$plain .= __( 'How we worked it out:', 'ccs-wp-theme' ) . ' ' . implode( ' ', $estimate['working'] ) . "\n" . ( $days ? $rough . "\n" : '' ) . __( 'See all our rates:', 'ccs-wp-theme' ) . ' ' . $costs . "\n";
+		$plain .= implode( ' ', $estimate['working'] ) . "\n" . ( $days ? $rough . "\n" : '' ) . __( 'See all our rates:', 'ccs-wp-theme' ) . ' ' . $costs . "\n";
 	}
 	if ( $notes ) {
 		$plain .= "\n" . strtoupper( __( 'Worth knowing', 'ccs-wp-theme' ) ) . "\n" . implode( "\n", $notes ) . "\n";
 	}
-	$plain .= "\n" . strtoupper( __( 'When you’re ready', 'ccs-wp-theme' ) ) . "\n" . __( 'A first conversation is free, takes about twenty minutes, and there’s nothing to sign.', 'ccs-wp-theme' ) . "\n" . __( 'Book a free consultation:', 'ccs-wp-theme' ) . ' ' . $book . "\n";
-	$plain .= __( 'Rather take your time? That’s fine. You can run Finding what fits again if things change:', 'ccs-wp-theme' ) . ' ' . $finder . "\n\n";
-	$plain .= __( 'Best wishes,', 'ccs-wp-theme' ) . "\n" . $sign[0] . "\n" . trim( $sign[1] . ( '' !== $sign[1] ? ', ' : '' ) . $site ) . "\n";
-	if ( '' !== $ps ) {
-		$plain .= "\n" . $ps . "\n";
-	}
-	$plain .= "\n--\n" . $site . ( '' !== $phone ? ' · ' . $phone : '' ) . "\n" . ( '' !== $address ? $address . "\n" : '' );
+	$plain .= "\n" . $close . "\n" . __( 'Book a free consultation:', 'ccs-wp-theme' ) . ' ' . $book . "\n" . ( '' !== $phone ? $ring . ' ' . $phone . ".\n" : '' );
+	$plain .= "\n" . __( 'Best wishes,', 'ccs-wp-theme' ) . "\n" . $sign[0] . "\n" . ( '' !== $sign[1] ? $sign[1] . "\n" : '' );
+	$plain .= "\n--\n" . $site . "\n" . ( '' !== $address ? $address . "\n" : '' );
 	foreach ( $social as $net => $href ) {
 		$plain .= $net . ': ' . $href . "\n";
 	}

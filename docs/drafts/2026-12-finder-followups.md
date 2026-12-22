@@ -41,63 +41,50 @@ Words in [brackets] are filled in from their result.
 
 ---
 
-## Email 1: day 3, "any questions?"
+## The emails
 
-**Subject:** Any questions about your results, [first name]? (up to 49 characters with a long name; drops the name if it would go over 50)
-> Hi [first name],
->
-> A few days ago you used Finding what fits on our website, and it suggested
+The first line of each is "Hi [first name]". Each ends with "Best wishes,"
+then name, role and phone on their own lines, and a footer with the address
+and unsubscribe link. Wording reviewed as one sequence and changed on 22 Dec
+2026: each email has its own closing line, and 2d says why CCS.
+
+### Email 1: day 3 (7), "any questions?"
+
+**Subject:** Any questions about your results, [first name]? (drops the name over 50 characters)
+**Preview:** Reply to this email and we'll answer it.
+
+> You recently used Finding what fits on our website, and it suggested
 > [first kind of care] as a place to start.
 >
 > You might be wondering what a normal visit looks like, or whether we could
 > work around the help family already give.
 >
-> If anything is on your mind, just reply to this email and someone in our
-> office will get back to you. There's no question too small.
->
-> Best wishes,
-> [name]
-> [role]
-> [phone]
+> Whatever's on your mind, just reply to this email and someone in our office
+> will get back to you.
 
-Signed with the name from Customize > Page wording (the same as the results
-email): Keelie Varney, Care Manager (Ellie, 22 Dec 2026: "probably Keelie").
-Zoe Commons has left CCS.
+### Email 2: day 10 (30), one guide that fits their answers
 
----
+**2a. Feeding tube, nursing tasks and similar.**
+**Subject:** Could Continuing Healthcare pay for this care?
+**Preview:** CHC funding, in plain words.
 
-## Email 2: day 10, one guide that fits them
-
-Plain, like the others. The heading lines below are for us, not shown: the
-email opens with "Hi [first name]". Which version depends on their answers,
-in this order. Each ends with the same sign-off as email 1.
-
-### 2a. A health need was ticked (feeding tube, nursing tasks, end of life)
-
-**Subject:** Could Continuing Healthcare pay for this care? (46)
-**Heading:** CHC funding, in plain words
-
-> Hi [first name],
->
 > When someone has complex health needs, Continuing Healthcare (CHC) may pay
-> for their care at home. It's funding from the NHS, and it's decided by an
+> for care at home. It's funding from the NHS, and it's decided by an
 > assessment, not by income or savings.
 >
 > Not everyone qualifies, and the process can take time. We can help you
 > check whether it's worth asking for, and talk through what happens either
 > way.
 >
-> If you'd like to talk it through, you can book a free consultation here: [link]
+> If you'd like help working out whether to ask for it, you can book a free
+> consultation.
 >
-> More on paying for care: [Costs and funding]
+> There's more about paying for care on our costs and funding page.
 
-### 2b. Coming home from hospital
+**2b. Coming home from hospital.**
+**Subject:** After a hospital stay: what's free, what isn't
+**Preview:** Some short-term care is free. Here's what comes after.
 
-**Subject:** After a hospital stay: what's free, what isn't (45)
-**Heading:** Care after hospital, and what comes next
-
-> Hi [first name],
->
 > Short-term care to help someone recover after leaving hospital is free,
 > usually for up to 6 weeks. It's arranged by the hospital discharge team, a
 > GP surgery or the council, not by us.
@@ -106,66 +93,54 @@ in this order. Each ends with the same sign-off as email 1.
 > talking about before those weeks run out, so nobody is left without
 > support when they end.
 >
-> If you'd like to talk it through, you can book a free consultation here: [link]
+> To plan what happens next, you can book a free consultation.
 
-### 2c. A family carer needs a break
+**2c. A family carer needs a break.** Not when the care is for "Me": that
+reader is the one being looked after, so they get 2d.
+**Subject:** A break for you, too
+**Preview:** Support for the person who does the looking after.
 
-**Subject:** A break for you, too (21)
-**Heading:** Looking after the person who looks after them
-
-> Hi [first name],
->
 > If you help look after someone, you can ask the council for a free carer's
-> assessment. It's about what would help you, not only the
-> person you look after.
+> assessment. It looks at what would help you.
 >
 > Respite care means someone you both trust steps in, for a few hours, a day
 > or longer, so you can rest, see friends or simply sleep.
 >
-> If you'd like to talk it through, you can book a free consultation here: [link]
+> If a break would help, you can book a free consultation.
 >
-> More about respite care: [Respite care]
+> There's more about respite care on our website.
 
-### 2d. Everyone else
+**2d. Everyone else.**
+**Subject:** What happens at a free consultation
+**Preview:** Twenty minutes, free, and nothing to sign.
 
-**Subject:** What happens at a free consultation (35)
-**Heading:** Your first conversation with us
-
-> Hi [first name],
->
 > The first step is a conversation with someone in our Maidstone office. We
 > ask what's happening, what a normal day looks like now and what has
 > changed.
 >
-> It's free, takes about twenty minutes, and there's nothing to sign. If we're
-> not the right fit, we'll say so and point you somewhere better.
+> It takes about twenty minutes and there's nothing to sign. If we're not
+> the right fit, we'll say so and point you somewhere better.
 >
-> If you'd like to talk it through, you can book a free consultation here: [link]
+> If you go ahead, we match you with a small team of carers, and you meet
+> them before they start.
 >
-> The steps after that: [Getting started]
+> When you're ready, you can book a free consultation.
+>
+> The steps after that are on our Getting started page.
 
 Facts used are the site's own: Getting started page, costs page, the
 finder's notes (nhs.uk, read 7 Dec 2026).
 
----
+### Email 3: day 21 (60), the last one
 
-## Email 3: day 21, the last one
+**Subject:** Your results are here when you need them
+**Preview:** This is the last email we'll send about them.
 
-**Subject:** Your results are here when you need them (40)
-**Heading:** We'll leave it there for now
-
-> Hi [first name],
->
 > This is the last email we'll send about your results. Whenever you're
 > ready, now or months from now, they're still in your inbox, and you can
 > run Finding what fits again if things change.
 >
-> If you'd like to talk it through, you can book a free consultation here: [link]
->
-> Best wishes,
-> [name]
-> [role]
-> [phone]
+> And if you'd rather talk to someone, you can book a free consultation.
 
 ---
 
