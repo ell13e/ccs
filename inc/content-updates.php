@@ -999,6 +999,7 @@ function ccs_content_update_steps() {
 		'ccs_palliative_not_end_of_life_2026_12',
 		'ccs_faq_chc_2026_12',
 		'ccs_cost_article_chc_2026_12',
+		'ccs_working_with_us_itrust_2026_12b',
 	);
 }
 
@@ -3336,5 +3337,42 @@ function ccs_cost_article_chc_2026_12() {
 	}
 	if ( 'What home care costs in a typical week, worked out from our published rates, and the help that\'s out there: Attendance Allowance, the council and the NHS.' === get_post_meta( $post->ID, 'ccs_meta_description', true ) ) {
 		update_post_meta( $post->ID, 'ccs_meta_description', 'What home care costs in a typical week, from our published rates, and the help with paying: Attendance Allowance, the council and Continuing Healthcare (CHC).' );
+	}
+}
+
+/**
+ * Working with us, "Support while you are working": how carers can speak up
+ * through iTrust: good or bad feedback, or flagging something, named or
+ * anonymous (client, 22 Dec 2026). A short paragraph after the one about
+ * ringing the office; b replaces the first wording where it is still there. The link is to iTrust's
+ * own site: our reporting link is for staff and stays off the public page.
+ * Skipped if that section has gone or iTrust is already mentioned.
+ *
+ * @return void
+ */
+function ccs_working_with_us_itrust_2026_12b() {
+	if ( get_option( 'ccs_working_with_us_itrust_2026_12b' ) ) {
+		return;
+	}
+	update_option( 'ccs_working_with_us_itrust_2026_12b', '1', false );
+	$ids  = (array) get_option( 'ccs_careers_page_ids', array() );
+	$page = ! empty( $ids['working-with-us'] ) ? get_post( $ids['working-with-us'] ) : null;
+	if ( ! $page instanceof WP_Post ) {
+		$page = get_page_by_path( 'careers/working-with-us' );
+	}
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+	clean_post_cache( $page->ID );
+	$html = (string) get_post_field( 'post_content', $page->ID, 'raw' );
+	$old  = "\n" . '<p>If something doesn’t feel right, or you’ve got an idea or some praise to pass on, you can also tell us through <a href="https://theitrustapp.com/">iTrust</a>. It’s a quick online form, there’s no app to download, and you don’t have to give your name.</p>';
+	$html = str_replace( $old, '', $html );
+	if ( false !== stripos( $html, 'iTrust' ) ) {
+		return;
+	}
+	$add = "\n" . '<p>You can also give us feedback through <a href="https://theitrustapp.com/">iTrust</a>, good or bad. Use it to flag something that doesn’t feel right, suggest an idea or pass on some praise. It’s a quick online form with no app to download, and you can give your name or stay anonymous.</p>';
+	$new = preg_replace( '~<h2[^>]*>\s*Support while you are working\s*</h2>(?:(?!<h2)[\s\S])*?talk it through the same day\.</p>~u', '$0' . $add, $html, 1, $count );
+	if ( is_string( $new ) && 1 === $count ) {
+		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $new ) ) );
 	}
 }
