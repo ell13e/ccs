@@ -306,7 +306,8 @@ while ( have_posts() ) :
 	?>
 
 	<?php if ( ! empty( $ccs_svc_faqs ) ) : ?>
-		<section class="ccs-section ccs-section--sm service-faqs" aria-labelledby="service-faqs-heading">
+		<?php // Respite care has one band more than the other services (Restwell Retreats), so its costs sit on white; the questions go on tint to keep the bands alternating. ?>
+		<section class="ccs-section ccs-section--sm<?php echo 'respite-care' === get_post_field( 'post_name', $post_id ) ? ' ccs-section--tint' : ''; ?> service-faqs" aria-labelledby="service-faqs-heading">
 			<div class="container container--lg">
 				<header class="ccs-head ccs-head--center">
 					<h2 id="service-faqs-heading" class="ccs-title"><?php echo esc_html( ccs_copy( 'service_faq_title' ) ); ?></h2>

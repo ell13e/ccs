@@ -264,6 +264,17 @@ $ccs_service_icons = array( 'home', 'cup', 'pulse' );
 		$ccs_cta_title = $ccs_cta_split[0];
 		$ccs_cta_lede  = isset( $ccs_cta_split[1] ) ? $ccs_cta_split[1] : '';
 		$ccs_costs_link = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'costs-and-funding' ) : '';
+		/*
+		 * Finding what fits lives here (client, 22 Dec 2026). Its own panel sat
+		 * one section further down and asked the same question again, so the two
+		 * are one: the questions first, a consultation as the quiet second way.
+		 * Without a published care finder page, the strip is as it was. The
+		 * disclaimer is on the questions page, before anyone starts.
+		 */
+		$ccs_finder_url = function_exists( 'ccs_care_finder_url' ) ? ccs_care_finder_url() : '';
+		if ( $ccs_finder_url ) {
+			$ccs_cta_lede = ccs_copy( 'finder_panel_text' );
+		}
 		?>
 		<div class="ccs-strip home-services__strip">
 			<span class="ccs-badge" aria-hidden="true"><?php echo ccs_icon( 'question' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?></span>
@@ -271,12 +282,19 @@ $ccs_service_icons = array( 'home', 'cup', 'pulse' );
 				<h3 class="ccs-strip__title"><?php echo esc_html( $ccs_cta_title ); ?></h3>
 				<p class="ccs-strip__lede">
 					<?php echo esc_html( $ccs_cta_lede ); ?>
-					<?php if ( $ccs_costs_link ) : ?>
+					<?php if ( $ccs_costs_link && ! $ccs_finder_url ) : ?>
 						<a href="<?php echo esc_url( $ccs_costs_link ); ?>"><?php esc_html_e( 'See our rates and ways to pay', 'ccs-wp-theme' ); ?></a>
 					<?php endif; ?>
 				</p>
 			</div>
-			<a href="<?php echo esc_url( $contact_url ); ?>" class="btn btn-primary ccs-strip__action"><?php esc_html_e( 'Book a free consultation', 'ccs-wp-theme' ); ?></a>
+			<?php if ( $ccs_finder_url ) : ?>
+				<div class="ccs-strip__action home-services__ways">
+					<a href="<?php echo esc_url( $ccs_finder_url ); ?>" class="btn btn-primary"><?php echo esc_html( ccs_copy( 'finder_panel_button' ) ); ?></a>
+					<a href="<?php echo esc_url( $contact_url ); ?>" class="ccs-text-link"><?php esc_html_e( 'Or book a free consultation', 'ccs-wp-theme' ); ?></a>
+				</div>
+			<?php else : ?>
+				<a href="<?php echo esc_url( $contact_url ); ?>" class="btn btn-primary ccs-strip__action"><?php esc_html_e( 'Book a free consultation', 'ccs-wp-theme' ); ?></a>
+			<?php endif; ?>
 		</div>
 
 	</div>

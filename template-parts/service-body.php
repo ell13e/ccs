@@ -473,6 +473,14 @@ $ccs_sb_contact = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us'
 	<?php $ccs_sb_tint = false; ?>
 <?php endif; ?>
 
+<?php
+// Respite only: a break away together at Restwell Retreats, after the ways to take a break at home (client, 22 Dec 2026).
+if ( 'respite-care' === $ccs_sb_slug ) {
+	get_template_part( 'template-parts/restwell-feature', null, array( 'tint' => $ccs_sb_tint ) );
+	$ccs_sb_tint = ! $ccs_sb_tint;
+}
+?>
+
 <?php // The rest of the page's own content, where a page has any. ?>
 <?php if ( $ccs_sb_more ) : ?>
 	<section class="ccs-section<?php echo $ccs_sb_tint ? ' ccs-section--tint' : ''; ?> svc-more" aria-labelledby="svc-more-heading">

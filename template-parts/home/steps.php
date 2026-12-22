@@ -83,7 +83,5 @@ $ccs_steps_url = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'getting-star
 			</a>
 		</div>
 
-		<?php get_template_part( 'template-parts/finder-panel', null, array( 'class' => 'finder-panel--home' ) ); // Client, Dec 2026: Finding what fits after the steps. ?>
-
 	</div>
 </section>

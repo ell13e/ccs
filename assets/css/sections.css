@@ -2472,6 +2472,11 @@
 	text-wrap: balance;
 }
 
+/* Restwell on the respite page: a section heading, so it needs its own gap. */
+.family-feature__text > .ccs-title {
+	margin-bottom: var(--space-md);
+}
+
 .family-feature__lede {
 	max-width: 34rem;
 	margin: 0;

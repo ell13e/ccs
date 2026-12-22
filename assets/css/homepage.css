@@ -587,6 +587,19 @@
 	box-shadow: var(--shadow-float);
 }
 
+/* Two ways on: the care finder's button, and a consultation as a quiet link. */
+.home-services__ways {
+	display: grid;
+	gap: var(--space-xs);
+	justify-items: center;
+	padding-inline: 0;
+}
+
+.home-services__ways .btn {
+	min-height: 3.25rem;
+	padding-inline: var(--space-lg);
+}
+
 .home-services__strip .ccs-strip__lede a {
 	color: var(--color-primary);
 	font-weight: var(--font-weight-semibold);
@@ -755,8 +768,8 @@
    single place the homepage's grounds are set, so the rhythm can be read in
    one glance:
 
-     hero (photo) / tint / white / tint / white / DEEP / tint / white / tint /
-     white / tint / footer (ink)
+     hero (photo) / white: why / tint: services / white: steps / tint: what we
+     do differently / white: story / tint: reviews / white: team / tint: news
 
    Two grounds only: white and the lilac tint. Sections made of white cards
    sit on tint; sections of text or a single image sit on white. One deep plum
@@ -764,7 +777,7 @@
    (--color-band-cream now resolves to the tint, design-system.css).
    ========================================================================= */
 .home-services,
-.home-story,
+.home-differentiators,
 .home-reviews,
 .home-team {
 	background-color: var(--color-band-tint);
@@ -772,7 +785,7 @@
 
 .home-why-choose,
 .home-steps,
-.home-differentiators,
+.home-story,
 .home-costs,
 .home-closing-cta {
 	background-color: var(--color-background);
@@ -1068,12 +1081,14 @@
 	transition: background-color var(--duration-normal) var(--ease-out);
 }
 
-.ccs-section--tint .diff-item {
+.ccs-section--tint .diff-item,
+.home-differentiators .diff-item {
 	background: #fff;
 }
 
 .diff-item[open],
-.ccs-section--tint .diff-item[open] {
+.ccs-section--tint .diff-item[open],
+.home-differentiators .diff-item[open] {
 	background: var(--color-band-deepest);
 }
 

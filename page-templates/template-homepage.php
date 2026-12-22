@@ -51,8 +51,9 @@ $ccs_phone_tel = $ccs_phone ? preg_replace( '/\s+/', '', $ccs_phone ) : '';
 	<?php get_template_part( 'template-parts/home/why-choose-us' ); ?>
 	<?php get_template_part( 'template-parts/home/services' ); ?>
 	<?php get_template_part( 'template-parts/home/steps' ); ?>
-	<?php get_template_part( 'template-parts/home/story' ); ?>
 	<?php get_template_part( 'template-parts/home/differentiators' ); ?>
+	<?php // The video after "What we do differently", on white: its lilac thumbnail vanished into the lilac band (client, 22 Dec 2026). The two swapped places and grounds, so the bands still alternate. ?>
+	<?php get_template_part( 'template-parts/home/story' ); ?>
 	<?php get_template_part( 'template-parts/home/testimonial' ); ?>
 	<?php // Costs: removed from the homepage (Nov 2026); prices now sit on the service cards. ?>
 	<?php get_template_part( 'template-parts/home/team' ); ?>

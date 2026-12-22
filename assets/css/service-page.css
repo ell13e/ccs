@@ -794,3 +794,8 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* On tint the questions are a band of their own (respite care), so they keep their foot. */
+.service-faqs.ccs-section--tint {
+	padding-bottom: var(--section-pad-sm);
+}

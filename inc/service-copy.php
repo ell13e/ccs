@@ -114,14 +114,7 @@ function ccs_service_copy( $slug ) {
 							),
 						),
 					),
-					array(
-						// Client, Dec 2026: a bit on Restwell, with a link. Facts as the About page gives them.
-						'heading' => 'A Break Away Together',
-						'paras' => array(
-							'If you would like a break somewhere new, <a href="https://restwellretreats.co.uk/">Restwell Retreats</a> is our accessible holiday home in Whitstable: a single-storey bungalow a short walk from the sea, with a level wet room and a ceiling track hoist. Guests can add home care from us during their stay.',
-						),
-						'items' => array(),
-					),
+					// Restwell Retreats has its own section on this page: template-parts/restwell-feature.php.
 				),
 				'faqs' => array(
 					array(

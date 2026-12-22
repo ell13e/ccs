@@ -2825,7 +2825,7 @@ a.card {
 
 /* Finding what fits panel (client, Dec 2026): one tinted panel, heading and
    line at the left, one quiet button at the right; stacks on phones. Used
-   after "How care starts" and on Contact. */
+   on Contact. */
 .finder-panel {
 	display: grid;
 	gap: var(--space-md);
