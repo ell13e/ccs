@@ -29,19 +29,20 @@ CCS/
 | Area | Files |
 |---|---|
 | Setup, menus, styles and scripts | `theme-setup.php` |
-| Contact details, header and footer helpers | `header-footer-helpers.php`, `menu-update.php`, `icons.php` |
+| Contact details, header and footer helpers | `header-footer-helpers.php`, `icons.php` |
 | First-time setup and the setup screen | `class-theme-activation.php`, `admin/class-welcome-screen.php` |
+| Starting text, photos and menus | `site-content/` (one file for each page, service, area and article, plus `index.php`) |
 | Editable wording | `home-content.php`, `customizer/class-theme-customizer.php` |
-| One-time content changes | `content-updates.php`, `content-sections.php`, `data/*.json` |
-| Services | `services-2026-11b.php`, `services-2026-11c.php`, `service-copy.php`, `service-guides.php` |
-| Areas | `locations-2026-11.php`, `location-services.php`, `area-local-support.php` |
+| Extra page sections | `content-sections.php`, `data/more-faqs.json` |
+| Services | `services.php`, `services-menu.php` |
+| Areas | `location-services.php` |
 | Team | `team.php` |
 | Costs and switching | `costs-page.php`, `switching.php` |
 | Finding what fits | `care-finder.php`, `care-finder-email.php`, `care-finder-followups.php`, `care-chat.php`, `admin/class-care-finder-map.php` |
-| News | `news-helpers.php`, `articles-2026-11.php`, `article-keelie-2026-11.php` |
+| News | `news-helpers.php` |
 | Links and addresses | `internal-links.php`, `short-addresses.php`, `old-site-redirects.php` |
 | SEO details for the plugin | `seo-bridge.php` |
-| Care guides, off the site | `care-guides-off.php`, `coming-soon.php`, `resource-downloads.php`, `resource-download-ajax.php` |
+| Care guides, off the site | `care-guides-off.php` (the rest is outside the theme, in `../archive/care-guides`) |
 | Forms and enquiries | `forms.php`, `api/class-ccs-form-handlers.php`, `admin/class-enquiry-manager.php`, `admin/class-dashboard-widget.php`, `integrations/class-email-notifications.php` |
 | Analytics | `integrations/class-analytics.php` |
 | Post types, taxonomies and their fields | `post-types/`, `taxonomies/`, `custom-fields/` |
@@ -53,8 +54,8 @@ CCS/
 
 ## Post types and taxonomies
 
-- `service`, `location`, `enquiry`, `testimonial`, and `ccs_resource` (care guide downloads).
-- `service_category`, `condition`, `location_area`, `ccs_resource_category`.
+- `service`, `location`, `enquiry` and `testimonial`.
+- `service_category`, `condition`, `location_area`.
 
 ## Styles and scripts
 

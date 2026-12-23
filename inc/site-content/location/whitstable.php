@@ -1,0 +1,5 @@
+<?php exit; ?>
+<p>Continuity of Care Services provides care at home across Whitstable, from the town itself to Tankerton, Chestfield, Swalecliffe and Seasalter.</p>
+<p>Here we offer <a href="{home}/services/respite-care/">respite care</a> and <a href="{home}/services/complex-care/">complex care</a>. Each plan begins with a free conversation about what would help, and the same small team visits from then on.</p>
+<p>Alongside these we provide the rest of <a href="{home}/home-care-services-kent/">our services</a> in Whitstable.</p>
+<p>Whitstable is also home to <a href="https://restwellretreats.co.uk/">Restwell Retreats</a>, our accessible holiday home: a single-storey bungalow a short walk from the sea, with a level wet room and a ceiling track hoist. Guests can add home care from us during their stay.</p>

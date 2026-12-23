@@ -282,40 +282,6 @@ function ccs_accent( $word ) {
 }
 
 /**
- * Menu links to the old Care guides page go straight to the guides on the
- * Resources hub (Nov 2026: the guides are read there; the page redirects).
- * Saves every visitor a redirect and keeps the link check clean. The menu
- * item itself is untouched, so the client can still rename or remove it.
- *
- * @param array $items Menu item objects.
- * @return array
- */
-function ccs_menu_care_guides_to_hub( $items ) {
-	static $from = null;
-	static $to   = null;
-	if ( null === $from ) {
-		$from  = '';
-		$guide = get_page_by_path( 'resources/care-guides' );
-		$hub   = get_page_by_path( 'resources' );
-		if ( $guide instanceof WP_Post && $hub instanceof WP_Post && 'publish' === $hub->post_status ) {
-			$from = untrailingslashit( get_permalink( $guide ) );
-			$to   = add_query_arg( 'show', 'care-guides', get_permalink( $hub ) );
-		}
-	}
-	if ( '' === $from ) {
-		return $items;
-	}
-	foreach ( $items as $item ) {
-		if ( isset( $item->url ) && untrailingslashit( $item->url ) === $from ) {
-			$item->url = $to;
-		}
-	}
-	return $items;
-}
-// Not hooked since the guides got their own page back (Nov 2026, client:
-// Resources is a signpost page, not a hub).
-
-/**
  * Link to the office in Google Maps: a pin on the address, with Google's
  * own Directions button. No start point is set, so Google asks each visitor
  * for theirs.

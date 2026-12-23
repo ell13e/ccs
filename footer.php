@@ -233,14 +233,6 @@ get_template_part( 'template-parts/a11y-menu', null, array( 'class' => 'a11y-men
 })();
 </script>
 
-<?php
-// Only on pages that can actually trigger a care-guide download; see ccs_needs_resource_downloads().
-if ( ! function_exists( 'ccs_needs_resource_downloads' ) || ccs_needs_resource_downloads() ) {
-	get_template_part( 'template-parts/resource-download-modal' );
-	get_template_part( 'template-parts/resource-unavailable-modal' );
-}
-?>
-
 <?php wp_footer(); ?>
 </body>
 </html>

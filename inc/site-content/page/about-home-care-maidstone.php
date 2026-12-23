@@ -1,0 +1,4 @@
+<?php exit; ?>
+<p>Reliably supporting adults and children across Maidstone and Kent, we're here to provide care that fits your life, day or night. <strong>Our local team supports families right across Kent.</strong></p>
+<p>We don't rush or rotate staff every other week. Instead, we take the time to get to know each person, not just their care plan. Our staff commit to discovering the quirks of every person, from how they like their toast to what puts them at ease on a tough day.</p>
+<p>We believe that the best care doesn't stop when the to-do list is ticked; it carries on in how our carers show up: familiar, unhurried and glad to see you. <a href="{home}/home-care-services-kent/">Learn more about our home care services</a></p>

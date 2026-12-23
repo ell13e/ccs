@@ -1,0 +1,3 @@
+<?php exit; ?>
+<p><a href="{home}/about-us/">Continuity of Care Services</a> provides home care in Maidstone from our own base in the town, so it's the area we know best: which GP surgeries run late clinics, which pharmacies deliver, how the traffic moves at different times of day. That local knowledge means less time explaining and more time getting on with your day.</p>
+<p>We support families across Maidstone and in the villages around it (Bearsted, Loose, Barming, Coxheath and Detling among them) with everything from an hour’s <a href="{home}/services/domiciliary-care/">domiciliary care</a> visit to round-the-clock <a href="{home}/services/complex-care/">complex care</a> at home. Whatever the need, it’s always carers you know.</p>

@@ -1,10 +1,7 @@
 # Page copy rewrites (approved and applied, Nov 2026)
 
-**Status:** approved by the client on 11 Nov 2026 and applied. The theme ships
-these changes in `inc/data/copy-update-2026-11.json`; on any site, the first
-admin page load after the theme update applies each one only where the page
-still holds exactly the old text (`inc/content-updates.php`). Pages the client
-has edited since are left alone and need the wording below pasted in by hand.
+**Status:** approved by the client on 11 Nov 2026 and applied. The
+wording is now part of the theme's starting text (`inc/site-content/`).
 The careers cards are theme strings and change with the theme.
 
 ---

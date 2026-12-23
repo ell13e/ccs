@@ -1,0 +1,5 @@
+<?php exit; ?>
+<p>Tonbridge is a market town with the river and the castle at its centre, and villages spreading out from it in every direction. We cover the town and those villages, and it’s always carers you know who visit.</p>
+<p>In Tonbridge, Hildenborough, Leigh, Hadlow and East Peckham we provide <a href="{home}/services/respite-care/">respite care</a> for family carers and <a href="{home}/services/complex-care/">complex care</a> at home, regulated by the CQC and planned around what you need.</p>
+<p>Alongside these we provide the rest of <a href="{home}/home-care-services-kent/">our services</a> in Tonbridge.</p>
+<p>Carers also go out with the people they support, whatever their age, for a walk or to the park. In Tonbridge we have supported people at <a href="https://www.upzanddownz.com/">Upz and Downz</a>, the day service for adults with learning disabilities.</p>

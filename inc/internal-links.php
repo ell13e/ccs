@@ -250,13 +250,14 @@ function ccs_link_mentions( $html, $max = 4, $group = '' ) {
 }
 
 /**
- * Editor content on pages, posts and services.
+ * Editor content on pages and posts.
  *
  * @param string $content Content.
  * @return string
  */
 function ccs_link_mentions_in_content( $content ) {
-	if ( ! is_singular() || ! in_the_loop() ) {
+	// A service page adds its own, part by part (template-parts/service-body.php).
+	if ( ! is_singular() || is_singular( 'service' ) || ! in_the_loop() ) {
 		return $content;
 	}
 	// Up to six: a sentence naming five towns was left with two of them unlinked.

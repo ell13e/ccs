@@ -835,39 +835,6 @@ add_filter(
 // Carried over from the theme's own SEO box.
 // -----------------------------------------------------------------------------
 
-/**
- * Anything typed into the box before it was fixed (Nov 2026): a title or
- * description saved to the old keys moves to the ones the site reads, once,
- * where the page has none there yet.
- */
-function ccs_seo_box_keys_2026_11() {
-	if ( get_option( 'ccs_seo_box_keys_2026_11' ) || ! add_option( 'ccs_seo_box_keys_2026_11', '1', '', 'no' ) ) {
-		return;
-	}
-	$pairs = array(
-		'_ccs_seo_meta_title'       => 'ccs_seo_title',
-		'_ccs_seo_meta_description' => 'ccs_meta_description',
-	);
-	foreach ( $pairs as $old => $new ) {
-		$ids = get_posts(
-			array(
-				'post_type'      => 'page',
-				'post_status'    => 'any',
-				'fields'         => 'ids',
-				'posts_per_page' => -1,
-				'meta_key'       => $old, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			)
-		);
-		foreach ( $ids as $id ) {
-			$value = trim( (string) get_post_meta( $id, $old, true ) );
-			if ( '' !== $value && '' === trim( (string) get_post_meta( $id, $new, true ) ) ) {
-				update_post_meta( $id, $new, $value );
-			}
-		}
-	}
-}
-add_action( 'init', 'ccs_seo_box_keys_2026_11', 50 );
-
 // -----------------------------------------------------------------------------
 // llms.txt: this site's pages in groups a reader (or an AI tool) would expect,
 // rather than the plugin's one list per post type.

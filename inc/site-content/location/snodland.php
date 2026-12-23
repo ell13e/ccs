@@ -1,0 +1,4 @@
+<?php exit; ?>
+<p>Snodland and the villages around it, including Halling, Wouldham, Birling and Ryarsh, sit just north of our Maidstone base, and it's an area we visit often. That means shorter travel time for your carer and more of it spent with you.</p>
+<p>Here we provide <a href="{home}/services/respite-care/">respite care</a>, so a family carer can take a proper break, and <a href="{home}/services/complex-care/">complex care</a> at home. We build each plan around your routine and keep the same small team coming back, so nobody's a stranger.</p>
+<p>Alongside these we provide the rest of <a href="{home}/home-care-services-kent/">our services</a> in Snodland.</p>

@@ -1311,8 +1311,7 @@
    redesigned pages: the full section padding there left a wide empty band
    before anything was said (client: "gappy"). */
 .page-hero + :is(.services-hub, .costs-rates, .svc-about, .faq-section, .careers-open, .pd-academy),
-.page-content > :is(.referral, .resources-hub):first-child,
-.page-content > .care-guide:first-child {
+.page-content > :is(.referral, .resources-hub):first-child {
 	padding-top: var(--section-pad-sm);
 }
 
@@ -3159,59 +3158,6 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	.signpost__row--flip .signpost__photo {
 		order: 2;
 	}
-}
-
-/* Care guides (fifth form): the guides as the site's cards, a drawing on each
-   tile, and one guide set out on its own when its card is chosen. */
-.guides-intro {
-	max-width: 46rem;
-	margin-bottom: var(--space-xl);
-}
-
-/* Named .guide-tile: .guide-card is an older design's name, still styled. */
-.guide-tile__art {
-	display: grid;
-	place-items: center;
-	flex: none;
-	aspect-ratio: 16 / 9;
-	background: var(--color-band-tint);
-}
-
-.guide-tile__doodle {
-	--doodle-w: 6.5rem;
-	rotate: -4deg;
-}
-
-.guide-read {
-	max-width: 46rem;
-	margin-inline: auto;
-}
-
-.guide-read__back {
-	margin: 0 0 var(--space-lg);
-}
-
-.guide-read__back--end {
-	margin: var(--space-xl) 0 0;
-}
-
-.guide-read__title {
-	margin-bottom: var(--space-lg);
-}
-
-.guide-read__body {
-	font-size: var(--text-md);
-	line-height: 1.7;
-	color: var(--color-ink-soft);
-}
-
-.guide-read__body > :first-child { margin-top: 0; }
-.guide-read__body > :last-child { margin-bottom: 0; }
-
-/* Care guides on its own page: one reading column of rows that open. */
-.guides-read {
-	max-width: 52rem;
-	margin-inline: auto;
 }
 
 /* =========================================================================

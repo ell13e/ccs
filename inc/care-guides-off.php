@@ -5,7 +5,9 @@
  *
  * On 23 Dec 2026 she confirmed she doesn't want them back, and had the
  * printable PDFs and their preview pages taken out of the theme (kept outside
- * it, in ../care-guides-archive). The page and its text are still in WordPress
+ * it, in ../archive/care-guides); the page template, download pop-ups and
+ * "coming soon" code followed the same day (that folder's README says how to
+ * put them back). The page and its text are still in WordPress
  * but not reachable. While the guides are off:
  * - the menus leave out the Care guides link;
  * - the Resources page leaves out its Care guides section;

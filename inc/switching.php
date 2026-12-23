@@ -43,42 +43,6 @@ function ccs_switch_url() {
 }
 
 /**
- * Create the switching page once on sites that were activated before it
- * existed. New installs get it from CCS_Theme_Activation.
- *
- * add_option() is the lock: it only succeeds for the first request, so two
- * requests arriving together cannot both insert a page (the activation race
- * that once doubled the menus). Never re-created if the client deletes it.
- */
-function ccs_ensure_switch_page() {
-	if ( get_option( 'ccs_switch_page_v1' ) ) {
-		return;
-	}
-	if ( ! add_option( 'ccs_switch_page_v1', '1', '', 'yes' ) ) {
-		return;
-	}
-	if ( get_page_by_path( CCS_SWITCH_SLUG ) ) {
-		return;
-	}
-
-	$page_id = wp_insert_post(
-		array(
-			'post_type'    => 'page',
-			'post_status'  => 'publish',
-			'post_title'   => __( 'Switching your home care', 'ccs-wp-theme' ),
-			'post_name'    => CCS_SWITCH_SLUG,
-			'post_content' => '',
-		),
-		true
-	);
-
-	if ( ! is_wp_error( $page_id ) ) {
-		update_post_meta( $page_id, '_wp_page_template', 'page-templates/template-switch.php' );
-	}
-}
-add_action( 'init', 'ccs_ensure_switch_page', 30 );
-
-/**
  * Labels for the "when does your current care end?" answers. Shared by the
  * form and the handler, so the inbox shows words rather than codes.
  *
@@ -109,4 +73,3 @@ function ccs_switch_seo_intro( $intro, $post_id ) {
 	return (string) ccs_copy( 'switch_intro' );
 }
 add_filter( 'ccs_seo_page_intro', 'ccs_switch_seo_intro', 10, 2 );
-

@@ -95,59 +95,18 @@ while ( have_posts() ) :
 	}
 
 	/*
-	 * The editor text, split at its headings (Nov 2026). The client pointed to
-	 * ultimacare.co.uk's service pages: an introduction, then what the service
-	 * covers as a set of cards, then questions, a person to talk to, related
-	 * services and reviews. Sections that are lists ("What we help with",
-	 * "Conditions we support") become the cards; sections that are prose stay
-	 * in the reading column beside the call-back card. The words are the
-	 * client's own, unchanged; only a trailing colon on a heading is dropped,
-	 * since the heading is no longer followed directly by its list.
+	 * The page's own words, from the WordPress editor. How each part is laid
+	 * out is in template-parts/service-body.php.
 	 */
-	$ccs_svc_split  = ccs_content_sections( apply_filters( 'the_content', get_the_content() ) );
-	$ccs_svc_intro  = $ccs_svc_split['intro'];
-	$ccs_svc_prose  = array();
-	$ccs_svc_lists  = array();
-	foreach ( $ccs_svc_split['sections'] as $ccs_sec ) {
-		$ccs_sec['heading'] = rtrim( $ccs_sec['heading'], " :\t" );
-		if ( preg_match( '#<(ul|ol)[\s>]#i', $ccs_sec['body'] ) ) {
-			$ccs_svc_lists[] = $ccs_sec;
-		} else {
-			$ccs_svc_prose[] = $ccs_sec;
-		}
-	}
+	$ccs_svc_split = ccs_content_sections( apply_filters( 'the_content', get_the_content() ) );
 
-	/*
-	 * Questions: only the service's own (Services > edit > FAQs). The general
-	 * questions from the FAQs page used to fill in here, but they repeated the
-	 * same text on all three service pages and the FAQs page, which search
-	 * engines read as duplicate content (Nov 2026). With no questions of its
-	 * own, the section does not show.
-	 */
+	// Questions: only the service's own (Services > edit > FAQs). With none, the section does not show.
 	$ccs_svc_faqs     = array();
 	$ccs_svc_faq_page = null;
 	foreach ( $faqs as $ccs_faq ) {
 		$ccs_q = isset( $ccs_faq['question'] ) ? trim( $ccs_faq['question'] ) : '';
 		if ( '' !== $ccs_q ) {
 			$ccs_svc_faqs[] = array( 'q' => $ccs_q, 'a' => wpautop( esc_html( isset( $ccs_faq['answer'] ) ? $ccs_faq['answer'] : '' ) ) );
-		}
-	}
-	// The copy pack's questions for this service lead (inc/service-copy.php); the client's own, from the editor, still win.
-	$ccs_svc_pack = function_exists( 'ccs_service_copy' ) ? ccs_service_copy( get_post_field( 'post_name', $post_id ) ) : array();
-	if ( ! $ccs_svc_faqs && ! empty( $ccs_svc_pack['faqs'] ) ) {
-		foreach ( $ccs_svc_pack['faqs'] as $ccs_faq ) {
-			$ccs_svc_faqs[] = array( 'q' => $ccs_faq[0], 'a' => wpautop( esc_html( $ccs_faq[1] ) ) );
-		}
-		// The general funding answer closes the list, unless the service has a funding question of its own (nursing care).
-		$ccs_svc_own_funding = (bool) preg_grep( '/\b(paid for|pay for)\b/i', wp_list_pluck( $ccs_svc_faqs, 'q' ) );
-		if ( ! $ccs_svc_own_funding ) {
-		$ccs_svc_faqs[] = array( 'q' => __( 'How can care be paid for?', 'ccs-wp-theme' ), 'a' => wpautop( esc_html__( 'Some people pay for their own care. Others may get help from their council, or through Continuing Healthcare (CHC), which is funding from the NHS. The council or the NHS decides, so it’s worth asking them what you might qualify for. Our Costs page lists every rate.', 'ccs-wp-theme' ) ) );
-		}
-	}
-	// No questions of its own in the editor: the built-in plain-English set for this kind of care (inc/service-guides.php).
-	if ( ! $ccs_svc_faqs && function_exists( 'ccs_service_guide_faqs' ) ) {
-		foreach ( ccs_service_guide_faqs( get_post_field( 'post_name', $post_id ) ) as $ccs_faq ) {
-			$ccs_svc_faqs[] = array( 'q' => $ccs_faq['q'], 'a' => wpautop( esc_html( $ccs_faq['a'] ) ) );
 		}
 	}
 	$ccs_svc_topic = function_exists( 'ccs_more_faqs_for_service' ) ? ccs_more_faqs_for_service( get_post_field( 'post_name', $post_id ) ) : null;
@@ -287,15 +246,13 @@ while ( have_posts() ) :
 						</form>
 	<?php
 	$ccs_svc_form = ob_get_clean();
-	$ccs_svc_more = ! empty( $ccs_svc_prose ) || ( count( $ccs_svc_lists ) + ( array_filter( wp_list_pluck( $features, 'feature_text' ) ) ? 1 : 0 ) ) > 1;
 	get_template_part(
 		'template-parts/service-body',
 		null,
 		array(
 			'post_id'   => $post_id,
-			'intro'     => $ccs_svc_intro,
-			'lists'     => $ccs_svc_lists,
-			'prose'     => $ccs_svc_prose,
+			'intro'     => $ccs_svc_split['intro'],
+			'sections'  => $ccs_svc_split['sections'],
 			'features'  => $features,
 			'form'      => $ccs_svc_form,
 			'phone'     => $ccs_phone,

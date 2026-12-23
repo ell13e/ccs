@@ -43,7 +43,7 @@ Pre-launch audit, 25 November 2026. Checked against the launch checklist and the
    - **No duplicates:** none, even with requests sent six at a time.
    - **Checks:** QA passed at all four widths; all 302 images and files load; links and old-site redirects pass.
    - **Validators:** schema.org reports 0 errors and 0 warnings; Google's Rich Results Test passes Local business and Organisation.
-   - **Rebuild first:** both have changed since they were built, so rebuild and test again before uploading.
+   - **Rebuild first:** both have changed since they were built, so rebuild and test again before uploading. Since 23 Dec 2026 there are no one-time updates: setup writes the final text straight from `inc/site-content/`.
 1. In the Customizer, enter **GTM-TGWL555X**. Publish the GTM container first.
 2. Send one test enquiry, then mark **generate_lead** as a key event in GA4.
 3. Verify Search Console as a Domain property (a DNS TXT record), submit `/wp-sitemap.xml` and `/sitemap-images.xml`, then link it to GA4. Run SEO > SEO check once on the live site first: its page read fills the image sitemap with the photos the theme places. Then connect it in SEO > Search performance on the live site (about ten minutes: the steps are on that screen; publish the Google Cloud sign-in app so the connection doesn't lapse after 7 days). Figures appear a few days after Google starts showing the site.

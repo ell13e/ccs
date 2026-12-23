@@ -1,0 +1,3 @@
+<?php exit; ?>
+<p>Continuity of Care Services is registered with the Care Quality Commission (CQC). We are committed to delivering safe, effective, caring, responsive and well-led care. Our CQC rating reflects how we're performing.</p>
+<p>We believe the best care doesn't stop at the checklist – it shows in our carers turning up in a way that feels friendly and familiar. If you'd like to know more about how we work or our latest inspection, view our CQC profile below or get in touch.</p>

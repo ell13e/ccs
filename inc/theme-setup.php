@@ -458,7 +458,7 @@ function ccs_theme_scripts() {
 
 	// Stepper (Getting started, the About journey) and the partner-logo
 	// marquee's pause button (homepage), and the area pages' services row. One small file; without it both show as plain, complete content.
-	if ( is_page_template( 'page-templates/template-homepage.php' ) || is_page_template( 'page-templates/template-getting-started.php' ) || is_page_template( 'page-templates/template-about.php' ) || is_page_template( 'page-templates/template-current-vacancies.php' ) || is_page( array( 'working-with-us', 'professional-development' ) ) || is_singular( 'service' ) || is_page_template( 'page-templates/template-care-guides.php' ) || is_singular( 'location' ) ) {
+	if ( is_page_template( 'page-templates/template-homepage.php' ) || is_page_template( 'page-templates/template-getting-started.php' ) || is_page_template( 'page-templates/template-about.php' ) || is_page_template( 'page-templates/template-current-vacancies.php' ) || is_page( array( 'working-with-us', 'professional-development' ) ) || is_singular( 'service' ) || is_singular( 'location' ) ) {
 		wp_enqueue_script(
 			'ccs-interactive',
 			$theme_uri . '/assets/js/interactive.js',
@@ -525,31 +525,6 @@ function ccs_theme_scripts() {
 				'phoneLink'     => ccs_get_contact_info()['phone_link'],
 			)
 		);
-
-		// Resource-download modal assets: only where a download can actually be triggered.
-		if ( ! function_exists( 'ccs_needs_resource_downloads' ) || ccs_needs_resource_downloads() ) {
-			wp_enqueue_style(
-				'ccs-resource-download-modal',
-				$theme_uri . '/assets/css/resource-download-modal.css',
-				array( 'ccs-design-system', 'ccs-components' ),
-				$version
-			);
-			wp_enqueue_script(
-				'ccs-resource-download',
-				$theme_uri . '/assets/js/resource-download.js',
-				array(),
-				$version,
-				true
-			);
-			wp_localize_script(
-				'ccs-resource-download',
-				'ccsResourceDownload',
-				array(
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'nonce'   => wp_create_nonce( 'ccs_resource_download' ),
-				)
-			);
-		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'ccs_theme_scripts' );
@@ -558,7 +533,7 @@ add_action( 'wp_enqueue_scripts', 'ccs_theme_scripts' );
  * Defer non-critical scripts for better LCP (they run after HTML parse; no document.write).
  */
 function ccs_defer_scripts( $tag, $handle, $src ) {
-	$defer_handles = array( 'ccs-navigation', 'ccs-form-handler', 'ccs-resource-download' );
+	$defer_handles = array( 'ccs-navigation', 'ccs-form-handler' );
 	if ( in_array( $handle, $defer_handles, true ) ) {
 		return str_replace( ' src', ' defer src', $tag );
 	}

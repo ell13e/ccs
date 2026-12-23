@@ -162,9 +162,9 @@ class CCS_Welcome_Screen {
 		$demo_reset_message = isset( $_GET['ccs_demo_reset'] ) ? __( 'Demo content has been reset and recreated.', 'ccs-wp-theme' ) : '';
 		$populate_done = isset( $_GET['ccs_populate_done'] ) ? sanitize_text_field( wp_unslash( $_GET['ccs_populate_done'] ) ) : '';
 		$populate_messages = array(
-			'pages'   => __( 'Pages have been created or updated.', 'ccs-wp-theme' ),
-			'services' => __( 'Service posts have been created or updated.', 'ccs-wp-theme' ),
-			'locations' => __( 'Location posts have been created or updated.', 'ccs-wp-theme' ),
+			'pages'   => __( 'Missing pages have been added. Existing pages were left as they are.', 'ccs-wp-theme' ),
+			'services' => __( 'Missing services have been added. Existing ones were left as they are.', 'ccs-wp-theme' ),
+			'locations' => __( 'Missing areas have been added. Existing ones were left as they are.', 'ccs-wp-theme' ),
 			'news'    => __( 'News posts have been created, and the default WordPress sample post and page removed.', 'ccs-wp-theme' ),
 			'menus'   => __( 'Menus and settings have been updated.', 'ccs-wp-theme' ),
 			'entire'  => __( 'Entire site has been populated (pages, services, locations, news, menus, reading, permalinks).', 'ccs-wp-theme' ),
@@ -263,7 +263,7 @@ class CCS_Welcome_Screen {
 
 			<section class="ccs-welcome-section ccs-welcome-reset">
 				<h2><?php esc_html_e( 'Demo content', 'ccs-wp-theme' ); ?></h2>
-				<p><?php esc_html_e( 'On theme activation, the theme creates demo pages (care and careers), service posts, location posts, news posts, menus, and configures Reading and permalinks. You can run individual populate steps or reset and recreate everything.', 'ccs-wp-theme' ); ?></p>
+				<p><?php esc_html_e( 'On theme activation, the theme creates demo pages (care and careers), service posts, location posts, news posts, menus, and configures Reading and permalinks. This happens once. The buttons add anything missing and leave existing pages alone, except menus and settings, which go back to how they started.', 'ccs-wp-theme' ); ?></p>
 				<p>
 					<a href="<?php echo esc_url( $populate_pages_url ); ?>" class="button"><?php esc_html_e( 'Populate pages', 'ccs-wp-theme' ); ?></a>
 					<a href="<?php echo esc_url( $populate_services_url ); ?>" class="button"><?php esc_html_e( 'Populate services', 'ccs-wp-theme' ); ?></a>

@@ -232,3 +232,29 @@ function ccs_save_enquiry_booked_from( $post_id ) {
 	update_post_meta( $post_id, 'enquiry_booked_from', $from['label'] );
 	update_post_meta( $post_id, 'enquiry_booked_from_url', $from['url'] );
 }
+
+/**
+ * Entries from the old consultation form ("Consultation Enquiries", removed
+ * Nov 2026) are moved into Enquiries, once, so none is left out of sight. Kept
+ * because these are people's messages, not wording.
+ *
+ * @return void
+ */
+function ccs_merge_consultation_enquiries_2026_11() {
+	if ( get_option( 'ccs_merge_consultation_enquiries_2026_11' ) ) {
+		return;
+	}
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", 'ccs_enquiry' ) );
+	foreach ( (array) $ids as $id ) {
+		$id = (int) $id;
+		set_post_type( $id, 'enquiry' );
+		if ( '' === (string) get_post_meta( $id, 'enquiry_source', true ) ) {
+			update_post_meta( $id, 'enquiry_source', 'Old consultation form' );
+		}
+	}
+	delete_transient( 'ccs_dashboard_stats' ); // The dashboard widget's counts (CCS_Dashboard_Widget::TRANSIENT).
+	update_option( 'ccs_merge_consultation_enquiries_2026_11', '1', true );
+}
+add_action( 'init', 'ccs_merge_consultation_enquiries_2026_11', 50 );

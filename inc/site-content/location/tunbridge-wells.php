@@ -1,0 +1,4 @@
+<?php exit; ?>
+<p>Royal Tunbridge Wells and the villages around it, including Southborough, Rusthall, Pembury and Speldhurst, are part of our regular patch. However spread out the address, you get the same small team, matched to you.</p>
+<p>We provide <a href="{home}/services/respite-care/">respite care</a>, for a few hours, an overnight or longer while a family carer rests, and <a href="{home}/services/complex-care/">complex care</a> at home. Every plan starts with a free conversation about what would help, and stays flexible as needs change.</p>
+<p>Alongside these we provide the rest of <a href="{home}/home-care-services-kent/">our services</a> in Tunbridge Wells.</p>

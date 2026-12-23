@@ -20,12 +20,15 @@
  *   4. What it costs beside the call-back form, as one card in two halves.
  *   5. The page's remaining text as the numbered accordion.
  *
- * Where the client's copy pack has the service (inc/service-copy.php) the
- * words are the pack's; otherwise they are the page's own editor content and
- * the plain-English guide (inc/service-guides.php). Nothing is written here.
+ * The words are the page's own, from the WordPress editor:
+ *   - the first heading and the text under it open the page;
+ *   - a heading with a bulleted list becomes a panel (bold words at the start
+ *     of a bullet are its title);
+ *   - a heading with only text goes in the "Good to know" accordion.
  *
- * Args: post_id, intro (HTML), lists, prose (sections), features (rows),
- * form (the call-back <form>), phone, phone_tel, hours.
+ * Args: post_id, intro (HTML before the first heading), sections (heading and
+ * body HTML), features (rows), form (the call-back <form>), phone, phone_tel,
+ * hours.
  *
  * @package CCS_WP_Theme
  */
@@ -37,120 +40,59 @@ if ( ! defined( 'ABSPATH' ) ) {
 $ccs_sb_id    = isset( $args['post_id'] ) ? (int) $args['post_id'] : get_the_ID();
 $ccs_sb_slug  = get_post_field( 'post_name', $ccs_sb_id );
 $ccs_sb_intro = isset( $args['intro'] ) ? (string) $args['intro'] : '';
-$ccs_sb_prose = isset( $args['prose'] ) && is_array( $args['prose'] ) ? $args['prose'] : array();
+$ccs_sb_secs  = isset( $args['sections'] ) && is_array( $args['sections'] ) ? $args['sections'] : array();
 $ccs_sb_form  = isset( $args['form'] ) ? (string) $args['form'] : '';
-$ccs_sb_guide = function_exists( 'ccs_service_guide' ) ? ccs_service_guide( $ccs_sb_slug ) : array();
-$ccs_sb_copy  = function_exists( 'ccs_service_copy' ) ? ccs_service_copy( $ccs_sb_slug ) : array();
 $ccs_sb_name  = mb_strtolower( get_the_title( $ccs_sb_id ) );
-$ccs_sb_case  = static function ( $text ) {
-	$text = function_exists( 'ccs_sentence_case' ) ? ccs_sentence_case( $text ) : $text;
-	// "Person-Centred" is one word in sentence case: lower the part after the hyphen.
-	return preg_replace_callback(
-		'/(?<=\p{Ll})-(\p{Lu})(?=\p{Ll})/u',
-		static function ( $m ) {
-			return '-' . mb_strtolower( $m[1] );
-		},
-		$text
-	);
+$ccs_sb_kses  = array(
+	'a'      => array( 'href' => true ),
+	'strong' => array(),
+	'em'     => array(),
+);
+$ccs_sb_text  = static function ( $html ) {
+	return trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
 };
 
 /*
- * One shape for both sources. $ccs_sb_about: title, paragraphs (escaped
- * HTML). $ccs_sb_parts: each a heading, paragraphs, and items as
- * [lead-in, line] pairs (an empty lead-in means a plain line).
+ * $ccs_sb_about: title and paragraphs (HTML). $ccs_sb_parts: each a heading,
+ * paragraphs, and items as [title, line] pairs (an empty title means a plain
+ * line). $ccs_sb_more: heading and body HTML, for the accordion.
  */
-$ccs_sb_about = array( 'title' => get_the_title( $ccs_sb_id ), 'html' => '' );
+$ccs_sb_about = array( 'title' => get_the_title( $ccs_sb_id ), 'html' => wp_kses_post( $ccs_sb_intro ) );
 $ccs_sb_parts = array();
 $ccs_sb_more  = array();
 
-if ( $ccs_sb_copy ) {
-	$ccs_sb_about['title'] = $ccs_sb_case( $ccs_sb_copy['title'] );
-	foreach ( $ccs_sb_copy['intro'] as $ccs_sb_para ) {
-		$ccs_sb_about['html'] .= '<p>' . wp_kses( $ccs_sb_para, array( 'a' => array( 'href' => true ) ) ) . '</p>'; // A sentence may link to its source (inc/service-copy.php).
+if ( '' === trim( $ccs_sb_intro ) && $ccs_sb_secs ) {
+	$ccs_sb_first_sec = array_shift( $ccs_sb_secs );
+	$ccs_sb_about     = array( 'title' => $ccs_sb_text( $ccs_sb_first_sec['heading'] ), 'html' => wp_kses_post( $ccs_sb_first_sec['body'] ) );
+}
+foreach ( $ccs_sb_secs as $ccs_sb_sec ) {
+	$ccs_sb_heading = rtrim( $ccs_sb_text( $ccs_sb_sec['heading'] ), " :\t" );
+	// One bullet is not a list: a single card beside a heading looked stranded (client, Nov 2026: "not the right layout here").
+	if ( preg_match_all( '#<li[^>]*>(.*?)</li>#s', $ccs_sb_sec['body'], $ccs_sb_m ) < 2 ) {
+		$ccs_sb_more[] = array( 'heading' => $ccs_sb_heading, 'body' => $ccs_sb_sec['body'] );
+		continue;
 	}
-	foreach ( $ccs_sb_copy['sections'] as $ccs_sb_sec ) {
-		// A section that is only a paragraph joins the opening text as a further
-		// paragraph, so every page opens the same way: one heading, then text.
-		if ( ! array_filter( $ccs_sb_sec['items'] ) ) {
-			foreach ( $ccs_sb_sec['paras'] as $ccs_sb_para ) {
-				$ccs_sb_about['html'] .= '<p>' . wp_kses( $ccs_sb_para, array( 'a' => array( 'href' => true ) ) ) . '</p>'; // A sentence may link to its source (inc/service-copy.php).
-			}
-			continue;
-		}
-		// A section with a single point is not a list: one card beside a heading looked stranded (client, Nov 2026: "not the right layout here"). It goes with the page's other notes, under "Good to know".
-		$ccs_sb_sec_items = array_values( array_filter( $ccs_sb_sec['items'] ) );
-		if ( 1 === count( $ccs_sb_sec_items ) ) {
-			$ccs_sb_body = '';
-			foreach ( $ccs_sb_sec['paras'] as $ccs_sb_para ) {
-				// A line that only introduced the list ("…works in England:") has nothing to introduce now.
-				if ( ':' === substr( rtrim( $ccs_sb_para ), -1 ) ) {
-					continue;
-				}
-				$ccs_sb_body .= '<p>' . wp_kses( $ccs_sb_para, array( 'a' => array( 'href' => true ) ) ) . '</p>';
-			}
-			$ccs_sb_body .= '<p>' . ( '' !== $ccs_sb_sec_items[0][0] ? '<strong>' . esc_html( $ccs_sb_sec_items[0][0] ) . '.</strong> ' : '' ) . wp_kses( $ccs_sb_sec_items[0][1], array( 'a' => array( 'href' => true ) ) ) . '</p>';
-			$ccs_sb_more[] = array(
-				'heading' => $ccs_sb_case( $ccs_sb_sec['heading'] ),
-				'body'    => $ccs_sb_body,
-			);
-			continue;
-		}
-		$ccs_sb_parts[] = array(
-			'heading' => $ccs_sb_case( $ccs_sb_sec['heading'] ),
-			'paras'   => $ccs_sb_sec['paras'],
-			'items'   => $ccs_sb_sec['items'],
-		);
-	}
-} else {
-	if ( ! empty( $ccs_sb_guide['what'] ) ) {
-		$ccs_sb_about['title'] = $ccs_sb_guide['what'][0];
-		$ccs_sb_about['html'] .= '<p>' . esc_html( $ccs_sb_guide['what'][1] ) . '</p>';
-	}
-	$ccs_sb_about['html'] .= wp_kses_post( $ccs_sb_intro );
-
-	// The page's own lists, then the service's feature rows.
-	$ccs_sb_lists = array();
-	foreach ( isset( $args['lists'] ) && is_array( $args['lists'] ) ? $args['lists'] : array() as $ccs_sb_sec ) {
-		if ( preg_match_all( '#<li[^>]*>(.*?)</li>#s', $ccs_sb_sec['body'], $ccs_sb_m ) ) {
-			$ccs_sb_lists[] = array( $ccs_sb_sec['heading'], array_map( 'wp_strip_all_tags', $ccs_sb_m[1] ) );
+	$ccs_sb_items = array();
+	foreach ( $ccs_sb_m[1] as $ccs_sb_li ) {
+		$ccs_sb_li = trim( wp_kses( $ccs_sb_li, $ccs_sb_kses ) );
+		if ( preg_match( '#^<strong>(.*?)</strong>\s*(\S.*)$#s', $ccs_sb_li, $ccs_sb_lead ) ) {
+			$ccs_sb_items[] = array( rtrim( $ccs_sb_text( $ccs_sb_lead[1] ), ' :.' ), ltrim( $ccs_sb_lead[2], ': ' ) );
+		} elseif ( '' !== $ccs_sb_li ) {
+			$ccs_sb_items[] = array( '', $ccs_sb_li );
 		}
 	}
-	$ccs_sb_feature_items = array();
-	foreach ( isset( $args['features'] ) && is_array( $args['features'] ) ? $args['features'] : array() as $ccs_sb_row ) {
-		if ( ! empty( $ccs_sb_row['feature_text'] ) ) {
-			$ccs_sb_feature_items[] = $ccs_sb_row['feature_text'];
-		}
+	preg_match_all( '#<p[^>]*>(.*?)</p>#s', preg_replace( '#<(ul|ol)[\s>].*?</\1>#s', '', $ccs_sb_sec['body'] ), $ccs_sb_m );
+	$ccs_sb_parts[] = array( 'heading' => $ccs_sb_heading, 'paras' => $ccs_sb_m[1], 'items' => $ccs_sb_items );
+}
+// Rows from the Features box, when a service has any.
+$ccs_sb_rows = array();
+foreach ( isset( $args['features'] ) && is_array( $args['features'] ) ? $args['features'] : array() as $ccs_sb_row ) {
+	if ( ! empty( $ccs_sb_row['feature_text'] ) ) {
+		$ccs_sb_rows[] = array( '', esc_html( trim( $ccs_sb_row['feature_text'] ) ) );
 	}
-	if ( $ccs_sb_feature_items ) {
-		$ccs_sb_lists[] = array( ccs_copy( 'service_included_title' ), $ccs_sb_feature_items );
-	}
-	$ccs_sb_plain = static function ( $lines ) {
-		$out = array();
-		foreach ( $lines as $line ) {
-			$out[] = array( '', trim( $line ) );
-		}
-		return $out;
-	};
-	if ( $ccs_sb_lists ) {
-		$ccs_sb_parts[] = array( 'heading' => ucfirst( strtolower( $ccs_sb_lists[0][0] ) ), 'paras' => array(), 'items' => $ccs_sb_plain( $ccs_sb_lists[0][1] ) );
-	}
-	if ( ! empty( $ccs_sb_guide['who'] ) ) {
-		$ccs_sb_parts[] = array( 'heading' => __( 'Who it helps', 'ccs-wp-theme' ), 'paras' => array(), 'items' => $ccs_sb_plain( $ccs_sb_guide['who'] ) );
-	}
-	if ( ! empty( $ccs_sb_guide['compare'] ) ) {
-		$ccs_sb_parts[] = array( 'heading' => $ccs_sb_guide['compare'][0], 'paras' => array(), 'items' => $ccs_sb_guide['compare'][1] );
-	}
-	// The rest of the page's own content goes in the accordion.
-	foreach ( array_slice( $ccs_sb_lists, 1 ) as $ccs_sb_list ) {
-		$ccs_sb_body = '<ul>';
-		foreach ( $ccs_sb_list[1] as $ccs_sb_item ) {
-			$ccs_sb_body .= '<li>' . esc_html( trim( $ccs_sb_item ) ) . '</li>';
-		}
-		$ccs_sb_more[] = array( 'heading' => ucfirst( strtolower( $ccs_sb_list[0] ) ), 'body' => $ccs_sb_body . '</ul>' );
-	}
-	foreach ( $ccs_sb_prose as $ccs_sb_sec ) {
-		$ccs_sb_more[] = array( 'heading' => $ccs_sb_sec['heading'], 'body' => $ccs_sb_sec['body'] );
-	}
+}
+if ( $ccs_sb_rows ) {
+	$ccs_sb_parts[] = array( 'heading' => ccs_copy( 'service_included_title' ), 'paras' => array(), 'items' => $ccs_sb_rows );
 }
 
 // This service's prices.
@@ -419,7 +361,7 @@ $ccs_sb_contact = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us'
 					<header class="ccs-head<?php echo $ccs_sb_plain ? ' ccs-head--center' : ''; ?>">
 						<h2 id="svc-part-<?php echo (int) $ccs_sb_n; ?>" class="ccs-title"><?php echo esc_html( $ccs_sb_part['heading'] ); ?></h2>
 						<?php foreach ( $ccs_sb_part['paras'] as $ccs_sb_para ) : ?>
-							<p class="ccs-lede"><?php echo wp_kses( $ccs_sb_para, array( 'a' => array( 'href' => true ) ) ); ?></p>
+							<p class="ccs-lede"><?php echo wp_kses( $ccs_sb_para, $ccs_sb_kses ); ?></p>
 						<?php endforeach; ?>
 						<?php // Beside a card, the button sits under the heading. Over a centred checklist it came between the heading and its list (client, Nov 2026: "should that be there?"), so there it follows the list instead. ?>
 						<?php if ( 0 === $ccs_sb_n && ! $ccs_sb_plain ) : ?>
@@ -429,7 +371,7 @@ $ccs_sb_contact = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us'
 					<?php if ( $ccs_sb_plain ) : ?>
 						<ul class="svc-ticks" role="list" data-ccs-exception="rule 1: one checklist read together in one card">
 							<?php foreach ( $ccs_sb_items as $ccs_sb_item ) : ?>
-								<li class="svc-ticks__item"><span class="svc-ticks__mark" aria-hidden="true"><?php echo ccs_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?></span><span><?php echo function_exists( 'ccs_link_mentions' ) ? ccs_link_mentions( esc_html( rtrim( $ccs_sb_item[1], '.' ) ), 1, 'page' ) : esc_html( rtrim( $ccs_sb_item[1], '.' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then links added by ccs_link_mentions(). ?></span></li>
+								<li class="svc-ticks__item"><span class="svc-ticks__mark" aria-hidden="true"><?php echo ccs_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?></span><span><?php echo ccs_link_mentions( wp_kses( rtrim( $ccs_sb_item[1], '.' ), $ccs_sb_kses ), 1, 'page' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd, then links added by ccs_link_mentions(). ?></span></li>
 							<?php endforeach; ?>
 						</ul>
 					<?php elseif ( $ccs_sb_items ) : ?>
@@ -453,10 +395,10 @@ $ccs_sb_contact = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us'
 									<div>
 										<?php // A plain line is set as the item's title, so every item reads the same way. ?>
 										<?php if ( '' !== $ccs_sb_item[0] ) : ?>
-											<h3 class="cqc-checks__title"><?php echo esc_html( $ccs_sb_case( $ccs_sb_item[0] ) ); ?></h3>
-											<p class="cqc-checks__text"><?php echo function_exists( 'ccs_link_mentions' ) ? ccs_link_mentions( esc_html( $ccs_sb_item[1] ), 1, 'page' ) : esc_html( $ccs_sb_item[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then links added by ccs_link_mentions(). ?></p>
+											<h3 class="cqc-checks__title"><?php echo esc_html( $ccs_sb_item[0] ); ?></h3>
+											<p class="cqc-checks__text"><?php echo ccs_link_mentions( wp_kses( $ccs_sb_item[1], $ccs_sb_kses ), 1, 'page' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd, then links added by ccs_link_mentions(). ?></p>
 										<?php else : ?>
-											<h3 class="cqc-checks__title"><?php echo esc_html( rtrim( $ccs_sb_item[1], '.' ) ); ?></h3>
+											<h3 class="cqc-checks__title"><?php echo wp_kses( rtrim( $ccs_sb_item[1], '.' ), $ccs_sb_kses ); ?></h3>
 										<?php endif; ?>
 									</div>
 								</li>

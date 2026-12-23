@@ -51,26 +51,17 @@ require_once THEME_DIR . '/inc/theme-images.php';
 require_once THEME_DIR . '/inc/home-content.php';
 require_once THEME_DIR . '/inc/switching.php';
 require_once THEME_DIR . '/inc/costs-page.php';
-require_once THEME_DIR . '/inc/menu-update.php';
-require_once THEME_DIR . '/inc/services-2026-11b.php';
-require_once THEME_DIR . '/inc/services-2026-11c.php';
-require_once THEME_DIR . '/inc/service-guides.php';
-require_once THEME_DIR . '/inc/service-copy.php';
-require_once THEME_DIR . '/inc/locations-2026-11.php';
+require_once THEME_DIR . '/inc/services.php';
+require_once THEME_DIR . '/inc/services-menu.php';
 require_once THEME_DIR . '/inc/location-services.php';
-require_once THEME_DIR . '/inc/area-local-support.php';
-require_once THEME_DIR . '/inc/articles-2026-11.php';
-require_once THEME_DIR . '/inc/article-keelie-2026-11.php';
 require_once THEME_DIR . '/inc/care-finder.php';
 require_once THEME_DIR . '/inc/care-finder-email.php';
 require_once THEME_DIR . '/inc/care-finder-followups.php';
 require_once THEME_DIR . '/inc/care-chat.php';
 require_once THEME_DIR . '/inc/internal-links.php';
 require_once THEME_DIR . '/inc/forms.php';
-require_once THEME_DIR . '/inc/content-updates.php';
 require_once THEME_DIR . '/inc/old-site-redirects.php';
 require_once THEME_DIR . '/inc/seo-bridge.php';
-require_once THEME_DIR . '/inc/coming-soon.php';
 require_once THEME_DIR . '/inc/care-guides-off.php';
 require_once THEME_DIR . '/inc/short-addresses.php';
 require_once THEME_DIR . '/inc/content-sections.php';
@@ -84,16 +75,6 @@ require_once THEME_DIR . '/inc/news-helpers.php';
  * Block patterns (CCS Patterns category).
  */
 require_once THEME_DIR . '/inc/block-patterns.php';
-
-/**
- * Resource downloads: CPT ccs_resource, taxonomy, download table, metaboxes (care guides).
- */
-require_once THEME_DIR . '/inc/resource-downloads.php';
-
-/**
- * Resource download: AJAX request handler, email delivery, token-based download URL.
- */
-require_once THEME_DIR . '/inc/resource-download-ajax.php';
 
 /**
  * Theme activation: demo pages, services, menus, Reading, permalinks. Idempotent; handles Reset Demo Content.
@@ -117,7 +98,7 @@ if ( is_admin() ) {
 // The old consultation form (shortcode [ccs_consultation_form], list
 // "Consultation Enquiries") was removed in Nov 2026: no page showed it, and
 // every form on the site saves to Enquiries (inc/api/class-ccs-form-handlers.php).
-// Old entries are moved across by ccs_merge_consultation_enquiries_2026_11().
+// Old entries are moved across by ccs_merge_consultation_enquiries_2026_11() (inc/forms.php).
 
 /**
  * WP-CLI: wp ccs regenerate-critical-css (only when running via WP-CLI).

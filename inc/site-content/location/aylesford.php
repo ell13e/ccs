@@ -1,0 +1,3 @@
+<?php exit; ?>
+<p>Aylesford sits on the Medway, with a spread of villages either side that we know well. We do our best to keep to the same small team, so it’s always a face you know at the door.</p>
+<p>We support people across Aylesford, Eccles, Ditton, Wouldham and Blue Bell Hill, from a few hours of help a week to complex, clinically-led care at home. Every plan starts with a free, no-obligation conversation about what would help.</p>

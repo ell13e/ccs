@@ -1,0 +1,4 @@
+<?php exit; ?>
+<p>Continuity of Care Services provides care at home in Ashford, from Kennington and Willesborough to the newer neighbourhoods at Kingsnorth and Repton Park.</p>
+<p>In Ashford we offer <a href="{home}/services/respite-care/">respite care</a>, a few days of cover while a family carer has a break, and <a href="{home}/services/complex-care/">complex care</a>, including care around the clock. It starts with a free consultation and continues with the same small team.</p>
+<p>Alongside these we provide the rest of <a href="{home}/home-care-services-kent/">our services</a> in Ashford.</p>

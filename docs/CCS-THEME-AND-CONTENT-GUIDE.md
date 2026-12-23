@@ -50,12 +50,32 @@ About us and Our services keep their original page names inside WordPress (`abou
 |---|---|
 | Page, service, area and article text | WordPress, in each page's editor |
 | Headings, buttons and short lines in the design | Customizer; the full list is in `inc/home-content.php` |
-| Service page wording kept in the theme | `inc/service-copy.php`, `inc/service-guides.php` |
+| Service pages' questions | Services → edit → FAQs box |
 | Finding what fits: questions and results | `inc/care-finder.php` |
 | Finding what fits: emails | `inc/care-finder-email.php`, `inc/care-finder-followups.php` (follow-ups are on hold) |
 | Titles and descriptions for search | The SEO box on each page (CCS SEO plugin) |
 
-One-time updates in `inc/content-updates.php` change text already saved in WordPress. They leave alone any page that has been edited since.
+### Starting text, and new versions of the theme
+
+Every page, service, area and article starts from its own file in `inc/site-content/` (for example `page/faqs.php`). Titles, search descriptions, photos and the menus are in `inc/site-content/index.php`. A new site is filled in from those files once, when the theme is switched on.
+
+After that the words, photos and menus belong to WordPress. Uploading a new version of the theme never changes them, and neither does switching the theme off and on. So:
+
+- **On a site that is already running,** change words in WordPress. Editing a file in `inc/site-content/` does nothing there.
+- **Before launch,** a wording change that should also be on a new site goes in its file too.
+- **Something deleted by mistake** can be brought back in Appearance → CCS Theme Setup with the matching "Populate" button. It adds what is missing and leaves existing pages alone. "Populate menus & settings" puts the menus back to the starting ones, and "Reset Demo Content" deletes and recreates everything, so don't use either on the live site without a backup.
+
+Don't write one-time update code to change wording: that grew to thousands of lines by Dec 2026 and was removed. The setup code is `inc/class-theme-activation.php`.
+
+### Service pages
+
+Edit the page in Services. The theme lays the text out like this:
+
+- the first heading and the text under it open the page, beside the photo;
+- a heading with a bulleted list becomes a panel (bold words at the start of a bullet become its title);
+- a heading with only text goes under "Good to know".
+
+The questions are in the FAQs box on the same screen.
 
 ## Team
 

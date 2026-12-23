@@ -1,0 +1,4 @@
+<?php exit; ?>
+<p>West Malling is a small town with a strong sense of itself, from the high street and the abbey to the villages that ring it. We provide care here the way the town works: unhurried, familiar, nothing rushed.</p>
+<p>In West Malling, Kings Hill, Offham, Leybourne and Ditton we provide <a href="{home}/services/respite-care/">respite care</a>, when a family carer needs a break, and <a href="{home}/services/complex-care/">complex care</a> at home. Carers are matched to you, and we do our best to keep to the same small team, so it’s always someone you know.</p>
+<p>Alongside these we provide the rest of <a href="{home}/home-care-services-kent/">our services</a> in West Malling.</p>

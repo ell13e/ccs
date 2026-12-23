@@ -233,14 +233,12 @@ $ccs_service_icons = array( 'home', 'cup', 'pulse' );
 		 * all eight. The loop below only finds out whether there are more.
 		 */
 		$ccs_also      = array();
-		$ccs_also_desc = function_exists( 'ccs_more_services_2026_11' ) ? ccs_more_services_2026_11() : array();
 		foreach ( function_exists( 'ccs_ordered_services' ) ? ccs_ordered_services() : array() as $ccs_also_post ) {
 			if ( in_array( $ccs_also_post->post_name, $service_slugs, true ) ) {
 				continue;
 			}
 			$ccs_also[] = array(
 				'title' => get_the_title( $ccs_also_post ),
-				'desc'  => isset( $ccs_also_desc[ $ccs_also_post->post_name ]['desc'] ) ? $ccs_also_desc[ $ccs_also_post->post_name ]['desc'] : '',
 				'url'   => get_permalink( $ccs_also_post ),
 			);
 		}

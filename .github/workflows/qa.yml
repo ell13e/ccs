@@ -49,9 +49,8 @@ jobs:
       # title, no front page yet): the theme builds its pages, services and
       # menus over the first few requests. The first run on GitHub audited the
       # homepage in that window and found no h1. Wait until the pages exist and
-      # the homepage has its heading, then load an admin request once so the
-      # theme's one-time content updates (inc/content-updates.php, admin_init)
-      # are applied before anything is measured.
+      # the homepage has its heading, then load an admin request once so
+      # anything hooked to admin_init has run before anything is measured.
       - name: Wait for the theme to finish setting up
         run: |
           B=http://127.0.0.1:9401

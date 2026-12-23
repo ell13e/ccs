@@ -1,0 +1,4 @@
+<?php exit; ?>
+<p>We provide care at home across Medway, in Chatham, Gillingham, Rochester, Strood and Rainham.</p>
+<p>We offer <a href="{home}/services/respite-care/">respite care</a>, so a family carer can take a proper break, and <a href="{home}/services/complex-care/">complex care</a> for people with conditions including epilepsy, spinal injuries, acquired brain injury and PEG feeding, working alongside their case manager, healthcare professionals and family. Case managers can see our <a href="{home}/resources/referral-information/">referral information</a>.</p>
+<p>Alongside these we provide the rest of <a href="{home}/home-care-services-kent/">our services</a> in Medway.</p>
