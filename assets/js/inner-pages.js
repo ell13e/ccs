@@ -438,12 +438,18 @@
 			form.insertBefore( screen, foot );
 			// The result's one filled button takes the place Next had, so the
 			// card's main action is where the eye and thumb already are.
-			book = screen.querySelector( '.care-finder-result__book' );
+			// Under one clear answer the button stays below the figure, and
+			// the quiet links (Start again) sit across from Back instead.
+			var answer = screen.querySelector( '.care-finder-answer' );
+			book = screen.querySelector( answer ? '.care-finder-result__foot' : '.care-finder-result__book' );
 			if ( book ) {
 				var holder = book.parentNode;
 				foot.appendChild( book );
-				holder.remove();
+				if ( ! answer ) {
+					holder.remove();
+				}
 			}
+			form.classList.toggle( 'has-answer', !! answer );
 			steps.forEach( function ( one ) {
 				one.hidden = true;
 			} );
@@ -467,7 +473,7 @@
 				book = null;
 			}
 			count.hidden = false;
-			form.classList.remove( 'has-result' );
+			form.classList.remove( 'has-result', 'has-answer' );
 		};
 		back.addEventListener( 'click', function () {
 			if ( depth > 0 ) {
@@ -1233,24 +1239,61 @@
 	window.addEventListener( 'hashchange', openTarget );
 
 	// 9. Email me my results ([data-ccs-finder-email]), Finding what fits
-	//    (client, 10 Dec 2026). The box arrives with the result, so it is
-	//    shown, and its button handled, wherever it turns up.
+	//    (client, 10 Dec 2026). The box arrives with the result, so its
+	//    link is shown, and its buttons handled, wherever it turns up.
 	function showEmailBoxes() {
-		Array.prototype.forEach.call( document.querySelectorAll( '[data-ccs-finder-email][hidden]' ), function ( box ) {
-			box.hidden = false;
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-ccs-finder-ask][hidden]:not(.is-used)' ), function ( ask ) {
+			ask.hidden = false;
 		} );
 	}
 	showEmailBoxes();
 	if ( window.MutationObserver ) {
 		new MutationObserver( showEmailBoxes ).observe( document.body, { childList: true, subtree: true } );
 	}
-	// Typing an address opens the rest of the box.
-	document.addEventListener( 'input', function ( event ) {
-		var box = event.target.closest ? event.target.closest( '[data-ccs-finder-email]' ) : null;
-		if ( box && 'email' === event.target.getAttribute( 'data-field' ) ) {
-			box.classList.add( 'is-open' );
+	document.addEventListener( 'click', function ( event ) {
+		var open = event.target.closest ? event.target.closest( '[data-ccs-finder-open]' ) : null;
+		var ask = open ? open.closest( '[data-ccs-finder-ask]' ) : null;
+		var box = ask ? ask.parentNode.querySelector( '[data-ccs-finder-email]' ) : null;
+		if ( box ) {
+			ask.classList.add( 'is-used' );
+			ask.hidden = true;
+			box.hidden = false;
+			Array.prototype.forEach.call( ask.parentNode.querySelectorAll( '.care-finder-fold[open]' ), function ( fold ) {
+				fold.open = false;
+			} );
+			box.querySelector( '[data-field="email"]' ).focus();
 		}
 	} );
+	// One thing open at a time on the result (client, 22 Dec 2026): opening a
+	// fold closes the other and the email form. What was typed is kept, and a
+	// sent form keeps its confirmation. (toggle does not bubble, so capture.)
+	document.addEventListener( 'toggle', function ( event ) {
+		var fold = event.target;
+		if ( ! fold.classList || ! fold.classList.contains( 'care-finder-fold' ) || ! fold.open ) {
+			return;
+		}
+		var top = fold.getBoundingClientRect().top;
+		Array.prototype.forEach.call( fold.parentNode.querySelectorAll( '.care-finder-fold[open]' ), function ( other ) {
+			if ( other !== fold ) {
+				other.open = false;
+			}
+		} );
+		var holder = fold.closest( '.care-finder-folds' );
+		var box = holder ? holder.parentNode.querySelector( '[data-ccs-finder-email]' ) : null;
+		var ask = holder ? holder.parentNode.querySelector( '[data-ccs-finder-ask]' ) : null;
+		if ( box && ask && ! box.hidden && ! box.classList.contains( 'is-sent' ) ) {
+			box.hidden = true;
+			ask.classList.remove( 'is-used' );
+			ask.hidden = false;
+		}
+		// Whatever closed above it, the link that was pressed stays put.
+		window.requestAnimationFrame( function () {
+			var moved = fold.getBoundingClientRect().top - top;
+			if ( Math.abs( moved ) > 1 ) {
+				window.scrollBy( { top: moved, behavior: 'instant' } );
+			}
+		} );
+	}, true );
 	document.addEventListener( 'click', function ( event ) {
 		var button = event.target.closest ? event.target.closest( '[data-ccs-finder-send]' ) : null;
 		var box = button ? button.closest( '[data-ccs-finder-email]' ) : null;
@@ -1258,16 +1301,6 @@
 			return;
 		}
 		event.preventDefault();
-		// The first press opens the rest of the box (names and the ticks)
-		// rather than sending half a form.
-		if ( ! box.classList.contains( 'is-open' ) ) {
-			box.classList.add( 'is-open' );
-			var first = box.querySelector( '[data-field="first_name"]' );
-			if ( first ) {
-				first.focus();
-			}
-			return;
-		}
 		var msg = box.querySelector( '.care-finder-email__msg' );
 		var data = new FormData();
 		data.append( 'action', 'ccs_finder_email' );
@@ -1290,9 +1323,11 @@
 				msg.textContent = text;
 				msg.classList.add( reply && reply.success ? 'is-done' : 'is-error' );
 				if ( reply && reply.success ) {
-					Array.prototype.forEach.call( box.querySelectorAll( '.ccs-field, .ccs-choice, .care-finder-email__small, [data-ccs-finder-send]' ), function ( el ) {
-						el.hidden = true;
-					} );
+					// Sent: the form closes to its confirmation line (client, 22 Dec 2026).
+					box.classList.add( 'is-sent' );
+					msg.setAttribute( 'tabindex', '-1' );
+					msg.focus( { preventScroll: true } );
+					msg.scrollIntoView( { block: 'nearest' } );
 				}
 			} )
 			.catch( function () {

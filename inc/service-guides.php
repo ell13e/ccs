@@ -34,18 +34,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<int, array{q:string,a:string}> Question and plain-text answer.
  */
 function ccs_service_guide_faqs( $slug ) {
-	$funding = __( 'Some people pay for their own care. Others have part or all of it paid by Kent County Council after a free needs assessment, or through Continuing Healthcare (CHC) when the main need is a health need. Attendance Allowance and Personal Independence Payment are not means-tested and can be put towards care. Our Costs page lists every rate, and we can talk the options through with you.', 'ccs-wp-theme' );
+	$funding = __( 'Some people pay for their own care. Others may get help from their council, or through Continuing Healthcare (CHC), which is funding from the NHS. The council or the NHS decides, so it’s worth asking them what you might qualify for. Our Costs page lists every rate.', 'ccs-wp-theme' );
 
 	$guides = array(
 		'domiciliary-care'   => array(),
 		'respite-care'       => array(
 			array(
 				__( 'Is it selfish to take a break?', 'ccs-wp-theme' ),
-				__( 'No. Caring for someone is tiring, and carers who never rest often become unwell themselves. A regular break is one of the things that lets people carry on caring for longer.', 'ccs-wp-theme' ),
+				__( 'No. Caring for someone is tiring, and many carers find a regular break helps.', 'ccs-wp-theme' ),
 			),
 			array(
 				__( 'Can I get help arranging or paying for it?', 'ccs-wp-theme' ),
-				__( 'As a carer you can ask Kent County Council for a carer’s assessment, which is free and looks at what would help you, including breaks. If you receive Carer’s Allowance, check how a break affects it before you book.', 'ccs-wp-theme' ),
+				__( 'You may be able to. It’s worth asking your council about a carer’s assessment. If you get any benefits, check with GOV.UK whether a break could affect them.', 'ccs-wp-theme' ),
 			),
 		),
 		'complex-care'       => array(),
@@ -71,7 +71,7 @@ function ccs_service_guide_faqs( $slug ) {
 		'disability-care'    => array(
 			array(
 				__( 'Is there help that is specific to disability?', 'ccs-wp-theme' ),
-				__( 'Many people use a personal budget or direct payments from Kent County Council after an assessment. Disability benefits such as Personal Independence Payment can also be put towards support.', 'ccs-wp-theme' ),
+				__( 'There may be. Ask your council what support it offers, and see GOV.UK for disability benefits.', 'ccs-wp-theme' ),
 			),
 		),
 	);
@@ -122,7 +122,7 @@ function ccs_service_guide( $slug ) {
 				__( 'Care at home or a care home?', 'ccs-wp-theme' ),
 				array(
 					array( __( 'Care at home', 'ccs-wp-theme' ), __( 'The care comes to you, for the visits you need, and the rest of the day stays your own. Many people start with a few visits a week and add more only if things change.', 'ccs-wp-theme' ) ),
-					array( __( 'A care home', 'ccs-wp-theme' ), __( 'You move to where the care is. It can be the right choice when someone needs help through the whole day and night and home is no longer safe for them.', 'ccs-wp-theme' ) ),
+					array( __( 'A care home', 'ccs-wp-theme' ), __( 'You move to where the care is. It may suit someone who needs help through the whole day and night. A GP or social worker can help you weigh it up.', 'ccs-wp-theme' ) ),
 				),
 			),
 		),
@@ -187,7 +187,7 @@ function ccs_service_guide( $slug ) {
 		'overnight-care'     => array(
 			'what'    => array(
 				__( 'What is overnight care?', 'ccs-wp-theme' ),
-				__( 'Overnight care means a carer is in the home through the night. They help with things like getting to the toilet, changing position, medication and reassurance, so the person is safe and their family can sleep.', 'ccs-wp-theme' ),
+				__( 'Overnight care means a carer is in the home through the night. They help with things like getting to the toilet, changing position, medication and reassurance, so family can get some sleep.', 'ccs-wp-theme' ),
 			),
 			'who'     => array(
 				__( 'People who are unsettled or at risk of falling at night', 'ccs-wp-theme' ),
@@ -198,8 +198,8 @@ function ccs_service_guide( $slug ) {
 			'compare' => array(
 				__( 'Sleep-in night or waking night?', 'ccs-wp-theme' ),
 				array(
-					array( __( 'Sleep-in night', 'ccs-wp-theme' ), __( 'The carer sleeps in your home and gets up if they are needed. It suits someone who usually wakes once or twice.', 'ccs-wp-theme' ) ),
-					array( __( 'Waking night', 'ccs-wp-theme' ), __( 'The carer stays awake all night. It suits someone who needs help more than twice a night, or someone awake with them throughout.', 'ccs-wp-theme' ) ),
+					array( __( 'Sleep-in night', 'ccs-wp-theme' ), __( 'The carer sleeps in your home and gets up if they are needed. It may suit someone who usually wakes once or twice.', 'ccs-wp-theme' ) ),
+					array( __( 'Waking night', 'ccs-wp-theme' ), __( 'The carer stays awake all night. It may suit someone who needs help more than twice a night, or someone awake with them throughout.', 'ccs-wp-theme' ) ),
 				),
 			),
 		),
@@ -225,7 +225,7 @@ function ccs_service_guide( $slug ) {
 		'palliative-care'    => array(
 			'what'    => array(
 				__( 'What is palliative care?', 'ccs-wp-theme' ),
-				__( 'Palliative care is care for someone with an illness that cannot be cured. Its aim is comfort and quality of life: easing pain and other symptoms, and supporting the person and their family emotionally and practically.', 'ccs-wp-theme' ),
+				__( 'Palliative care is care for someone living with a serious or life-limiting illness. It’s about comfort and quality of life. The GP, nurses or hospice team lead on treatment, and our carers support the person and their family day to day.', 'ccs-wp-theme' ),
 			),
 			'who'     => array(
 				__( 'People living with a life-limiting illness, at any stage', 'ccs-wp-theme' ),
@@ -236,7 +236,7 @@ function ccs_service_guide( $slug ) {
 			'compare' => array(
 				__( 'Palliative care or end-of-life care?', 'ccs-wp-theme' ),
 				array(
-					array( __( 'Palliative care', 'ccs-wp-theme' ), __( 'Can begin at any stage of a serious illness and can run alongside treatment. It is about living as well as possible.', 'ccs-wp-theme' ) ),
+					array( __( 'Palliative care', 'ccs-wp-theme' ), __( 'May begin at any stage of a serious illness, sometimes alongside treatment. The GP or hospice team can explain what it could mean for you.', 'ccs-wp-theme' ) ),
 					array( __( 'End-of-life care', 'ccs-wp-theme' ), __( 'The part of palliative care given in the final weeks and days, focused on comfort, dignity and being with the people who matter.', 'ccs-wp-theme' ) ),
 				),
 			),

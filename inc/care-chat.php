@@ -11,8 +11,8 @@
  * the answers back to it, so a change in inc/care-finder.php changes both.
  *
  * Not AI, on purpose: it can only say what the site already says, and nobody's
- * health details go to another company. It says it is not a person, and it
- * never opens by itself.
+ * health details go to another company. It never opens by itself. (It used to
+ * say it is not a person; the client had that taken out, 22 Dec 2026.)
  *
  * The answers are kept in the visitor's own tab (sessionStorage) so they
  * survive moving to another page, and go when the tab is closed. Answers can
@@ -128,3 +128,69 @@ function ccs_care_chat_customizer( $wp_customize ) {
 	);
 }
 add_action( 'customize_register', 'ccs_care_chat_customizer', 30 );
+
+/**
+ * The infinity symbol in the chat's welcome, with the "Switch to us" button's
+ * fade travelling round it (client, 22 Dec 2026, asked for exactly this, so
+ * it is a deliberate exception to design rules 4 and 6).
+ *
+ * A gradient can't follow a line that crosses itself, so the line is drawn as
+ * short pieces and each one runs through the same colours a moment after the
+ * one before (care-chat.css). The shape is the logo's: two circles joined by
+ * straight lines, measured from ccs-infinity-mark.png (459 by 213). The line
+ * from top left to bottom right is drawn last, so it lies on top as it does
+ * in the logo.
+ *
+ * @return string SVG.
+ */
+function ccs_care_chat_loop() {
+	$r      = 88;
+	$mid    = array( 229.5, 106.5 );
+	$apart  = 123; // From the middle to the centre of each circle.
+	$line   = 2 * sqrt( $apart * $apart - $r * $r ); // A crossing line, circle to circle.
+	$tilt   = asin( $r / $apart );
+	$arc    = $r * ( M_PI + 2 * $tilt );
+	$length = 2 * ( $line + $arc );
+	$pieces = 72;
+
+	// The point a given distance along: down the "\\" line, round the right
+	// circle, down the "/" line, round the left circle.
+	$at = static function ( $d ) use ( $r, $mid, $apart, $line, $tilt, $arc, $length ) {
+		$d = fmod( $d + $length, $length );
+		if ( $d < $line || ( $d >= $line + $arc && $d < 2 * $line + $arc ) ) {
+			$side = $d < $line ? 1 : -1;
+			$d    = ( $d < $line ? $d : $d - $line - $arc ) - $line / 2;
+			$x    = $side * $d * cos( $tilt );
+			$y    = $d * sin( $tilt );
+		} else {
+			$side  = $d < $line + $arc ? 1 : -1;
+			$d    -= 1 === $side ? $line : 2 * $line + $arc;
+			$angle = M_PI / 2 + $tilt - $d / $r;
+			$x     = $side * ( $apart + $r * cos( $angle ) );
+			$y     = $r * sin( $angle );
+		}
+		return round( $mid[0] + $x, 1 ) . ' ' . round( $mid[1] + $y, 1 );
+	};
+
+	$under = '';
+	$over  = '';
+	$step  = $length / $pieces;
+	for ( $i = 0; $i < $pieces; $i++ ) {
+		$from = $i * $step;
+		// Each reaches a little into the next, so no gap shows between them.
+		$path = sprintf(
+			'<path d="M%s L%s L%s L%s" style="--at:%s"/>',
+			$at( $from ),
+			$at( $from + $step / 2 ),
+			$at( $from + $step ),
+			$at( $from + $step * 1.3 ),
+			round( $i / $pieces, 4 )
+		);
+		if ( $from < $line ) {
+			$over .= $path;
+		} else {
+			$under .= $path;
+		}
+	}
+	return '<svg class="care-chat__mark" viewBox="0 0 459 213" fill="none" stroke-width="37" aria-hidden="true" focusable="false">' . $under . $over . '</svg>';
+}

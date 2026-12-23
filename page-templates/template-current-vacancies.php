@@ -93,8 +93,7 @@ $ccs_vac_steps   = array(
 								<?php echo ccs_doodle( 'arrow-14', 'flow-step__arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?>
 							<?php endif; ?>
 							<span class="flow-step__art"><?php echo ccs_doodle( $ccs_vac_art[ $ccs_vac_i % count( $ccs_vac_art ) ], 'flow-step__doodle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?></span>
-							<span class="flow-step__num" aria-hidden="true"><?php echo (int) $ccs_vac_i + 1; ?></span>
-							<h3 class="flow-step__title"><?php echo esc_html( $ccs_vac_step['title'] ); ?></h3>
+							<h3 class="flow-step__title"><span class="flow-step__num" aria-hidden="true"><?php echo (int) $ccs_vac_i + 1; ?><span class="flow-step__dot">.&nbsp;</span></span><?php echo esc_html( $ccs_vac_step['title'] ); ?></h3>
 							<p class="flow-step__text"><?php echo esc_html( $ccs_vac_step['text'] ); ?></p>
 						</li>
 					<?php endforeach; ?>

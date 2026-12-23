@@ -13,7 +13,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Title:** Coming out of hospital
 
-**Subtitle:** What to ask before someone leaves hospital, what help is free afterwards, and who to ring once they're home.
+**Subtitle:** What to ask before someone leaves hospital, what help may be free afterwards, and who to ring once they're home.
 
 **Foot:** A care guide for families. Free to print and keep.
 
@@ -33,7 +33,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 |---|---|---|
 | 3 | **Before the day** | Who plans the discharge, and what to ask the ward. |
 | 4 | **If you're the carer** | Your say in the plan, and help for you. |
-| 5 | **Free help to recover** | Kent's short-term support, and when it stops being free. |
+| 5 | **Help to recover** | Kent's short-term support, and when you might start to pay. |
 | 6 | **Medicines and equipment** | What comes home, and who to ring about it. |
 | 7 | **The first days at home** | Who checks in, and who to ring if you're worried. |
 | 8 | **If it isn't right** | How to raise a concern or make a complaint. |
@@ -51,9 +51,9 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points**
 
-- **A date, early on.** Maidstone and Tunbridge Wells NHS Trust aims to give every patient an expected date for leaving within 48 hours of arriving.
-- **Home first.** Most people go home. Decisions about long-term care are meant to wait until the person has had a chance to recover, and shouldn't be made from a hospital bed.
-- **No waiting for a first choice.** There's no right to stay in hospital until a preferred care company or care home is free. Staff should offer something suitable in the meantime.
+- **A date, early on.** Maidstone and Tunbridge Wells NHS Trust aims to give patients an expected date for leaving early on. Ask the ward if you haven't been told one.
+- **Home first.** Most people go home. Decisions about long-term care usually wait until the person has had a chance to recover. If you're being asked to decide sooner, ask why.
+- **No waiting for a first choice.** The person may not be able to stay in hospital until a preferred care company or care home is free. Ask what would be offered in the meantime.
 - **If it doesn't feel safe.** Tell the staff arranging the discharge. They should give you the chance to talk through any worries about going home.
 
 **Questions to ask the ward**
@@ -74,15 +74,15 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Number and title:** 02 If you're the carer
 
-**Opening:** If you look after the person, or will once they're home, the hospital must take steps to involve you in planning the discharge. That's the law.
+**Opening:** If you look after the person, or will once they're home, the hospital should involve you in planning the discharge.
 
 **Points**
 
 - **It's your choice.** Staff should ask whether you're willing and able to provide care. They shouldn't assume it.
 - **Say what you can do.** You might manage shopping and lifts to appointments, but not washing and dressing. Say so plainly.
 - **If you can't.** The NHS and the council should work out what other care is needed.
-- **Help for you.** You can ask Kent County Council for a carer's assessment on 03000 41 61 61. You don't need the person's permission, and there's no means test.
-- **If they can't decide for themselves.** Someone who holds a lasting power of attorney for health and welfare decides for them. If nobody does, staff must decide in the person's best interests, and should talk to the family first.
+- **Help for you.** You can ask Kent County Council for a carer's assessment on 03000 41 61 61. It's free, and you can ask even if the person doesn't want an assessment of their own.
+- **If they can't decide for themselves.** Tell the ward if anyone holds a lasting power of attorney for health and welfare. Ask how decisions will be made, and how the family will be involved. GOV.UK explains the rules.
 
 **Questions to ask**
 
@@ -96,19 +96,19 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 ---
 
-## Page 5: Free help to recover
+## Page 5: Help to recover
 
-**Number and title:** 03 Free help to recover
+**Number and title:** 03 Help to recover
 
 **Opening:** Some people are offered free short-term care after hospital, to help them get back to doing things for themselves. You may hear it called intermediate care, reablement or enablement.
 
 **Points**
 
-- **How long.** As long as it's needed: often a week or two, and usually no more than six weeks.
-- **In Kent.** The council's service is called Kent Enablement at Home. The council says people usually have it for around two weeks.
-- **If there's a wait.** A free temporary service, called bridging support, may visit until Kent Enablement at Home can start.
-- **When it stops being free.** If the person needs long-term care and is waiting for a care company to start, Kent Enablement at Home carries on, but it becomes chargeable. Ask when that would begin.
-- **Afterwards.** If longer-term care is needed, the council can assess what help the person needs and what they'll pay. This usually happens at home.
+- **How long.** Usually for up to six weeks, and often less. Ask how long it's planned for.
+- **In Kent.** The council's service is called Kent Enablement at Home. Ask how long they expect it to last.
+- **If there's a wait.** A temporary service, called bridging support, may visit until Kent Enablement at Home can start.
+- **When it stops being free.** If the person needs long-term care and is waiting for a care company to start, Kent Enablement at Home may carry on, but you may have to pay for it. Ask when that would begin.
+- **Afterwards.** If longer-term care is needed, the council can assess what help the person needs and what they may pay. This usually happens at home.
 
 **Questions to ask**
 
@@ -131,10 +131,10 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points**
 
-- **Medicines.** Hospitals usually send people home with enough for seven days. Order a repeat prescription from the GP straight away, as some surgeries need two working days.
-- **A wait on the day.** At Maidstone and Tunbridge Wells hospitals, medicines can take up to four hours to be made up.
+- **Medicines.** Ask how many days' supply they're going home with, and order a repeat prescription from the GP in good time.
+- **A wait on the day.** Medicines can take a while to be made up. Ask the ward when they'll be ready.
 - **What's changed.** Ask for a list of every medicine, and which are new, changed or stopped. Your usual pharmacy can go through them with you.
-- **Equipment.** Equipment to help at home is free, and should be in place when the person arrives. In Kent it comes from a company called Medequip, which also repairs and collects it at no charge: 01322 917 909.
+- **Equipment.** Ask what equipment will be there when the person arrives, and whether any of it is charged for. In Kent it usually comes from a company called Medequip: 01322 917 909.
 
 **Questions to ask**
 
@@ -142,7 +142,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 - Who will show us how to use the equipment?
 - Who do we ring if it doesn't arrive, or doesn't work?
 
-**Tip:** Medequip will never ask for payment or bank details. If a caller does, put the phone down.
+**Tip:** If a caller asks for payment or bank details, put the phone down and ring the company yourself on a number you trust.
 
 **To think about (band):** Which medicines are new, changed or stopped?
 
@@ -156,9 +156,9 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points**
 
-- **A check on the first day.** Anyone going home with care arranged should have a safety and welfare check on the day they leave hospital.
-- **A named contact.** You should be given the details of someone to ring if you're worried about the discharge.
-- **Help settling in.** Age UK's Take Home and Settle service is free for people aged 55 and over from Maidstone and Tunbridge Wells who are leaving Maidstone Hospital or Tunbridge Wells Hospital at Pembury. Ask the ward nurse to arrange it.
+- **A check on the first day.** Ask whether someone will check on them on the day they leave hospital, and who.
+- **A named contact.** Ask for the details of someone to ring if you're worried about the discharge.
+- **Help settling in.** Age UK runs a Take Home and Settle service for some people leaving Maidstone Hospital or Tunbridge Wells Hospital at Pembury. Ask the ward nurse whether it could help.
 - **If they seem unwell.** Ring the GP, or NHS 111 if the surgery is closed. In an emergency, ring 999.
 - **If the care isn't right.** Ring Kent County Council on 03000 41 61 61 and ask for a review.
 
@@ -178,7 +178,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 - **Start on the ward.** Ask to speak to the ward manager or the matron.
 - **PALS.** The Patient Advice and Liaison Service helps sort out problems. Maidstone Hospital: 01622 224960. Tunbridge Wells Hospital: 01892 632953. Monday to Friday, 10am to 3pm.
-- **A formal complaint.** Make it within 12 months of what happened.
+- **A formal complaint.** There's usually a time limit, so ask PALS how long you have.
 - **Free help to complain.** The Advocacy People give free, independent help with NHS complaints in Kent: 0330 440 9000.
 
 **Tip:** Stick to facts and dates. They make it easier for the hospital to look into it.
@@ -243,19 +243,23 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Opening:** If care at home is needed after hospital, talk to us.
 
-**Above the points (new, general fact):** You can arrange care at home yourself, without going through the council. Doing that doesn't stop you asking the council for an assessment.
+**Above the points (new, general fact):** You can arrange care at home yourself, without going through the council. You can still ask the council for an assessment.
 
 **Points** (all three are already on the site and in the current guide)
 
 - We match carers to the person, and that takes a little time, so it helps to talk to us before the discharge date if you can.
-- You have the same small team of carers, who know you and your care plan.
+- It's always carers you know. We do our best to keep to the same small team, who know your care plan.
 - For health needs, we follow the care and medication the clinical team prescribes.
 
 **Closing panel:** unchanged ("Talk it through with us", phone, QR code).
 
+**Small print:** This guide is general information, not advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
+
 **Sources line:** NHS, "Planning to leave hospital" (reviewed April 2026) and "Being discharged from hospital"; Department of Health and Social Care, hospital discharge and community support guidance; Kent County Council; Maidstone and Tunbridge Wells NHS Trust; Age UK Maidstone.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

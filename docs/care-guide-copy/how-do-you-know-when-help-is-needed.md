@@ -24,7 +24,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Opening:** It is rarely one moment. More often it's a slow build of small things: meals getting simpler, clothes worn for days, a world that is quietly getting smaller.
 
-**Second paragraph:** None of these on its own means someone needs care. Several together usually means it's worth a conversation. This guide helps you note what you see and talk about it kindly.
+**Second paragraph:** None of these on its own means someone needs care. Several together may mean it's worth a conversation. This guide helps you note what you see and talk about it kindly.
 
 **Table**
 
@@ -32,7 +32,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 |---|---|---|
 | 3 | **When to get help now** | A few changes are urgent, and shouldn't wait for a conversation. |
 | 4 | **Around the home** | You often see changes here before the person mentions them. |
-| 5 | **Looking after themselves** | Washing, dressing and eating are often the first things to become hard. |
+| 5 | **Looking after themselves** | Washing, dressing and eating can be among the first things to become hard. |
 | 6 | **A smaller world** | Losing touch with people matters as much as anything physical. |
 | 7 | **Memory and confidence** | Forgetting that keeps happening is worth writing down. |
 | 8 | **Starting the conversation** | How you bring it up affects how it's heard. |
@@ -50,7 +50,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Call 999 or go to A&E if**
 
-- Someone suddenly becomes confused. It can be caused by an infection, a stroke or a head injury, and needs treating quickly.
+- Someone suddenly becomes confused. It can have a serious cause that needs treating quickly.
 - Someone has fallen and may have hurt their head, back, neck or hip, or can't get up. Don't try to lift them yourself.
 
 **Call NHS 111 if**
@@ -63,7 +63,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 - They've gradually become more forgetful or confused.
 - They've had a fall, or you're worried about their balance.
 - They're losing weight without meaning to.
-- They've seemed low for more than two weeks.
+- They've seemed low for a while.
 
 **Tip:** Sudden confusion is different from slow forgetfulness. If it came on over hours or days, treat it as an emergency.
 
@@ -97,7 +97,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Number and title:** 03 Looking after themselves
 
-**Opening:** Washing, dressing and eating are often the first things to become hard work.
+**Opening:** Washing, dressing and eating can be among the first things to become hard work.
 
 **Tick what you've noticed**
 
@@ -109,7 +109,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 - Bruises or injuries they can't explain
 - Trouble sleeping
 
-**Worth knowing:** Losing weight isn't a normal part of getting older. If clothes are getting looser, it's worth a visit to the GP.
+**Worth knowing:** If clothes are getting looser and nobody knows why, it's worth a visit to the GP.
 
 **Tip:** Bruises or injuries they can't explain are worth a gentle question, and a mention to their GP.
 
@@ -132,7 +132,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 - Seeming low, worried or withdrawn
 - The car used less, or not at all
 
-**Worth knowing:** Low mood can look like someone not coping: not washing, not eating, not taking medicines. It's treatable, and it isn't a normal part of getting older. If it has lasted more than two weeks, suggest a visit to the GP.
+**Worth knowing:** Low mood can look like someone not coping: not washing, not eating, not taking medicines. A GP can talk through what might help, so it's worth suggesting a visit.
 
 **Tip:** Ask friends and neighbours what they've noticed. They may see a different side.
 
@@ -144,7 +144,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Number and title:** 05 Memory and confidence
 
-**Opening:** Forgetting the odd thing is normal. Forgetting that keeps happening is worth writing down.
+**Opening:** Most of us forget the odd thing. Forgetting that keeps happening is worth writing down.
 
 **Tick what you've noticed**
 
@@ -158,7 +158,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Worth knowing**
 
-- **It may not be dementia.** Memory problems can be caused by low mood, an infection, a thyroid problem or the side effects of medicines. Many of these can be treated.
+- **It may not be dementia.** Memory problems can have many causes. Only a doctor can say what's behind them, so it's worth asking the GP.
 - **Go together.** Suggest a visit to the GP, and offer to go too. The doctor will want to hear from someone who knows the person well.
 - **Someone to talk to.** Dementia Coordinators in Kent can help before a diagnosis as well as after: 0800 035 2221.
 
@@ -193,15 +193,15 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Number and title:** 07 If they say no
 
-**Opening:** People refuse help for good reasons: pride, privacy, not wanting to be a burden. If they can make their own decisions, it's their choice to make.
+**Opening:** People refuse help for good reasons: pride, privacy, not wanting to be a burden. It's usually their choice to make.
 
 **Points**
 
-- **Their decision.** The law assumes a person can decide for themselves. A choice you think is unwise isn't proof that they can't.
-- **They can change their mind.** Someone who turns down a council assessment can ask for one later, and the council must do it.
-- **You can still get help.** If you're the one caring, you can have a carer's assessment even if they don't want one of their own. In Maidstone and west Kent: Imago, 0300 011 1965.
-- **If you think they can't decide, or aren't safe.** Ring Kent County Council on 03000 41 61 61. The council must look into it if someone is at risk of neglect and can't protect themselves.
-- **Plan ahead while they can.** A lasting power of attorney lets them choose who would decide for them if they couldn't. It has to be made while they can still decide. Registering one costs £92 and takes 8 to 10 weeks.
+- **Their decision.** People can make choices that others wouldn't. If you're not sure they can decide for themselves, talk to their GP or the council.
+- **They can change their mind.** Someone who turns down a council assessment can ask for one later.
+- **You can still get help.** If you're the one caring, you can ask for a carer's assessment even if they don't want one of their own. In Maidstone and west Kent: Imago, 0300 011 1965.
+- **If you think they can't decide, or aren't safe.** Ring Kent County Council on 03000 41 61 61. Tell them what you've seen, and they can say what happens next. In an emergency, call 999.
+- **Plan ahead while they can.** A lasting power of attorney lets them choose who would decide for them if they couldn't. It has to be made while they can still decide. GOV.UK explains how, and what it costs.
 
 **Tip:** Leave the door open. "Shall we look at it again in a month?" keeps the conversation going.
 
@@ -217,17 +217,21 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points**
 
-- **Kent County Council.** Anyone who may need care can ask for a free care needs assessment, and a relative can ask for them. The online form is the quickest way. Kent says it will be in touch within 6 weeks. 03000 41 61 61, Monday to Friday, 9am to 5pm.
+- **Kent County Council.** Anyone who may need care can ask for a free care needs assessment, and a relative can ask for them. The online form is the quickest way. Ask when you're likely to hear back. 03000 41 61 61, Monday to Friday, 9am to 5pm.
 - **Their GP.** Especially for memory changes, falls, weight loss or low mood.
 - **A care provider.** We're happy to talk it through, even if you're not yet sure care is needed.
 
-**Before an assessment:** List every small thing that has become difficult, even opening a jar or turning a tap. Leaving things out can mean less help is offered. Have someone with them if you can.
+**Before an assessment:** List every small thing that has become difficult, even opening a jar or turning a tap. It helps the assessor see the whole picture. Have someone with them if you can.
 
 **Closing panel:** unchanged.
+
+**Small print:** This guide is general information, not advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
 
 **Sources line:** NHS, dementia, sudden confusion, falls, malnutrition and getting a care needs assessment; Age UK, worried about an older person; the Mental Capacity Act 2005; the Care Act 2014; GOV.UK, lasting power of attorney; Kent County Council; Imago.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

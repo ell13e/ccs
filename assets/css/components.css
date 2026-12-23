@@ -1958,6 +1958,15 @@ a.card {
 	justify-content: center;
 }
 
+/* Below 900px the section headings go left (see .ccs-head--center), so the
+   button under them does too: centred beneath left-aligned steps it looked
+   odd on tablets (client, 22 Dec 2026). */
+@media (max-width: 899px) {
+	.ccs-actions--center {
+		justify-content: flex-start;
+	}
+}
+
 .ccs-section-foot {
 	margin-top: var(--section-head-gap);
 }
@@ -2855,7 +2864,7 @@ a.card {
 .care-finder__disclaimer {
 	margin: var(--space-sm) 0 0;
 	font-size: var(--text-sm);
-	line-height: 1.5;
+	line-height: 1.6;
 	color: var(--color-ink-soft);
 }
 .finder-panel__btn { justify-self: start; white-space: nowrap; }
@@ -2995,8 +3004,8 @@ html.a11y-still .snow-controls { display: none !important; }
 /* Floating, above Back to top, from tablet up; the panel opens upwards. */
 .a11y-menu--float {
 	position: fixed;
-	right: var(--space-lg);
-	bottom: calc(var(--space-lg) + 48px + 0.75rem);
+	right: var(--float-edge);
+	bottom: calc(var(--float-edge) + 48px + 0.75rem);
 	z-index: var(--z-overlay);
 }
 .a11y-menu--float .a11y-menu__toggle { box-shadow: 0 4px 14px rgba(43, 35, 71, 0.12); }
@@ -3047,7 +3056,7 @@ html.a11y-still .snow-controls { display: none !important; }
 	color: #fff;
 }
 .a11y-menu--float.is-active .a11y-menu__toggle { border-color: var(--color-primary); }
-.a11y-menu--float { bottom: calc(var(--space-lg) + 48px + var(--space-sm)); }
+.a11y-menu--float { bottom: calc(var(--float-edge) + 48px + var(--space-sm)); }
 /* Phone menu: its hover is a plum outline, not lilac on lilac. */
 .a11y-menu--inline .a11y-menu__toggle:hover {
 	background: #fff;
@@ -3059,11 +3068,11 @@ html.a11y-still .snow-controls { display: none !important; }
    then up above it (client, 18 Dec 2026: "why it sit there", floating over
    an empty space at the top of the page). */
 .a11y-menu--float {
-	bottom: var(--space-lg);
+	bottom: var(--float-edge);
 	transition: bottom 0.2s ease;
 }
 body:has(.back-to-top.visible) .a11y-menu--float {
-	bottom: calc(var(--space-lg) + 48px + var(--space-sm));
+	bottom: calc(var(--float-edge) + 48px + var(--space-sm));
 }
 @media (prefers-reduced-motion: reduce) {
 	.a11y-menu--float { transition: none; }

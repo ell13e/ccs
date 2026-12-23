@@ -42,6 +42,26 @@ get_header();
 		$ccs_art_author = get_the_author();
 		$ccs_art_about  = html_entity_decode( $ccs_art_author, ENT_QUOTES, 'UTF-8' ) === html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) ? ccs_page_url( 'about-home-care-maidstone' ) : '';
 		?>
+		<?php
+		/*
+		 * The page follows the usual shape of a blog post (client's reference,
+		 * 23 Dec 2026): the title on its own; then the photograph and the
+		 * opening lines side by side; then the headed sections; then what to do
+		 * next. Earlier versions put the photo in the header, first lapping over
+		 * its foot as a wide strip and then framed beside the title; she called
+		 * both an awful layout. The opening lines are the article's own first
+		 * one or two paragraphs, lifted out of the text, not written here.
+		 */
+		$ccs_art_photo    = has_post_thumbnail();
+		$ccs_art_photo_id = $ccs_art_photo ? (int) get_post_thumbnail_id() : 0;
+		$ccs_art_photo_wh = $ccs_art_photo_id ? wp_get_attachment_image_src( $ccs_art_photo_id, 'full' ) : false;
+		$ccs_art_portrait = $ccs_art_photo_wh && (int) $ccs_art_photo_wh[2] > (int) $ccs_art_photo_wh[1];
+		$ccs_art_hook     = '';
+		if ( $ccs_art_photo && preg_match( '~^\s*((?:<p(?:\s[^>]*)?>.*?</p>\s*){1,2})~s', $ccs_art['html'], $ccs_art_m ) ) {
+			$ccs_art_hook    = $ccs_art_m[1];
+			$ccs_art['html'] = substr( $ccs_art['html'], strlen( $ccs_art_m[0] ) );
+		}
+		?>
 		<header class="page-hero page-hero--article">
 			<div class="page-hero__inner container container--lg">
 				<div class="page-hero__text">
@@ -72,32 +92,33 @@ get_header();
 		</header>
 
 		<article id="post-<?php the_ID(); ?>" <?php post_class( 'page-content' ); ?>>
-			<?php if ( has_post_thumbnail() ) : ?>
-				<div class="hero-lap">
-					<div class="container container--lg">
-						<figure class="article-figure">
-							<?php
-							the_post_thumbnail(
-								'full',
-								array(
-									'class'         => 'article-figure__img',
-									'loading'       => 'eager',
-									'fetchpriority' => 'high',
-									'sizes'         => '(min-width: 1100px) 1024px, 92vw',
-								)
-							);
-							$ccs_caption = get_the_post_thumbnail_caption();
-							?>
-							<?php if ( $ccs_caption ) : ?>
-								<figcaption><?php echo esc_html( $ccs_caption ); ?></figcaption>
-							<?php endif; ?>
-						</figure>
-					</div>
-				</div>
-			<?php endif; ?>
-
 			<div class="ccs-section ccs-section--sm">
 				<div class="container container--lg">
+					<?php if ( $ccs_art_photo ) : ?>
+						<div class="article-open<?php echo $ccs_art_portrait ? ' article-open--portrait' : ''; ?><?php echo '' === $ccs_art_hook ? ' article-open--photo-only' : ''; ?>">
+							<figure class="article-open__photo">
+								<?php
+								the_post_thumbnail(
+									'full',
+									array(
+										'loading'       => 'eager',
+										'fetchpriority' => 'high',
+										'sizes'         => '(min-width: 800px) 30rem, 92vw',
+									)
+								);
+								$ccs_caption = get_the_post_thumbnail_caption();
+								?>
+								<?php if ( $ccs_caption ) : ?>
+									<figcaption><?php echo esc_html( $ccs_caption ); ?></figcaption>
+								<?php endif; ?>
+							</figure>
+							<?php if ( '' !== $ccs_art_hook ) : ?>
+								<div class="article-open__hook">
+									<?php echo $ccs_art_hook; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the article's own opening paragraphs, from the_content. ?>
+								</div>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 					<div class="article-read<?php echo $ccs_art_toc ? ' article-read--toc' : ''; ?>">
 						<?php if ( $ccs_art_toc ) : ?>
 							<nav class="article-rail" aria-labelledby="article-rail-title">
@@ -114,6 +135,10 @@ get_header();
 							<div class="article-body entry-content">
 								<?php echo $ccs_art['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output with heading ids added, printed as the_content() would. ?>
 							</div>
+							<?php // Articles that point to the NHS or the council are the ones about health, funding or rights: they close with where to check. ?>
+							<?php if ( preg_match( '~//(?:www\.)?(?:nhs|kent\.gov)\.uk/~', $ccs_art['html'] ) ) : ?>
+								<p class="check-note"><?php echo ccs_check_note(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_check_note(). ?></p>
+							<?php endif; ?>
 
 							<?php
 							/*

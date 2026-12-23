@@ -17,8 +17,6 @@ $phone   = trim( (string) $contact['phone'] );
 $words   = array(
 	'open'      => ccs_copy( 'chat_button' ),
 	'resume'    => __( 'Back to your answers', 'ccs-wp-theme' ),
-	'hello'     => ccs_copy( 'chat_hello' ),
-	'about'     => ccs_copy( 'chat_about' ),
 	'wait'      => __( 'One moment…', 'ccs-wp-theme' ),
 	'change'    => __( 'Change', 'ccs-wp-theme' ),
 	/* translators: %s: the answer given. */
@@ -48,9 +46,16 @@ $words   = array(
 <section class="care-chat" id="care-chat" role="dialog" aria-labelledby="care-chat-title" data-url="<?php echo esc_url( ccs_care_finder_url() ); ?>" data-words="<?php echo esc_attr( wp_json_encode( $words ) ); ?>" hidden>
 	<div class="care-chat__top">
 		<h2 class="care-chat__title" id="care-chat-title"><?php esc_html_e( 'Finding what fits', 'ccs-wp-theme' ); ?></h2>
+		<?php get_template_part( 'template-parts/a11y-menu', null, array( 'class' => 'a11y-menu--chat', 'id' => 'chat' ) ); ?>
 		<button type="button" class="care-chat__tool" data-restart><?php esc_html_e( 'Start again', 'ccs-wp-theme' ); ?></button>
 		<button type="button" class="care-chat__tool" data-close aria-label="<?php esc_attr_e( 'Close the chat', 'ccs-wp-theme' ); ?>"><?php echo ccs_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG from ccs_icon(). ?></button>
 	</div>
+	<template class="care-chat__intro-source">
+		<div class="care-chat__intro">
+			<?php echo ccs_care_chat_loop(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- numbers only, built in inc/care-chat.php. ?>
+			<p class="care-chat__hello"><?php echo esc_html( ccs_copy( 'chat_hello' ) ); ?></p>
+		</div>
+	</template>
 	<div class="care-chat__log" role="log" aria-live="polite" aria-label="<?php esc_attr_e( 'Conversation', 'ccs-wp-theme' ); ?>" tabindex="0"></div>
-	<div class="care-chat__reply"></div>
+	<div class="care-chat__reply" tabindex="-1"></div>
 </section>

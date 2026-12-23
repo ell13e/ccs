@@ -187,7 +187,7 @@ $ccs_contact   = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us' 
 									</section>
 								<?php endforeach; ?>
 								<?php if ( ! empty( $ccs_more['intro'] ) ) : ?>
-									<p class="faq-panels__note"><?php echo esc_html( $ccs_more['intro'] ); ?></p>
+									<p class="faq-panels__note"><?php echo esc_html( $ccs_more['intro'] ) . ' ' . ccs_check_note(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_check_note(). ?></p>
 								<?php endif; ?>
 							</div>
 						</div>

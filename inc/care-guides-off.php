@@ -3,18 +3,16 @@
  * Care guides are off the site for now (client, 22 Dec 2026: "for now, we
  * remove the care guides segment of the website").
  *
- * Nothing is deleted: the page, its content, the printable booklets and the
- * menu item all stay as they are in WordPress, so this can be undone in one
- * line. While the guides are off:
+ * On 23 Dec 2026 she confirmed she doesn't want them back, and had the
+ * printable PDFs and their preview pages taken out of the theme (kept outside
+ * it, in ../care-guides-archive). The page and its text are still in WordPress
+ * but not reachable. While the guides are off:
  * - the menus leave out the Care guides link;
  * - the Resources page leaves out its Care guides section;
  * - the Care guides page sends visitors to Resources (a temporary redirect);
  * - search engines are asked not to index it, it leaves the sitemap, and the
  *   site's own search leaves it out;
  * - article text is no longer linked to it automatically.
- *
- * To bring the guides back: add_filter( 'ccs_care_guides_live', '__return_true' );
- * or change the default below to true.
  *
  * @package CCS_WP_Theme
  */

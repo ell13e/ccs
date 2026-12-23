@@ -87,7 +87,7 @@
 			return;
 		}
 		// A click outside an open floating menu closes it.
-		document.querySelectorAll( '[data-a11y-menu].a11y-menu--float' ).forEach( function ( m ) {
+		document.querySelectorAll( '[data-a11y-menu]:not(.a11y-menu--inline)' ).forEach( function ( m ) {
 			if ( ! m.contains( el ) && m.querySelector( '.a11y-menu__toggle' ).getAttribute( 'aria-expanded' ) === 'true' ) {
 				close( m, false );
 			}

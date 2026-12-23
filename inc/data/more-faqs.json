@@ -186,7 +186,7 @@
     {
      "n": 23,
      "q": "Can continuous care involve two carers at the same time?",
-     "a": "Yes, if an assessment identifies tasks requiring two people. This might relate to particular moving-and-handling needs or other risks. The staffing level should follow the individual assessment and equipment instructions, not simply the number of hours purchased."
+     "a": "It may, if an assessment identifies tasks requiring two people. This might relate to particular moving-and-handling needs or other risks. The staffing level should follow the individual assessment and equipment instructions, not simply the number of hours purchased."
     },
     {
      "n": 24,
@@ -222,12 +222,12 @@
     {
      "n": 26,
      "q": "Does palliative care mean someone is in their last days?",
-     "a": "No. Palliative care can begin much earlier and may continue for a considerable time. It focuses on comfort, symptoms, emotional wellbeing and practical support. End-of-life care is part of palliative care, but the terms do not mean exactly the same thing."
+     "a": "Not necessarily. Palliative care can begin much earlier and may continue for a considerable time. It focuses on comfort, symptoms, emotional wellbeing and practical support. The two terms are not always used in the same way, so ask the GP or hospice team what they mean in your case."
     },
     {
      "n": 27,
      "q": "Can palliative care continue alongside treatment?",
-     "a": "Yes. Palliative care can be provided alongside treatments intended to control an illness. Receiving it does not automatically mean stopping treatment or seeing specialists. The clinical team can explain how the different parts of someone’s care work together."
+     "a": "Often, yes. Palliative care may be provided alongside treatments intended to control an illness. Receiving it does not automatically mean stopping treatment or seeing specialists. The clinical team can explain how the different parts of someone’s care work together."
     },
     {
      "n": 28,
@@ -516,7 +516,7 @@
     },
     {
      "label": "Skills for Care’s delegated healthcare activities guidance",
-     "url": "https://www.skillsforcare.org.uk/resources/documents/Developing-your-workforce/Care-topics/Delegated-healthcare-interventions/Delegated-healthcare-activities-Guiding-principles.pdf"
+     "url": "https://www.skillsforcare.org.uk/Support-for-leaders-and-managers/Managing-a-service/Delegated-healthcare-activities/Delegated-healthcare-activities.aspx"
     }
    ],
    "service": "complex-care",
@@ -840,7 +840,7 @@
     {
      "n": 94,
      "q": "Why must bladder and bowel routines be followed carefully?",
-     "a": "These routines can be essential to health and comfort after spinal cord injury. Delayed or unsuitable care can cause serious complications. Follow the spinal team’s individual plan, with appropriately trained staff and clear arrangements for clinical advice."
+     "a": "These routines can matter a great deal after a spinal cord injury, and delays may cause problems. Follow the spinal team’s individual plan, with appropriately trained staff and clear arrangements for clinical advice."
     },
     {
      "n": 95,
@@ -890,7 +890,7 @@
     {
      "n": 99,
      "q": "Can a brain injury affect emotions or behaviour?",
-     "a": "Yes. Some people experience changes in emotional control, motivation or behaviour, which may become harder to manage with fatigue or overload. Support should seek to understand the difficulties without blame. Significant concerns should be discussed with the relevant clinical team."
+     "a": "It can. Some people experience changes in emotional control, motivation or behaviour, which may become harder to manage with fatigue or overload. Support should seek to understand the difficulties without blame. Significant concerns should be discussed with the relevant clinical team."
     },
     {
      "n": 100,

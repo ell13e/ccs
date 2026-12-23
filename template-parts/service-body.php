@@ -513,8 +513,9 @@ if ( 'respite-care' === $ccs_sb_slug ) {
 			 * A drawing from the client's packs over each step, and a hand-drawn
 			 * arrow from the same packs between them (client, Nov 2026: numbered
 			 * circles joined by a line were "visually boring/repetitive" next to
-			 * the icon beads in the section above). The number stays, small,
-			 * with the step's name.
+			 * the icon beads in the section above). The number sits
+			 * small over the step's name; stacked, with no arrows, it runs into
+			 * it, "3. Your care begins", at the same size (client, 22 Dec 2026).
 			 */
 			$ccs_sb_step_art   = array( 1 => 'teapot', 2 => 'two-mugs', 3 => 'armchair' );
 			// One arrow, used twice (two different ones "don't look very good"), and it is the looped arrow the client picked for the CQC page, turned to point right.
@@ -526,8 +527,7 @@ if ( 'respite-care' === $ccs_sb_slug ) {
 						<?php echo ccs_doodle( $ccs_sb_step_arrow[ $ccs_sb_n ], 'flow-step__arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?>
 					<?php endif; ?>
 					<span class="flow-step__art"><?php echo ccs_doodle( $ccs_sb_step_art[ $ccs_sb_n ], 'flow-step__doodle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_doodle(). ?></span>
-					<span class="flow-step__num" aria-hidden="true"><?php echo (int) $ccs_sb_n; ?></span>
-					<h3 class="flow-step__title"><?php echo esc_html( ccs_copy( 'steps_' . $ccs_sb_n . '_title' ) ); ?></h3>
+					<h3 class="flow-step__title"><span class="flow-step__num" aria-hidden="true"><?php echo (int) $ccs_sb_n; ?><span class="flow-step__dot">.&nbsp;</span></span><?php echo esc_html( ccs_copy( 'steps_' . $ccs_sb_n . '_title' ) ); ?></h3>
 					<p class="flow-step__text"><?php echo esc_html( ccs_copy( 'steps_' . $ccs_sb_n . '_text' ) ); ?></p>
 				</li>
 			<?php endforeach; ?>

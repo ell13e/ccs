@@ -4,7 +4,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 - **Research notes:** `docs/research/care-guides/kinds-of-care-and-signs.md` (Guide A).
 - **Layout:** the page design already built for this guide. Five topic pages become seven, so the guide grows from nine pages to eleven.
-- **What's new:** two pages (help that's often free, and other support), corrections to the night care page, and local contacts.
+- **What's new:** two pages (help that may be free, and other support), corrections to the night care page, and local contacts.
 
 ---
 
@@ -28,12 +28,12 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 | Page | Kind of care | What it is | It might fit if |
 |---|---|---|---|
-| 3 | **Care at home** | Carers visit you at home, from an hour a week to several visits a day. | You want to stay at home and need help with parts of the day. |
-| 4 | **Nights and longer care** | A carer awake through the night, or someone on hand day and night. | Someone needs help at night, or can't safely be left alone. |
+| 3 | **Care at home** | Carers visit you at home, from one visit a week to several a day. | You want to stay at home and need help with parts of the day. |
+| 4 | **Nights and longer care** | A carer awake through the night, or someone on hand day and night. | Someone may need help at night, or someone with them all the time. |
 | 5 | **Respite care** | Someone else provides the care for a while. | A family carer needs to rest, go away or catch up. |
 | 6 | **Complex and clinical care** | Carers trained for specific health tasks, working with nurses and therapists. | Someone has health needs that take particular training. |
-| 7 | **Care homes** | Moving to a home with staff on hand. Nursing homes have nurses too. | Care at home is no longer safe or right. |
-| 8 | **Help that's often free** | Short-term help to recover, equipment and alarms. | You haven't yet asked the council what you're entitled to. |
+| 7 | **Care homes** | Moving to a home with staff on hand. Nursing homes have nurses too. | Care at home may no longer be the right fit. |
+| 8 | **Help that may be free** | Short-term help to recover, equipment and alarms. | You haven't yet asked the council what you may be able to get. |
 | 9 | **Other support** | Day centres, housing with care, and hospice care at home. | Full care at home isn't what's needed. |
 
 **Tip:** Needs change. The right care now may not be the right care in a year, and that's fine.
@@ -48,10 +48,10 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points**
 
-- **What it is.** Visits planned around your routine. It can be as little as an hour a week, or several visits a day.
+- **What it is.** Visits planned around your routine. It can be one visit a week, or several a day.
 - **What it helps with.** Washing and dressing, meals, medicines, getting out and about, and company.
 - **Who it suits.** People who want to stay at home and need help with parts of the day.
-- **Home help is different.** Help with cleaning, laundry and shopping only is often called home help. A company that offers only that doesn't have to be registered with the care regulator.
+- **Home help is different.** Help with cleaning, laundry and shopping only is often called home help. A company that offers only that may not be registered with the care regulator, so ask.
 
 **Tip:** Ask how long visits are. A short visit leaves little time for anything but the task.
 
@@ -67,11 +67,11 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points**
 
-- **Waking nights.** A carer stays awake through the night, for someone who needs help in the night or needs someone awake with them.
-- **24-hour care.** Someone awake and on hand, day and night.
+- **Waking nights.** A carer stays awake through the night, for someone who may need help in the night or needs someone awake with them.
+- **24-hour care.** Carers work in shifts, so someone is awake and on hand, day and night.
 - **A word used two ways.** Some people say "24-hour care" when they mean live-in care, where one carer lives in the home and sleeps at night. Ask a provider which they mean.
 
-**Tip:** Keep a note of how often help is needed at night for a week or two. It makes the right answer clearer.
+**Tip:** Keep a note of how often help is needed at night for a week or two. It can help when you talk it through with a provider or the council.
 
 **To think about (band):** How are the nights at the moment?
 
@@ -86,9 +86,9 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 **Points**
 
 - **What it is.** Someone else provides the care for a while. That might be a few hours with a sitter, care at home while you're away, or a short stay in a care home.
-- **A carer's assessment.** If you look after someone, you can ask for a free assessment of what would help you. You don't need the person's permission, and it isn't means-tested.
+- **A carer's assessment.** If you look after someone, you can ask for a free assessment of what would help you. You can ask even if the person doesn't want an assessment of their own.
 - **In Maidstone and west Kent.** A charity called Imago carries these out for Kent County Council: 0300 011 1965, Monday to Friday, 8.30am to 5pm.
-- **Who pays.** The council will only pay for respite after assessing both of you.
+- **Who pays.** The council may help after an assessment. Ask what they'd need from both of you.
 
 **Tip:** Plan a break before you're exhausted. It's easier to arrange calmly.
 
@@ -105,8 +105,8 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 **Points**
 
 - **What it covers.** Needs like PEG feeding, ventilation, epilepsy, and brain and spinal injuries.
-- **Who leads.** A nurse or therapist can hand a health task to a trained carer. They train the carer, check they can do it safely, and stay responsible for the plan.
-- **Paying for it.** When someone's main need is a health need, the NHS may pay through NHS Continuing Healthcare. That depends on the person's assessed needs, not on their diagnosis.
+- **Who leads.** A nurse or therapist can hand a health task to a trained carer. They train the carer and check they can do it. Ask who is responsible for the plan.
+- **Paying for it.** When someone's main need is a health need, the NHS may pay through NHS Continuing Healthcare. The NHS decides, after an assessment. Ask a nurse, doctor or social worker how to start.
 
 **Tip:** Ask a provider how carers are trained for the person's particular needs, and who checks them.
 
@@ -118,13 +118,13 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Number and title:** 05 Care homes
 
-**Opening:** When care at home is no longer safe or right, a care home may be.
+**Opening:** If care at home is no longer the right fit, a care home may be worth looking at.
 
 **Points**
 
 - **Residential homes.** Staff help with everyday tasks and provide all meals.
 - **Nursing homes.** These also provide nursing care, 24 hours a day.
-- **Paying.** For a care home, your home may be counted when working out what you pay, unless your partner or certain other relatives still live there. For care in your own home, it isn't counted.
+- **Paying.** Your home may be counted when the council works out what you pay for a care home. Care in your own home is usually treated differently. The council can explain what applies to you.
 
 **Tip:** Visit more than once, at different times of day, before deciding.
 
@@ -132,20 +132,20 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 ---
 
-## Page 8: Help that's often free
+## Page 8: Help that may be free
 
-**Number and title:** 06 Help that's often free
+**Number and title:** 06 Help that may be free
 
-**Opening:** Before paying for anything, ask Kent County Council what you can have at no charge: 03000 41 61 61.
+**Opening:** Before paying for anything, ask Kent County Council what you may be able to have at no charge: 03000 41 61 61.
 
 **Points**
 
-- **Short-term help to recover.** After a hospital stay, or a fall or illness at home, you may be offered free care to get back on your feet. It usually lasts a week or two, and no more than six weeks.
-- **Equipment and small changes.** If an assessment finds you need a piece of equipment or a change to your home costing under £1,000, such as a grab rail, the council must provide it free.
-- **Alarms and sensors.** Kent's service is free if you're assessed as eligible. It's also free for 10 weeks after a hospital stay, with no assessment needed.
-- **Bigger changes.** A Disabled Facilities Grant can pay for larger adaptations, such as a stairlift or a level shower. It's means-tested, and Kent's occupational therapy service has to refer you.
+- **Short-term help to recover.** After a hospital stay, or a fall or illness at home, you may be offered free care to get back on your feet. It's usually for up to six weeks.
+- **Equipment and small changes.** If an assessment finds you need equipment or a small change to your home, such as a grab rail, the council may provide it free. Ask what's covered.
+- **Alarms and sensors.** Kent has a service that may be free for some people, including after a hospital stay. Ask whether you qualify.
+- **Bigger changes.** A Disabled Facilities Grant may help pay for larger adaptations, such as a stairlift or a level shower. It depends on your circumstances, so ask Kent County Council how to apply.
 
-**Tip:** Don't start any building work until the council has approved a grant. You might not get it afterwards.
+**Tip:** Speak to the council before you start any building work. You might not get a grant afterwards.
 
 **To think about (band):** What would make home safer or easier?
 
@@ -160,9 +160,9 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 **Points**
 
 - **Day centres.** A place to spend the day, see people and have a meal. Some offer help with bathing. They can give a family carer a regular break.
-- **Housing with care.** Kent calls it extra care housing: your own flat, for people aged 55 and over, with staff on duty day and night.
+- **Housing with care.** Kent calls it extra care housing: your own flat, with staff on site. Ask the council who it's for.
 - **Help with dementia.** Dementia Coordinators in Kent are a point of contact before and after a diagnosis: 0800 035 2221.
-- **Care at the end of life.** Hospice care can be given at home. Ask the GP what's available locally.
+- **Care at the end of life.** Hospice care can sometimes be given at home. Ask the GP what's available locally.
 
 **Tip:** A needs assessment from the council is worth having even if you'll pay for care yourself. It helps you explain what you need.
 
@@ -185,15 +185,19 @@ Unchanged: the seven "to think about" questions, each with lines to write on.
 **Points** (all four are already on the site and in the current guide)
 
 - Home care, waking nights, 24-hour care, respite and complex care, including brain and spinal injury care.
-- You have the same small team of carers, matched to you, who know you and your care plan.
+- It's always carers you know. We do our best to keep to the same small team, matched to you, who know your care plan.
 - Visits are at least an hour, and times are planned around your routine.
 - For health needs, we follow the care and medication the clinical team prescribes.
 
 **Closing panel:** unchanged.
 
+**Small print:** This guide is general information, not advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
+
 **Sources line:** NHS, help at home from a paid carer, care homes, respite care, and care and support you can get for free; Care Quality Commission; Kent County Council; Imago; GOV.UK, Disabled Facilities Grants.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

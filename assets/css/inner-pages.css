@@ -24,19 +24,85 @@
  * browser at 1440px). Kit table: docs/BUILD-STANDARD.md section 3.
  */
 
-/* The article's photograph laps over the foot of its header band. */
-.page-hero--article {
-	padding-bottom: clamp(6rem, 4.5rem + 5vw, 9rem);
-}
-
+/* The article page (single.php) follows the usual shape of a blog post
+   (client's reference, 23 Dec 2026): a plain header with the title; then the
+   photograph and the opening lines side by side; then the sections. */
 .page-hero--article .page-hero__text {
 	max-width: 52rem;
 }
 
-.hero-lap {
-	position: relative;
-	z-index: 2;
-	margin-top: calc(-1 * clamp(4.5rem, 3.5rem + 4vw, 7rem));
+/* No logo mark beside an article title: it read as a gap where a photo
+   should be. */
+.page-hero--article::after {
+	display: none;
+}
+
+.article-open {
+	display: grid;
+	gap: var(--space-xl);
+	align-items: center;
+	max-width: 64rem;
+	margin: 0 auto var(--space-3xl, 4rem);
+}
+
+.article-open__photo {
+	margin: 0;
+}
+
+.article-open__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: var(--radius-2xl);
+	box-shadow: var(--shadow-float);
+}
+
+.article-open__photo figcaption {
+	margin-top: var(--space-sm);
+	font-size: var(--text-sm);
+	color: var(--color-ink-soft);
+}
+
+/* The hook: the article's first line set in the heading face, large; a
+   second paragraph, if there is one, as a quieter lede under it. */
+.article-open__hook > p {
+	margin: 0;
+	font-size: var(--text-lg);
+	line-height: 1.6;
+	color: var(--color-ink-soft);
+}
+
+.article-open__hook > p:first-child {
+	font-family: var(--font-family-heading);
+	font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
+	line-height: 1.3;
+	color: var(--color-ink);
+}
+
+.article-open__hook > p + p {
+	margin-top: var(--space-md);
+}
+
+.article-open--photo-only {
+	max-width: 46rem;
+}
+
+@media (min-width: 800px) {
+	.article-open:not(.article-open--photo-only) {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+	}
+
+	/* A portrait photo keeps a portrait frame, so nobody's head is cropped. */
+	.article-open--portrait:not(.article-open--photo-only) {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+	}
+
+	.article-open--portrait .article-open__photo img {
+		aspect-ratio: 4 / 5;
+	}
 }
 
 /* The FAQ search: the Resources field, the width of the list it filters and
@@ -1034,26 +1100,8 @@
 	position: relative;
 }
 
-.flow-step__num {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 4.5rem;
-	height: 4.5rem;
-	margin-bottom: var(--space-md);
-	border-radius: 50%;
-	background: var(--color-badge);
-	font-family: var(--font-family-heading);
-	font-size: 1.75rem;
-	color: var(--color-primary);
-}
-
-.ccs-section--tint .flow-step__num {
-	background: #fff;
-}
-
 /* A drawing over each step and a hand-drawn arrow between them, both from
-   the client's packs; the number is a small italic figure over the name. */
+   the client's packs. */
 .flow-step__art {
 	display: grid;
 	place-items: center;
@@ -1069,19 +1117,26 @@
 	rotate: -4deg;
 }
 
-.flow-step__num,
-.ccs-section--tint .flow-step__num {
-	display: block;
-	width: auto;
-	height: auto;
-	margin: 0 0 0.125rem;
-	border-radius: 0;
-	background: none;
-	font-family: var(--font-family-heading);
-	font-size: 1.25rem;
-	font-style: italic;
-	line-height: 1.2;
+/* Stacked (phones and tablets): "3. Your care begins" on one line at one
+   size, the number in plum. In a row with the arrows, the number stays a
+   small italic figure over the name (client, 22 Dec 2026). */
+.flow-step__num {
 	color: var(--color-primary);
+}
+
+@media (min-width: 900px) {
+	.flow-step__num {
+		display: block;
+		margin: 0 0 0.125rem;
+		font-size: 1.25rem;
+		font-style: italic;
+		font-weight: var(--font-weight-normal, 400);
+		line-height: 1.2;
+	}
+
+	.flow-step__dot {
+		display: none;
+	}
 }
 
 /* (.flow-step in front, so the drawings' own display rule does not win.) */
@@ -1140,10 +1195,10 @@
 		align-items: start;
 	}
 
-	/* The drawing at the left, the number, name and text beside it. */
+	/* The drawing at the left, the name and text beside it. */
 	.flow-step__art {
 		grid-column: 1;
-		grid-row: 1 / span 3;
+		grid-row: 1 / span 2;
 		width: 4.5rem;
 		height: auto;
 		margin: 0;
@@ -1156,7 +1211,6 @@
 		max-height: 5rem;
 	}
 
-	.flow-step__num,
 	.flow-step__title,
 	.flow-step__text {
 		grid-column: 2;
@@ -4200,6 +4254,25 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	color: var(--color-ink);
 }
 
+/* Where to check (ccs_check_note()): quiet, under the text it belongs to. */
+.check-note {
+	max-width: 46rem;
+	margin: var(--space-lg) 0 0;
+	font-size: var(--text-sm);
+	line-height: 1.6;
+	color: var(--color-ink-soft);
+}
+
+/* Centred only where the heading above it is: left below 900px, where it ran
+   to four centred lines on a phone. */
+@media (min-width: 900px) {
+	.service-faqs .check-note {
+		margin-inline: auto;
+		text-align: center;
+		text-wrap: balance;
+	}
+}
+
 .faq-panels__note {
 	margin: var(--space-lg) 0 0;
 	font-size: var(--text-sm);
@@ -4335,11 +4408,23 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 /* "How care starts": the lead runs wide, on two lines, over the three steps
    (client: "this text needs to either be shorter or wider"). */
 .svc-steps .ccs-head--center {
-	max-width: 58rem;
+	max-width: 64rem;
 }
 
 .svc-steps .ccs-head--center .ccs-lede {
-	max-width: 52rem;
+	max-width: 64rem;
+}
+
+/* Too narrow for two lines: left, as every centred head is below 900px. */
+@media (max-width: 1099px) {
+	.svc-steps .ccs-head--center {
+		margin-inline: 0;
+		text-align: left;
+	}
+
+	.svc-steps .ccs-head--center .ccs-lede {
+		margin-inline: 0;
+	}
 }
 
 /* Service page questions: the "Can’t find the answer?" line has room for one
@@ -4561,6 +4646,15 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 /* Which care is right for us? (Nov 2026, inc/care-finder.php). One form card
    at reading width, the shared radio rows inside it, a generous gap between
    questions (rule 9: tight within a group, generous between). */
+/* The same corners and padding as the site's other large cards (the contact
+   form, .cost-call). .ccs-surface alone gave it the small-card corner
+   (client, 22 Dec 2026: "why does the checker card not follow standard css"). */
+.care-finder .care-finder__form,
+.care-finder .care-finder__result {
+	padding: var(--card-pad);
+	border-radius: var(--radius-3xl);
+}
+
 .care-finder__form {
 	max-width: 46rem;
 	display: grid;
@@ -4777,7 +4871,7 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 @media (max-width: 599px) {
 	/* 20px card padding and 12px row padding on phones: the longest answer
 	   ("Meals, medication or housework") then fits on one line at 375px. */
-	.care-finder__form.is-stepped {
+	.care-finder .care-finder__form.is-stepped {
 		gap: 1.5rem;
 		padding: 1.5rem 1.25rem;
 	}
@@ -5179,50 +5273,39 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	min-height: 24rem;
 }
 
-/* The care that fits: tiles, three across on a wide card. */
+/* The care that fits: an icon, the name and the reason, kept together by
+   space alone (client, 22 Dec 2026: three tiles, then a box, were "cards
+   inside cards"; ruled rows were "way too many hairlines"). Two across on a
+   wide card, so the names stay on one line and the width is used. */
 .care-finder__screen .care-finder__services--tiles,
 .care-finder__result .care-finder__services--tiles,
 .care-finder__services--tiles {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 0.75rem;
+	gap: 1.5rem 2.5rem;
 	border-top: 0;
 }
 
-@media (min-width: 40rem) {
-	.care-finder__screen .care-finder__services--tiles,
-	.care-finder__result .care-finder__services--tiles {
-		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-	}
-}
-
 .care-finder__services--tiles li {
-	border: 0;
+	border-bottom: 0;
 }
 
 .care-finder__services--tiles a {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
-	column-gap: 0.875rem;
-	align-items: start;
-	height: 100%;
-	padding: 1rem 1.125rem;
-	border: 1px solid var(--color-hairline-strong);
-	border-radius: var(--radius-md);
-	background: var(--color-white, #fff);
-	transition: border-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+	column-gap: 1rem;
+	padding: 0;
 }
 
-.care-finder__services--tiles a:hover,
-.care-finder__services--tiles a:focus-visible {
-	border-color: var(--color-primary);
-	box-shadow: 0 6px 18px rgba(43, 35, 71, 0.08);
+.care-finder__services--tiles a > * {
+	grid-column: 2;
 }
 
 /* Doubled class: ".care-finder__services span" (the description's
    style) otherwise wins and shrinks the circle to a block in its corner. */
 .care-finder__services .care-finder__service-icon {
-	grid-row: span 2;
+	grid-column: 1;
+	grid-row: 1 / span 3;
 	margin: 0;
 	display: flex;
 	align-items: center;
@@ -5242,6 +5325,7 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 
 .care-finder__services--tiles strong {
 	font-size: var(--text-lg);
+	line-height: 1.35;
 	text-decoration: none;
 }
 
@@ -5250,22 +5334,198 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	text-decoration: underline;
 }
 
-/* The detail, folded: two quiet rows with hairlines. */
-.care-finder-folds {
-	/* Full width, so its hairlines end where the tiles and the strip do. */
-	margin-top: var(--cf-part, var(--space-lg));
-	border-top: 1px solid var(--color-hairline);
+@media (min-width: 48rem) {
+	.care-finder__screen .care-finder__services--tiles,
+	.care-finder__result .care-finder__services--tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
-.care-finder-fold {
-	border-bottom: 1px solid var(--color-hairline);
+/* Why each is there, inside the fold: name and reason only. */
+.care-finder__screen .care-finder__services--why,
+.care-finder__result .care-finder__services--why {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.375rem;
+	margin: 0 0 1.3125rem;
+}
+
+.care-finder__services--why a {
+	display: inline-block;
+}
+
+.care-finder__services--why strong {
+	font-size: var(--text-md);
+}
+
+.care-finder-estimate__costs {
+	margin-top: 0.75rem;
+}
+
+/* One clear answer, in the middle of the card (client's pick of three
+   sketches, 22 Dec 2026). The care and the figure are the only large type.
+   One gap, 29px from letter to letter, between every separate thing, open
+   or closed; only a true pair (the figure and its note, a name and its
+   reason) sits closer (client, 22 Dec 2026, who boxed each gap: they ran
+   from 18 to 45px). The margins differ because the links are 44px tall and
+   the text has its own line spacing: measure the letters, not the boxes. */
+.care-finder-answer {
+	text-align: center;
+	text-wrap: balance;
+}
+
+.care-finder-answer__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 4rem;
+	height: 4rem;
+	margin: 0 auto 1.125rem;
+	border-radius: 50%;
+	background: var(--color-band-tint);
+	color: var(--color-primary);
+}
+
+.care-finder-answer__icon .ccs-icon,
+.care-finder-answer__icon svg {
+	width: 2rem;
+	height: 2rem;
+}
+
+.care-finder .care-finder-answer .ccs-title {
+	max-width: none;
+	margin: 0;
+	font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+	line-height: 1.15;
+}
+
+.care-finder-answer .ccs-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.care-finder-answer .ccs-title a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.15em;
+}
+
+.care-finder-answer__also {
+	margin: 0.125rem 0 0;
+	font-size: var(--text-md);
+	line-height: 1.6;
+	color: var(--color-ink-soft);
+}
+
+.care-finder .care-finder-answer .ccs-lede {
+	max-width: 38rem;
+	margin: 0.9375rem auto 0;
+}
+
+.care-finder .care-finder-answer .ccs-lede + .ccs-lede {
+	margin-top: 0.75rem;
+}
+
+.care-finder-answer__price {
+	margin: 1rem 0 0;
+	font-family: var(--font-family-heading);
+	font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+	font-weight: var(--font-weight-medium);
+	line-height: 1.25;
+	color: var(--color-primary);
+}
+
+.care-finder-answer__note {
+	margin: 0.375rem 0 0;
+	color: var(--color-ink-soft);
+}
+
+/* No figure above it (health needs): the line stands on its own. */
+.care-finder-answer > :not(.care-finder-answer__price) + .care-finder-answer__note {
+	margin-top: 1.25rem;
+}
+
+.care-finder-answer ~ .care-finder-result__action {
+	margin: 1.6875rem 0 0;
+	text-align: center;
+}
+
+.care-finder-answer ~ .care-finder-email__ask {
+	margin-top: 0.75rem;
+}
+
+.care-finder-answer ~ .care-finder-email__ask,
+.care-finder-answer ~ .care-finder__disclaimer {
+	text-align: center;
+}
+
+.care-finder-answer ~ .care-finder__disclaimer {
+	margin-top: 0.6875rem;
+	text-wrap: balance;
+}
+
+.care-finder-answer ~ .care-finder-folds {
+	max-width: 38rem;
+	margin: 0 auto;
+}
+
+/* The left padding matches the arrow and its gap, so the words, not the
+   words plus arrow, sit on the centre line (client, 22 Dec 2026). */
+.care-finder-answer ~ .care-finder-folds summary {
+	margin-inline: auto;
+	padding-left: 1.5rem;
+}
+
+/* Opened, the detail stays on the same centre line as everything above it
+   (client, 22 Dec 2026: left-aligned under a centred link "looks dumb"). */
+.care-finder-answer ~ .care-finder-folds .care-finder-fold__body {
+	padding: 0.6875rem 0 0.625rem;
+	text-align: center;
+	text-wrap: balance;
+}
+
+.care-finder-answer ~ .care-finder-folds .care-finder-estimate__lines {
+	margin: -0.1875rem 0 1.125rem;
+}
+
+.care-finder-answer ~ .care-finder-folds .care-finder-estimate__lines > div {
+	justify-content: center;
+}
+
+/* A 44px link ends this one, so it already carries its own space. */
+.care-finder-answer ~ .care-finder-folds .care-finder-estimate__costs {
+	margin: 0.625rem 0 -0.625rem;
+}
+
+/* Back on the left, Start again on the right, and no line above them. */
+.care-finder__form.is-stepped.has-answer .care-finder__foot {
+	margin-top: calc(1.75rem - var(--space-lg));
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* The result carries the same small print inside the card. */
+.care-finder__form.has-result:has(.care-finder__screen .care-finder__disclaimer) ~ .care-finder__disclaimer--form {
+	display: none;
+}
+
+.care-finder .care-finder__form.has-result:has(.care-finder__screen .care-finder__disclaimer) ~ .care-finder__licence {
+	margin-top: var(--space-md);
+}
+
+.care-finder__foot > .care-finder-result__foot {
+	margin: 0;
+}
+
+/* The detail, folded: two quiet links, the arrow beside the words. */
+.care-finder-folds {
+	margin-top: 1rem;
 }
 
 .care-finder-fold > summary {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
+	gap: 0.75rem;
+	width: fit-content;
 	min-height: 44px;
 	padding: 0.5rem 0;
 	font-weight: 600;
@@ -5316,14 +5576,9 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 .care-finder-estimate__lines > div {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
 	align-items: baseline;
 	gap: 0.25rem 1rem;
-	padding: 0.5rem 0;
-}
-
-.care-finder-estimate__lines > div + div {
-	border-top: 1px solid var(--color-hairline);
+	padding: 0.25rem 0;
 }
 
 .care-finder-estimate__lines dt {
@@ -5336,18 +5591,34 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	color: var(--color-primary);
 }
 
-/* The ask: a mint strip, short until they start. A form, so a box
-   (rule 1). */
-.care-finder-email {
-	display: grid;
-	gap: 0.75rem;
-	margin-top: var(--cf-part, var(--space-lg));
-	padding: 1.25rem 1.5rem 1.5rem;
-	border-radius: var(--radius-md);
-	background: color-mix(in srgb, var(--color-secondary) 24%, #fff);
+/* The ask: a link until it is wanted, then the site's usual fields. */
+.care-finder-email__ask {
+	margin: 0.75rem 0 0;
 }
 
-.care-finder-email[hidden] {
+.care-finder-email__open {
+	min-height: 2.75rem;
+	padding: 0 0.5rem;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-weight: 600;
+	color: var(--color-primary);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+.care-finder-email {
+	position: relative;
+	display: grid;
+	gap: 0.75rem;
+	max-width: 38rem;
+	margin: var(--space-lg) auto 0;
+}
+
+.care-finder-email[hidden],
+.care-finder-email__ask[hidden] {
 	display: none;
 }
 
@@ -5361,7 +5632,7 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 }
 
 .care-finder-email__lede {
-	margin: -0.5rem 0 0;
+	margin: -0.5rem 0 0.5rem;
 	padding-right: 5rem;
 	color: var(--color-ink-soft);
 }
@@ -5369,56 +5640,22 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 .care-finder-email > .doodle--beside {
 	display: block;
 	--doodle-w: 4.25rem;
-	top: 0.75rem;
-	right: 1.25rem;
+	top: 0;
+	right: 0;
 }
 
-.care-finder-email__start {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	gap: 0.75rem;
-}
-
-.care-finder-email__start .ccs-field {
-	flex: 1 1 16rem;
-	margin: 0;
-}
-
-/* The button stands as tall as the field beside it. */
-.care-finder-email__start .care-finder-email__send {
-	min-height: 3rem;
-}
-
-.care-finder-email__start .ccs-field__input {
-	min-height: 3rem;
-}
-
+/* As tall as the contact form's fields. */
 .care-finder-email .ccs-field__input {
+	min-height: 3.5rem;
 	background: #fff;
+	font-size: var(--text-md);
 }
 
-.care-finder-email__more {
-	display: none;
-	gap: 0.75rem;
-}
-
-.care-finder-email.is-open .care-finder-email__more {
-	display: grid;
-}
-
-/* Open, the one button moves to the end, after the ticks. */
-.care-finder-email.is-open .care-finder-email__start {
-	display: contents;
-}
-
-.care-finder-email.is-open .care-finder-email__send {
-	order: 10;
-	justify-self: start;
-}
-
-.care-finder-email.is-open .care-finder-email__msg {
-	order: 11;
+/* As wide as the fields at every size: at the left it sat off from the
+   centred links under it (client, 22 Dec 2026). */
+.care-finder-email__send {
+	width: 100%;
+	margin-block: 0.25rem 0.75rem;
 }
 
 .care-finder-email__row {
@@ -5437,6 +5674,7 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 }
 
 .care-finder-email .ccs-choice {
+	margin: 0;
 	background: #fff;
 }
 
@@ -5456,19 +5694,35 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 	color: var(--color-ink);
 }
 
+/* Once sent, only the confirmation stays, centred like the rest of the answer. */
+.care-finder-email.is-sent > :not(.care-finder-email__msg) {
+	display: none;
+}
+
+.care-finder-email.is-sent {
+	margin-top: 0.75rem;
+	text-align: center;
+}
+
+/* The same room as the "Email me my results" link it replaces. */
+.care-finder-email.is-sent .care-finder-email__msg {
+	display: grid;
+	align-content: center;
+	min-height: 2.75rem;
+	padding-block: 0.625rem; /* room when it wraps to two lines on a phone */
+}
+
+.care-finder-email.is-sent .care-finder-email__msg:focus {
+	outline: none;
+}
+
 .care-finder-email__msg.is-error {
 	color: var(--color-error, #A83A3A);
 }
 
 @media (max-width: 34rem) {
-	.care-finder-email {
-		padding: 1.125rem 1rem 1.25rem;
-	}
-
 	.care-finder-email > .doodle--beside {
 		--doodle-w: 3.25rem;
-		top: 0.5rem;
-		right: 0.75rem;
 	}
 
 	.care-finder-email__head,
@@ -5476,7 +5730,7 @@ p + .link-line { margin-top: var(--space-2, 0.5rem); }
 		padding-right: 3.5rem;
 	}
 
-	.care-finder-email__send {
+	.care-finder-answer ~ .care-finder-result__action .btn {
 		width: 100%;
 	}
 }

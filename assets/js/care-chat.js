@@ -154,11 +154,27 @@
 		log.appendChild( line );
 		return line;
 	}
+	// The welcome (template-parts/care-chat.php), at the top of the conversation.
+	function welcome() {
+		log.textContent = '';
+		log.appendChild( document.importNode( chat.querySelector( '.care-chat__intro-source' ).content, true ) );
+	}
+	// Focus moves here so a screen reader carries on from the right place. It
+	// was not the visitor's doing, so it shows no outline; tabbing here does.
+	function quietFocus() {
+		log.classList.add( 'is-quiet' );
+		log.focus( { preventScroll: true } );
+	}
+	log.addEventListener( 'blur', function () {
+		log.classList.remove( 'is-quiet' );
+	} );
 	function toEnd() {
 		log.scrollTop = log.scrollHeight;
 	}
 	function ask( step ) {
-		say( 'me' === state.a.who && step.askMe ? step.askMe : step.ask );
+		// The first question belongs to the welcome, so it is centred with it.
+		var first = 1 === log.childElementCount;
+		say( 'me' === state.a.who && step.askMe ? step.askMe : step.ask, first ? 'care-chat__msg--first' : '' );
 	}
 	function shown( step ) {
 		var value = state.a[ step.name ];
@@ -197,9 +213,7 @@
 	function replay() {
 		turn++;
 		log.setAttribute( 'aria-live', 'off' );
-		log.textContent = '';
-		say( words.hello );
-		say( words.about );
+		welcome();
 		steps.forEach( function ( step ) {
 			if ( step.name in state.a && ! applies( step ) ) {
 				delete state.a[ step.name ];
@@ -227,7 +241,7 @@
 		if ( note ) {
 			say( note );
 		}
-		log.focus( { preventScroll: true } );
+		quietFocus();
 		toEnd();
 		next();
 	}
@@ -285,15 +299,17 @@
 		}
 		reply.scrollTop = 0;
 		toEnd();
-		var first = reply.querySelector( 'input, button:not([disabled])' );
-		// Not a text box on a phone: the keyboard would cover the question.
-		if ( first && ! chat.hidden && ! ( phone.matches && 'INPUT' === first.tagName ) ) {
-			first.focus( { preventScroll: true } );
+		if ( ! chat.hidden ) {
+			// Straight into the text box when the question is one to type, but
+			// not on a phone: the keyboard would cover the question.
+			var box = 'conds' === step.name && ! phone.matches ? reply.querySelector( 'input' ) : null;
+			( box || reply ).focus( { preventScroll: true } );
 		}
 	}
 
 	function putOptions( step ) {
-		var list = make( 'div', 'care-chat__options' );
+		// Six or more answers go two across, so they show without scrolling.
+		var list = make( 'div', 'care-chat__options' + ( step.options.length > 5 ? ' care-chat__options--two' : '' ) );
 		var picked = [];
 		var done = null;
 		var buttons = [];
@@ -526,9 +542,12 @@
 	}
 
 	function showResult( block ) {
-		var head = say( textOf( block.querySelector( 'h2' ) ), 'care-chat__msg--head' );
+		// One message holding the answer and the care, not a stack of cards.
+		var head = make( 'div', 'care-chat__result' );
+		var answer = block.querySelector( '.care-finder-answer' );
+		head.appendChild( make( 'h3', '', answer ? answer.getAttribute( 'data-short' ) : textOf( block.querySelector( 'h2' ) ) ) );
 		each( block.querySelectorAll( 'header .ccs-lede' ), function ( para ) {
-			var line = say( '' );
+			var line = make( 'p' );
 			// Keep a phone number tappable.
 			each( para.childNodes, function ( node ) {
 				var link = 'A' === node.nodeName ? make( 'a', '', textOf( node ) ) : document.createTextNode( node.textContent );
@@ -537,19 +556,63 @@
 				}
 				line.appendChild( link );
 			} );
+			head.appendChild( line );
 		} );
 		each( block.querySelectorAll( '.care-finder__services a' ), function ( link ) {
 			var fit = make( 'a', 'care-chat__fit' );
 			fit.href = link.href;
 			fit.appendChild( make( 'strong', '', textOf( link.querySelector( 'strong' ) ) ) );
-			fit.appendChild( make( 'span', '', textOf( link.querySelector( 'span:not([aria-hidden])' ) ) ) );
-			log.appendChild( fit );
+			var about = link.getAttribute( 'data-line' ) || textOf( link.querySelector( 'span:not([aria-hidden])' ) );
+			if ( about ) {
+				fit.appendChild( make( 'span', '', about ) );
+			}
+			head.appendChild( fit );
 		} );
+		// The cost closes the message, on its own tinted foot.
+		var price = block.querySelector( '.care-finder-answer__price' );
+		var about = block.querySelector( '.care-finder-answer__note' );
+		if ( about ) {
+			var figure = make( 'div', 'care-chat__price' );
+			if ( price ) {
+				figure.appendChild( make( 'strong', '', textOf( price ) ) );
+			}
+			figure.appendChild( make( 'span', '', textOf( about ) ) );
+			head.appendChild( figure );
+		}
+		log.appendChild( head );
 		each( block.querySelectorAll( '.care-finder-fold' ), function ( fold ) {
 			var copy = make( 'details', 'care-chat__fold' );
 			copy.open = fold.open;
+			copy.addEventListener( 'toggle', function () {
+				// One open at a time, as on the results page.
+				if ( ! copy.open ) {
+					return;
+				}
+				var top = copy.getBoundingClientRect().top;
+				each( log.querySelectorAll( '.care-chat__fold[open]' ), function ( other ) {
+					if ( other !== copy ) {
+						other.open = false;
+					}
+				} );
+				window.requestAnimationFrame( function () {
+					log.scrollTop += copy.getBoundingClientRect().top - top;
+				} );
+			} );
 			copy.appendChild( make( 'summary', '', textOf( fold.querySelector( 'summary' ) ) ) );
-			each( fold.querySelectorAll( 'dt, dd, p' ), function ( line ) {
+			each( fold.querySelectorAll( 'li, dt, dd, p' ), function ( line ) {
+				if ( 'LI' === line.nodeName ) {
+					// Each kind of care, and why it is there.
+					var reason = make( 'p', 'care-chat__reason' );
+					reason.appendChild( make( 'strong', '', textOf( line.querySelector( 'strong' ) ) ) );
+					reason.appendChild( make( 'span', '', textOf( line.querySelector( 'span' ) ) ) );
+					copy.appendChild( reason );
+					return;
+				}
+				if ( line.hasAttribute( 'data-check-note' ) ) {
+					// Where to check: the links have to survive.
+					copy.appendChild( document.importNode( line, true ) );
+					return;
+				}
 				copy.appendChild( make( 'p', 'DD' === line.nodeName ? 'care-chat__figure' : '', textOf( line ) ) );
 			} );
 			log.appendChild( copy );
@@ -624,7 +687,7 @@
 					if ( again ) {
 						again.remove();
 					}
-					log.focus( { preventScroll: true } );
+					quietFocus();
 					toEnd();
 					return;
 				}
@@ -672,9 +735,9 @@
 			return;
 		}
 		var mine = ++turn;
-		log.textContent = '';
+		welcome();
 		reply.textContent = '';
-		say( words.wait );
+		say( words.wait, 'care-chat__msg--first' );
 		page().then( function ( doc ) {
 			steps = read( doc );
 			if ( mine === turn ) {
@@ -682,7 +745,7 @@
 			}
 		} ).catch( function () {
 			if ( mine === turn ) {
-				log.textContent = '';
+				welcome();
 				failed( begin );
 			}
 		} );
@@ -696,7 +759,7 @@
 		if ( ! log.childElementCount ) {
 			begin();
 		}
-		log.focus( { preventScroll: true } );
+		quietFocus();
 	}
 	function close() {
 		chat.hidden = true;
@@ -739,7 +802,8 @@
 		begin();
 	} );
 	chat.addEventListener( 'keydown', function ( event ) {
-		if ( 'Escape' === event.key ) {
+		// With the accessibility panel open, Escape closes just that.
+		if ( 'Escape' === event.key && ! chat.querySelector( '.a11y-menu__toggle[aria-expanded="true"]' ) ) {
 			close();
 		}
 	} );

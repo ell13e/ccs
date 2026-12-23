@@ -61,8 +61,8 @@ Text relay: 18001 03000 41 61 61
 
 - **What counts.** Hitting or rough handling. Shouting, threats or humiliation. Stolen money or belongings, or pressure over money. Being left without food, warmth, medicines or care.
 - **What to tell them.** What is happening and where. Whether the police or NHS are involved. The person's name and address, if you know them. Whether they need care and support.
-- **What happens next.** The council must look into it. They'll ask the person what they want to happen, wherever that's possible.
-- **Someone to talk to.** Hourglass is a free helpline about the abuse of older people, open day and night: 0808 808 8141. The call won't show on a phone bill.
+- **What happens next.** The council will decide what to do next. Ask who your contact is, and how you'll hear.
+- **Someone to talk to.** Hourglass is a free helpline about the abuse of older people, open day and night: 0808 808 8141.
 
 **Tip:** Don't worry if you don't have all the details. Tell them what you know.
 
@@ -86,10 +86,10 @@ A missed, late, wrong or double dose. Ask a pharmacist, or call NHS 111, and say
 Ring the provider's office or out-of-hours number. Ask what the care plan says should happen when a visit is missed.
 
 **Missing money or belongings**
-Theft is a crime. Tell the provider's manager and report it to the police on 101 or online. You can also tell Kent County Council.
+Tell the provider's manager. If you think something has been stolen, you can report it to the police on 101 or online. You can also tell Kent County Council.
 
 **A carer who is rough or unkind**
-Tell the manager the same day. Ill-treatment by a paid care worker is a criminal offence. If you're worried about safety, ring Kent County Council.
+Tell the manager the same day. If you're worried about safety, ring Kent County Council. In immediate danger, call 999.
 
 **Tip:** Write down what happened, the time, and who you told, while it's fresh.
 
@@ -106,9 +106,9 @@ Tell the manager the same day. Ill-treatment by a paid care worker is a criminal
 **Points**
 
 - **Say what happened.** When, who was involved, and what you'd like to happen now.
-- **Ask for their complaints procedure.** By law, every registered provider must have a way of receiving, recording and responding to complaints.
+- **Ask for their complaints procedure.** Registered providers should have a way of receiving, recording and responding to complaints.
 - **You can say it out loud.** A complaint can be made to any member of staff, spoken or written.
-- **It mustn't count against you.** The regulator's guidance says a person's care must not be affected because they, or someone on their behalf, complained.
+- **It shouldn't count against you.** The regulator's guidance says a person's care shouldn't be affected because of a complaint. If you think it has been, tell the Care Quality Commission.
 
 **Tip:** Keep notes of every call: the date, the name of the person you spoke to, and what they said.
 
@@ -133,9 +133,9 @@ Tell the manager the same day. Ill-treatment by a paid care worker is a criminal
 **Points**
 
 - **Keep a copy.** Of your letter or email, and of any reply.
-- **Ask when you'll hear back.** The law sets no deadline for a care company to reply, so ask for a date.
-- **When something serious has gone wrong.** After an incident that causes serious harm, a provider must tell you in person, give a true account of what happened, apologise, and follow it up in writing.
-- **Seeing the records.** The person can ask for a copy of their care records. It's normally free, and should arrive within a month.
+- **Ask when you'll hear back.** Their complaints procedure should say. If it doesn't, ask for a date.
+- **When something serious has gone wrong.** Ask the provider for a full account of what happened, in writing. The Care Quality Commission's website explains what providers should do.
+- **Seeing the records.** The person can ask for a copy of their care records. The Information Commissioner's Office explains how: ico.org.uk.
 
 **Tip:** Stick to facts and dates. They make it easier for the provider to look into it.
 
@@ -147,24 +147,24 @@ Tell the manager the same day. Ill-treatment by a paid care worker is a criminal
 
 **Number and title:** 05 If you're still not happy
 
-**Opening:** You can take a complaint further. Where it goes depends on who arranged the care.
+**Opening:** You may be able to take a complaint further. Where it goes depends on who arranged the care.
 
 **Care you arranged and pay for yourself**
-The Local Government and Social Care Ombudsman looks at all adult social care complaints, including care paid for privately. It's free. Complain to the provider first. If you've had no final answer after 16 weeks, you can go to the Ombudsman anyway. Go within 12 months of first knowing about the problem.
+The Local Government and Social Care Ombudsman can look at complaints about adult social care, including care paid for privately. It usually asks you to complain to the provider first, and there are time limits, so ask early whether it can look at yours.
 lgo.org.uk, or 0300 061 0614. The phone line is open 10am to 1pm on Monday, Tuesday, Thursday and Friday, and 1pm to 4pm on Wednesday.
 
 **Care arranged by Kent County Council**
-You can complain to the provider, or straight to the council: 03000 41 04 10. The council aims to reply within 20 working days. After that, the same Ombudsman.
+You can complain to the provider, or straight to the council: 03000 41 04 10. Ask when you can expect a reply. If you're still not happy, ask the same Ombudsman.
 
 **Care arranged by the NHS**
-Complain to the service that provided the care, or to NHS Kent and Medway, which arranged it. After that, the Public Service Ombudsman: 0345 015 4033, Monday to Thursday, 9am to 4pm, and Friday, 8.30am to 12pm.
+Complain to the service that provided the care, or to NHS Kent and Medway, which arranged it. If you're still not happy, ask the Public Service Ombudsman: 0345 015 4033, Monday to Thursday, 9am to 4pm, and Friday, 8.30am to 12pm.
 
 **Points**
 
 - **Free help to complain.** The Advocacy People give free, independent help with NHS and social care complaints in Kent: 0330 440 9000.
 - **Tell the regulator.** The Care Quality Commission can't take a complaint forward for you, but it wants to hear about poor care, because it helps protect others: cqc.org.uk, or 03000 616161.
 
-**Tip:** The Ombudsman's website is the quickest way in. Its phone line is open only three hours a day.
+**Tip:** The Ombudsman's website is the quickest way in. Its phone line is only open for part of the day.
 
 **To think about (band):** Our reference numbers.
 
@@ -199,9 +199,13 @@ Eight blank rows.
 
 **Closing panel:** unchanged.
 
+**Small print:** This guide is general information, not advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
+
 **Sources line:** The Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulations 16 and 20; Care Quality Commission; Kent County Council; Local Government and Social Care Ombudsman; Public Service Ombudsman; NHS; NHS Kent and Medway; Information Commissioner's Office.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

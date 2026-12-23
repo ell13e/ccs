@@ -1,13 +1,17 @@
 /* =========================================================================
    Finding what fits, as a chat (inc/care-chat.php, assets/js/care-chat.js)
+   Laid out after a chat card the client shared (22 Dec 2026): one centred
+   welcome, white bubbles on a soft ground, no dividing lines, the
+   visitor's replies on the right. Plum is kept for the visitor's own answers and
+   the one main button.
    ========================================================================= */
 
 /* The button: the bottom-right corner, with the other corner buttons moved up
    above it. On a phone the call button has that corner, so it goes left. */
 .care-chat-open {
 	position: fixed;
-	right: var(--space-lg);
-	bottom: calc(var(--space-lg) + var(--ccs-consent-height, 0px));
+	right: var(--float-edge);
+	bottom: calc(var(--float-edge) + var(--ccs-consent-height, 0px));
 	z-index: var(--z-overlay);
 	display: flex;
 	align-items: center;
@@ -57,13 +61,12 @@
 @media (max-width: 767px) {
 	.care-chat-open {
 		right: auto;
-		left: var(--space-xl);
-		bottom: calc(var(--space-xl) + var(--ccs-consent-height, 0px));
+		left: var(--float-edge);
+		bottom: calc(var(--float-edge) + var(--ccs-consent-height, 0px));
 	}
 
 	/* December: the snow buttons sit above it. */
 	.has-care-chat .snow-controls {
-		left: var(--space-xl);
 		margin-bottom: var(--care-chat-room);
 	}
 
@@ -84,17 +87,17 @@
 
 .care-chat {
 	position: fixed;
-	right: var(--space-lg);
-	bottom: calc(var(--space-lg) + var(--ccs-consent-height, 0px));
+	right: var(--float-edge);
+	bottom: calc(var(--float-edge) + var(--ccs-consent-height, 0px));
 	z-index: var(--z-modal);
 	display: flex;
 	flex-direction: column;
-	width: min(25rem, calc(100vw - 2 * var(--space-lg)));
-	height: min(42rem, calc(100vh - 2 * var(--space-lg) - var(--ccs-consent-height, 0px)));
+	width: min(25rem, calc(100vw - 2 * var(--float-edge)));
+	height: min(42rem, calc(100vh - 2 * var(--float-edge) - var(--ccs-consent-height, 0px)));
 	overflow: hidden;
-	border: 1px solid var(--color-hairline);
+	border: 1px solid var(--color-hairline-strong);
 	border-radius: var(--radius-2xl);
-	background-color: var(--color-background);
+	background-color: var(--color-band-tint);
 	color: var(--color-ink);
 	box-shadow: var(--shadow-float-hover);
 }
@@ -124,7 +127,62 @@
 	align-items: center;
 	gap: 0.25rem;
 	padding: 0.75rem 0.75rem 0.75rem 1.25rem;
-	border-bottom: 1px solid var(--color-hairline);
+}
+
+/* The site's accessibility menu, in reach while the chat covers its button. */
+.a11y-menu--chat {
+	position: static;
+}
+
+.a11y-menu--chat .a11y-menu__toggle {
+	justify-content: center;
+	width: 2.75rem;
+	padding: 0;
+	border-color: transparent;
+	background: none;
+	color: var(--color-primary);
+}
+
+.a11y-menu--chat .a11y-menu__toggle:hover,
+.a11y-menu--chat .a11y-menu__toggle[aria-expanded="true"] {
+	background-color: var(--color-background);
+}
+
+.a11y-menu--chat .a11y-menu__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.a11y-menu--chat .a11y-menu__panel {
+	position: absolute;
+	top: 100%;
+	right: 0.75rem;
+	width: min(20rem, calc(100% - 1.5rem));
+	max-height: min(28rem, 60vh);
+	margin: 0;
+	overflow-y: auto;
+}
+
+.care-chat .a11y-menu__size {
+	font-family: var(--font-family-heading);
+}
+
+/* The conversation fades out under the title and the answers, not a line. */
+.care-chat__top,
+.care-chat__reply {
+	position: relative;
+	z-index: 1;
+	background-color: var(--color-band-tint);
+	box-shadow: 0 0 0.75rem 0.5rem var(--color-band-tint);
+}
+
+/* Over the answers, for the accessibility panel. */
+.care-chat__top {
+	z-index: 2;
 }
 
 .care-chat__title {
@@ -157,8 +215,24 @@
 	font-weight: var(--font-weight-semibold);
 }
 
+/* Room for the title on one line beside three buttons. */
+@media (max-width: 767px) {
+	.care-chat__top {
+		gap: 0;
+		padding-right: 0.5rem;
+	}
+
+	.care-chat__title {
+		font-size: 1.1875rem;
+	}
+
+	.care-chat__tool {
+		padding: 0 0.375rem;
+	}
+}
+
 .care-chat__tool:hover {
-	background-color: var(--color-band-tint);
+	background-color: var(--color-background);
 }
 
 .care-chat__tool svg {
@@ -175,10 +249,58 @@
 	padding: 1.25rem;
 	overflow-y: auto;
 	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-hairline-strong) transparent;
 }
 
 .care-chat__log > * {
 	flex: none;
+}
+
+/* The welcome takes the spare room, so the question stays by its answers. */
+.care-chat__intro {
+	margin-block: auto;
+	padding-block: 0.5rem;
+	text-align: center;
+}
+
+.care-chat__mark {
+	display: block;
+	width: 5.5rem;
+	height: auto;
+	margin: 0 auto 1rem;
+}
+
+/* The "Switch to us" fade (.btn-sheen, components.css: the same colours at the
+   same points), going round the infinity without stopping, 3s a lap. Paused,
+   not removed, for reduced motion, so the still fade shows. */
+.care-chat__mark path {
+	stroke: #5c42c2;
+	animation: ccs-chat-loop 3s linear infinite;
+	animation-delay: calc((var(--at) - 1) * 3s);
+}
+
+@keyframes ccs-chat-loop {
+	0%, 100% { stroke: #5c42c2; }
+	19.4%, 80.6% { stroke: #987de8; }
+	41.7%, 58.3% { stroke: #cdbff4; }
+	50% { stroke: #d9cef7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.care-chat__mark path {
+		animation-play-state: paused !important;
+	}
+}
+
+.care-chat__hello {
+	max-width: 16rem;
+	margin: 0 auto;
+	font-family: var(--font-family-heading);
+	font-size: 1.375rem;
+	line-height: 1.35;
+	color: var(--color-ink);
+	text-wrap: balance;
 }
 
 .care-chat :focus-visible {
@@ -186,8 +308,15 @@
 	outline-offset: 2px;
 }
 
+/* Tabbing to the conversation outlines the whole panel: round the scrolling
+   part alone it was a purple box, cut off by the fades. */
 .care-chat__log:focus-visible {
-	outline-offset: -4px;
+	outline: none;
+}
+
+.care-chat:has(.care-chat__log:focus-visible:not(.is-quiet)) {
+	outline: var(--focus-ring);
+	outline-offset: -3px;
 }
 
 .care-chat__msg {
@@ -197,7 +326,7 @@
 	padding: 0.75rem 1rem;
 	border-radius: 1.125rem;
 	border-bottom-left-radius: 0.375rem;
-	background-color: var(--color-band-tint);
+	background-color: var(--color-background);
 	font-size: var(--text-base);
 	line-height: 1.5;
 	color: var(--color-ink);
@@ -212,8 +341,36 @@
 	color: #fff;
 }
 
-.care-chat__msg--head {
+.care-chat__msg--first {
+	align-self: center;
+	max-width: 100%;
+	padding-block: 0.25rem;
+	background: none;
 	font-weight: var(--font-weight-semibold);
+	text-align: center;
+}
+
+.care-chat__result {
+	margin-top: 0.75rem;
+	padding: 1.125rem 1.25rem;
+	border-radius: 1.125rem;
+	background-color: var(--color-background);
+	font-size: var(--text-base);
+	line-height: 1.55;
+}
+
+.care-chat__result h3 {
+	margin: 0;
+	font-family: var(--font-family-heading);
+	font-size: 1.375rem;
+	font-weight: var(--font-weight-medium);
+	line-height: 1.3;
+	color: var(--color-ink);
+}
+
+.care-chat__result p {
+	margin: 0.75rem 0 0;
+	color: var(--color-ink);
 }
 
 .care-chat__msg--alert {
@@ -248,20 +405,21 @@
 	font-size: 0.9375rem;
 }
 
-.care-chat__fit {
+/* In the result's own bubble, set apart by space (client, 22 Dec 2026:
+   "cards inside cards", then "way too many hairlines"). */
+.care-chat__result .care-chat__fit {
 	display: block;
-	padding: 0.875rem 1rem;
-	border: 1px solid var(--color-hairline-strong);
-	border-radius: 1rem;
+	margin-top: 1.25rem;
 	color: var(--color-ink);
 	font-size: 0.9375rem;
+	font-weight: var(--font-weight-normal, 400);
 	line-height: 1.5;
 	text-decoration: none;
 }
 
-.care-chat__fit:hover {
-	border-color: var(--color-primary);
-	color: var(--color-ink);
+.care-chat__fit:hover strong {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 .care-chat__fit strong {
@@ -273,9 +431,37 @@
 	color: var(--color-primary);
 }
 
+.care-chat__fit span {
+	display: block;
+	color: var(--color-ink-soft);
+}
+
+/* The bubble's own foot, to its edges: the figure is part of the answer. */
+.care-chat__result .care-chat__price {
+	margin: 1.25rem -1.25rem -1.125rem;
+	padding: 1rem 1.25rem;
+	border-radius: 0 0 1.125rem 1.125rem;
+	background-color: var(--color-tile-tint);
+	color: var(--color-ink);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.care-chat__price strong {
+	display: block;
+	font-family: var(--font-family-heading);
+	font-size: 1.25rem;
+	font-weight: var(--font-weight-medium);
+	line-height: 1.35;
+}
+
 .care-chat__fold {
 	font-size: 0.9375rem;
 	line-height: 1.55;
+}
+
+.care-chat__reason > * {
+	display: block;
 }
 
 .care-chat__fold summary {
@@ -331,28 +517,32 @@
 /* The answers, under the conversation. */
 .care-chat__reply {
 	flex: none;
-	max-height: 58%;
-	padding: 1rem 1.25rem 1.25rem;
-	border-top: 1px solid var(--color-hairline);
+	max-height: 62%;
+	padding: 0.75rem 1.25rem 1.25rem;
 	overflow-y: auto;
 	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-hairline-strong) transparent;
 }
 
 .care-chat__reply:empty {
 	display: none;
 }
 
+/* One column, the full width of the panel (client, 22 Dec 2026). Side by side
+   in rows of different widths the eye had to zigzag, and a narrower column on
+   the right sat off centre under the question. */
 .care-chat__options {
 	display: grid;
 	gap: 0.5rem;
 }
 
 .care-chat__option {
-	width: 100%;
+	max-width: 100%;
 	min-height: 2.875rem;
-	padding: 0.625rem 1rem;
-	border: 1px solid var(--color-primary);
-	border-radius: 1rem;
+	padding: 0.625rem 1.125rem;
+	border: 1px solid var(--color-hairline-strong);
+	border-radius: 1.4375rem;
 	background-color: var(--color-background);
 	color: var(--color-primary);
 	font-size: 0.9375rem;
@@ -362,7 +552,7 @@
 }
 
 .care-chat__option:hover {
-	background-color: var(--color-band-tint);
+	border-color: var(--color-primary);
 }
 
 .care-chat__option[aria-pressed="true"] {
@@ -371,12 +561,55 @@
 	color: #fff;
 }
 
+/* Focus is put here for each new question, so Tab goes to the first answer.
+   No ring: on the first answer it looked like a choice already made. */
+.care-chat__reply:focus-visible {
+	outline: none;
+}
+
+/* A tick box where several can be chosen. */
+.care-chat__option[aria-pressed] {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.care-chat__option[aria-pressed]::before {
+	content: "";
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 2px solid currentColor;
+	border-radius: 0.3125rem;
+}
+
+.care-chat__option[aria-pressed="true"]::before {
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* A long list, two across (client, 22 Dec 2026: "having to scroll down that
+   much is weird"). In rem, so the largest text size goes back to one. */
+.care-chat__options--two {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	gap: 0.5rem;
+}
+
+.care-chat__options--two .care-chat__option {
+	width: auto;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.875rem;
+	font-size: var(--text-sm);
+	line-height: 1.35;
+}
+
 .care-chat__option--small {
 	flex: none;
-	width: auto;
 }
 
 .care-chat__option--skip {
+	display: block;
+	width: 100%;
 	margin-top: 0.75rem;
 	text-align: center;
 }
@@ -410,16 +643,16 @@
 }
 
 .care-chat__go[disabled] {
-	background-color: var(--color-band-tint);
+	background-color: var(--color-background);
 	color: var(--color-ink-soft);
 	cursor: default;
 }
 
-/* Stays in view under a long list, on a strip of white. */
+/* Stays in view under a long list, on a strip of the panel's colour. */
 .care-chat__go--stuck {
 	position: sticky;
 	bottom: 0;
-	box-shadow: 0 0 0 0.5rem var(--color-background), 0 1rem 0 0.5rem var(--color-background);
+	box-shadow: 0 0 0 0.5rem var(--color-band-tint), 0 1rem 0 0.5rem var(--color-band-tint);
 }
 
 .care-chat__field {
@@ -436,6 +669,10 @@
 	margin-bottom: 0.375rem;
 	font-size: 0.9375rem;
 	font-weight: var(--font-weight-semibold);
+}
+
+.care-chat .ccs-field__input {
+	background-color: var(--color-background);
 }
 
 .care-chat__row {
@@ -458,7 +695,7 @@
 	padding: 0.25rem 1rem;
 	border: 0;
 	border-radius: 99px;
-	background-color: var(--color-band-tint);
+	background-color: var(--color-background);
 	color: var(--color-ink);
 	font-size: 0.9375rem;
 	font-weight: var(--font-weight-semibold);

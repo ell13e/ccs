@@ -135,13 +135,7 @@ get_header();
 								<p class="guide-read__back"><a class="btn btn-quiet" href="<?php echo esc_url( $ccs_cg_index ); ?>"><span aria-hidden="true">&larr;</span> <?php esc_html_e( 'All care guides', 'ccs-wp-theme' ); ?></a></p>
 								<h2 class="ccs-title guide-read__title"><?php echo esc_html( $ccs_cg_open['heading'] ); ?></h2>
 								<div class="guide-read__body entry-content"><?php echo wp_kses_post( ccs_mark_link_lines( $ccs_cg_open['body'] ) ); ?></div>
-								<?php
-								// The fuller printable booklet, when one has been built (inc/care-guide-booklets.php). Free, no email asked (client, 22 Dec 2026).
-								$ccs_cg_pdf = function_exists( 'ccs_booklet_pdf_url' ) ? ccs_booklet_pdf_url( $ccs_cg_slug ) : '';
-								if ( '' !== $ccs_cg_pdf ) :
-									?>
-									<p class="guide-read__pdf"><a class="btn btn-quiet" href="<?php echo esc_url( $ccs_cg_pdf ); ?>" download><?php echo ccs_icon( 'print' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?> <?php esc_html_e( 'Download the printable guide (PDF)', 'ccs-wp-theme' ); ?></a></p>
-								<?php endif; ?>
+								<p class="check-note"><?php echo ccs_check_note(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_check_note(). ?></p>
 								<p class="guide-read__back guide-read__back--end"><a class="btn btn-quiet" href="<?php echo esc_url( $ccs_cg_index ); ?>"><span aria-hidden="true">&larr;</span> <?php esc_html_e( 'All care guides', 'ccs-wp-theme' ); ?></a></p>
 							</div>
 						<?php else : ?>

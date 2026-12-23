@@ -44,15 +44,15 @@ function ccs_old_site_redirects() {
 	$map = array(
 		// Pages that kept their name and lost /home/.
 		'/home/news-and-updates/'               => '/news-and-updates/',
-		'/home/home-care-services-kent/'        => '/home-care-services-kent/',
+		'/home/home-care-services-kent/'        => '/services/', // Short address since 22 Dec 2026: see short-addresses.php.
 		'/home/who-youll-meet/'                 => '/who-youll-meet/',
-		'/home/about-home-care-maidstone/'      => '/about-home-care-maidstone/',
+		'/home/about-home-care-maidstone/'      => '/about-us/',
 		'/home/contact-us/'                     => '/contact-us/',
 		'/home/accessibility-statement/'        => '/accessibility-statement/',
 		'/home/privacy-policy/'                 => '/privacy-policy/',
 		'/home/resources/'                      => '/resources/',
 		'/home/resources/faqs/'                 => '/resources/faqs/',
-		'/home/resources/care-guides/'          => '/resources/care-guides/',
+		'/home/resources/care-guides/'          => '/resources/', // The care guides are off the site: see care-guides-off.php.
 		'/home/resources/referral-information/' => '/resources/referral-information/',
 		// Pages whose name changed.
 		'/home/cookie-policy/'                  => '/cookies/',

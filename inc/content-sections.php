@@ -50,6 +50,28 @@ function ccs_content_sections( $html ) {
 }
 
 /**
+ * "Check with" (client, 22 Dec 2026: never certain about anything we could be
+ * liable for, and always signpost). One note, used wherever the site mentions
+ * funding, benefits, assessments, health or the law, so the wording and links
+ * are changed in one place. Links checked: GOV.UK and nhs.uk only.
+ *
+ * @param string $style Link style attribute, for emails.
+ * @return string Escaped HTML, without a wrapper.
+ */
+function ccs_check_note( $style = '' ) {
+	$a = static function ( $url, $text ) use ( $style ) {
+		return '<a href="' . esc_url( $url ) . '"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . esc_html( $text ) . '</a>';
+	};
+	return sprintf(
+		/* translators: 1: council link, 2: NHS link, 3: benefits link. */
+		esc_html__( 'This is general information, not advice, and rules can change. To check what applies to you, ask %1$s, your GP or %2$s. For benefits, see %3$s.', 'ccs-wp-theme' ),
+		$a( 'https://www.gov.uk/find-local-council', __( 'your local council', 'ccs-wp-theme' ) ),
+		$a( 'https://www.nhs.uk/social-care-and-support/', __( 'the NHS', 'ccs-wp-theme' ) ),
+		$a( 'https://www.gov.uk/browse/benefits', __( 'GOV.UK', 'ccs-wp-theme' ) )
+	);
+}
+
+/**
  * The second set of questions on the FAQs page (Nov 2026): a hundred
  * questions the client wrote, in topics that match the services, each topic
  * with its further reading. Kept as data (inc/data/more-faqs.json) because

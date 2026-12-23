@@ -37,12 +37,12 @@ $ccs_pay_ways = array(
 	array(
 		'icon'  => 'badge',
 		'title' => __( 'Direct payments', 'ccs-wp-theme' ),
-		'text'  => __( 'If the council or the NHS gives you a direct payment, you can use it to pay for your care with us.', 'ccs-wp-theme' ),
+		'text'  => __( 'If you get a direct payment from the council or the NHS, you may be able to use it to pay for care with us. Check with whoever arranges it first.', 'ccs-wp-theme' ),
 	),
 	array(
 		'icon'  => 'people',
 		'title' => __( 'Care arranged by the council', 'ccs-wp-theme' ),
-		'text'  => __( 'Where your local council arranges and pays for your care, we can be the provider.', 'ccs-wp-theme' ),
+		'text'  => __( 'If your local council arranges your care, we may be able to provide it. Ask the council how it chooses care companies.', 'ccs-wp-theme' ),
 	),
 	array(
 		'icon'  => 'pulse',
@@ -52,7 +52,7 @@ $ccs_pay_ways = array(
 		// Dec 2026 (client): named as CHC rather than plain "NHS"; the
 		// question stays in the text for the searches above.
 		'title' => __( 'NHS Continuing Healthcare (CHC)', 'ccs-wp-theme' ),
-		'text'  => __( 'Does the NHS pay for home care? For people with complex health needs, it can be funded through Continuing Healthcare (CHC) after an assessment. A team of health professionals decides whether you qualify, based on your needs rather than a diagnosis. If you are funded, we can provide your care.', 'ccs-wp-theme' ),
+		'text'  => __( 'Does the NHS pay for home care? Some people with complex health needs may get funding through Continuing Healthcare (CHC). The NHS decides this after an assessment, so your GP, nurse or social worker is the best person to ask. If you are funded, we may be able to provide your care.', 'ccs-wp-theme' ),
 		'link'  => array( 'https://www.nhs.uk/social-care-and-support/money-work-and-benefits/nhs-continuing-healthcare/', __( 'Read the NHS guide to continuing healthcare', 'ccs-wp-theme' ) ),
 	),
 );
@@ -272,6 +272,7 @@ $ccs_pay_ways = array(
 					}
 					get_template_part( 'template-parts/num-acc', null, array( 'items' => $ccs_pay_items, 'name' => 'ways-to-pay' ) );
 					?>
+					<p class="check-note"><?php echo ccs_check_note(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_check_note(). ?></p>
 					<p class="photo-acc__foot"><a class="ccs-text-link" href="<?php echo esc_url( $ccs_faqs ); ?>"><?php esc_html_e( 'Read our funding and payment FAQs', 'ccs-wp-theme' ); ?> <span aria-hidden="true">&rarr;</span></a></p>
 				</div>
 			</div>

@@ -310,15 +310,33 @@ add_filter( 'ccs_seo_page_intro', 'ccs_seo_bridge_page_intro', 5, 2 );
  */
 function ccs_seo_bridge_archive_description( $desc, $context, $name ) {
 	if ( 'home' === $context ) {
-		return __( 'News, stories and advice from the Continuity of Care Services team, home care in Maidstone and across Kent.', 'ccs-wp-theme' );
+		return __( 'News and stories from the Continuity of Care Services team, home care in Maidstone and across Kent.', 'ccs-wp-theme' );
 	}
 	if ( 'category' === $context ) {
 		/* translators: %s: topic name. */
 		return sprintf( __( '%s: articles from Continuity of Care Services, home care in Maidstone and across Kent.', 'ccs-wp-theme' ), $name );
 	}
+	// The Areas page (23 Dec 2026). Towns as the page lists them; nothing about which services run where, which the page itself explains.
+	if ( 'location' === $context ) {
+		return __( 'Care at home in Maidstone and across Kent, including Ashford, Aylesford, Medway, Thanet, Tonbridge, Tunbridge Wells and Whitstable. Find your area.', 'ccs-wp-theme' );
+	}
 	return $desc;
 }
 add_filter( 'ccs_seo_archive_description', 'ccs_seo_bridge_archive_description', 10, 3 );
+
+/**
+ * The Areas page's title in the browser tab and in search results (client,
+ * 23 Dec 2026). WordPress called it "Locations", after the post type; the
+ * heading on the page is "Areas we cover".
+ *
+ * @param string $title   '' by default.
+ * @param string $context The post type's name.
+ * @return string
+ */
+function ccs_seo_bridge_archive_title( $title, $context ) {
+	return 'location' === $context ? __( 'Areas we cover in Kent', 'ccs-wp-theme' ) : $title;
+}
+add_filter( 'ccs_seo_archive_title', 'ccs_seo_bridge_archive_title', 10, 2 );
 
 /**
  * Sharing image when a page has no featured image and no share image is set:

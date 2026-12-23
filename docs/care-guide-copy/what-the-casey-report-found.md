@@ -37,7 +37,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 | 6 | **How carers are paid.** Care workers often not paid for travelling between visits. | Travel time, mileage and training. |
 | 7 | **Waiting and bills.** Long waits for councils, and bills that arrive months late. | What you'll pay, in writing, before care starts. |
 
-**Tip:** The report sets out what is wrong. It doesn't yet say what should change. Its recommendations are due in summer 2027, and until then the rules on who gets care and who pays stay as they are.
+**Tip:** The report sets out what is wrong. It doesn't yet say what should change. Its recommendations are expected in summer 2027.
 
 ---
 
@@ -151,9 +151,8 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 **Points**
 
 - **Waiting.** It gives an estimate that around 409,000 people in England are waiting for an assessment, for care to begin, or for a review. (page 51, from a 2026 survey of council directors)
-- **Late bills.** There is no legal deadline for a council's financial assessment. The report says it sometimes isn't finished until weeks or months after care has started, which can leave families with large bills they didn't expect. (page 106)
-- **The savings limit.** If you have more than £23,250, you're generally expected to pay for all your own care. The report notes that this figure hasn't changed since 2010. (page 71)
-- **Your home.** When you're assessed for care at home, the value of your home is generally left out. (page 39)
+- **Late bills.** The report says a council's financial assessment sometimes isn't finished until weeks or months after care has started, which can leave families with large bills they didn't expect. (page 106)
+- **What you might pay.** It depends on your savings and circumstances. Kent County Council can tell you the current limits, and how they apply to you.
 
 **Questions to ask the council**
 
@@ -166,7 +165,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 - What will a usual week cost?
 - Can we have that in writing before care starts?
 
-**Tip:** Our guide "Paying for care in Kent" explains the rules, and who to ring.
+**Tip:** Our guide "Paying for care in Kent" covers what to ask, and who to ring.
 
 **To think about (band):** What do you still need to find out about paying?
 
@@ -202,7 +201,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 - Visits are at least an hour, so there's time to do things properly and to talk.
 - Visit times are planned around you: your routine, your mornings and your bedtime.
-- You have the same small team of carers, matched to you, who know you and your care plan.
+- It's always carers you know. We do our best to keep to the same small team, matched to you, who know your care plan.
 - Our carers are paid for their travel time and mileage, so they aren't rushing between visits.
 
 **Closing panel:** unchanged ("Talk it through with us", phone, QR code).
@@ -210,9 +209,13 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 **About the report (small print, above the address line):**
 The commission heard from thousands of people who use care, work in it or look after someone, and received more than 2,500 written accounts. (page 121) Its report covers England and names no care company, council or area. You can read it, or an Easy Read version, at caseycommission.co.uk/publications. The commission's public conversation on the future of care is open until 21 February 2027 at caseycommission.co.uk/bigconversation.
 
+**Small print:** This guide is general information, not advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
+
 **Sources line:** Independent Commission on Adult Social Care: interim report, Baroness Casey of Blackstock, December 2026. Page numbers refer to that report.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

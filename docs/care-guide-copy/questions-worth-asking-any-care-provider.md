@@ -4,7 +4,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 - **Research notes:** `docs/research/care-guides/choosing-provider-and-care-plans.md` (Guide A).
 - **Layout:** cover, at a glance, six topic pages, a side-by-side table and the last page. Ten pages.
-- **What's new:** each page now says what the law or national guidance tells you to expect, before the questions. The questions are mostly the ones already in the guide.
+- **What's new:** each page now says what national guidance suggests you can expect, before the questions. The questions are mostly the ones already in the guide.
 
 ---
 
@@ -12,7 +12,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Title:** Questions worth asking any care provider
 
-**Subtitle:** A checklist to take into every conversation, so you can compare providers fairly and feel sure of your choice.
+**Subtitle:** A checklist to take into every conversation, so you can compare providers side by side.
 
 **Foot:** A care guide for families. Free to print and keep.
 
@@ -74,9 +74,9 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **What to expect**
 
-- **Half an hour or more.** National guidance says visits shorter than half an hour should only happen if the person knows the carer, the visit is part of a wider package of care, and there's enough time for a specific task or a check that someone is safe and well.
+- **Enough time.** National guidance says very short visits should only be used in certain situations. Ask why, if you're offered one.
 - **Time to talk.** The same guidance says visits should leave enough time to talk to the person, and enough travel time between appointments.
-- **Paid travel.** Under minimum wage rules, a care worker's travel from one client to the next counts as working time.
+- **Paid travel.** Ask whether carers are paid for travelling from one person to the next. GOV.UK explains the rules on working time.
 
 **Questions to ask**
 
@@ -99,9 +99,9 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **What to expect**
 
-- **Checks on every carer.** By law a provider must hold proof of identity, a criminal record check, a full work history and evidence of conduct in earlier care jobs for each care worker.
-- **Supervision.** National guidance says care workers should be supervised, and watched at work, at least every three months.
-- **A review.** The same guidance says the plan should be reviewed within six weeks of care starting, then at least once a year.
+- **Checks on every carer.** Registered providers should check each care worker's identity, criminal record and work history. Ask how they do it.
+- **Supervision.** National guidance says care workers should be supervised and watched at work regularly. Ask how often.
+- **A review.** The same guidance says the plan should be reviewed soon after care starts, then regularly.
 
 **Questions to ask**
 
@@ -126,8 +126,8 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 **What to expect**
 
 - **A plan for missed visits.** National guidance says providers should have plans for missed visits, and that carers should ring if they'll be late or can't come.
-- **A way to complain.** By law every registered provider must have a system for receiving, recording and responding to complaints. The regulator's guidance says your care must not be affected because you complained.
-- **Somewhere to take it.** The Local Government and Social Care Ombudsman looks at complaints about care, including care you pay for yourself. It's free: 0300 061 0614.
+- **A way to complain.** Registered providers should have a system for receiving, recording and responding to complaints. The regulator's guidance says your care shouldn't be affected because you complained.
+- **Somewhere to take it.** The Local Government and Social Care Ombudsman can look at complaints about care, including care you pay for yourself. Ask whether it can look at yours: 0300 061 0614.
 
 **Questions to ask**
 
@@ -146,14 +146,14 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Number and title:** 05 Quality and inspection
 
-**Opening:** Care at home in England is regulated and inspected by the Care Quality Commission (CQC).
+**Opening:** Companies that provide personal care at home in England are regulated by the Care Quality Commission (CQC).
 
 **What to expect**
 
-- **Registration.** Any company providing personal care, such as help with washing and dressing, must be registered with the CQC.
-- **Four ratings.** Outstanding, good, requires improvement or inadequate. A provider that has been rated must show its latest rating, with the date, on its website.
+- **Registration.** Any company providing personal care, such as help with washing and dressing, usually has to be registered with the CQC. You can check at cqc.org.uk.
+- **Four ratings.** Outstanding, good, requires improvement or inadequate. A provider that has been rated should show its latest rating on its website.
 - **Look at the date.** Some ratings are several years old, and some newer services haven't been rated yet.
-- **Agency or introduction.** A company that only introduces you to a carer, and then steps back, isn't regulated by the CQC. Nor is a carer you employ yourself.
+- **Agency or introduction.** A company that only introduces you to a carer, and then steps back, may not be regulated by the CQC. The same goes for a carer you employ yourself. Ask the CQC if you're not sure.
 
 **Questions to ask**
 
@@ -177,7 +177,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 **What to expect**
 
 - **A clear price list.** The NHS says an agency should be able to give you one if you're paying for yourself.
-- **What you're told counts.** Under consumer law, what a company tells you about its service before you agree can form part of the contract. Ask for it in writing.
+- **In writing.** Ask for what you've been told in writing before you agree. Citizens Advice can help with questions about a contract.
 
 **Questions to ask**
 
@@ -188,7 +188,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 - How often will we be invoiced, and how do we pay?
 - Can we read the contract before we agree to anything?
 
-**Tip:** Ask each provider to price the same week of care. It's the fairest way to compare.
+**Tip:** Ask each provider to price the same week of care. It makes them easier to compare.
 
 **To think about (band):** What would a usual week of care look like?
 
@@ -224,7 +224,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points** (all five are already on the site and in the current guide)
 
-- You have the same small team of carers, matched to you, who know you and your care plan.
+- It's always carers you know. We do our best to keep to the same small team, matched to you, who know your care plan.
 - Visits are at least an hour, so there's time to do things properly and to talk.
 - Visit times are planned around you: your routine, your mornings and your bedtime.
 - Our carers are paid for their travel time and mileage, so they aren't rushing between visits.
@@ -232,9 +232,13 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Closing panel:** unchanged.
 
+**Small print:** This guide is general information, not advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
+
 **Sources line:** NICE guideline NG21, home care for older people; the Health and Social Care Act 2008 (Regulated Activities) Regulations 2014; Care Quality Commission; GOV.UK, minimum wage and working hours; Local Government and Social Care Ombudsman; Kent County Council.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

@@ -337,11 +337,23 @@
    standard centred width it ran to three centred lines; the same measure the
    service pages give this text (.svc-steps) sets it in two. */
 .home-steps .ccs-head--center {
-	max-width: 58rem;
+	max-width: 64rem;
 }
 
 .home-steps .ccs-head--center .ccs-lede {
-	max-width: 52rem;
+	max-width: 64rem;
+}
+
+/* Too narrow for two lines: left, as every centred head is below 900px. */
+@media (max-width: 1099px) {
+	.home-steps .ccs-head--center {
+		margin-inline: 0;
+		text-align: left;
+	}
+
+	.home-steps .ccs-head--center .ccs-lede {
+		margin-inline: 0;
+	}
 }
 
 .ccs-steps {

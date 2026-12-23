@@ -200,6 +200,16 @@ SEO Premium, usable on other sites. It lives beside the theme in
   and the route strip below it. Same photo, scrim and copy.)
 - **Never invent claims, numbers, reviews or ratings.** CQC facts come from
   cqc.org.uk.
+- **Never certain, always signposted** (client, 22 Dec 2026). Funding,
+  benefits, assessments, health and legal wording is a suggestion ("may",
+  "it's worth asking") that names who to ask: the council, the NHS, GOV.UK or a
+  GP. No figures that go out of date (benefit rates, savings limits) and no
+  service promises such as "never delayed" or "safest". Close with
+  `ccs_check_note()`. Keep 999 and NHS 111 advice as it is.
+- **Always carers they know** (client, 22 Dec 2026), on every service and area.
+  The team itself is "we do our best to keep to the same small team". Never
+  promise one named person or the same person at every visit, and never single
+  out a service or say clients "like" some carers (it reads as favouritism).
 - **New copy:** no em dashes, sentence case, and the main call-to-action label
   is "Book a free consultation". Editor content belongs to the client:
   flag problems in it, don't silently rewrite it.

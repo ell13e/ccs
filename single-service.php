@@ -141,7 +141,7 @@ while ( have_posts() ) :
 		// The general funding answer closes the list, unless the service has a funding question of its own (nursing care).
 		$ccs_svc_own_funding = (bool) preg_grep( '/\b(paid for|pay for)\b/i', wp_list_pluck( $ccs_svc_faqs, 'q' ) );
 		if ( ! $ccs_svc_own_funding ) {
-		$ccs_svc_faqs[] = array( 'q' => __( 'How can care be paid for?', 'ccs-wp-theme' ), 'a' => wpautop( esc_html__( 'Some people pay for their own care. Others have part or all of it paid by Kent County Council after a free needs assessment, or through Continuing Healthcare (CHC) when the main need is a health need. Our Costs page lists every rate, and we can talk the options through with you.', 'ccs-wp-theme' ) ) );
+		$ccs_svc_faqs[] = array( 'q' => __( 'How can care be paid for?', 'ccs-wp-theme' ), 'a' => wpautop( esc_html__( 'Some people pay for their own care. Others may get help from their council, or through Continuing Healthcare (CHC), which is funding from the NHS. The council or the NHS decides, so it’s worth asking them what you might qualify for. Our Costs page lists every rate.', 'ccs-wp-theme' ) ) );
 		}
 	}
 	// No questions of its own in the editor: the built-in plain-English set for this kind of care (inc/service-guides.php).
@@ -334,6 +334,7 @@ while ( have_posts() ) :
 				}
 				get_template_part( 'template-parts/num-acc', null, array( 'items' => $ccs_svc_faq_items, 'name' => 'service-faq' ) );
 				?>
+				<p class="check-note"><?php echo ccs_check_note(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ccs_check_note(). ?></p>
 			</div>
 		</section>
 	<?php endif; ?>

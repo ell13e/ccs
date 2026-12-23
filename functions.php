@@ -65,10 +65,6 @@ require_once THEME_DIR . '/inc/care-finder.php';
 require_once THEME_DIR . '/inc/care-finder-email.php';
 require_once THEME_DIR . '/inc/care-finder-followups.php';
 require_once THEME_DIR . '/inc/care-chat.php';
-require_once THEME_DIR . '/inc/care-guide-bold.php';
-require_once THEME_DIR . '/inc/care-guide-pages.php';
-require_once THEME_DIR . '/inc/care-guide-sheets.php';
-require_once THEME_DIR . '/inc/care-guide-booklets.php';
 require_once THEME_DIR . '/inc/internal-links.php';
 require_once THEME_DIR . '/inc/forms.php';
 require_once THEME_DIR . '/inc/content-updates.php';
@@ -76,6 +72,7 @@ require_once THEME_DIR . '/inc/old-site-redirects.php';
 require_once THEME_DIR . '/inc/seo-bridge.php';
 require_once THEME_DIR . '/inc/coming-soon.php';
 require_once THEME_DIR . '/inc/care-guides-off.php';
+require_once THEME_DIR . '/inc/short-addresses.php';
 require_once THEME_DIR . '/inc/content-sections.php';
 
 /**

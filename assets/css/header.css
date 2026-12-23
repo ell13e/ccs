@@ -1549,9 +1549,12 @@ body.ccs-mobile-nav-open::before {
 	color: var(--color-primary);
 }
 
+/* No rule above the two practical links (client, 22 Dec 2026: "is the hairline
+   necessary"). It sat 16px above "Costs and funding" while every other gap in
+   the list was 30px, so the block looked lopsided. Space and the plum colour
+   set the pair apart. */
 #mobile-navigation .nav-mega--services > .sub-menu > :not(.nav-secondary) + .nav-secondary {
 	margin-top: var(--space-xs);
-	border-top: 1px solid var(--color-hairline);
 }
 
 /* Phone menu tidy (client, Nov 2026: "what is this"). The open list is
@@ -1614,6 +1617,48 @@ body.ccs-mobile-nav-open::before {
 	background: transparent;
 	color: var(--color-primary);
 	font-weight: var(--font-weight-medium);
+}
+
+/* Phone menu, "Our services" (client, 22 Dec 2026). It now follows the Areas
+   section, which she pointed to as the pattern: the overview link and every
+   row start one step in from the section title, in the same size and weight.
+   "Types of care" and "Conditions we support" are plain rows like
+   "Maidstone" (they were serif, then bold, and looked more important than
+   "Our services" itself). The services that belong to each are stepped in
+   once more beneath it, which is what shows the grouping.
+   The tint on a row is for a mouse only: on a phone it stuck after a tap and
+   read as a selected bar. Keyboard focus keeps it. */
+#mobile-navigation .nav-mega--services > .sub-menu > .nav-heading > .mobile-menu-link {
+	min-height: 2.75rem;
+	padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-lg);
+	font-family: var(--font-family-body);
+	font-size: var(--text-sm);
+	font-weight: var(--font-weight-medium);
+	color: var(--color-text);
+}
+
+#mobile-navigation .nav-mega--services > .sub-menu > [class*="nav-col-"] > a {
+	padding-left: calc(var(--space-lg) + var(--space-md));
+	color: var(--color-ink-soft, var(--color-text));
+}
+
+#mobile-navigation .nav-mega--services > .sub-menu > .nav-secondary > a {
+	padding-left: var(--space-lg);
+}
+
+/* "Types of care" starts with a T, whose bar reaches the very edge of its
+   letter space, where the round O of "Our services overview" above it sits
+   0.65px in. The boxes line up; the ink did not (client, 22 Dec 2026: "why not
+   lined up properly"). This nudge matches the ink. If the label's first
+   letter changes, remove it. */
+#mobile-navigation .nav-mega--services > .sub-menu > .nav-heading--everyday > .mobile-menu-link {
+	text-indent: 0.048em;
+}
+
+@media (hover: none) {
+	#mobile-navigation .sub-menu a:hover {
+		background: transparent;
+	}
 }
 
 /* =========================================================================
@@ -1808,12 +1853,34 @@ body.ccs-mobile-nav-open::before {
 
 /* "And more" under the conditions (client, Dec 2026): the list is not the
    limit. A quieter line than the conditions themselves (rule 8, level 4). */
-.nav-mega--services > .sub-menu > .nav-note > a {
+/* It is a sentence with one link in it, "get in touch", not a link itself
+   (client, 22 Dec 2026). On a phone it starts on the same edge as "Types of
+   care", not stepped in with the conditions. */
+.nav-mega--services > .sub-menu > .nav-note > .nav-note__text {
+	margin: 0;
+	padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-lg);
+	font-size: var(--text-sm);
+	line-height: 1.5;
 	font-style: italic;
 	color: var(--color-ink-soft);
 }
-.nav-mega--services > .sub-menu > .nav-note > a::before {
-	display: none;
+
+.nav-desktop .nav-mega--services > .sub-menu > .nav-note > .nav-note__text {
+	padding: 0.5rem 0.875rem; /* Starts on the same edge as the conditions above it. */
+}
+
+#mobile-navigation .nav-mega--services > .sub-menu > .nav-note > .nav-note__text a,
+.nav-mega--services > .sub-menu > .nav-note > .nav-note__text a {
+	display: inline;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	font: inherit;
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-primary);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
 }
 /* The note runs across both condition columns, under the list, instead of
    squeezing into the last one and wrapping onto three lines (client, 18 Dec

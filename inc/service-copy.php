@@ -63,11 +63,11 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Flexible visiting schedules',
-								'Pay only for the hours of support you actually need.',
+								'Visits planned around the support you want.',
 							),
 							array(
 								'Regulated peace of mind',
-								'As the CQC outlines, any agency providing personal care in a person’s own home in England is legally required to register with and be inspected by the Care Quality Commission.',
+								'We’re registered with the Care Quality Commission (CQC), the independent regulator of care services in England.',
 							),
 						),
 					),
@@ -86,7 +86,7 @@ function ccs_service_copy( $slug ) {
 					),
 					array(
 						'Can domiciliary care be increased if my needs change?',
-						'Absolutely. We review your care plan regularly and can scale up visits or transition to overnight or continuous care seamlessly.',
+						'Usually, yes. We review your care plan with you, and can talk through more visits, overnight care or continuous care.',
 					),
 				),
 			),
@@ -95,7 +95,7 @@ function ccs_service_copy( $slug ) {
 				'intro' => array(
 					// Answers the search first (SEO map, Nov 2026: "what is respite care" is searched 1k–10k times a month). Client approved 30 Nov 2026.
 					'Respite care means someone steps in for a while, so the person who usually provides care can take a break.',
-					'Caring for a loved one is deeply rewarding, but it can also be exhausting. Taking time to rest isn’t selfish, it is essential for your own health and for the person you care for.',
+					'Caring for a loved one is deeply rewarding, but it can also be exhausting. Taking time to rest isn’t selfish, and it may help you both.',
 				),
 				'sections' => array(
 					array(
@@ -124,7 +124,7 @@ function ccs_service_copy( $slug ) {
 					),
 					array(
 						'Can I get help paying for respite care?',
-						'You are entitled to a free carer’s assessment from your local council, which can identify funding or Direct Payments to help cover respite breaks.',
+						'You may be able to. It’s worth asking your local council about a carer’s assessment, and what help it offers with breaks.',
 					),
 				),
 			),
@@ -160,7 +160,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'How do you match companions?',
-						'During your free assessment, we learn about your personality, hobbies, and background so we can introduce someone you will genuinely enjoy spending time with.',
+						'During your free assessment, we learn about your personality, hobbies, and background so we can introduce someone we think you’ll enjoy spending time with.',
 					),
 					array(
 						'Can companionship be combined with housework?',
@@ -169,10 +169,10 @@ function ccs_service_copy( $slug ) {
 				),
 			),
 			'overnight-care' => array(
-				'title' => 'Safe, Reassuring Overnight Care at Home',
+				'title' => 'Reassuring Overnight Care at Home',
 				'intro' => array(
-					'Night-time can be the most anxious period for people with care needs and their families, whether due to mobility difficulties, confusion, medication schedules, or the fear of falling. Our overnight care service ensures skilled support is right there whenever it is needed.',
-					'Overnight care at home helps people remain safely in their own surroundings through the night while giving family carers uninterrupted, restorative rest. Macmillan Cancer Support has advice for carers on <a href="https://www.macmillan.org.uk/cancer-information-and-support/supporting-someone/practical-support-for-carers/taking-a-break-from-caring">taking a break from caring</a>.',
+					'Night-time can be the most anxious period for people with care needs and their families, whether due to mobility difficulties, confusion, medication schedules, or the fear of falling. With overnight care, a carer is in the home if help is needed.',
+					'It can help someone stay in their own surroundings through the night, while family get a chance to rest. Macmillan Cancer Support has advice for carers on <a href="https://www.macmillan.org.uk/cancer-information-and-support/supporting-someone/practical-support-for-carers/taking-a-break-from-caring">taking a break from caring</a>.',
 				),
 				'sections' => array(
 					array(
@@ -185,7 +185,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Waking Night Care',
-								'A care worker stays awake and alert all night. This is for people who need help more than twice a night, or someone awake with them throughout: regular repositioning, frequent personal care, time-critical medication, or supervision due to dementia or complex clinical needs.',
+								'A care worker stays awake and alert all night. This may suit people who need help more than twice a night, or someone awake with them throughout: regular repositioning, frequent personal care, time-critical medication, or supervision due to dementia or complex clinical needs.',
 							),
 						),
 					),
@@ -217,7 +217,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Couples care',
-								'Continuous care is often more cost-effective, and far less disruptive, than two residential care home places, allowing couples to stay together at home.',
+								'Continuous care can support two people together, so couples may be able to stay at home.',
 							),
 						),
 					),
@@ -230,7 +230,7 @@ function ccs_service_copy( $slug ) {
 					// Client, 18 Dec 2026 (docs/drafts/2026-12-costs-livein-casey.md). We do not offer live-in care.
 					array(
 						'What’s the difference between 24-hour care and live-in care?',
-						'They sound alike, but they work very differently. With 24-hour care, a small team of carers takes turns in shifts, so someone is awake and with you at every hour of the day and night. Every hour is covered and paid, which is why it costs more. This is the care we provide. With live-in care, one carer moves into the home for a week or more. They aren’t working all 24 hours: they work for part of each day, around your routine, and need a proper break each day and a full night’s sleep. The family provides a private bedroom and usually meals. We don’t offer live-in care. If someone needs help several times a night, or needs someone awake with them, live-in care on its own usually isn’t enough, and shifts or a waking night carer are safer. We’re happy to talk it through with you, even if what you need turns out to be something we don’t provide.',
+						'They sound alike, but they work very differently. With 24-hour care, a small team of carers takes turns in shifts, so someone is with you day and night. At night they can stay awake, or sleep in your home and get up if you need them. Every shift is paid, which is why it can cost more. This is the care we provide. With live-in care, one carer moves into the home for a week or more. They aren’t working all 24 hours: they work for part of each day, around your routine, and need a proper break each day and a full night’s sleep. The family provides a private bedroom and usually meals. We don’t offer live-in care. Which suits you depends on the help needed, and a GP or social worker can advise. We’re happy to talk it through with you, even if what you need turns out to be something we don’t provide.',
 					),
 				),
 			),
@@ -243,7 +243,7 @@ function ccs_service_copy( $slug ) {
 					array(
 						'heading' => 'Working Together Around You',
 						'paras' => array(
-							'Following Macmillan best practice, our specially trained care workers work closely with your GP, district nurses, occupational therapists, and local hospice team, and follow the care and medication they prescribe:',
+							'Our specially trained care workers work closely with your GP, district nurses, occupational therapists, and local hospice team, and follow the care and medication they prescribe:',
 						),
 						'items' => array(
 							array(
@@ -268,7 +268,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'Is palliative care only for the final days of life?',
-						'No. Palliative care can begin months or even years before the end of life to help manage symptoms and maintain quality of life.',
+						'Not necessarily. It may begin much earlier. Your GP or hospice team can explain what it could mean for you.',
 					),
 					array(
 						// Dec 2026: replaced "Can palliative care be arranged quickly?" (no fast-track promise).
@@ -316,7 +316,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'Can I request a female or male care worker?',
-						'Yes. Your comfort comes first, and we always respect your gender preferences for personal care.',
+						'Yes. Tell us what you’d prefer, and we’ll do our best to match it.',
 					),
 					array(
 						'Are your care workers trained in safe moving and handling?',
@@ -327,22 +327,22 @@ function ccs_service_copy( $slug ) {
 			'elderly-care' => array(
 				'title' => 'Empowering Elderly Care in the Comfort of Home',
 				'intro' => array(
-					'Growing older shouldn’t mean giving up your independence or leaving the home where your memories live. Our elderly care services are designed to support older adults to stay safe, active, and fulfilled on their own terms.',
+					'Growing older shouldn’t mean giving up your independence or leaving the home where your memories live. Our elderly care services are designed to help older adults stay active and do things on their own terms.',
 				),
 				'sections' => array(
 					array(
 						'heading' => 'Tailored to Your Stage of Life',
 						'paras' => array(
-							'We never take a one-size-fits-all approach. Whether you need a little help with heavier chores, mobility reassurance to prevent falls, or more comprehensive daily care, we build a plan that promotes your strengths:',
+							'We never take a one-size-fits-all approach. Whether you need a little help with heavier chores, reassurance moving around, or more comprehensive daily care, we build a plan that promotes your strengths:',
 						),
 						'items' => array(
 							array(
-								'Fall prevention and mobility support',
+								'Support with moving around',
 								'Safe transfers, home hazard awareness, and gentle encouragement to stay active.',
 							),
 							array(
 								'Nutrition and wellbeing',
-								'Freshly prepared meals, hydration reminders, and prescription management.',
+								'Freshly prepared meals, reminders to drink, and medication prompts.',
 							),
 							array(
 								'Social connection',
@@ -351,9 +351,9 @@ function ccs_service_copy( $slug ) {
 						),
 					),
 					array(
-						'heading' => 'Know Your Rights to Support',
+						'heading' => 'Help From Your Council',
 						'paras' => array(
-							'Both <a href="https://www.ageuk.org.uk/information-advice/care/arranging-care/care-needs-assessment/">Age UK</a> and <a href="https://www.nhs.uk/social-care-and-support/help-from-social-services-and-charities/getting-a-needs-assessment/">the NHS</a> recommend starting with a free local authority care needs assessment to identify what practical support, home adaptations, or care visits will best support your independence. We can support you privately alongside council services or as your primary care provider.',
+							'Both <a href="https://www.ageuk.org.uk/information-advice/care/arranging-care/care-needs-assessment/">Age UK</a> and <a href="https://www.nhs.uk/social-care-and-support/help-from-social-services-and-charities/getting-a-needs-assessment/">the NHS</a> suggest asking your council about a care needs assessment. The council can tell you how it works and what help may be available. We can support you alongside council services, or on our own.',
 						),
 						'items' => array(),
 					),
@@ -361,11 +361,11 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'My parent is reluctant to accept help, how do we start?',
-						'Many families start with light companionship or housekeeping visits once a week so trust builds naturally before introducing personal care.',
+						'Some families start with a weekly visit for company or housework, so trust can build first. If you’re worried about their health or safety, a GP or the council can advise.',
 					),
 					array(
 						'Can family members stay updated on visits?',
-						'Yes. With your loved one’s consent, we provide clear communication and regular care plan updates for complete peace of mind.',
+						'Yes. With your loved one’s consent, we provide clear communication and regular care plan updates.',
 					),
 				),
 			),
@@ -381,7 +381,7 @@ function ccs_service_copy( $slug ) {
 						'items' => array(
 							array(
 								'Small, consistent care teams',
-								'Familiar faces who notice subtle changes in health or mood early.',
+								'Familiar faces who get to know what’s usual for you.',
 							),
 							array(
 								'Seamless scaling',
@@ -397,7 +397,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'What happens if my needs become more complex over time?',
-						'Because we offer everything from everyday visiting care to specialist condition-led and continuous care, you can stay with the same trusted provider.',
+						'Because we offer everything from everyday visiting care to specialist condition-led and continuous care, you may be able to stay with us as things change. We’d talk it through with you first.',
 					),
 					array(
 						'How often is my care plan reviewed?',
@@ -452,7 +452,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'Can I use Direct Payments or a Personal Health Budget?',
-						'Yes. Many of our younger adult clients fund their support through local authority Direct Payments, NHS Personal Health Budgets, or Access to Work.',
+						'You may be able to. Ask the council or NHS team that arranges it what it can be used for. For help at work, see Access to Work on GOV.UK.',
 					),
 					array(
 						'Can I choose who supports me?',
@@ -463,7 +463,7 @@ function ccs_service_copy( $slug ) {
 			'complex-care' => array(
 				'title' => 'Clinically Led Complex Care in Your Own Home',
 				'intro' => array(
-					'Living with a complex medical condition shouldn’t mean spending your life in a hospital ward or institutional setting. Our complex care service brings high-acuity, clinically overseen support directly into your home, enabling you to live safely and comfortably with your family.',
+					'Living with a complex medical condition shouldn’t mean spending your life in a hospital ward or institutional setting. Our complex care service brings high-acuity, clinically overseen support directly into your home, so you can be at home with your family.',
 				),
 				'sections' => array(
 					array(
@@ -510,7 +510,7 @@ function ccs_service_copy( $slug ) {
 					),
 					array(
 						'Can complex care be funded through Continuing Healthcare (CHC)?',
-						'Many clients with complex, ongoing clinical needs qualify for CHC funding or a Personal Health Budget. We can guide you through the process.',
+						'It may be. The NHS decides after an assessment, and not everyone qualifies. Your GP, nurse or social worker is the best person to ask.',
 					),
 				),
 			),
@@ -554,7 +554,7 @@ function ccs_service_copy( $slug ) {
 			'dementia-care' => array(
 				'title' => 'Specialist Dementia Care in Familiar Surroundings',
 				'intro' => array(
-					'For someone living with dementia or Alzheimer’s, familiar surroundings, cherished belongings, and predictable routines provide vital comfort and reassurance. Moving into an unfamiliar environment can increase distress, which is why staying at home with specialist support makes such a difference.',
+					'For someone living with dementia or Alzheimer’s, familiar surroundings, cherished belongings and predictable routines can be a comfort. Support at home can help keep those things in place.',
 				),
 				'sections' => array(
 					array(
@@ -563,7 +563,7 @@ function ccs_service_copy( $slug ) {
 						'items' => array(
 							array(
 								'Consistency of faces',
-								'A small, dedicated team of dementia-trained care workers to reduce confusion and build trust.',
+								'A small, dedicated team of dementia-trained care workers, so faces become familiar.',
 							),
 							array(
 								'Calm, reassuring routines',
@@ -575,7 +575,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Home safety & wandering support',
-								'Practical environmental tips and overnight supervision where needed.',
+								'Someone there overnight, where that’s part of the care plan.',
 							),
 						),
 					),
@@ -583,7 +583,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'What if my loved one becomes anxious or refuses care?',
-						'Our dementia-trained care workers use calm validation, distraction, and unhurried communication techniques to gently reduce distress.',
+						'Our dementia-trained care workers use calm validation, distraction, and unhurried communication techniques to help someone feel calmer. If the changes are new or worrying, speak to their GP.',
 					),
 					array(
 						'Do you support all types of dementia?',
@@ -614,8 +614,8 @@ function ccs_service_copy( $slug ) {
 								'Supporting individuals experiencing aphasia or speech difficulties without rushing.',
 							),
 							array(
-								'Secondary prevention',
-								'Reliable medication prompts and nutritious meal preparation (including modified diets if advised by a speech and language therapist).',
+								'Medication and meals',
+								'Medication prompts and nutritious meal preparation (including modified diets if advised by a speech and language therapist).',
 							),
 						),
 					),
@@ -623,11 +623,11 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'Can care start the day my loved one leaves hospital?',
-						'We will do our best to make that happen. We speak to the hospital discharge coordinators directly, so that support can be ready at home.',
+						'It depends on finding the right carers, so tell us as early as you can. We can speak to the hospital discharge team, and the ward can tell you what other help may be available.',
 					),
 					array(
 						'Can we reduce care hours as recovery progresses?',
-						'Absolutely. Our goal is to help you regain as much independence as possible and adjust your care plan as you get stronger.',
+						'Usually, yes. We review your care plan with you as things change, and your stroke team can advise on your recovery.',
 					),
 				),
 			),
@@ -643,11 +643,11 @@ function ccs_service_copy( $slug ) {
 						'items' => array(
 							array(
 								'Time-critical medication support',
-								'Parkinson’s medication works best taken at the times prescribed, so visits are planned around those times.',
+								'We plan visits around the times your medication is prescribed.',
 							),
 							array(
-								'Fall prevention and mobility',
-								'Patient assistance with freezing episodes, transfers, and using living aids safely.',
+								'Moving around',
+								'Patient assistance with freezing episodes, transfers and living aids.',
 							),
 							array(
 								'Swallowing and nutrition',
@@ -655,7 +655,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Emotional wellbeing',
-								'Companionship and encouragement to stay active and engaged, helping combat anxiety or low mood.',
+								'Companionship and encouragement to stay active and do things you enjoy.',
 							),
 						),
 					),
@@ -663,7 +663,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'Can visit times be matched strictly to medication schedules?',
-						'Yes. We prioritise time-critical medication calls in our scheduling so doses are never delayed.',
+						'We plan visits around medication times as closely as we can. Ask your Parkinson’s nurse or pharmacist what to do if a dose is ever late.',
 					),
 					array(
 						'Do you work alongside Parkinson’s Nurse Specialists?',
@@ -684,7 +684,7 @@ function ccs_service_copy( $slug ) {
 						'items' => array(
 							array(
 								'During treatment',
-								'Managing fatigue, preparing gentle meals when appetite is low, keeping the house tidy, and attending hospital appointments.',
+								'Help on tired days, preparing gentle meals when appetite is low, keeping the house tidy, and attending hospital appointments.',
 							),
 							array(
 								'Personal care and comfort',
@@ -696,7 +696,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Palliative care',
-								'Help looking into NHS Continuing Healthcare (CHC) funding, if and when it is needed.',
+								'Care that can carry on if your needs change. Your GP or nurse can tell you about NHS funding.',
 							),
 						),
 					),
@@ -708,14 +708,14 @@ function ccs_service_copy( $slug ) {
 					),
 					array(
 						'Are your care workers trained in infection control?',
-						'Yes. Strict infection prevention and hygiene protocols are followed at every visit to protect immunocompromised clients.',
+						'Yes. Our carers are trained in infection prevention and follow our hygiene procedures. Your cancer team can advise on any extra precautions.',
 					),
 				),
 			),
 			'nursing-care' => array(
 				'title' => 'Clinically Overseen Nursing Care at Home',
 				'intro' => array(
-					'When a health condition requires clinical skill alongside daily personal care, having registered nursing oversight at home provides essential safety and reassurance.',
+					'When a health condition requires clinical skill alongside daily personal care, having registered nursing oversight at home can be reassuring.',
 				),
 				'sections' => array(
 					array(
@@ -741,12 +741,12 @@ function ccs_service_copy( $slug ) {
 					),
 					array(
 						'How do I know if I need nursing care or personal care?',
-						'Our free care assessment will evaluate your clinical and daily needs and clearly advise on the safest level of support.',
+						'We can talk through what help you’re looking for in a free consultation. For advice on your health needs, ask your GP or nurse.',
 					),
 					// One funding question (client, Nov 2026: "combine?"). It joins what was a section of its own, "Understanding NHS funding for nursing care", to the general answer every service page ends on, which this replaces here. Same facts as both.
 					array(
 						'How can nursing care be paid for?',
-						'If you have a complex primary health need, Continuing Healthcare (CHC) can fund a complete package of nursing and personal care in your own home, free at the point of delivery. It’s funding from the NHS, decided by an assessment. Otherwise some people pay for their own care, and others have part or all of it paid by Kent County Council after a free needs assessment. Our Costs page lists every rate, and we can talk the options through with you.',
+						'Some people with complex health needs may get funding from the NHS through Continuing Healthcare (CHC). The NHS decides this after an assessment, so ask your GP, nurse or social worker. Your council can tell you whether it may help with other care. Our Costs page lists every rate.',
 					),
 				),
 			),
@@ -764,7 +764,7 @@ function ccs_service_copy( $slug ) {
 						'items' => array(
 							array(
 								'Safe mobility and posture',
-								'Expert use of hoists, standing frames, wheelchairs, and splints.',
+								'Help with hoists, standing frames, wheelchairs, and splints.',
 							),
 							array(
 								'Communication',
@@ -784,7 +784,7 @@ function ccs_service_copy( $slug ) {
 				'faqs' => array(
 					array(
 						'Do you support adults transitioning from children’s services?',
-						'Yes. We work closely with young adults and their families to make the transition into adult independent living smooth and empowering.',
+						'Yes. We work closely with young adults and their families to support the move into adult life.',
 					),
 					array(
 						'Will my care team be trained on my specific mobility equipment?',
@@ -795,7 +795,7 @@ function ccs_service_copy( $slug ) {
 			'spinal-injury-care' => array(
 				'title' => 'Specialist Spinal Injury Care for Active Living at Home',
 				'intro' => array(
-					'Returning home after a spinal cord injury (SCI) requires both clinical precision and a positive, enabling mindset. Our specialist spinal injury teams give you the clinical safety you need so you can focus on living an active, independent life.',
+					'Returning home after a spinal cord injury (SCI) requires both clinical precision and a positive, enabling mindset. Our specialist spinal injury teams give you trained support, so you can focus on living an active, independent life.',
 				),
 				'sections' => array(
 					array(
@@ -811,7 +811,7 @@ function ccs_service_copy( $slug ) {
 							array(
 								'Autonomic dysreflexia',
 								// Client, Dec 2026: named as a condition we support, so said in plain words here.
-								'A sudden, dangerous rise in blood pressure that can happen with a spinal injury at chest level or above. Your carers learn your usual triggers and your own plan for an episode, spot the early signs, and act on the plan straight away.',
+								'Your carers learn your usual triggers and the plan your clinical team has set for an episode, and follow it. Your spinal team can explain the condition and its signs.',
 							),
 							array(
 								'Skin integrity and positioning',
@@ -847,11 +847,11 @@ function ccs_service_copy( $slug ) {
 						'items' => array(
 							array(
 								'Structured daily routines',
-								'Your rehabilitation team plans your routines; we help you follow them each day, with gentle prompting and memory strategies to reduce cognitive overload.',
+								'Your rehabilitation team plans your routines; we help you follow them each day, with gentle prompting and memory strategies.',
 							),
 							array(
 								'Fatigue management',
-								'Pacing daily activities so you can achieve your goals without burning out.',
+								'Pacing the day around your energy, in line with your rehabilitation team’s advice.',
 							),
 							array(
 								'Community reintegration',
@@ -859,7 +859,7 @@ function ccs_service_copy( $slug ) {
 							),
 							array(
 								'Rehab teamwork',
-								'Working hand-in-hand with neuro-physiotherapists, occupational therapists, neuropsychologists, case managers and any other multidisciplinary teams, to help you get as close as you can to life before your injury.',
+								'Working hand-in-hand with neuro-physiotherapists, occupational therapists, neuropsychologists, case managers and any other multidisciplinary teams, to support the goals you’ve set.',
 							),
 						),
 					),

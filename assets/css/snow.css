@@ -36,13 +36,15 @@
 	visibility: visible;
 }
 
-/* Less snow and Pause snow: quiet secondaries (rule 8: never filled
-   buttons), 44px tall (rule 14), side by side in the bottom-left corner; the
-   phone button has the bottom-right. */
+/* Less snow and Pause snow: two small circles, quiet (rule 8: never filled
+   buttons), 44px (rule 14), side by side in the bottom-left corner; the phone
+   button has the bottom-right. Icons at every width (client, 22 Dec 2026): as
+   words they sat over the text and buttons in the page. The words are still
+   there for screen readers, and show as a tooltip on hover. */
 .snow-controls {
 	position: fixed;
-	bottom: var(--space-lg);
-	left: var(--space-lg);
+	bottom: var(--float-edge);
+	left: var(--float-edge);
 	z-index: var(--z-overlay);
 	display: flex;
 	gap: var(--space-xs, 0.5rem);
@@ -55,21 +57,21 @@
 .snow-toggle {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
 	min-height: 2.75rem;
-	padding: 0 var(--space-md);
+	padding: 0;
 	border: 1px solid var(--color-hairline-strong);
 	border-radius: 999px;
 	background: var(--color-background);
 	box-shadow: var(--shadow-card);
-	color: var(--color-ink);
+	color: var(--color-primary);
 	font: inherit;
-	font-size: var(--text-sm);
 	cursor: pointer;
 }
 
 .snow-toggle:hover {
 	border-color: var(--color-primary);
-	color: var(--color-primary);
 }
 
 .snow-toggle:focus-visible {
@@ -86,4 +88,17 @@
 		bottom: var(--space-xl);
 		left: var(--space-xl);
 	}
+}
+
+.snow-toggle svg {
+	display: block;
+}
+
+.snow-toggle span {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }

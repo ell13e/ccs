@@ -197,6 +197,20 @@
    Back to top
    ============================================ */
 
+/* How far the floating buttons sit from the edge of the screen: close to it on
+   phones and tablets, where further in put them over the text (client, 22 Dec
+   2026). Used by every floating button (also components.css, care-chat.css,
+   snow.css). */
+:root {
+	--float-edge: var(--space-lg);
+}
+
+@media (max-width: 1023px) {
+	:root {
+		--float-edge: max(1rem, env(safe-area-inset-bottom, 0px));
+	}
+}
+
 /* A quiet circle with an arrow, not a purple pill reading "Back to top". The
    pill was the heaviest floating object on the page: on a phone it sat on top
    of body copy and buttons, stacked over the call button, so the one action
@@ -206,8 +220,8 @@
    comes from the button's aria-label, unchanged. */
 .back-to-top {
 	position: fixed;
-	bottom: var(--space-lg);
-	right: var(--space-lg);
+	bottom: var(--float-edge);
+	right: var(--float-edge);
 	z-index: var(--z-overlay);
 	display: flex;
 	align-items: center;
@@ -267,8 +281,8 @@
 .mobile-call-fab {
 	display: none;
 	position: fixed;
-	bottom: var(--space-lg);
-	right: var(--space-lg);
+	bottom: var(--float-edge);
+	right: var(--float-edge);
 	z-index: var(--z-overlay);
 	width: 56px;
 	height: 56px;
@@ -322,16 +336,14 @@
 @media (max-width: 767px) {
 	.mobile-call-fab {
 		display: flex;
-		bottom: var(--space-xl);
-		right: var(--space-xl);
 	}
 
 	/* Centred above the 56px call button: 44px wide, so inset 6px more. */
 	.back-to-top {
 		width: 44px;
 		height: 44px;
-		bottom: calc(var(--space-xl) + 56px + 0.75rem);
-		right: calc(var(--space-xl) + 6px);
+		bottom: calc(var(--float-edge) + 56px + 0.75rem);
+		right: calc(var(--float-edge) + 6px);
 	}
 }
 

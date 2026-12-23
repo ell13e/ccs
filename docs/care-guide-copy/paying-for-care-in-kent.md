@@ -3,7 +3,7 @@
 Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 - **Research notes:** `docs/research/care-guides/paying-for-care.md`.
-- **Figures are for April 2026 to March 2027.** Every figure marked (April) normally changes each April and must be checked again before any reprint after 6 April 2027.
+- **No figures that change.** Benefit rates, savings limits and fees were taken out on 23 December 2026, under Ellie's rule on wording. The guide says who to ask for the current ones.
 - **Layout:** cover, at a glance, six topic pages, a keeping-track table and the last page. Ten pages.
 - **This is general information.** The guide gives no advice on what any one person should do with their money, and says where to get that.
 
@@ -13,7 +13,7 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Title:** Paying for care in Kent
 
-**Subtitle:** How care at home is paid for, what you're entitled to ask for, and what's often missed.
+**Subtitle:** How care at home can be paid for, who to ask, and what's often missed.
 
 **Foot:** A care guide for families. Free to print and keep.
 
@@ -23,24 +23,24 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Heading:** At a glance
 
-**Opening:** Most people pay for some or all of their own care, and many use more than one route at once. The rules look complicated, but a few facts will get you started.
+**Opening:** Many people pay for some or all of their own care, and some use more than one route at once. The rules can change, and we can't say what you'll qualify for, so each page says who to ask.
 
 **Table**
 
 | Page | Where to look | What it is | Who to contact |
 |---|---|---|---|
 | 3 | **Help from the council** | A free assessment of the care you may need. | Kent County Council, 03000 41 61 61 |
-| 4 | **What the council charges** | What you pay depends on your savings and income. Your home isn't counted for care at home. | Kent County Council |
+| 4 | **What the council charges** | What you pay may depend on your savings and income. | Kent County Council |
 | 5 | **Paying for it yourself** | Arrange care yourself, or ask the council to arrange it. | The care company, or the council |
-| 6 | **Attendance Allowance** | A weekly benefit if you're over State Pension age. It isn't means-tested. | The helpline, 0800 731 0122 |
+| 6 | **Attendance Allowance** | A weekly benefit you may be able to claim if you're over State Pension age. | The helpline, 0800 731 0122 |
 | 7 | **Other help that's missed** | Pension Credit, money off council tax, and help for carers. | See the page |
-| 8 | **NHS Continuing Healthcare** | The NHS pays for all care when the main need is a health need. | The Kent service, 01634 335 095 |
+| 8 | **NHS Continuing Healthcare** | The NHS may pay for care when the main need is a health need. | The Kent service, 01634 335 095 |
 
 **Where to start**
 
 1. Ask Kent County Council for a free care needs assessment.
-2. Check Attendance Allowance. It isn't means-tested.
-3. If health needs are the main need, ask about NHS Continuing Healthcare.
+2. Ask about Attendance Allowance. GOV.UK explains who can claim.
+3. If health needs are the main need, it's worth asking about NHS Continuing Healthcare.
 
 **Tip:** Keep one folder for letters, assessments and decisions. You'll be asked for them more than once.
 
@@ -54,10 +54,10 @@ Draft for approval, 22 December 2026. Nothing here is in the guide yet.
 
 **Points**
 
-- **Who can ask.** You can refer yourself, a friend or a family member, or a professional such as a GP can refer you. The person must be over 18 and live in Kent, or be moving there.
-- **What happens next.** Kent says it will contact you within 6 weeks of an online referral.
-- **It's free whatever you have.** The assessment, and advice about your options, cost nothing, however much you have in savings.
-- **Your choices.** If you're eligible for help, you have a say in who provides your care. That can include a direct payment, which is money from the council to arrange it yourself.
+- **Who can ask.** You can refer yourself, a friend or a family member, or a professional such as a GP can refer you. Kent says the person must be over 18 and live in Kent, or be moving there.
+- **What happens next.** Ask when you're likely to hear back, and what to do if things get harder while you wait.
+- **It's free.** Kent doesn't charge for a care needs assessment, whatever your savings.
+- **Your choices.** If the council agrees you're eligible, ask what say you have in who provides your care. Ask too whether a direct payment, which is money to arrange care yourself, might suit you.
 
 **Who to contact**
 Kent County Council adult social care: 03000 41 61 61, Monday to Friday, 9am to 5pm. Email social.services@kent.gov.uk.
@@ -72,21 +72,21 @@ Kent County Council adult social care: 03000 41 61 61, Monday to Friday, 9am to 
 
 **Number and title:** 02 What the council charges
 
-**Big figure:** £23,250
-**Under it:** If you have savings over £23,250, you'll usually pay for all your own care. (April)
+**Large words:** Ask first
+**Under them:** The council can tell you the current savings limits, and how they apply to you.
 
-**Opening:** If the council arranges your care, what you pay depends on a financial assessment of your savings and income.
+**Opening:** If the council arranges your care, what you pay usually depends on a financial assessment of your savings and income.
 
 **Points**
 
-- **Your home.** For care in your own home, the value of the home you live in isn't counted. A second property is.
-- **Savings in between.** Savings under £14,250 are ignored. Between £14,250 and £23,250, the council counts £1 a week of income for every £250. (April)
-- **What you're left with.** The council must leave you enough to live on. For a single person over pension age that's £241.45 a week. (April)
-- **Couples.** Only the person who needs care is assessed. Half of any joint savings are counted.
-- **Benefits you could claim.** Kent works out your charge as if you were getting every benefit you're entitled to. So claim them.
-- **Extra costs of disability.** Kent allows £17 a week for these. If yours are higher, you can ask for more, with receipts.
+- **Your home.** For care in your own home, the home you live in isn't usually counted. Ask the council how that applies to you, and about any other property.
+- **Savings in between.** There's a lower and an upper limit. The council can explain what happens if your savings fall between them.
+- **What you're left with.** The council should leave you enough to live on. Ask what that means for you.
+- **Couples.** It's usually only the person who needs care who is assessed. Ask how joint savings are treated.
+- **Benefits you could claim.** The council may count benefits you could be getting but haven't claimed, so it's worth asking for a benefits check.
+- **Extra costs of disability.** Some extra costs can be taken into account. Keep receipts, and ask the council what counts.
 
-**Tip:** Giving money or property away to avoid care charges doesn't work. The council can still count it.
+**Tip:** Thinking of giving away money or property? Get independent advice first. The council may still count it.
 
 **To think about (band):** What savings and income would the council look at?
 
@@ -96,19 +96,19 @@ Kent County Council adult social care: 03000 41 61 61, Monday to Friday, 9am to 
 
 **Number and title:** 03 Paying for it yourself
 
-**Opening:** If your savings are over the limit, or you'd rather not have a financial assessment, you pay for your own care. You still have choices.
+**Opening:** If your savings are over the council's limit, or you'd rather not have a financial assessment, you'll usually pay for your own care. You still have choices.
 
 **Points**
 
 - **Arrange it yourself.** You can go straight to a care company. You don't have to go through the council.
-- **Or ask the council to arrange it.** You can ask Kent to arrange care at home for you even if you're paying. Kent charges for this: £393.26 to set up, then £176.45 a year. (April)
-- **You can still be assessed.** Paying for yourself doesn't stop you having a free needs assessment and advice.
-- **Before savings run down.** Contact the council about three months before you think your savings will fall below £23,250. Councils pay from the date you contact them, and don't pay back what you spent before.
+- **Or ask the council to arrange it.** You can ask Kent to arrange care at home for you even if you're paying. There's a charge, so ask what it is first.
+- **You can still be assessed.** You can ask for a free needs assessment even if you expect to pay for yourself.
+- **Before savings run down.** If your savings are falling, tell the council early. It may not be able to help with costs from before you contacted them.
 - **Advice on money.** MoneyHelper gives free guidance on paying for care: 0800 011 3797, Monday to Friday, 9am to 5pm. For regulated advice, the Society of Later Life Advisers lists advisers who specialise in care fees.
 
-**Tip:** Don't wait until savings have gone. The date you contact the council is the date that counts.
+**Tip:** It's worth asking before savings run low, not after.
 
-**To think about (band):** When might savings fall below the limit?
+**To think about (band):** What do we need to ask the council about savings?
 
 ---
 
@@ -120,16 +120,16 @@ Kent County Council adult social care: 03000 41 61 61, Monday to Friday, 9am to 
 
 **Points**
 
-- **It isn't means-tested.** What you earn, or have in savings, doesn't affect it.
-- **Two rates.** £76.70 a week if you need help during the day or at night. £114.60 a week if you need help day and night, or a medical professional has said you're nearing the end of life. (April)
-- **You don't need a carer.** You can claim even if nobody is looking after you.
-- **Six months.** You must usually have needed the help for at least six months.
+- **It isn't means-tested.** GOV.UK says what you earn, or have in savings, doesn't affect it.
+- **Two rates.** There's a lower and a higher rate. Which one you may get depends on the help you need, and GOV.UK lists both.
+- **You don't need a carer.** You may be able to claim even if nobody is looking after you.
+- **How long you've needed help.** There's usually a qualifying time. The helpline can tell you how it applies.
 - **It can lead to more.** It may mean extra Pension Credit, Housing Benefit or Council Tax Reduction.
 
 **Who to contact**
 Attendance Allowance helpline: 0800 731 0122, Monday to Friday, 8am to 6pm. Or apply online at gov.uk/attendance-allowance.
 
-**Tip:** If you ring for a form, the claim starts from the day you rang, as long as you send the form back within six weeks.
+**Tip:** If you ring for a form, ask what date the claim would start from, and when to send it back by.
 
 **To think about (band):** What help does the person need, by day and by night?
 
@@ -143,9 +143,9 @@ Attendance Allowance helpline: 0800 731 0122, Monday to Friday, 8am to 6pm. Or a
 
 **Points**
 
-- **Pension Credit.** Tops up a low income for people over State Pension age. People who get Attendance Allowance may get an extra amount. Claim line: 0800 99 1234, Monday to Friday, 8am to 6pm.
-- **Money off council tax.** Someone with a severe mental impairment, such as some people living with dementia, may not be counted for council tax. A doctor has to confirm it. Ask your borough or district council.
-- **If you're the carer.** Carer's Allowance is £86.45 a week if you care for someone for at least 35 hours a week and earn £204 a week or less. (April) Carer's Allowance Unit: 0800 731 0297.
+- **Pension Credit.** Tops up a low income for people over State Pension age. Ask whether Attendance Allowance would change what you get. Claim line: 0800 99 1234, Monday to Friday, 8am to 6pm.
+- **Money off council tax.** Someone with a severe mental impairment, such as some people living with dementia, may not be counted for council tax. Ask your borough or district council what they need from you.
+- **If you're the carer.** You may be able to claim Carer's Allowance. It depends on the hours you care and what you earn, and GOV.UK has the current rules. Carer's Allowance Unit: 0800 731 0297.
 - **Check first.** If you claim Carer's Allowance, the person you care for can lose some of their own benefits. Get advice before you claim.
 
 **Who can check for you**
@@ -161,22 +161,22 @@ Age UK advice line: 0800 678 1602, 8am to 7pm, every day. Citizens Advice Maidst
 
 **Number and title:** 06 NHS Continuing Healthcare
 
-**Opening:** When someone's main need for care is a health need, the NHS can pay for all of their care, at home or in a care home. It doesn't depend on savings, or on any one diagnosis.
+**Opening:** When someone's main need for care is a health need, the NHS may pay for their care, at home or in a care home. The NHS decides, after an assessment.
 
 **Steps**
 
-1. **Ask for a checklist.** Ask a nurse, doctor or social worker involved in the person's care. You can't fill it in yourself.
-2. **The checklist.** A short first check. If it suggests the person may be eligible, a full assessment follows. You should be given a copy.
-3. **The full assessment.** At least two professionals from different health professions look at all the person's needs.
-4. **The decision.** It should normally come within 28 days, with clear reasons in writing.
-5. **Reviews.** If care is funded, it's usually reviewed within three months, then at least once a year.
+1. **Ask for a checklist.** Ask a nurse, doctor or social worker involved in the person's care.
+2. **The checklist.** A short first check. If it suggests the person may be eligible, the next step is a full assessment. Ask for a copy.
+3. **The full assessment.** Health and care professionals look at all the person's needs.
+4. **The decision.** Ask when to expect it, and for the reasons in writing.
+5. **Reviews.** If care is funded, the NHS will review it, and the funding can change.
 
-**Nearing the end of life.** If someone's health is getting worse quickly, ask about the fast-track route. Care should usually be in place within 48 hours.
+**Nearing the end of life.** If someone's health is getting worse quickly, ask their nurse or doctor about the fast-track route.
 
 **Who to contact**
 NHS continuing care in Kent: 01634 335 095. Beacon gives free, independent advice (you pay only for the call): 0345 548 0300.
 
-**Tip:** If the answer is no, you can ask for the decision to be reviewed. The letter must tell you how.
+**Tip:** If the answer is no, you can ask how to have the decision looked at again.
 
 **To think about (band):** Which professionals are already involved?
 
@@ -215,11 +215,13 @@ NHS continuing care in Kent: 01634 335 095. Beacon gives free, independent advic
 
 **Closing panel:** unchanged.
 
-**Small print to add:** Figures are for England, April 2026 to March 2027. The rules described are the ones in force today. The government has said it intends to change how care is paid for, but nothing has been decided. This guide is general information, not financial advice.
+**Small print to add:** This guide is general information, not financial or legal advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
 
 **Sources line:** Kent County Council; Department of Health and Social Care, charging circular for 2026 to 2027; GOV.UK, Attendance Allowance, Pension Credit and Carer's Allowance; NHS, paying for your own care and NHS continuing healthcare; Kent Community Health NHS Foundation Trust.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

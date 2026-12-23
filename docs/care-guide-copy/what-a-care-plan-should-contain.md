@@ -7,7 +7,7 @@ Draft for approval, 22 December 2026.
 - Reworded to fit one line: "Who gives each medicine: carer, family or the person"; "Any lasting power of attorney for health and welfare"; "Any DNACPR or ReSPECT form" and "Where those forms are kept" (split in two); the opening line of Decisions and wishes is "The plan should record who decides, and what's been decided."
 - The "Worth knowing" page was removed from the booklet at Ellie's request (22 Dec 2026). Its notes (the "This is me" leaflet, visit records, help with medicines, review dates, the Herbert Protocol, who decides, attorneys, seeing records) are not in the booklet; they remain in this document.
 - Two questions had a line under them that didn't fit the question. "When things change" now asks "What needs to change?" with "A care plan should change as needs change. You don't have to wait for the next review to ask." "Decisions and wishes" keeps its question, with "Note anything they've told you about the care they would, or wouldn't, want."
-- "How we work" has four headings: "A plan that changes with you", "The same small team", "Times that suit your day", "Working with your clinical team".
+- "How we work" has four headings: "A plan that changes with you", "Carers you know", "Times that suit your day", "Working with your clinical team".
 
 - **Research notes:** `docs/research/care-guides/choosing-provider-and-care-plans.md` (Guide B).
 - **Layout:** cover, at a glance, five topic pages with tick lists, and the last page. Eight pages.
@@ -43,7 +43,7 @@ Draft for approval, 22 December 2026.
 | 6 | **When things change** | Who to ring, and what to do if a visit is missed. |
 | 7 | **Decisions and wishes** | Who decides, and what the person has already decided. |
 
-**Worth knowing:** If the council arranges the care, there are two plans. The council writes a care and support plan, and the care company writes its own. If you pay for care yourself, there's only the company's. This guide is about that one.
+**Worth knowing:** If the council arranges the care, there are usually two plans. The council writes a care and support plan, and the care company writes its own. If you pay for care yourself, there's only the company's. This guide is about that one.
 
 **Tip:** Read the plan with this guide beside it. Tick what's there, and note anything missing or wrong.
 
@@ -118,9 +118,9 @@ Draft for approval, 22 December 2026.
 - Other professionals involved
 - Who to tell about a change
 
-**Worth knowing:** Carers should only give the help with medicines that has been agreed and written into the plan, and should record it every time. A person who can make their own decisions has the right to refuse a medicine.
+**Worth knowing:** Help with medicines should be agreed, written into the plan and recorded. For questions about a medicine, or if someone doesn't want to take one, ask the pharmacist or GP.
 
-**Tip:** Check whether the plan says carers give medicines or only remind. It's an important difference.
+**Tip:** Check whether carers give medicines or only remind. For questions about a medicine, ask the pharmacist or GP.
 
 **To think about (band):** What questions do you have about medicines?
 
@@ -143,7 +143,7 @@ Draft for approval, 22 December 2026.
 
 **Worth knowing**
 
-- **Reviews.** National guidance says a plan should be reviewed within six weeks of care starting, then at least once a year.
+- **Reviews.** National guidance says a plan should be reviewed soon after care starts, then regularly. Ask when the first review is.
 - **If someone might go missing.** Kent Police run the Herbert Protocol for people with dementia. You fill in a profile online, on the Safe and Found website, and the police use it if the person goes missing.
 
 **The date of the next review:** Day / Month / Year
@@ -171,9 +171,9 @@ Draft for approval, 22 December 2026.
 
 **Worth knowing**
 
-- **Their decision first.** The law assumes a person can make their own decisions unless it's shown that they can't. Making a decision others think unwise doesn't prove it.
-- **Attorneys.** A health and welfare attorney can only decide when the person can't. Registering a lasting power of attorney costs £92 and takes 8 to 10 weeks.
-- **Seeing the records.** The person can ask for a copy of their care records, and should normally get it within a month.
+- **Their decision first.** The plan should start from what the person wants. If you're not sure they can make a decision, talk to their GP.
+- **Attorneys.** GOV.UK explains what a health and welfare attorney can decide, and when. For legal questions, ask a solicitor.
+- **Seeing the records.** The person can ask for a copy of their care records. The Information Commissioner's Office explains how: ico.org.uk.
 
 **Tip:** Make sure family and carers know where any DNACPR or ReSPECT form is kept. It needs to be found quickly.
 
@@ -190,15 +190,19 @@ Draft for approval, 22 December 2026.
 **Points** (all four are already on the site and in the current guide)
 
 - Your care plan is a live document, updated with you as things change.
-- You have the same small team of carers, matched to you, who know you and your care plan.
+- It's always carers you know. We do our best to keep to the same small team, matched to you, who know your care plan.
 - Visit times are planned around you: your routine, your mornings and your bedtime.
 - For health needs, we follow the care and medication the clinical team prescribes.
 
 **Closing panel:** unchanged.
 
+**Small print:** This guide is general information, not advice, and rules can change. To check what applies to you, ask Kent County Council, your GP or the NHS. For benefits, see GOV.UK.
+
 **Sources line:** NICE guidelines NG21 (home care) and NG67 (managing medicines in the community); Care Quality Commission; the Mental Capacity Act 2005; GOV.UK, lasting power of attorney; Information Commissioner's Office; Kent Police.
 
 ---
+
+> **Softened 23 December 2026.** The wording above now follows Ellie's rule for the whole site: never certain, always say who to ask, and always carers you know. Figures and deadlines that can change were taken out of the copy. The notes below describe the first draft, so where they give a figure or a firmer rule, the copy above is the current version.
 
 # Notes for Ellie and CCS
 

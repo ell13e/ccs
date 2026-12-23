@@ -61,6 +61,9 @@ const CCS_CARE_FINDER_SLUG = 'which-care';
  * @return array<string, array<string, mixed>>
  */
 function ccs_care_finder_questions() {
+	// Options are a few words each, to read at a glance (client, 22 Dec 2026:
+	// "easier to digest"). A word that decides the service stays: "Getting
+	// to work or college" is Younger Adults, so it can't just say "out".
 	// The answers that carry on into the questions about care itself. The
 	// others end early, in a result of their own (the template): a
 	// professional, someone switching provider, an emergency and end of
@@ -80,11 +83,11 @@ function ccs_care_finder_questions() {
 			'stage'   => __( 'Who', 'ccs-wp-theme' ),
 			'legend'  => __( 'Who is the care for?', 'ccs-wp-theme' ),
 			'options' => array(
-				'other' => array( __( 'A partner, parent or someone else', 'ccs-wp-theme' ), '' ),
+				'other' => array( __( 'A parent, partner or friend', 'ccs-wp-theme' ), '' ),
 				'me'    => array( __( 'Me', 'ccs-wp-theme' ), '' ),
-				'two'   => array( __( 'Two people, such as both parents', 'ccs-wp-theme' ), '' ),
+				'two'   => array( __( 'Two people together', 'ccs-wp-theme' ), '' ),
 				'child' => array( __( 'A child or young person', 'ccs-wp-theme' ), '' ),
-				'pro'   => array( __( 'Someone I work with, as a care or health professional', 'ccs-wp-theme' ), '' ),
+				'pro'   => array( __( 'I’m a health or care professional', 'ccs-wp-theme' ), '' ),
 			),
 		),
 		'why'    => array(
@@ -97,13 +100,13 @@ function ccs_care_finder_questions() {
 				'urgent' => __( 'If someone’s life is at risk, call 999 now. For urgent medical or mental health help that is not life-threatening, call NHS 111.', 'ccs-wp-theme' ),
 			),
 			'options' => array(
-				'ongoing'  => array( __( 'Everyday life is getting harder, or not sure where to start', 'ccs-wp-theme' ), '' ),
-				'hospital' => array( __( 'Coming home from hospital, surgery or a fall', 'ccs-wp-theme' ), '' ),
-				'carer'    => array( __( 'A family carer needs a break, or can no longer cope', 'ccs-wp-theme' ), 'respite-care' ),
-				'end'      => array( __( 'Care at the end of life', 'ccs-wp-theme' ), '' ),
-				'switch'   => array( __( 'We have care already and want to change provider', 'ccs-wp-theme' ), '' ),
-				'planning' => array( __( 'Planning ahead, nothing urgent yet', 'ccs-wp-theme' ), '' ),
-				'urgent'   => array( __( 'An emergency: someone is in danger or very unwell', 'ccs-wp-theme' ), '' ),
+				'ongoing'  => array( __( 'Everyday life is getting harder', 'ccs-wp-theme' ), '' ),
+				'hospital' => array( __( 'Recovering from hospital or a fall', 'ccs-wp-theme' ), '' ),
+				'carer'    => array( __( 'A family carer needs a break', 'ccs-wp-theme' ), 'respite-care' ),
+				'end'      => array( __( 'End of life care', 'ccs-wp-theme' ), '' ),
+				'switch'   => array( __( 'Changing care provider', 'ccs-wp-theme' ), '' ),
+				'planning' => array( __( 'Planning ahead', 'ccs-wp-theme' ), '' ),
+				'urgent'   => array( __( 'It’s an emergency', 'ccs-wp-theme' ), '' ),
 			),
 		),
 		// Asked before the questions about care, so someone we cannot reach
@@ -129,8 +132,8 @@ function ccs_care_finder_questions() {
 			),
 			'options' => array(
 				'days'   => array( __( 'Within days', 'ccs-wp-theme' ), '' ),
-				'weeks'  => array( __( 'In the next few weeks', 'ccs-wp-theme' ), '' ),
-				'months' => array( __( 'A few months away, or just exploring', 'ccs-wp-theme' ), '' ),
+				'weeks'  => array( __( 'In a few weeks', 'ccs-wp-theme' ), '' ),
+				'months' => array( __( 'Not for a few months', 'ccs-wp-theme' ), '' ),
 			),
 		),
 		'week'   => array(
@@ -141,15 +144,15 @@ function ccs_care_finder_questions() {
 			'multi'     => true,
 			'when'      => $in_reach + array( 'who' => array( 'other', 'me', 'two' ) ),
 			'options'   => array(
-				'company'  => array( __( 'Feeling lonely, or wanting company to get out', 'ccs-wp-theme' ), 'companionship-care' ),
-				'everyday' => array( __( 'Housework, laundry, shopping or cooking', 'ccs-wp-theme' ), 'domiciliary-care' ),
-				'personal' => array( __( 'Washing, dressing, the toilet or tablets', 'ccs-wp-theme' ), 'personal-care' ),
-				'out'      => array( __( 'Getting to work, college, appointments or activities', 'ccs-wp-theme' ), 'younger-adults-care' ),
-				'nearby'   => array( __( 'Memory loss, falls, or needing someone nearby most of the time', 'ccs-wp-theme' ), 'continuous-care' ),
-				'night'    => array( __( 'Days are manageable, nights are the main struggle', 'ccs-wp-theme' ), 'overnight-care' ),
+				'company'  => array( __( 'Feeling lonely or stuck at home', 'ccs-wp-theme' ), 'companionship-care' ),
+				'everyday' => array( __( 'Housework, shopping or cooking', 'ccs-wp-theme' ), 'domiciliary-care' ),
+				'personal' => array( __( 'Washing, dressing or tablets', 'ccs-wp-theme' ), 'personal-care' ),
+				'out'      => array( __( 'Getting to work or college', 'ccs-wp-theme' ), 'younger-adults-care' ),
+				'nearby'   => array( __( 'Falls, or needing someone nearby', 'ccs-wp-theme' ), 'continuous-care' ),
+				'night'    => array( __( 'Nights are the hard part', 'ccs-wp-theme' ), 'overnight-care' ),
 				// We do not offer live-in care; the result says so plainly and
 				// offers what we do instead (ccs_care_finder_notes()).
-				'livein'   => array( __( 'Live-in or round-the-clock care', 'ccs-wp-theme' ), array( 'continuous-care', 'overnight-care' ) ),
+				'livein'   => array( __( '24/7 care, day and night', 'ccs-wp-theme' ), array( 'continuous-care' ) ),
 				'unsure'   => array( __( 'Not sure yet', 'ccs-wp-theme' ), '' ),
 			),
 		),
@@ -161,9 +164,9 @@ function ccs_care_finder_questions() {
 			'multi'   => true,
 			'when'    => $in_reach + array( 'who' => array( 'child' ) ),
 			'options' => array(
-				'routine' => array( __( 'Everyday routines, school or getting out', 'ccs-wp-theme' ), '' ),
-				'complex' => array( __( 'Complex health needs at home', 'ccs-wp-theme' ), 'complex-care' ),
-				'breaks'  => array( __( 'Short breaks for parents or family carers', 'ccs-wp-theme' ), 'respite-care' ),
+				'routine' => array( __( 'Everyday routines or school', 'ccs-wp-theme' ), '' ),
+				'complex' => array( __( 'Complex health needs', 'ccs-wp-theme' ), 'complex-care' ),
+				'breaks'  => array( __( 'Breaks for family carers', 'ccs-wp-theme' ), 'respite-care' ),
 				'unsure'  => array( __( 'Not sure yet', 'ccs-wp-theme' ), '' ),
 			),
 		),
@@ -174,8 +177,8 @@ function ccs_care_finder_questions() {
 			'options' => array(
 				// No service of their own: the week's answer has already named
 				// Continuous Care or Overnight Care. These shape the note only.
-				'sleep'  => array( __( 'Mostly sleeps through, with one or two brief wakes', 'ccs-wp-theme' ), '' ),
-				'wake'   => array( __( 'Up often, unsettled, or needing regular help', 'ccs-wp-theme' ), '' ),
+				'sleep'  => array( __( 'Mostly sleeping through', 'ccs-wp-theme' ), '' ),
+				'wake'   => array( __( 'Up often in the night', 'ccs-wp-theme' ), '' ),
 				'unsure' => array( __( 'Not sure yet', 'ccs-wp-theme' ), '' ),
 			),
 		),
@@ -190,9 +193,9 @@ function ccs_care_finder_questions() {
 			'legend'  => __( 'How many days a week might visits help?', 'ccs-wp-theme' ),
 			'when'    => $in_reach + array( 'who' => array( 'other', 'me', 'two' ), 'week' => array( 'company', 'everyday', 'personal', 'out', 'nearby' ) ),
 			'options' => array(
-				'd12' => array( __( 'One or two days', 'ccs-wp-theme' ), '' ),
-				'd34' => array( __( 'Three or four days', 'ccs-wp-theme' ), '' ),
-				'd56' => array( __( 'Five or six days', 'ccs-wp-theme' ), '' ),
+				'd12' => array( __( '1 or 2 days', 'ccs-wp-theme' ), '' ),
+				'd34' => array( __( '3 or 4 days', 'ccs-wp-theme' ), '' ),
+				'd56' => array( __( '5 or 6 days', 'ccs-wp-theme' ), '' ),
 				'd7'  => array( __( 'Every day', 'ccs-wp-theme' ), '' ),
 			),
 		),
@@ -211,8 +214,8 @@ function ccs_care_finder_questions() {
 			'legend'  => __( 'How many nights a week?', 'ccs-wp-theme' ),
 			'when'    => $in_reach + array( 'week' => array( 'night' ) ),
 			'options' => array(
-				'n12' => array( __( 'One or two nights', 'ccs-wp-theme' ), '' ),
-				'n34' => array( __( 'Three or four nights', 'ccs-wp-theme' ), '' ),
+				'n12' => array( __( '1 or 2 nights', 'ccs-wp-theme' ), '' ),
+				'n34' => array( __( '3 or 4 nights', 'ccs-wp-theme' ), '' ),
 				'n57' => array( __( 'Most nights', 'ccs-wp-theme' ), '' ),
 			),
 		),
@@ -222,9 +225,9 @@ function ccs_care_finder_questions() {
 			// array_merge, not +: + would keep $in_reach's own 'why' and drop 'carer'.
 			'when'      => array_merge( $in_reach, array( 'who' => array( 'other', 'me', 'two' ), 'why' => array( 'carer' ) ) ),
 			'options'   => array(
-				'hours' => array( __( 'A few hours here and there', 'ccs-wp-theme' ), '' ),
-				'days'  => array( __( 'A day or two each week', 'ccs-wp-theme' ), '' ),
-				'week'  => array( __( 'A week or more, day and night', 'ccs-wp-theme' ), '' ),
+				'hours' => array( __( 'A few hours at a time', 'ccs-wp-theme' ), '' ),
+				'days'  => array( __( 'A day or two a week', 'ccs-wp-theme' ), '' ),
+				'week'  => array( __( 'A week or more', 'ccs-wp-theme' ), '' ),
 			),
 		),
 		'extra'  => array(
@@ -234,10 +237,10 @@ function ccs_care_finder_questions() {
 			'multi'   => true,
 			'when'    => $in_reach,
 			'options' => array(
-				'equip'    => array( __( 'A feeding tube, tracheostomy or ventilator', 'ccs-wp-theme' ), 'complex-care' ),
-				'nurse'    => array( __( 'Wound care, a catheter, a stoma or injections', 'ccs-wp-theme' ), 'nursing-care' ),
+				'equip'    => array( __( 'Feeding tube or breathing support', 'ccs-wp-theme' ), 'complex-care' ),
+				'nurse'    => array( __( 'Wounds, catheter, stoma or injections', 'ccs-wp-theme' ), 'nursing-care' ),
 				'end'      => array( __( 'A life-limiting illness', 'ccs-wp-theme' ), 'palliative-care' ),
-				'dementia' => array( __( 'Dementia, memory loss or confusion', 'ccs-wp-theme' ), 'dementia-care' ),
+				'dementia' => array( __( 'Dementia or memory loss', 'ccs-wp-theme' ), 'dementia-care' ),
 				'moving'   => array( __( 'Help to move, or a hoist', 'ccs-wp-theme' ), 'disability-care' ),
 				'unsure'   => array( __( 'None of these', 'ccs-wp-theme' ), '' ),
 			),
@@ -334,7 +337,8 @@ function ccs_care_finder_legend( array $question, array $answers ) {
 
 /**
  * Short notes for the result: things worth knowing that are not a service
- * of ours. Each fact was read at nhs.uk on 7 Dec 2026 ("Care to support
+ * of ours. Suggestions and where to ask, never what someone is entitled to
+ * (client, 22 Dec 2026). Each was read at nhs.uk on 7 Dec 2026 ("Care to support
  * recovery after leaving hospital", "Getting a care needs assessment",
  * "Carer's assessments"); re-check them if the wording is changed.
  *
@@ -346,13 +350,13 @@ function ccs_care_finder_notes( array $answers ) {
 	$why   = isset( $answers['why'] ) ? $answers['why'] : '';
 	$me    = isset( $answers['who'] ) && 'me' === $answers['who'];
 	if ( isset( $answers['week'] ) && in_array( 'livein', (array) $answers['week'], true ) ) {
-		$notes[] = __( 'We don’t offer live-in care, where one carer moves into the home. We provide care around the clock from a small team working in shifts, and care overnight, so someone is still there day and night.', 'ccs-wp-theme' );
+		$notes[] = __( 'Our 24/7 care comes from a small team of carers working in shifts, so someone is there day and night. We don’t offer live-in care, where one carer moves into the home.', 'ccs-wp-theme' );
 	}
 	if ( isset( $answers['who'] ) && 'two' === $answers['who'] ) {
 		$notes[] = __( 'Tell us you’re arranging care for two people. We’ll plan it for both together.', 'ccs-wp-theme' );
 	}
 	if ( 'hospital' === $why ) {
-		$notes[] = __( 'Short-term care to help someone recover after leaving hospital is free, usually for up to 6 weeks. It is arranged by the hospital discharge team, a GP surgery or the council, not by us. We can help with care that carries on after it.', 'ccs-wp-theme' );
+		$notes[] = __( 'You may be able to get some free care after a hospital stay. Ask the ward or your GP surgery what’s available. We may be able to help with care after that.', 'ccs-wp-theme' );
 	}
 	if ( isset( $answers['nights'] ) && 'unsure' !== $answers['nights'] ) {
 		// What to raise, not what is needed: deciding between a sleeping and
@@ -360,8 +364,8 @@ function ccs_care_finder_notes( array $answers ) {
 		$notes[] = __( 'Overnight care can mean a carer who sleeps in the home and gets up when needed, or one who stays awake all night. Tell us what the nights are like and we’ll talk through which fits.', 'ccs-wp-theme' );
 	}
 	$notes[] = $me
-		? __( 'A care needs assessment from your council is free, and anyone can ask for one. It’s worth asking for one as well as talking to us.', 'ccs-wp-theme' )
-		: __( 'A care needs assessment from the council is free, and anyone can ask for one. If you help look after them, you can ask for a free carer’s assessment at the same time.', 'ccs-wp-theme' );
+		? __( 'It may also be worth asking your council about a care needs assessment.', 'ccs-wp-theme' )
+		: __( 'It may also be worth asking the council about a care needs assessment, and a carer’s assessment if you help look after them.', 'ccs-wp-theme' );
 	return $notes;
 }
 
@@ -783,6 +787,94 @@ function ccs_care_finder_services( array $answers, array $cond_slugs = array() )
 		}
 	}
 	return array_values( $out );
+}
+
+/**
+ * One short plain-English line under a service's own name in the results.
+ *
+ * @param WP_Post $service A service.
+ * @return string Empty for a service added later without a line here.
+ */
+function ccs_care_finder_plain( WP_Post $service ) {
+	$plain = array(
+		'domiciliary-care'   => __( 'Everyday help at home', 'ccs-wp-theme' ),
+		'personal-care'      => __( 'Help with washing and dressing', 'ccs-wp-theme' ),
+		'companionship-care' => __( 'Company and getting out', 'ccs-wp-theme' ),
+		'dementia-care'      => __( 'Support with dementia or memory loss', 'ccs-wp-theme' ),
+		'continuous-care'    => __( '24/7 care, day and night', 'ccs-wp-theme' ),
+		'respite-care'       => __( 'A break for family carers', 'ccs-wp-theme' ),
+		'complex-care'       => __( 'Care for complex health needs', 'ccs-wp-theme' ),
+		'nursing-care'       => __( 'Care overseen by nurses', 'ccs-wp-theme' ),
+		'palliative-care'    => __( 'Care with a life-limiting illness', 'ccs-wp-theme' ),
+	);
+	return isset( $plain[ $service->post_name ] ) ? $plain[ $service->post_name ] : '';
+}
+
+/**
+ * Why each service is in the results: the person's own answers that led to
+ * it, by the same rules as ccs_care_finder_services(). At most two each.
+ *
+ * A condition is only repeated back when it is a name from our own list. This
+ * also goes in an email, and words typed by a stranger must not.
+ *
+ * @param array<string, string|string[]> $answers From ccs_care_finder_answers().
+ * @param string[]                       $items   From ccs_care_finder_condition_items().
+ * @return array<string, string> service slug => one sentence.
+ */
+function ccs_care_finder_reasons( array $answers, array $items = array() ) {
+	$questions = ccs_care_finder_questions();
+	$chosen    = array();
+	foreach ( array( 'extra', 'week', 'child', 'nights', 'why' ) as $name ) {
+		if ( ! isset( $answers[ $name ], $questions[ $name ] ) || ! ccs_care_finder_applies( $questions[ $name ], $answers ) ) {
+			continue;
+		}
+		foreach ( (array) $answers[ $name ] as $value ) {
+			$option = $questions[ $name ]['options'][ $value ];
+			foreach ( array_filter( (array) $option[1] ) as $slug ) {
+				$chosen[ $slug ][] = $option[0];
+			}
+		}
+	}
+	$names = array();
+	if ( $items ) {
+		foreach ( ccs_care_finder_condition_names() as $known ) {
+			$names[ strtolower( $known ) ] = $known;
+		}
+	}
+	$typed = array();
+	foreach ( $items as $item ) {
+		$match = ccs_care_finder_match_conditions( $item );
+		foreach ( $match['services'] as $slug ) {
+			if ( isset( $names[ strtolower( $item ) ] ) ) {
+				$chosen[ $slug ][] = $names[ strtolower( $item ) ];
+			} else {
+				$typed[ $slug ] = __( 'Because of the condition you told us about.', 'ccs-wp-theme' );
+			}
+		}
+	}
+	$out = array();
+	foreach ( $chosen as $slug => $labels ) {
+		$labels = array_unique( $labels );
+		// "Dementia" adds nothing after "Dementia or memory loss".
+		$labels = array_filter(
+			$labels,
+			static function ( $label ) use ( $labels ) {
+				foreach ( $labels as $other ) {
+					if ( $other !== $label && false !== stripos( $other, $label ) ) {
+						return false;
+					}
+				}
+				return true;
+			}
+		);
+		$labels = array_slice( array_values( $labels ), 0, 2 );
+		$out[ $slug ] = 2 === count( $labels )
+			/* translators: 1 and 2: answers the person chose. */
+			? sprintf( __( 'Because you chose “%1$s” and “%2$s”.', 'ccs-wp-theme' ), $labels[0], $labels[1] )
+			/* translators: %s: an answer the person chose. */
+			: sprintf( __( 'Because you chose “%s”.', 'ccs-wp-theme' ), $labels[0] );
+	}
+	return $out + $typed;
 }
 
 /**

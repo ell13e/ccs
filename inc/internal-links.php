@@ -121,6 +121,11 @@ function ccs_link_targets() {
 		$targets['care guides'] = $page( 'care-guides' );
 	}
 	$targets['join our team']         = $page( 'careers' );
+	// The Casey article (23 Dec 2026): wherever the commission is named in running text, it links to our article on it.
+	$casey = get_posts( array( 'name' => 'casey-report-care-at-home', 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1 ) );
+	if ( $casey ) {
+		$targets['casey commission'] = get_permalink( $casey[0] );
+	}
 
 	/*
 	 * Other organisations' pages (24 Nov 2026, client: "identify external and

@@ -215,19 +215,19 @@ function ccs_finder_followup_build( $id, $step ) {
 	} elseif ( 2 === $step && 'health' === $guide ) {
 		// Named as CHC, not "the NHS" (client's note, 18 Dec 2026).
 		$subject = __( 'Could Continuing Healthcare pay for this care?', 'ccs-wp-theme' );
-		$preview = __( 'CHC funding, in plain words.', 'ccs-wp-theme' );
+		$preview = __( 'Who to ask about CHC funding.', 'ccs-wp-theme' );
 		$paras   = array(
-			array( __( 'When someone has complex health needs, Continuing Healthcare (CHC) may pay for care at home. It’s funding from the NHS, and it’s decided by an assessment, not by income or savings.', 'ccs-wp-theme' ) ),
-			array( __( 'Not everyone qualifies, and the process can take time. We can help you check whether it’s worth asking for, and talk through what happens either way.', 'ccs-wp-theme' ) ),
-			array( __( 'If you’d like help working out whether to ask for it, you can {link}.', 'ccs-wp-theme' ), $book ),
+			array( __( 'Some people with complex health needs may get help paying for care at home through Continuing Healthcare (CHC). It’s funding from the NHS, and the NHS decides who gets it after an assessment.', 'ccs-wp-theme' ) ),
+			array( __( 'Not everyone qualifies, and we can’t say who will. A GP, nurse or social worker is the best person to ask, and the NHS website explains how it works.', 'ccs-wp-theme' ) ),
+			array( __( 'If you’d like to talk about the care itself, you can {link}.', 'ccs-wp-theme' ), $book ),
 			array( __( 'There’s more about paying for care on our {link}.', 'ccs-wp-theme' ), array( __( 'costs and funding page', 'ccs-wp-theme' ), $url( 'costs-and-funding' ) ) ),
 		);
 	} elseif ( 2 === $step && 'hospital' === $guide ) {
-		$subject = __( 'After a hospital stay: what’s free, what isn’t', 'ccs-wp-theme' );
-		$preview = __( 'Some short-term care is free. Here’s what comes after.', 'ccs-wp-theme' );
+		$subject = __( 'Care after a hospital stay', 'ccs-wp-theme' );
+		$preview = __( 'Who to ask, and what may help.', 'ccs-wp-theme' );
 		$paras   = array(
-			array( __( 'Short-term care to help someone recover after leaving hospital is free, usually for up to 6 weeks. It’s arranged by the hospital discharge team, a GP surgery or the council, not by us.', 'ccs-wp-theme' ) ),
-			array( __( 'If care is still needed afterwards, we may be able to help. It’s worth talking about before those weeks run out, so nobody is left without support when they end.', 'ccs-wp-theme' ) ),
+			array( __( 'Some people can get free short-term care after leaving hospital. We don’t arrange it, so it’s worth asking the ward, the GP surgery or the council what’s available.', 'ccs-wp-theme' ) ),
+			array( __( 'If care is still needed afterwards, we may be able to help. It’s worth talking about early, because we take time to match each person with the right carers.', 'ccs-wp-theme' ) ),
 			array( __( 'To plan what happens next, you can {link}.', 'ccs-wp-theme' ), $book ),
 		);
 	} elseif ( 2 === $step && 'carer' === $guide ) {
@@ -235,7 +235,7 @@ function ccs_finder_followup_build( $id, $step ) {
 		$subject = __( 'A break for you, too', 'ccs-wp-theme' );
 		$preview = __( 'Support for the person who does the looking after.', 'ccs-wp-theme' );
 		$paras   = array(
-			array( __( 'If you help look after someone, you can ask the council for a free carer’s assessment. It looks at what would help you.', 'ccs-wp-theme' ) ),
+			array( __( 'If you help look after someone, it may be worth asking the council about a carer’s assessment. The council can tell you how it works.', 'ccs-wp-theme' ) ),
 			array( __( 'Respite care means someone you both trust steps in, for a few hours, a day or longer, so you can rest, see friends or simply sleep.', 'ccs-wp-theme' ) ),
 			array( __( 'If a break would help, you can {link}.', 'ccs-wp-theme' ), $book ),
 		);

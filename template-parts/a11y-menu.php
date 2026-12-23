@@ -9,8 +9,9 @@
  * transitions). Each choice is a class on <html>, remembered on this device
  * and applied in <head> before the page draws (ccs_a11y_early() in
  * inc/theme-setup.php). The easier font is Verdana, which every device has,
- * so nothing new is downloaded. Used twice: floating above Back to top on
- * tablets and computers, and as a row in the phone menu.
+ * so nothing new is downloaded. Used three times: floating above Back to top
+ * on tablets and computers, as a row in the phone menu, and at the top of the
+ * Finding what fits chat, which covers the floating one.
  *
  * @package CCS_WP_Theme
  */

@@ -313,11 +313,26 @@
 		return ! off && ! reduce.matches;
 	}
 
+	// Words on a computer; on phones and tablets a small round icon each, with
+	// the words kept as the name (snow.css; client, 22 Dec 2026: "the little
+	// buttons aren't in the middle of the screen").
+	var FLAKE = '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M3.6 10.6l3.5-.9-.9-3.5M20.4 13.4l-3.5.9.9 3.5M20.4 10.6l-3.5-.9.9-3.5M3.6 13.4l3.5.9-.9 3.5"/>';
+	var ICONS = {
+		less: FLAKE,
+		more: FLAKE,
+		pause: '<path d="M9 6v12M15 6v12"/>',
+		play: '<path d="M8 5.5v13l10.5-6.5z"/>'
+	};
+	function dress( button, icon, text ) {
+		button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[ icon ] + '</svg><span></span>';
+		button.lastChild.textContent = text;
+		button.title = text;
+	}
 	function update() {
 		controls.hidden = !! reduce.matches;
-		toggle.textContent = off ? ( strings.show || 'Bring the snow back' ) : ( strings.stop || 'Pause snow' );
+		dress( toggle, off ? 'play' : 'pause', off ? ( strings.show || 'Bring the snow back' ) : ( strings.stop || 'Pause snow' ) );
 		amount.hidden = off;
-		amount.textContent = less ? ( strings.more || 'More snow' ) : ( strings.less || 'Less snow' );
+		dress( amount, less ? 'more' : 'less', less ? ( strings.more || 'More snow' ) : ( strings.less || 'Less snow' ) );
 		if ( running() ) {
 			if ( ! frame ) {
 				// Take the bands and paint the first frame together, so the page

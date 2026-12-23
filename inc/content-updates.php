@@ -1002,6 +1002,19 @@ function ccs_content_update_steps() {
 		'ccs_working_with_us_itrust_2026_12b',
 		'ccs_no_conversation_length_2026_12',
 		'ccs_care_guides_off_refresh_2026_12',
+		'ccs_casey_article_2026_12',
+		'ccs_casey_article_2026_12b',
+		'ccs_casey_article_2026_12c',
+		'ccs_casey_article_2026_12d',
+		'ccs_casey_article_photo_2026_12',
+		'ccs_casey_article_photo_2026_12b',
+		'ccs_casey_article_2026_12e',
+		'ccs_team_descriptions_2026_12',
+		'ccs_softer_wording_2026_12',
+		'ccs_cross_check_2026_12',
+		'ccs_known_carers_2026_12',
+		'ccs_dbs_wording_2026_12',
+		'ccs_care_guides_softer_2026_12',
 	);
 }
 
@@ -3441,4 +3454,687 @@ function ccs_care_guides_off_refresh_2026_12() {
 	}
 	update_option( 'ccs_care_guides_off_refresh_2026_12', '1', false );
 	update_option( 'ccs_seo_md_gen', (int) get_option( 'ccs_seo_md_gen', 1 ) + 1 );
+}
+
+/**
+ * The Casey report as a news article (client, 22 Dec 2026: "turn casey thing
+ * into an article?"), while the care guides are off the site. Written from
+ * the researched guide copy (docs/care-guide-copy/what-the-casey-report-found.md),
+ * where every fact was checked against the report's text; the page numbers
+ * are the report's own. The "How we work" points are already on the site.
+ *
+ * @return string
+ */
+function ccs_casey_article_content() {
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	return '<p>At 7.20 one evening, a carer arrived to put a man with Lewy body dementia to bed. His wife refused.</p>
+<p>She is one of thousands of people who told Baroness Casey’s commission what care is like for them. Its first report came out in December 2026, and her story is in it.</p>
+<p>What she described has a plain cause. The commission heard that people’s days can end up arranged around the care worker’s schedule, not their own.</p>
+<p>The Casey Commission’s report is 122 pages long. It concludes that England has no joined-up system of adult social care, and that the present arrangements are failing the people who depend on them. Much of it is about money, councils and the law.</p>
+<p>Four of its findings are closer to home. They are about how a home care company runs its visits. We are a home care company, so those four are questions for us, and this is how we answer them.</p>
+<h2>How long should a care visit be?</h2>
+<p>The report describes care at home built around short, timed visits and a list of tasks (page 51). In her foreword, Baroness Casey writes about care workers ending a shift knowing they couldn’t do all they wanted for someone, because it wouldn’t fit into a fifteen-minute slot (page 3).</p>
+<p>The report is fair about this. It also says: “Short visits may be appropriate for some people and tasks.” The test is whether the time fits what needs doing.</p>
+<p>Every ' . $a( home_url( '/services/' ), 'home care' ) . ' visit with us is at least an hour. That leaves time to do things properly, and time to talk.</p>
+<h2>Who decides what time the carer comes?</h2>
+<p>The woman who refused the 7.20pm bedtime also told the commission about morning visits, to get someone up, that came as late as midday (page 51). Hers is one account, and the report doesn’t say how often this happens.</p>
+<p>We plan visit times around you: your routine, your mornings and your bedtime.</p>
+<h2>Will it be the same carers each time?</h2>
+<p>When staff leave often, the report says, people lose the carers who know them. It is hardest on people with complex or long-term needs (page 78). One woman caring for her husband said new carers don’t read the care plan, so she explains everything again each time (page 115).</p>
+<p>With us you have the same small team of carers, matched to you, who know you and your care plan. ' . $a( home_url( '/getting-started/' ), 'Matching takes time' ) . ', which is why we can’t start care within days.</p>
+<h2>Are carers paid for travelling between visits?</h2>
+<p>Often not, the report says. That brings home care workers’ pay below the national living wage in real terms (page 77). A carer who isn’t paid for the drive has every reason to hurry the visit.</p>
+<p>Our carers are paid for their travel time and mileage, so they aren’t rushing between visits.</p>
+<h2>What does it cost?</h2>
+<p>The report says many council rates don’t cover the full cost of care, once travel, training, supervision and management are counted (page 76).</p>
+<p>Our prices are on ' . $a( home_url( '/costs-and-funding/' ), 'our costs page' ) . '. Everyone pays the same rates, whether you pay for your care yourself or the council does.</p>
+<h2>Five questions to ask any care company</h2>
+<p>This is the Casey Commission’s interim report, and it doesn’t yet say what should change. Its recommendations are due in summer 2027. For now, if you want to know what help you may be able to get, it’s worth asking your local council. In Kent, that starts with ' . $a( 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/care-and-support/how-to-get-adult-social-care-support/care-needs-assessments', 'a care needs assessment from Kent County Council' ) . '.</p>
+<p>These are worth asking any care company you’re thinking of using:</p>
+<ol>
+<li>How long is each visit, and is all of that time spent with the person?</li>
+<li>Who chooses the visit times, and can they change?</li>
+<li>How many different carers will come in a usual week?</li>
+<li>Are your carers paid for travel time and mileage?</li>
+<li>What will a usual week cost, in writing, before care starts?</li>
+</ol>
+<p>Ask us too. You can ' . $a( home_url( '/contact-us/' ), 'book a free consultation' ) . '.</p>
+<h2>Sources</h2>
+<ul>
+<li>' . $a( 'https://caseycommission.co.uk/publication/independent-commission-on-adult-social-care-interim-report/', 'Independent Commission on Adult Social Care: interim report, December 2026' ) . '</li>
+<li>' . $a( 'https://caseycommission.co.uk/publications', 'The commission’s publications, including an Easy Read version' ) . '</li>
+</ul>';
+}
+
+/**
+ * Add the Casey article once, as a DRAFT: the wording is new and waits for
+ * the client's approval, so it is not published or scheduled. Skipped if an
+ * article already exists at its address.
+ *
+ * @return void
+ */
+function ccs_casey_article_2026_12() {
+	if ( get_option( 'ccs_casey_article_2026_12' ) ) {
+		return;
+	}
+	$slug = 'casey-report-care-at-home';
+	if ( ! get_posts( array( 'name' => $slug, 'post_type' => 'post', 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ), 'numberposts' => 1, 'fields' => 'ids' ) ) ) {
+		$admins = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) );
+		$id     = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => 'post',
+					'post_status'  => 'publish', // Was a draft until the client asked for it on the site (22 Dec 2026).
+					'post_author'  => $admins ? (int) $admins[0]->ID : 1,
+					'post_title'   => 'Bedtime at 7.20pm: what the Casey Commission found about care at home',
+					'post_name'    => $slug,
+					'post_excerpt' => 'One family’s story from the Casey Commission’s report, four things it found about care at home, and five questions to ask any care company.',
+					'post_content' => ccs_casey_article_content(),
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ccs_seo_title', 'Casey Commission report: what it found about care at home' );
+			update_post_meta( $id, 'ccs_meta_description', 'One family’s story from the Casey Commission’s report, four things it found about home care, and five questions to ask any care company.' );
+			update_post_meta( $id, '_ccs_seo_phrase', 'casey commission' );
+			$term = get_term_by( 'slug', 'from-the-team', 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				$made = wp_insert_term( 'From the team', 'category', array( 'slug' => 'from-the-team' ) );
+				$term = is_wp_error( $made ) ? null : get_term( (int) $made['term_id'], 'category' );
+			}
+			if ( $term instanceof WP_Term ) {
+				wp_set_post_categories( $id, array( (int) $term->term_id ), false );
+			}
+		}
+	}
+	update_option( 'ccs_casey_article_2026_12', '1', false );
+}
+
+/**
+ * Never certain, always signposted (client, 22 Dec 2026: "we need to not say
+ * anything we could be liable for advising wrong on", then "make sure we're
+ * not certain on things, like we're making disclaimers or suggestions" and
+ * "signposting"). Funding, benefits, legal and health wording in the pages
+ * and articles becomes a suggestion that names who to ask; figures that go
+ * out of date (benefit rates, savings limits) are left to GOV.UK and the
+ * council. 999 and NHS 111 advice is kept as it is. Runs last, over the text
+ * the earlier steps leave; each sentence changes only while it still holds
+ * the old wording, so the client's own edits are safe. New wording about any
+ * of this follows the same rule; the closing note is ccs_check_note().
+ *
+ * @return void
+ */
+function ccs_softer_wording_2026_12() {
+	if ( get_option( 'ccs_softer_wording_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_softer_wording_2026_12', '1', false );
+	$swaps = array(
+		'resources' => array(
+			' carries care advice, funding explainers and occasional news from the team.' => ' has stories and news from the team, and information about care.',
+		),
+		'faqs' => array(
+			'You can also ask your local council for a care needs assessment, which looks at the support you may need.' => 'It may also be worth asking your local council about a care needs assessment.',
+			'A council needs assessment can still be useful, even if you expect to pay for care yourself.' => 'It may still be worth asking the council about a needs assessment, even if you expect to pay for care yourself.',
+			'<p>Many councils pay less for home care than it costs to provide well, once carers’ travel time, training and supervision are counted. Some providers make up the difference by charging people who pay for themselves more.</p>' . "\n" => '',
+			'Yes. A council care needs assessment is free, including if you expect to pay for care yourself.' => 'The NHS says it is, including if you expect to pay for care yourself. Check with your council how it works where you live.',
+			'It looks at what support you need. A separate financial assessment considers whether the council will contribute towards the cost. Having an assessment does not mean you must accept care.' => 'It looks at what support you may need. The council may also look at your finances to see whether it can help with the cost.',
+			'You may be eligible for help from your local council. It will assess your care needs and, where appropriate, your finances to work out whether it will contribute.' => 'You may be able to get help from your local council. It can look at your care needs, and sometimes your finances, and tell you whether it can contribute.',
+			'Qualifying for support does not necessarily mean all your care will be free.' => 'We can’t say what you’ll qualify for, so please check with the council before you decide.',
+			'For an adult receiving care in their own home, the value of the home they live in is not included in the council’s financial assessment.' => 'This depends on your circumstances, and the rules may be different for care at home and for a move into a care home.',
+			'Other property, savings and income may be considered. Different rules apply to a permanent move into a care home, so it’s important to look at guidance for your circumstances.' => 'We can’t advise on this. Your council can explain how it works, and an independent financial adviser or Age UK may be able to help too.',
+			'Yes, where this is agreed as part of your care and support plan. Direct payments let you arrange eligible support yourself rather than having the council arrange it for you.' => 'They may be, if the council agrees it as part of your care and support plan. Direct payments are a way to arrange support yourself rather than having the council arrange it.',
+			'An assessed personal contribution may still apply. Check that your chosen support and its cost fit the agreed arrangements before committing.' => 'You may still have to pay something towards it. Check with the council before you agree to anything.',
+			'Some adults with a “primary health need” qualify for Continuing Healthcare (CHC), which is funding from the NHS. It can pay for an assessed package of care at home and is not means-tested.' => 'It may do. Continuing Healthcare (CHC) is funding from the NHS for some adults with complex health needs, and it can include care at home.',
+			'Eligibility depends on an assessment of your overall needs, not a diagnosis alone. Ask your GP, nurse or social worker whether an assessment may be appropriate.' => 'The NHS decides who gets it after an assessment, and we can’t say whether you’ll qualify. Your GP, nurse or social worker is the best person to ask.',
+			'If you’re an adult caring for another adult without pay, you can ask your council for a free carer’s assessment. This looks at your needs too. Any support or funding offered depends on your circumstances.' => 'If you look after someone without pay, it may be worth asking your council about a carer’s assessment. Any help it offers will depend on your circumstances.',
+			'An adult who has the mental capacity to make a particular care decision can refuse support. A decision others disagree with does not, by itself, mean someone lacks capacity. Being a relative does not automatically give you authority to decide for them.' => 'It’s usually their decision to make. If you’re worried about their safety, or whether they can make this decision, speak to their GP or the council. We can’t give legal advice, but the NHS guide below is a good place to start.',
+			'Children’s support follows a different assessment route from adult social care. Medway has its own council services, separate from Kent County Council.' => 'The council can tell you how it works. If you live in Medway, contact Medway Council rather than Kent County Council.',
+		),
+		'getting-started' => array(
+			'We will tell you honestly which is likely to apply and what the process involves, including where you may be entitled to an assessment you have not been offered.' => 'The council or the NHS decides who gets funding, so it’s worth asking them, or your GP, what you might qualify for.',
+		),
+		'continuous-care' => array(
+			'you can rest assured that care is never interrupted, and your family always stays in the loop' => 'we plan ahead for cover, and keep your family in the loop',
+		),
+		'signs-elderly-parent-needs-help' => array(
+			'They can check for things that are treatable and refer on if needed.' => 'They may be able to find out what’s behind it, and refer on if needed. If something seems urgent, call NHS 111, or 999 in an emergency.',
+			'<strong>2. Ask the council for a needs assessment.</strong> It’s free, and anyone can ask for one. Someone from the council asks' => '<strong>2. Think about asking the council for a needs assessment.</strong> The NHS says it’s free and anyone can ask for one. Someone from the council usually asks',
+		),
+		'home-care-or-care-home' => array(
+			'knowing the difference makes the decision clearer' => 'knowing the difference may help you decide',
+			'the council may help pay for care if your savings are under £23,250 (the upper capital limit), after a needs assessment and a financial assessment' => 'the council may help pay for care, depending on your savings, after a needs assessment and a financial assessment',
+			'<strong>owning your own home only counts against you if you’re moving into a care home</strong>, not if you’re getting care at home' => '<strong>owning your own home may be treated differently</strong> if you’re moving into a care home than if you’re getting care at home',
+			'a council deferred payment scheme can pay for a care home now, repaid later when the home is sold' => 'a council deferred payment scheme may be able to help with care home fees',
+			'Rules can change, so check with the council.' => 'Rules can change, and we can’t say how they’d apply to you, so check with the council before you decide.',
+		),
+		'how-much-does-home-care-cost' => array(
+			'the help that can bring the cost down' => 'where to ask about help with the cost',
+			'it’s worth checking what help is there first. Some of it isn’t means-tested.' => 'it’s worth checking what help you might get first. We can’t say what you’ll qualify for, so here’s where to look and who to ask.',
+			'Attendance Allowance is a weekly benefit for people over State Pension age who need help looking after themselves because of a disability or health condition, and have needed that help for at least 6 months. According to GOV.UK:' => 'Attendance Allowance is a benefit for some people over State Pension age who need help looking after themselves because of a disability or health condition. According to GOV.UK:',
+			'<li>it’s paid at <strong>£76.70 or £114.60 a week</strong>, depending on how much help is needed (from April 2027, the government’s proposed rates are £79.40 and £118.60)</li>' => '<li>there are two weekly rates, depending on how much help is needed. They change each year, so see GOV.UK for the current ones</li>',
+			'but it can help with the cost of care. For example, the lower rate would bring an hour every day (from £268.52 a week) down to about £191.82 a week. MoneySavingExpert says it’s one of the most underclaimed benefits, so check before anything else.' => 'but it may help with the cost of care. MoneySavingExpert says it’s one of the most underclaimed benefits, so it may be worth checking.',
+			'<li><strong>if you have over £23,250</strong> in savings and investments, you pay the full cost of your care</li>' . "\n" . '<li><strong>between £14,250 and £23,250</strong>, the council counts £1 a week of income for every £250 over £14,250</li>' . "\n" . '<li><strong>the home you live in isn’t counted</strong> when you’re getting care at home</li>' . "\n" . '<li>some income is protected for daily living costs, and most people pay something towards their care</li>' => '<li>what you pay may depend on your savings, investments and income</li>' . "\n" . '<li>the home you live in may not be counted when you’re getting care at home</li>' . "\n" . '<li>most people pay something towards their care</li>',
+			'If the council funds your care, you can take it as a direct payment and choose your provider, which can be us.' => 'If the council funds your care, you may be able to take it as a direct payment and choose your provider. Ask the council how it works.',
+			'and it covers the full cost of care, including care at home. A team of health professionals assesses whether you qualify, based on your needs rather than a particular diagnosis.' => 'and it can include care at home. The NHS decides who qualifies after an assessment, so ask a GP, nurse or social worker.',
+			'The council must provide equipment or adaptations that cost under £1,000 each free of charge if an assessment finds you need them, says the NHS. Things like grab rails, stair rails and perching stools can make the hours of care you need go further.' => 'The NHS says councils may provide some smaller equipment and adaptations free if an assessment finds you need them, such as grab rails. Ask your council what’s available.',
+			'and which kinds of help to look into' => 'and point you to who can advise on help with paying',
+			'<li><a href="https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028">GOV.UK: Proposed benefit and pension rates 2027 to 2028</a></li>' . "\n" => '',
+		),
+		'how-to-get-respite-care' => array(
+			'benefits such as <strong>Attendance Allowance</strong> can help' => 'benefits such as <strong>Attendance Allowance</strong> may help',
+			'explains Attendance Allowance and the council’s means test in more detail.' => 'has more on who to ask. We can’t say what you’ll qualify for, so check with the council and GOV.UK.',
+		),
+		'after-a-dementia-diagnosis' => array(
+			'It has to be made while the person still has mental capacity, and registering it takes 8 to 10 weeks' => 'It has to be made while the person still has mental capacity, and registering it takes time, so it may be worth looking into early',
+			'<h2>Money you may be able to claim</h2>' => '<h2>Money that may help</h2>' . "\n" . '<p>We can’t say what you’ll qualify for, so check with GOV.UK or your council.</p>',
+			'It’s not means-tested. Our guide to' => 'GOV.UK has the rules and rates. Our guide to',
+			'with a certificate from a medical professional such as their GP and certain benefits. Someone who lives alone and qualifies gets a 100% discount, and if you live with someone who qualifies, there’s a 25% discount when there are no other adults in the home. The Alzheimer’s Society says someone with dementia only qualifies if they meet both conditions, so ask your council.' => 'depending on their circumstances. The rules are on GOV.UK, and your council can tell you whether they apply.',
+			'you can ask for a free carer’s assessment.' => 'it may be worth asking the council about a carer’s assessment.',
+			'what home care costs</a> has the rates.' => 'what home care costs</a> has more on paying for care.',
+		),
+		'stay-safe-online-shopping-tips' => array(
+			'A credit card gives you the most protection. If a single item costs more than £100 and no more than £30,000, the card company can be responsible along with the seller if something goes wrong. Debit card payments can often be reversed through chargeback. Never pay a shop you don’t know by bank transfer.' => 'Paying by card may give you more protection than a bank transfer if something goes wrong. What you’re covered for depends on the card and the purchase, so check with your bank.',
+			'This advice is based on guidance from' => 'This is general information, based on guidance from',
+		),
+		'home-care-services-kent' => array(
+			'the change in breathing: the early signs that keep people out of hospital.' => 'or that someone seems quieter than usual, and can pass it on.',
+		),
+	);
+	foreach ( $swaps as $slug => $pairs ) {
+		// Statuses listed: 'any' leaves out scheduled articles.
+		$found = get_posts( array( 'name' => $slug, 'post_type' => array( 'page', 'post', 'service' ), 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => -1, 'suppress_filters' => true ) );
+		foreach ( $found as $post ) {
+			$html = str_replace( array_keys( $pairs ), array_values( $pairs ), (string) $post->post_content );
+			if ( $html !== $post->post_content ) {
+				wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $html ) ) );
+			}
+		}
+	}
+	update_option( 'ccs_seo_md_gen', (int) get_option( 'ccs_seo_md_gen', 1 ) + 1 );
+}
+
+/**
+ * The Casey article's second wording (client, 22 Dec 2026: she loved the
+ * opening on the 7.20pm bedtime). Where the first draft is still an
+ * unpublished draft, its title, summary, text and search wording are
+ * replaced. A published or edited article is left alone.
+ *
+ * @return void
+ */
+function ccs_casey_article_2026_12b() {
+	if ( get_option( 'ccs_casey_article_2026_12b' ) ) {
+		return;
+	}
+	update_option( 'ccs_casey_article_2026_12b', '1', false );
+	$found = get_posts( array( 'name' => 'casey-report-care-at-home', 'post_type' => 'post', 'post_status' => 'draft', 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found || 'What the Casey report says about care at home' !== $found[0]->post_title ) {
+		return;
+	}
+	$id = (int) $found[0]->ID;
+	wp_update_post(
+		wp_slash(
+			array(
+				'ID'           => $id,
+				'post_title'   => 'Bedtime at 7.20pm: what the Casey Commission found about care at home',
+				'post_name'    => 'casey-report-care-at-home',
+				'post_excerpt' => 'One family’s story from the Casey Commission’s report, four things it found about care at home, and five questions to ask any care company.',
+				'post_content' => ccs_casey_article_content(),
+			)
+		)
+	);
+	update_post_meta( $id, 'ccs_seo_title', 'Casey Commission report: what it found about care at home' );
+	update_post_meta( $id, 'ccs_meta_description', 'One family’s story from the Casey Commission’s report, four things it found about home care, and five questions to ask any care company.' );
+	update_post_meta( $id, '_ccs_seo_phrase', 'casey commission' );
+}
+
+/**
+ * The cross-check of the whole site (client, 22 Dec 2026: "cross reference
+ * the whole site"). Lines that said something another page contradicts, or
+ * promised more than we can hold to: the same carer or team at every visit
+ * (the FAQs say a small, regular team, "rather than promising one person for
+ * every visit"), care ready for a discharge date or changed the same day
+ * (matching takes time), a short visit (the minimum is an hour), the DBS
+ * check (refunded after probation), the list of areas, the one-off set-up
+ * charge, and firm benefit wording in summaries and search descriptions.
+ * Changes text, summaries and search descriptions, only where the old
+ * wording is still there.
+ *
+ * @return void
+ */
+function ccs_cross_check_2026_12() {
+	if ( get_option( 'ccs_cross_check_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_cross_check_2026_12', '1', false );
+	$home  = untrailingslashit( home_url() );
+	$swaps = array(
+		'maidstone' => array(
+			'with the same small team at every visit.' => 'with a small, regular team who get to know you.',
+			'with the same carers every visit.' => 'with a small, regular team of carers.',
+			'everything from a short <a' => 'everything from an hour’s <a',
+		),
+		'herne-bay' => array(
+			'The same carers at every visit, in Herne Bay' => 'A small, regular team of carers, in Herne Bay',
+			'You get to know a small team, because it is the same people who come each time.' => 'We plan for the same small team to visit, so you get to know them.',
+		),
+		'ashford' => array(
+			'A small team matched to you and kept the same, for' => 'A small, regular team matched to you, for',
+		),
+		'aylesford' => array(
+			'with carers who stay the same visit to visit.' => 'with carers you get to know.',
+			'Care here means the same familiar faces at the door each week.' => 'We plan your care around a small team, so the faces at the door become familiar.',
+		),
+		'paddock-wood' => array(
+			'and delivered by the same small team each time.' => 'and planned around a small, regular team.',
+		),
+		'west-malling' => array(
+			'Carers are matched to you and kept consistent, so the person who knows your routine is the one who keeps coming.' => 'Carers are matched to you, and we plan for the same small team to visit, so they get to know your routine.',
+		),
+		'tonbridge' => array(
+			'We cover the town and those villages with the same promise: the carer who starts with you is the one who stays.' => 'We cover the town and those villages, and plan your care around a small team who get to know you.',
+		),
+		'home-care-services-kent' => array(
+			'If you are coming out of hospital, we will do our best to have care ready for the day you come home, and we take a handover from the ward.' => 'If you are coming out of hospital, tell us as early as you can, because finding the right carers takes time. We take a handover from the ward.',
+			'West Malling, Tonbridge and Tunbridge Wells. If you are just outside' => 'West Malling, Tonbridge, Tunbridge Wells, Paddock Wood, Medway, Ashford, Herne Bay, Whitstable and Thanet. If you are just outside',
+			'There are no assessment fees and no minimum contract. See <a href="' . $home . '/resources/faqs/">common questions</a> for the detail' => 'There are no assessment fees and no minimum contract, and there is a one-off £30 charge to set up your care. See <a href="' . $home . '/costs-and-funding/">costs and funding</a> for the detail',
+		),
+		'getting-started' => array(
+			'we will work to the discharge date rather than our own diary.' => 'tell us the discharge date as early as you can, because finding the right carers takes time.',
+			'call the office and we will look at it that day.' => 'call the office and we will talk through what we can change and when.',
+			'are set out in the <a href="' . $home . '/resources/faqs/">common questions</a>.' => 'are set out in <a href="' . $home . '/costs-and-funding/">costs and funding</a>.',
+		),
+		'signs-elderly-parent-needs-help' => array(
+			'Help at home can be a short visit a few times a week or' => 'Help at home can be a visit a few times a week or',
+		),
+		'respite-care' => array(
+			'meets the person you care for first.' => 'meets the person you care for beforehand wherever possible.',
+		),
+		'parkinsons-care' => array(
+			'with help to take medication at the times prescribed and' => 'with visits planned around the times medication is prescribed and',
+		),
+		'current-vacancies' => array(
+			'we pay for your DBS check and your Care Certificate training.' => 'we pay for your Care Certificate training, and refund your DBS check after probation.',
+		),
+		'health-and-social-care-jobs' => array(
+			'<li><strong>We pay for your DBS check</strong>, your travel time between visits and mileage.</li>' => '<li><strong>We pay for your travel time</strong> between visits and your mileage, and refund your DBS check after your probation.</li>',
+		),
+		'switch-to-us' => array(
+			'We plan the start date around your current care, so care carries on.' => 'We plan the start date around the care you have now.',
+		),
+		'how-to-get-respite-care' => array(
+			'you\'re entitled to ask for help.' => 'you can ask for help.',
+		),
+		'after-a-dementia-diagnosis' => array(
+			'money you may be able to claim' => 'money that may help',
+			'money help like Attendance Allowance' => 'where to ask about money',
+		),
+		'how-much-does-home-care-cost' => array(
+			'and the help with paying from Attendance Allowance, the council and Continuing Healthcare (CHC).' => 'and who to ask about help with paying.',
+			'and the help with paying: Attendance Allowance, the council and Continuing Healthcare (CHC).' => 'and who to ask about help with paying: the council, the NHS and GOV.UK.',
+			'<li>it’s <strong>not means-tested</strong>: savings and income don’t affect it</li>' => '<li>it isn’t based on your savings or income</li>',
+		),
+		'home-care-or-care-home' => array(
+			'how the costs and the means test differ' => 'how the costs may differ',
+			'<h2>Your home and the means test</h2>' => '<h2>Your home and paying for care</h2>',
+		),
+	);
+	foreach ( $swaps as $slug => $pairs ) {
+		// Statuses listed: 'any' leaves out scheduled articles.
+		$found = get_posts( array( 'name' => $slug, 'post_type' => array( 'page', 'post', 'service', 'location' ), 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => -1, 'suppress_filters' => true ) );
+		foreach ( $found as $post ) {
+			$html    = str_replace( array_keys( $pairs ), array_values( $pairs ), (string) $post->post_content );
+			$excerpt = str_replace( array_keys( $pairs ), array_values( $pairs ), (string) $post->post_excerpt );
+			if ( $html !== $post->post_content || $excerpt !== $post->post_excerpt ) {
+				wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $html, 'post_excerpt' => $excerpt ) ) );
+			}
+			foreach ( array( 'ccs_meta_description', 'service_meta_description' ) as $key ) {
+				$desc = (string) get_post_meta( $post->ID, $key, true );
+				$new  = str_replace( array_keys( $pairs ), array_values( $pairs ), $desc );
+				if ( $new !== $desc ) {
+					update_post_meta( $post->ID, $key, wp_slash( $new ) );
+				}
+			}
+		}
+	}
+	update_option( 'ccs_seo_md_gen', (int) get_option( 'ccs_seo_md_gen', 1 ) + 1 );
+}
+
+/**
+ * Always carers they know (client, 22 Dec 2026: "we try our best to stick to
+ * the small team and use care staff they know", then "it IS always carers
+ * they know, across all"). True of every service, so no service or area says
+ * less than another, and nothing hints that some carers are liked more than
+ * others. Runs after ccs_cross_check_2026_12(), over its wording.
+ *
+ * @return void
+ */
+function ccs_known_carers_2026_12() {
+	if ( get_option( 'ccs_known_carers_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_known_carers_2026_12', '1', false );
+	$swaps = array(
+		'faqs' => array(
+			'We plan your care around a small, regular team, rather than promising one person for every visit. This gives carers time to get to know you, your preferences and your routine.' => 'It’s always carers you know. We do our best to keep to the same small team, so they get to know you, your preferences and your routine. You meet your carers before they start.',
+		),
+		'domiciliary-care' => array(
+			'<h2>The same faces each visit</h2>' => '<h2>Carers you know</h2>',
+			'You see the same small team, who take the time' => 'It’s always carers you know. We do our best to keep to the same small team, who take the time',
+		),
+		'maidstone' => array(
+			'with a small, regular team who get to know you.' => 'and always with carers you know.',
+			'with a small, regular team of carers.' => 'always with carers you know.',
+			'Whatever the need, you\'re matched with the same small team.' => 'Whatever the need, it’s always carers you know.',
+		),
+		'herne-bay' => array(
+			'A small, regular team of carers, in Herne Bay' => 'Always carers you know, in Herne Bay',
+			'We plan for the same small team to visit, so you get to know them.' => 'We do our best to keep to the same small team, and it’s always carers you know.',
+		),
+		'west-malling' => array(
+			'and we plan for the same small team to visit, so they get to know your routine.' => 'and we do our best to keep to the same small team, so it’s always someone you know.',
+		),
+		'aylesford' => array(
+			'We plan your care around a small team, so the faces at the door become familiar.' => 'We do our best to keep to the same small team, so it’s always a face you know at the door.',
+		),
+		'tonbridge' => array(
+			'and plan your care around a small team who get to know you.' => 'and it’s always carers you know who visit.',
+		),
+		'paddock-wood' => array(
+			'and planned around a small, regular team.' => 'and it’s always carers you know.',
+		),
+		'respite-care' => array(
+			'meets the person you care for beforehand wherever possible.' => 'meets the person you care for beforehand.',
+		),
+		'how-to-get-respite-care' => array(
+			'and meets them beforehand wherever possible.' => 'and meets them beforehand.',
+		),
+		'casey-report-care-at-home' => array(
+			'With us you have the same small team of carers, matched to you, who know you and your care plan.' => 'With us it’s always carers you know. We do our best to keep to the same small team, matched to you, who know your care plan.',
+		),
+	);
+	foreach ( $swaps as $slug => $pairs ) {
+		// Statuses listed: 'any' leaves out scheduled articles.
+		$found = get_posts( array( 'name' => $slug, 'post_type' => array( 'page', 'post', 'service', 'location' ), 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => -1, 'suppress_filters' => true ) );
+		foreach ( $found as $post ) {
+			$html    = str_replace( array_keys( $pairs ), array_values( $pairs ), (string) $post->post_content );
+			$excerpt = str_replace( array_keys( $pairs ), array_values( $pairs ), (string) $post->post_excerpt );
+			if ( $html !== $post->post_content || $excerpt !== $post->post_excerpt ) {
+				wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $html, 'post_excerpt' => $excerpt ) ) );
+			}
+			foreach ( array( 'ccs_meta_description', 'service_meta_description' ) as $key ) {
+				$desc = (string) get_post_meta( $post->ID, $key, true );
+				$new  = str_replace( array_keys( $pairs ), array_values( $pairs ), $desc );
+				if ( $new !== $desc ) {
+					update_post_meta( $post->ID, $key, wp_slash( $new ) );
+				}
+			}
+		}
+	}
+	update_option( 'ccs_seo_md_gen', (int) get_option( 'ccs_seo_md_gen', 1 ) + 1 );
+}
+
+/**
+ * The DBS check is refunded after successful probation, not just after
+ * probation (client, 22 Dec 2026).
+ *
+ * @return void
+ */
+function ccs_dbs_wording_2026_12() {
+	if ( get_option( 'ccs_dbs_wording_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_dbs_wording_2026_12', '1', false );
+	$swaps = array(
+		'current-vacancies' => array(
+			'refund your DBS check after probation.' => 'refund your DBS check after successful probation.',
+		),
+		'health-and-social-care-jobs' => array(
+			'refund your DBS check after your probation.' => 'refund your DBS check after successful probation.',
+		),
+	);
+	foreach ( $swaps as $slug => $pairs ) {
+		// Statuses listed: 'any' leaves out scheduled articles.
+		$found = get_posts( array( 'name' => $slug, 'post_type' => array( 'page', 'post', 'service', 'location' ), 'post_status' => array( 'publish', 'future', 'draft', 'pending', 'private' ), 'numberposts' => -1, 'suppress_filters' => true ) );
+		foreach ( $found as $post ) {
+			$html    = str_replace( array_keys( $pairs ), array_values( $pairs ), (string) $post->post_content );
+			$excerpt = str_replace( array_keys( $pairs ), array_values( $pairs ), (string) $post->post_excerpt );
+			if ( $html !== $post->post_content || $excerpt !== $post->post_excerpt ) {
+				wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $html, 'post_excerpt' => $excerpt ) ) );
+			}
+			foreach ( array( 'ccs_meta_description', 'service_meta_description' ) as $key ) {
+				$desc = (string) get_post_meta( $post->ID, $key, true );
+				$new  = str_replace( array_keys( $pairs ), array_values( $pairs ), $desc );
+				if ( $new !== $desc ) {
+					update_post_meta( $post->ID, $key, wp_slash( $new ) );
+				}
+			}
+		}
+	}
+	update_option( 'ccs_seo_md_gen', (int) get_option( 'ccs_seo_md_gen', 1 ) + 1 );
+}
+
+/**
+ * Publish the Casey article where it is still the unpublished draft (client,
+ * 22 Dec 2026: "now the article", after approving the wording). An article
+ * someone has renamed, binned or already published is left alone.
+ *
+ * @return void
+ */
+function ccs_casey_article_2026_12c() {
+	if ( get_option( 'ccs_casey_article_2026_12c' ) ) {
+		return;
+	}
+	update_option( 'ccs_casey_article_2026_12c', '1', false );
+	$found = get_posts( array( 'name' => 'casey-report-care-at-home', 'post_type' => 'post', 'post_status' => 'draft', 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( $found && 0 === strpos( $found[0]->post_title, 'Bedtime at 7.20pm' ) ) {
+		wp_update_post(
+			array(
+				'ID'            => (int) $found[0]->ID,
+				'post_status'   => 'publish',
+				'post_date'     => current_time( 'mysql' ),
+				'post_date_gmt' => current_time( 'mysql', true ),
+			)
+		);
+	}
+}
+
+/**
+ * The Casey article names who to ask (client rule, 22 Dec 2026: never certain,
+ * always signposted): the council sentence links to Kent's care needs
+ * assessment page, which also brings in the standard "check with" note at the
+ * foot. Applied where the article still has the sentence without the link.
+ *
+ * @return void
+ */
+function ccs_casey_article_2026_12d() {
+	if ( get_option( 'ccs_casey_article_2026_12d' ) ) {
+		return;
+	}
+	update_option( 'ccs_casey_article_2026_12d', '1', false );
+	$found = get_posts( array( 'name' => 'casey-report-care-at-home', 'post_type' => 'post', 'post_status' => array( 'publish', 'draft' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	$old   = 'it’s worth asking your local council.</p>';
+	if ( $found && 1 === substr_count( $found[0]->post_content, $old ) && false === strpos( $found[0]->post_content, 'kent.gov.uk' ) ) {
+		$new = str_replace( $old, 'it’s worth asking your local council. In Kent, that starts with <a href="https://www.kent.gov.uk/social-care-and-health/adult-social-care/care-and-support/how-to-get-adult-social-care-support/care-needs-assessments">a care needs assessment from Kent County Council</a>.</p>', $found[0]->post_content );
+		wp_update_post( wp_slash( array( 'ID' => (int) $found[0]->ID, 'post_content' => $new ) ) );
+	}
+}
+
+/**
+ * A photo for the Casey article (client, 22 Dec 2026: "you pick one"): the
+ * client's choice, a carer and an older gentleman (the same picture is on
+ * Getting started). Set once, only if the article has no photo, so one
+ * picked in WordPress is kept.
+ *
+ * @return void
+ */
+function ccs_casey_article_photo_2026_12() {
+	if ( get_option( 'ccs_casey_article_photo_2026_12' ) || ! function_exists( 'ccs_articles_import_photo' ) ) {
+		return;
+	}
+	$found = get_posts( array( 'name' => 'casey-report-care-at-home', 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
+	if ( ! $found ) {
+		return;
+	}
+	update_option( 'ccs_casey_article_photo_2026_12', '1', false );
+	if ( has_post_thumbnail( $found[0] ) ) {
+		return;
+	}
+	$id = ccs_articles_import_photo( 'assets/images/site-photos/carer-with-older-gentleman-selfie.webp', 'A carer and an older gentleman' );
+	if ( $id ) {
+		update_post_meta( $id, '_wp_attachment_image_alt', 'A carer and an older gentleman smiling together at the camera' );
+		set_post_thumbnail( (int) $found[0], $id );
+	}
+}
+
+/**
+ * The client chose the photo of a carer with an older gentleman (23 Dec
+ * 2026: "not the right photo", then "use photo A"). Where the article still
+ * has my first pick, the kitchen photo, it is swapped. A photo someone has
+ * chosen in WordPress is left alone.
+ *
+ * @return void
+ */
+function ccs_casey_article_photo_2026_12b() {
+	if ( get_option( 'ccs_casey_article_photo_2026_12b' ) || ! function_exists( 'ccs_articles_import_photo' ) ) {
+		return;
+	}
+	update_option( 'ccs_casey_article_photo_2026_12b', '1', false );
+	$found = get_posts( array( 'name' => 'casey-report-care-at-home', 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
+	if ( ! $found ) {
+		return;
+	}
+	$now = (int) get_post_thumbnail_id( $found[0] );
+	if ( $now && 'assets/images/site-photos/client-cooking-prep.webp' !== get_post_meta( $now, '_ccs_source_theme_path', true ) ) {
+		return;
+	}
+	$id = ccs_articles_import_photo( 'assets/images/site-photos/carer-with-older-gentleman-selfie.webp', 'A carer and an older gentleman' );
+	if ( $id ) {
+		update_post_meta( $id, '_wp_attachment_image_alt', 'A carer and an older gentleman smiling together at the camera' );
+		set_post_thumbnail( (int) $found[0], $id );
+	}
+}
+
+/**
+ * Search wording for the Casey article (client's SEO checklists, 23 Dec
+ * 2026). The phrase people search, "Casey Commission", was in the title but
+ * nowhere in the text; "home care" and "interim report" barely appeared; and
+ * the text linked to only two of our own pages. Five small changes to
+ * sentences already there, each applied only where the old sentence is found.
+ *
+ * @return void
+ */
+function ccs_casey_article_2026_12e() {
+	if ( get_option( 'ccs_casey_article_2026_12e' ) ) {
+		return;
+	}
+	update_option( 'ccs_casey_article_2026_12e', '1', false );
+	$found = get_posts( array( 'name' => 'casey-report-care-at-home', 'post_type' => 'post', 'post_status' => array( 'publish', 'draft' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$a = static function ( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '">' . $text . '</a>';
+	};
+	$swaps = array(
+		'<p>The report is 122 pages long.' => '<p>The Casey Commission’s report is 122 pages long.',
+		'They are about how a care company runs its visits. We are a care company,' => 'They are about how a home care company runs its visits. We are a home care company,',
+		'<p>The report doesn’t yet say what should change. Its recommendations are due in summer 2027.' => '<p>This is the Casey Commission’s interim report, and it doesn’t yet say what should change. Its recommendations are due in summer 2027.',
+		'<p>Every visit with us is at least an hour.' => '<p>Every ' . $a( home_url( '/services/' ), 'home care' ) . ' visit with us is at least an hour.',
+		'Matching takes time, which is why we can’t start care within days.</p>' => $a( home_url( '/getting-started/' ), 'Matching takes time' ) . ', which is why we can’t start care within days.</p>',
+	);
+	$html = (string) $found[0]->post_content;
+	$new  = $html;
+	foreach ( $swaps as $old => $to ) {
+		if ( 1 === substr_count( $new, $old ) ) {
+			$new = str_replace( $old, $to, $new );
+		}
+	}
+	if ( $new !== $html ) {
+		wp_update_post( wp_slash( array( 'ID' => (int) $found[0]->ID, 'post_content' => $new ) ) );
+	}
+}
+
+/**
+ * The Care guides page, softened and signposted like the rest of the site
+ * (client, 22 and 23 Dec 2026: never certain, always say who to ask; always
+ * carers they know). Also takes out live-in care, half-hour visits, the
+ * savings limit and notice to stop, none of which the site says any more.
+ * The page is hidden for now (inc/care-guides-off.php); this readies it. Each
+ * swap applies only where the old wording is still there.
+ *
+ * @return void
+ */
+function ccs_care_guides_softer_2026_12() {
+	if ( get_option( 'ccs_care_guides_softer_2026_12' ) ) {
+		return;
+	}
+	update_option( 'ccs_care_guides_softer_2026_12', '1', false );
+	$found = get_posts( array( 'name' => 'care-guides', 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 1, 'suppress_filters' => true ) );
+	if ( ! $found ) {
+		return;
+	}
+	$swaps = array(
+		'Several together usually means it is worth a conversation.</p>' => 'Several together may mean it is worth a conversation, and a visit to their GP. If confusion comes on suddenly, call 999.</p>',
+		'is visiting support in someone\'s own home, from half an hour a day to several visits daily. <strong>Live-in care</strong> places a carer in the home full time. <strong>Respite care</strong>' => 'is visiting support in someone\'s own home, from a visit now and then to several a day. <strong>24-hour care</strong> means carers work in shifts, so someone is there day and night. <strong>Respite care</strong>',
+		'are the alternative when care at home is no longer safe or affordable.' => 'may be worth looking at if care at home is no longer the right fit.',
+		'<p>Home care is usually cheaper than a residential placement for lower levels of need, and usually more expensive above roughly six to seven hours a day. That crossover is worth doing the arithmetic on honestly.</p>' => '<p>If you are weighing up care at home against a care home, ask for the full weekly cost of each. The council can explain what help you may get with either.</p>',
+		'<p>There are three routes, and many people use more than one:</p>' => '<p>There are three main routes, and some people use more than one. We can’t say what you will qualify for, but these are the people to ask:</p>',
+		'If capital is above the upper threshold (£23,250 in England at the time of writing), care is usually paid for privately. Attendance Allowance is not means-tested and is frequently missed. It is worth checking.' => 'If your savings are above the council’s limit, you may need to pay for your own care. The council can tell you the current limit. It is also worth asking about Attendance Allowance, which is often missed: see <a href="https://www.gov.uk/attendance-allowance">GOV.UK</a>.',
+		'<strong>Local authority funded.</strong> Kent County Council must carry out a needs assessment for anyone who appears to need care, regardless of means, and you are entitled to ask for one.' => '<strong>Help from the council.</strong> You can ask Kent County Council for a free care needs assessment, whatever your savings. Call 03000 41 61 61.',
+		'Fully NHS-funded care for people whose needs are primarily health rather than social. The assessment is notoriously difficult, and being turned down at the checklist stage is not the end of the process.' => 'The NHS may pay for care when someone’s needs are mainly health needs. The NHS decides, after an assessment. Ask a nurse, doctor or social worker how to start, and if the answer is no, ask how to have it looked at again.',
+		'You should have a copy in the house, and you should be able to understand it without a care background.' => 'Ask for a copy you can read, and for anything unclear to be explained. For questions about medicines, ask the pharmacist or GP.',
+		'You can ask for a needs assessment before discharge, and you do not have to accept the first placement or package offered if it is not suitable. A provider should be willing to take a handover directly from the ward rather than relying on a summary letter.' => 'Ask the ward who is planning the discharge, what care will be in place, and who pays for it. If you are worried it is not safe, or the care offered does not seem right, tell the staff arranging it. Once home, ring the GP or NHS 111 if you are worried about someone’s health, or 999 in an emergency.',
+		'<li>What is charged on top of the hourly rate, and what notice is needed to stop?</li>' => '<li>Is anything charged on top of the hourly rate?</li>',
+		'<p>You are entitled to straight answers to all of these before agreeing to anything.</p>' => '<p>It is worth having the answers in writing before you agree to anything.</p>',
+		'<p>Every provider must have a complaints procedure and must give it to you on request. Concerns about someone\'s safety can be raised directly with Kent County Council\'s safeguarding team or with the Care Quality Commission, and you do not have to go through the provider first.</p>' => '<p>If someone is in immediate danger, call 999. If you are worried about someone’s safety, ring Kent County Council on 03000 41 61 61, or 03000 41 91 91 out of hours. You do not have to go through the provider first.</p>' . "\n" . '<p>For other worries, start with the provider’s manager and ask for their complaints procedure. If that does not put it right, the <a href="https://www.lgo.org.uk/">Local Government and Social Care Ombudsman</a> can tell you whether it can help.</p>',
+		'covers our own rates, timescales and staffing,' => 'covers our rates and our team,',
+		'<li>care workers who couldn’t finish someone’s care because it wouldn’t fit into a 15-minute visit</li>' => '<li>care workers who couldn’t do all they wanted for someone, because it wouldn’t fit into a 15-minute visit</li>',
+		'<li>bedtimes set by a carer’s rota rather than by the person</li>' => '<li>one family’s account of a carer coming at 7.20pm to put someone to bed</li>',
+		'<li>carers who aren’t paid for travelling between visits</li>' => '<li>carers who often aren’t paid for travelling between visits</li>',
+		'<li>families who have to explain everything again to a different carer each time</li>' => '<li>families who have to explain everything again when new carers come</li>',
+		'<p>The report puts much of this down to how care is funded and organised, not to any one provider. But it is a fair list of what to ask any care company about. Here is how we work:</p>' => '<p>The report looks at care across England and names no care company. What it describes is worth asking any care company about. Here is how we work:</p>',
+		'<li><strong>You have the same small team of carers,</strong> matched to you, who know you and your care plan.</li>' => '<li><strong>It’s always carers you know.</strong> We do our best to keep to the same small team, matched to you, who know your care plan.</li>',
+		'The commission’s final report is due in summer 2027.' => 'The commission’s final report is expected in summer 2027.',
+	);
+	$html = str_replace( array_keys( $swaps ), array_values( $swaps ), (string) $found[0]->post_content );
+	if ( $html !== $found[0]->post_content ) {
+		wp_update_post( wp_slash( array( 'ID' => (int) $found[0]->ID, 'post_content' => $html ) ) );
+	}
+}
+
+
+/**
+ * Search descriptions for the two team profiles that had none (23 Dec 2026).
+ * Their pages hold one line each, so there was nothing to make a description
+ * from. Only what the page says: the name, the role and who we are. Set once,
+ * and only where the description is still empty.
+ *
+ * @return void
+ */
+function ccs_team_descriptions_2026_12() {
+	if ( get_option( 'ccs_team_descriptions_2026_12' ) ) {
+		return;
+	}
+	$people = array(
+		'shayna-rae-fuller' => 'Shayna-Rae Fuller is a Field Care Supervisor at Continuity of Care Services, a home care provider in Maidstone, Kent.',
+		'jacqueline-ellis'  => 'Jacqueline Ellis is a Field Care Supervisor at Continuity of Care Services, a home care provider in Maidstone, Kent.',
+	);
+	$missing = false;
+	foreach ( $people as $slug => $text ) {
+		$found = get_posts( array( 'name' => $slug, 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'suppress_filters' => true ) );
+		if ( ! $found ) {
+			$missing = true;
+			continue;
+		}
+		if ( '' === trim( (string) get_post_meta( $found[0], 'ccs_meta_description', true ) ) ) {
+			update_post_meta( $found[0], 'ccs_meta_description', $text );
+		}
+	}
+	if ( ! $missing ) {
+		update_option( 'ccs_team_descriptions_2026_12', '1', false );
+	}
 }

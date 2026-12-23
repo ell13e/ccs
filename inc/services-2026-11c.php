@@ -721,8 +721,9 @@ function ccs_conditions_menu_2026_12( $items, $args ) {
 	$note         = clone $model;
 	$note->ID     = $fake;
 	$note->db_id  = $fake;
-	$note->title  = __( 'Don’t see what you’re looking for? We plan care around each person, so please ask us.', 'ccs-wp-theme' );
-	$note->url    = $hub . '#condition';
+	// Plain words here; the line itself, with its one link, is drawn by ccs_services_menu_note().
+	$note->title  = __( 'Don’t see what you’re looking for? We plan care around each person, so feel free to get in touch.', 'ccs-wp-theme' );
+	$note->url    = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us' ) : home_url( '/contact-us/' );
 	$note->object = 'custom';
 	$note->type   = 'custom';
 	$note->current = false;
@@ -748,3 +749,26 @@ function ccs_conditions_menu_2026_12( $items, $args ) {
 	return $out;
 }
 add_filter( 'wp_nav_menu_objects', 'ccs_conditions_menu_2026_12', 20, 2 );
+
+/**
+ * The note under the conditions is a sentence, not a link (client, 22 Dec
+ * 2026: "not the whole bar linked"). Only "get in touch" is linked, to the
+ * Contact page. In the desktop dropdown and the phone menu alike.
+ *
+ * @param string   $output The item's HTML.
+ * @param WP_Post  $item   Menu item.
+ * @return string
+ */
+function ccs_services_menu_note( $output, $item ) {
+	if ( empty( $item->classes ) || ! in_array( 'nav-note', (array) $item->classes, true ) ) {
+		return $output;
+	}
+	$contact = function_exists( 'ccs_page_url' ) ? ccs_page_url( 'contact-us' ) : home_url( '/contact-us/' );
+	return '<p class="nav-note__text">' . sprintf(
+		/* translators: %s: the linked words "get in touch". */
+		esc_html__( 'Don’t see what you’re looking for? We plan care around each person, so feel free to %s.', 'ccs-wp-theme' ),
+		'<a href="' . esc_url( $contact ) . '">' . esc_html__( 'get in touch', 'ccs-wp-theme' ) . '</a>'
+	) . '</p>';
+}
+add_filter( 'walker_nav_menu_start_el', 'ccs_services_menu_note', 20, 2 );
+
