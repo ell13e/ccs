@@ -10,89 +10,32 @@ Custom WordPress theme for a Kent-based home care provider. Built for speed, con
 
 ## Installation
 
-1. **From ZIP (production)**
-   - Zip the theme folder (ensure `style.css` and `functions.php` are at the root of the ZIP).
-   - In WordPress: **Appearance → Themes → Add New → Upload Theme**, then upload the ZIP and activate.
+- **Live site:** build the theme and SEO plugin zips with `python3 bin/build-release.py`, then follow launch day in [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md).
+- **Development:** put or link this folder in `wp-content/themes/` as `CCS`, and the CCS SEO plugin (`../ccs-seo`) in `wp-content/plugins/`.
+- **Requirements:** WordPress 5.9+, PHP 7.4+.
+- **Language:** British English. Text domain `ccs-wp-theme`.
 
-2. **From project folder (development)**
-   - Copy or symlink this folder into `wp-content/themes/` of your WordPress install.
-   - In **Appearance → Themes**, find “Continuity of Care Services” and click **Activate**.
-
----
-
-## Development setup
-
-- **Requirements:** WordPress 5.9+, PHP 7.4+
-- **Local WP:** Use Local by Flywheel, MAMP, or similar; point the site’s theme directory to this project (or a copy/symlink under `wp-content/themes/`).
-- **Text domain:** Use `ccs-wp-theme` for all `__()`, `_e()`, `esc_html_e()`, etc., and for translations.
-- **Language:** Keep all theme strings and default copy in British English.
+Run `bin/qa.sh` before a release.
 
 ---
 
-## File structure
+## Where to find things
 
-```
-CCS/
-├── style.css                # Theme header only; real styles in assets/css
-├── functions.php             # Loader: constants, autoloader, CPTs, taxonomies
-├── theme.json                 # Block-editor palette, typography, spacing
-├── header.php / footer.php / page.php / search.php / index.php
-├── single-service.php / single-location.php
-├── inc/                       # All theme logic — see docs/CODEBASE-PARSE.md §5
-├── page-templates/             # PHP page templates — see docs/CODEBASE-PARSE.md §6
-├── template-parts/             # Reusable parts (home/*, breadcrumb, modals)
-├── assets/
-│   ├── css/                  # design-system.css, components, header, footer, per-page CSS
-│   ├── js/                   # navigation, resource-download, consultation-form
-│   ├── images/, fonts/
-├── design-system/
-│   └── MASTER.md              # Canonical, live design system (colours, type, spacing, WCAG)
-├── docs/                      # Technical/architecture docs + audits (see below)
-│   └── research/               # Market, brand and UX research
-├── reference/                  # Copy, strategy, sitemap, reviews, rebuild-direction design docs
-└── BUILD-LOG.md                # Historical session log
-```
-
-- **Root PHP:** `header.php`, `footer.php`, `page.php`, `search.php`, `index.php` are the core templates; `functions.php` is the bootstrap (constants, autoloader, CPT/taxonomy registration).
-- **inc/** All theme logic (setup, enqueue, forms, admin, SEO, performance, accessibility, blocks) lives here, grouped by area.
-- **assets/** Static assets; organised by type (css, js, images, fonts).
-
----
-
-## Documentation map
-
-Docs are `.md`-only and split by purpose:
-
-| Looking for… | Go to |
+| Looking for | Go to |
 |---|---|
-| **The live design system** (colours, type, spacing, shadows, WCAG — matches `theme.json` / `design-system.css` today) | [`design-system/MASTER.md`](design-system/MASTER.md) |
-| **The rebuild's proposed design direction** (different "Mint Purple" palette, not yet live) | [`reference/design-tokens.md`](reference/design-tokens.md) + [`reference/design-language.md`](reference/design-language.md) |
-| **The current, authoritative site strategy & build plan** (IA, page templates, wireframes, SEO, accessibility standards, coding standards) | [`reference/strategy.md`](reference/strategy.md) |
-| **Redirect map / URL build tracker** | [`reference/sitemap-urls.md`](reference/sitemap-urls.md) |
-| **Real reviews, competitor teardowns, homepage copy, coverage data** | [`reference/reviews.md`](reference/reviews.md), [`reference/inspo-teardowns.md`](reference/inspo-teardowns.md), [`reference/copy/homepage.md`](reference/copy/homepage.md), [`reference/schema-data.md`](reference/schema-data.md) |
-| **Codebase architecture / where things live** | [`docs/CODEBASE-PARSE.md`](docs/CODEBASE-PARSE.md) |
-| **Site copy, page inventory, forms, menus** (content-and-implementation reference) | [`docs/CCS-THEME-AND-CONTENT-GUIDE.md`](docs/CCS-THEME-AND-CONTENT-GUIDE.md) |
-| **Critical CSS strategy** | [`docs/DESIGN-SYSTEM-CRITICAL-CSS-STRATEGY.md`](docs/DESIGN-SYSTEM-CRITICAL-CSS-STRATEGY.md) |
-| **Accessibility audit of the current implementation** | [`docs/ACCESSIBILITY-AUDIT.md`](docs/ACCESSIBILITY-AUDIT.md) |
-| **WCAG standards checklist to build against** | [`reference/a11y-checklist.md`](reference/a11y-checklist.md) |
-| **Security audit** | [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) |
-| **Market/brand/UX research** (comprehensive research, brand voice, design fundamentals, competitive landscape, UI polish backlog) | [`docs/research/`](docs/research/) |
-| **History of the CTA → CCS content migration** | [`docs/FINALCTAIHOPE-inventory.md`](docs/FINALCTAIHOPE-inventory.md), [`docs/FINALCTAIHOPE-to-CCS-workflow.md`](docs/FINALCTAIHOPE-to-CCS-workflow.md) |
-| **Build session history / decisions log** | [`BUILD-LOG.md`](BUILD-LOG.md) |
-
----
-
-## Repository
-
-Initialised as a Git repository. For a remote named **CCS-WP-THEME**:
-
-```bash
-git remote add origin <your-repo-url>
-git branch -M main
-git add .
-git commit -m "Initial theme structure"
-git push -u origin main
-```
+| Working rules for design and copy | [`CLAUDE.md`](CLAUDE.md) |
+| Quality bar, components and definition of done | [`docs/BUILD-STANDARD.md`](docs/BUILD-STANDARD.md) |
+| Launch steps and what is still open | [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md) |
+| Contact facts, pages, team, where the words live | [`docs/CCS-THEME-AND-CONTENT-GUIDE.md`](docs/CCS-THEME-AND-CONTENT-GUIDE.md) |
+| Where things live in the code | [`docs/CODEBASE-PARSE.md`](docs/CODEBASE-PARSE.md) |
+| Colours, type, spacing | [`design-system/MASTER.md`](design-system/MASTER.md) |
+| Critical CSS | [`docs/DESIGN-SYSTEM-CRITICAL-CSS-STRATEGY.md`](docs/DESIGN-SYSTEM-CRITICAL-CSS-STRATEGY.md) |
+| SEO plan and research | [`docs/SEO-MAP.md`](docs/SEO-MAP.md), [`docs/SEO-PLUGIN-PLAN.md`](docs/SEO-PLUGIN-PLAN.md), [`docs/seo-research/`](docs/seo-research/) |
+| Article drafts | [`docs/drafts/`](docs/drafts/) |
+| Market, brand and care research | [`docs/research/`](docs/research/) |
+| Accessibility checklist | [`reference/a11y-checklist.md`](reference/a11y-checklist.md) |
+| Real reviews | [`reference/reviews.md`](reference/reviews.md) |
+| Planning from before the rebuild (history, not current) | [`reference/`](reference/), [`BUILD-LOG.md`](BUILD-LOG.md) |
 
 ---
 

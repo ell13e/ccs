@@ -144,10 +144,8 @@
    are now full-bleed at every width (see .page-hero--photo in components.css),
    so one rule set covers both.
 
-   This block previously split homepage-at-all-widths from inner-pages-under-
-   899px, because .page-hero--photo used to turn into a light cream panel above
-   900px and white text on cream is as unreadable as white on white. That split
-   must come back the moment either hero stops being dark at any width.
+   If either hero ever stops being dark at some width, this block must be
+   split by width too, or white text lands on a light panel.
 
    The :not(.ccs-mobile-nav-open) guard is load-bearing. Opening the mobile menu
    gives the header a solid background (see body.ccs-mobile-nav-open .site-header

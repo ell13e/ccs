@@ -701,8 +701,8 @@
    SECTION BANDS AND SPLIT INTRO (inner pages)
 
    Inner templates are built from the same bands as the homepage: one padding
-   rhythm (--section-pad) and three grounds, so a page alternates white, tint
-   and cream instead of running as one long white document.
+   rhythm (--section-pad) and two grounds, so a page alternates white and tint
+   instead of running as one long white document.
 
    .ccs-split puts a section head on the left and editor prose on the right,
    the ElderlyCare X "about" pattern. Below 900px it stacks.

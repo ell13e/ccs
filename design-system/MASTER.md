@@ -1,187 +1,128 @@
 # CCS Design System — Master
 
-**Continuity of Care Services** — Wellness / care services (Kent-based home care).  
-Single source of truth for the **currently implemented** brand, UI style, typography, and WCAG 2.1 AA compliance. Every token below is verified against the live theme (`theme.json`, `assets/css/design-system.css`) — if this doc and the CSS ever disagree, treat the CSS as the bug and fix it to match this file.
+The design values the site uses now, checked against `assets/css/design-system.css` on 23 December 2026. If this file and the CSS disagree, the CSS is right: correct this file.
 
-**Design intent:** Warmth, trust, and approachability for a healthcare context. Purple remains the brand colour but is used deliberately; teal and cream carry most of the visual weight so the experience feels calm and supportive.
+How to use them (when to add a card, how much accent colour, one main button) is in `CLAUDE.md`. Components are in `docs/BUILD-STANDARD.md`.
 
-> **This is the "as-built" design system, not the target rebuild.** `reference/strategy.md` (the newest, most thorough planning doc) proposes a different look for a future rebuild — a "Mint Purple" palette with tokens like `--ccs-purple-deep` / `--ccs-lavender` / `--ccs-mint`, documented in `reference/design-tokens.md` and `reference/design-language.md`. Those hex values (`#8b68da`, `#a68edd`, `#c4efea` as a highlight) are **not** live on the site today and don't match the palette below. Use *this* file for anything touching the current theme; use the `reference/` pair for rebuild planning.
+**The look:** plum and mint on white and a pale lilac tint. Cream was retired in November 2026 because it clashed with the lilac. `reference/design-tokens.md` and `reference/design-language.md` describe an earlier proposal that was not built.
 
 ---
 
-## 1. Colour palette (revised roles)
+## 1. Colour
 
-**Same hex values; rebalanced usage** so purple is recognisable but not overwhelming. Use secondary (teal) and neutrals for most surfaces and section headings; reserve primary (purple) for key actions and emphasis.
+### 1.1 Brand
 
-### 1.1 Primary (brand purple)
+| Token | Hex | Use |
+|---|---|---|
+| `--color-primary` | `#564298` | Main button, links, focus ring, the one accented word in a heading |
+| `--color-primary-light` | `#7B63B8` | Borders and hover details |
+| `--color-primary-dark` | `#3F2F70` | Pressed states, quiet button text, deep band |
+| `--color-secondary` | `#a8ddd4` | Mint accent: the main button on a deep plum band |
+| `--color-secondary-light` | `#C5EAE4` | Soft mint highlight |
+| `--color-secondary-dark` | `#85C4B8` | Mint on light backgrounds |
+| `--color-accent` | `#6f6291` | Small labels. 5.48:1 on white |
 
-| Token | Hex | Usage |
-|-------|-----|--------|
-| **Primary** | `#564298` | **Reserved for:** one primary CTA per view (e.g. “Get in touch”), in-page links, focus ring, active nav item. Do **not** use for every heading or every button. |
-| **Primary light** | `#7B63B8` | Hover states for primary buttons/links; borders when needed. Ensure text on this meets contrast (see §6). |
-| **Primary dark** | `#3F2F70` | Active/pressed states; optional for one key headline (e.g. hero) if desired. |
+### 1.2 Backgrounds
 
-### 1.2 Secondary (calm / warmth)
+| Token | Value | Use |
+|---|---|---|
+| `--color-background` | `#FFFFFF` | Sections of text or one image; cards |
+| `--color-band-tint` | `#F1EFF7` | Alternate sections, behind white cards |
+| `--color-tile-tint` | `#E3DFF0` | Placeholder tiles |
+| `--color-badge` | `#E9E4F5` | Icon badges |
+| `--color-band-deep` | `#3F2F70` | Deep band |
+| `--color-band-deepest` | `#332659` | Closing band |
 
-| Token | Hex | Usage |
-|-------|-----|--------|
-| **Secondary** | `#a8ddd4` | Card backgrounds, section accents, secondary buttons, “GET STARTED”‑style CTA. Primary carrier of warmth. |
-| **Secondary light** | `#C5EAE4` | Very soft backgrounds, highlights, hover for secondary buttons. |
-| **Secondary dark** | `#85C4B8` | Secondary button hover; borders; semantic “success” where appropriate. |
+White and the tint alternate, with one deep plum band a page. `--color-band-cream` is an old name that now gives the tint. `--color-background-warm` (`#f6f5ef`) is a leftover, still used by the editor styles and the download window: don't use it for anything new.
 
-### 1.3 Accent (subtle only)
+### 1.3 Text and lines
 
-| Token | Hex | Usage |
-|-------|-----|--------|
-| **Accent** | `#6f6291` | Eyebrow labels, subheadings, list bullets, small decorative elements, tags, borders. Passes AA as body text: **5.02:1** on cream, **5.48:1** on white. |
+| Token | Value | Use |
+|---|---|---|
+| `--color-ink` | `#2B2347` | Headings. 14.6:1 on white |
+| `--color-ink-soft` | `#57536B` | Supporting text. 6.5:1 on the tint |
+| `--color-text`, `--color-text-light` | `#2e2e2e`, `#666666` | Older greys, still in some components. Use the inks for new work |
+| `--color-hairline`, `--color-hairline-strong` | Plum at 16% and 24% | Decorative edges only |
+| `--color-hairline-on-dark` | White at 16% | Lines on plum |
 
-### 1.4 Neutrals
+### 1.4 States
 
-| Token | Hex | Usage |
-|-------|-----|--------|
-| **Background** | `#ffffff` | Cards, panels, hero content boxes, stats boxes. |
-| **Background warm** | `#f6f5ef` | Page and section backgrounds (cream). Default “page” colour. |
-| **Text** | `#2e2e2e` | Body and headings by default. |
-| **Text light** | `#666666` | Secondary copy, captions, nav secondary. Must be ≥4.5:1 on background. |
-| **Border** | `#E0E0E0` | Dividers, input borders, card borders (if used). |
-
-### 1.5 Semantic
-
-| Token | Hex | Usage |
-|-------|-----|--------|
-| **Success** | `#85C4B8` | Confirmations, success states. |
-| **Warning** | `#D4A843` | Warnings, caution. |
-| **Urgent** | `#C64B4B` | Errors, “NEW” tags, critical alerts. Ensure ≥4.5:1 for any text. |
-| **Info** | `#2563eb` | Informational messages (if needed). |
-
-### 1.6 Application rules
-
-- **Section headings (“How we can help”, “Our services”):** Prefer **text** (`#2e2e2e`) or **primary dark** for one hero-level heading only. Avoid solid purple for every section title.
-- **Cards:** Background **background** (`#ffffff`) or **secondary light** for warmth; borders optional with **border** or **secondary**.
-- **Buttons:** One primary (purple) per section; rest secondary (teal) or outline.
-- **Bullets and list markers:** **Accent** or **secondary dark** instead of primary everywhere.
+Success `#85C4B8`, warning `#D4A843`, urgent `#C64B4B`, info `#2563eb`. `CLAUDE.md` rule 7 gives the error red for forms. Use these for states only.
 
 ---
 
 ## 2. Typography
 
-**Fonts:** Lora (headings), Open Sans (body), self-hosted variable WOFF2 in `assets/fonts/` (`@font-face` in `design-system.css`). Not Google Fonts: the theme's CSP blocks it.
+**Fonts:** Lora for headings, Open Sans for body text, both self-hosted in `assets/fonts/`. Sketchbook Doodle (`--font-family-hand`) is for the small handwritten notes only.
 
-### 2.1 Scale, line-height, and letter-spacing
+Sizes grow with the screen, from the first figure to the second.
 
-Body and long copy get more breathing room (line-height ≥1.5, preferably 1.6). Headings use tighter line-height for clear hierarchy.
+| Token | Size | Use |
+|---|---|---|
+| `--text-xs`, `--text-sm` | 13 to 14px | Labels, notes. Nothing goes smaller |
+| `--text-base` | 15 to 16px | Body |
+| `--text-md` | 16 to 18px | Larger body |
+| `--text-lg` | 18 to 22px | Card titles |
+| `--text-xl` | 20 to 28px | Smaller headings |
+| `--text-2xl` | 28 to 40px | Headings |
+| `--text-3xl` | 32 to 52px | Large headings |
+| `--text-4xl` | 36 to 60px | Hero headline |
+| `--title-size` | 32 to 52px | Section titles (`.ccs-title`) |
+| `--lede-size` | 17 to 19px | Section introductions (`.ccs-lede`) |
 
-| Token | Size | Line-height | Letter-spacing | Use |
-|-------|------|-------------|----------------|-----|
-| `text-xs` | 14px | 1.5 | 0 | Captions, labels, overlines |
-| `text-sm` | 15px | 1.5 | 0 | Secondary copy, nav, footer |
-| `text-base` | 16px | 1.6 | 0 | Body default |
-| `text-md` | 18px | 1.55 | -0.01em | Lead, intro paragraph |
-| `text-lg` | 22px | 1.35 | -0.01em | H4, card titles |
-| `text-xl` | 28px | 1.3 | -0.02em | H3 |
-| `text-2xl` | 35px | 1.25 | -0.02em | H2 |
-| `text-3xl` | 44px | 1.2 | -0.02em | H1 |
-| `text-4xl` | 48px | 1.2 | -0.02em | Hero headline |
-
-**Implementation:** Store in CSS as `--text-*`, `--leading-*`, `--tracking-*` (or equivalent). Use `--leading-tight` (1.2), `--leading-snug` (1.35), `--leading-normal` (1.5), `--leading-relaxed` (1.6) where the scale references them.
-
-### 2.2 Weights
-
-- **Body:** 400 (normal), 600 (emphasis).
-- **Headings:** 600 (H2–H4), 700 (H1, hero, key CTA).
-- **UI:** 500 for labels and nav when needed.
-
-### 2.3 Rhythm
-
-- **Margin below headings:** Use spacing scale (e.g. `--space-sm` for H4/H5, `--space-md` for H2/H3, `--space-lg` for H1).
-- **Paragraph margin:** `--space-md` (1.5rem) between body paragraphs.
-- **List spacing:** `--space-xs` between list items; list margin `--space-sm` after heading.
+Line heights: tight 1.2, snug 1.35, normal 1.5, relaxed 1.6. Weights: 400, 500, 600 and 700.
 
 ---
 
-## 3. Spacing scale
+## 3. Spacing
 
-Base unit **0.5rem (8px)**. Scale from 0.5rem to 6rem for consistent rhythm and alignment with touch targets (min 44px).
+| Token | Size |
+|---|---|
+| `--space-2xs` | 4px |
+| `--space-xs` | 8px |
+| `--space-sm` | 14 to 16px |
+| `--space-md` | 20 to 24px |
+| `--space-lg` | 28 to 32px |
+| `--space-xl` | 36 to 48px |
+| `--space-2xl` | 48 to 64px |
+| `--space-3xl` | 64 to 96px |
+| `--section-pad` | 72 to 144px, for main sections |
+| `--section-pad-sm` | 56 to 96px, for supporting sections |
+| `--section-head-gap` | 40 to 64px, heading to content |
+| `--card-pad` | 24 to 48px, inside a card |
+| `--card-pad-sm` | 20 to 28px, inside a small card |
 
-| Token | Value | Rem | Use |
-|-------|--------|-----|-----|
-| `space-2xs` | 4px | 0.25rem | Icon–text gap, tight inline |
-| `space-xs` | 8px | 0.5rem | Inline gaps, list item spacing |
-| `space-sm` | 16px | 1rem | Component internal padding, gaps in small groups |
-| `space-md` | 24px | 1.5rem | Section internal spacing, paragraph margin |
-| `space-lg` | 32px | 2rem | Between cards, block margins |
-| `space-xl` | 48px | 3rem | Section padding, hero padding |
-| `space-2xl` | 64px | 4rem | Section separation |
-| `space-3xl` | 96px | 6rem | Major section breaks |
-
-**Touch targets:** Buttons and tappable links min **44×44px** (use at least `--space-sm` padding plus line-height to achieve height).
-
-**Containers:** Max-width and horizontal padding as in `design-system.css`; use `--space-md` / `--space-lg` / `--space-xl` for viewport‑scaled padding.
-
----
-
-## 4. Shadow system
-
-Soft, warm shadows to support “Soft UI Evolution” and healthcare trust. All use a neutral grey with low opacity so they don’t feel cold.
-
-| Token | Value | Use |
-|-------|--------|-----|
-| **Subtle** | `0 2px 8px rgba(46, 46, 46, 0.06)` | Cards at rest, stats boxes |
-| **Elevated** | `0 4px 16px rgba(46, 46, 46, 0.08)` | Cards on hover, dropdowns |
-| **Prominent** | `0 8px 24px rgba(46, 46, 46, 0.12)` | Modals, popovers, sticky headers |
-
-Optional: **Focus shadow** for buttons (e.g. `0 0 0 3px rgba(86, 66, 152, 0.25)`) in addition to focus ring.
+Controls are at least 44px high. The content column is at most 1280px.
 
 ---
 
-## 5. Border radius
+## 4. Shadows
 
-Softer corners for a calmer, more approachable feel.
+Plum-tinted, soft, and falling below the object.
 
-| Token | Value | Use |
-|-------|--------|-----|
-| `radius-sm` | 6px | Tags, small buttons, inputs |
-| `radius-md` | 10px | Cards, default buttons |
-| `radius-lg` | 14px | Hero blocks, large cards, stats |
-| `radius-xl` | 20px | Feature panels, prominent CTAs |
-
-Use `--radius-md` or `--radius-lg` for cards and hero content; avoid sharp corners on key components.
+| Token | Use |
+|---|---|
+| `--shadow-card`, `--shadow-card-hover` | Standard cards |
+| `--shadow-float`, `--shadow-float-hover` | Large white cards in the section system |
+| `--shadow-subtle`, `--shadow-elevated`, `--shadow-prominent` | Older neutral greys. Use the plum ones for new work |
 
 ---
 
-## 6. Component tokens
+## 5. Corners
 
-### 6.1 Cards
+`--radius-sm` 6px, `--radius-md` 10px, `--radius-lg` 14px, `--radius-xl` 20px, `--radius-2xl` 24px, `--radius-3xl` 32px. Buttons are pills (`--btn-radius`). Inner corners are smaller than their container's.
 
-- **Background:** `--color-background` or `--color-secondary-light` for warmth.
-- **Padding:** `--space-lg` (32px); optionally `--space-xl` on large breakpoints.
-- **Border radius:** `--radius-md` or `--radius-lg`.
-- **Shadow:** `--shadow-subtle` at rest; `--shadow-elevated` on hover (if interactive).
-- **Border:** Optional `1px solid var(--color-border)` or very light `var(--color-secondary)`.
-- **Internal spacing:** Title margin-bottom `--space-sm`; text margin-bottom `--space-md`; list spacing `--space-xs`. Use **text** colour for title; **accent** or **secondary dark** for list bullets.
+---
 
-### 6.2 Buttons
+## 6. Buttons
 
-- **Primary (one per section):** Background `--color-primary`, text white, min height 44px, padding horizontal `--space-lg`, `--radius-md`. Hover: `--color-primary-dark`.
-- **Secondary:** Background `--color-secondary` or `--color-secondary-dark`, text `--color-text` (ensure contrast ≥4.5:1). Same padding and radius. Hover: `--color-secondary-dark` or `--color-secondary-light`.
-- **Outline / ghost:** Border `2px solid var(--color-primary)`, text `--color-primary`, transparent background. Hover: background `--color-primary`, text white.
-- **Focus:** Visible ring `--focus-ring` (2px solid primary, 2px offset). Do not remove.
+| Class | Look | Use |
+|---|---|---|
+| `.btn-primary` | Filled plum | The one main action |
+| `.btn-quiet` | Lilac fill, dark plum text | Secondary actions |
+| `.btn-ghost-on-dark` | Soft white fill | Second action on a plum band |
 
-### 6.3 Hero
-
-- **Container padding:** `--space-xl` vertical, `--space-lg` horizontal (scale to `--space-2xl` on large screens).
-- **Background:** `--color-background-warm` or soft gradient (e.g. cream to secondary-light).
-- **Headline:** `--text-4xl` or `--text-3xl`, `--color-text` or `--color-primary-dark` (not solid purple everywhere). Line-height `--leading-tight`, margin-bottom `--space-md`.
-- **Lead paragraph:** `--text-md`, line-height 1.6, margin-bottom `--space-lg`.
-- **CTA group:** Gap `--space-sm`; primary button + outline button as per §6.2.
-- **Trust / stats strip:** Background `--color-background`, padding `--space-md` `--space-lg`, `--radius-lg`, `--shadow-subtle`. Text `--color-text` and `--color-text-light`; no large purple blocks.
-
-### 6.4 Stats (e.g. “15+ Years of care experience”)
-
-- **Container:** Background `--color-background`, padding `--space-md` `--space-lg`, border-radius `--radius-lg`, shadow `--shadow-subtle`.
-- **Value/Number:** Bold, `--text-lg` or `--text-xl`, colour `--color-text` or `--color-primary-dark` (use primary sparingly).
-- **Label:** `--text-sm` or `--text-base`, `--color-text-light`, margin-top `--space-xs`.
-- **Spacing between stats:** `--space-md` or `--space-lg`; keep internal padding generous for readability.
+Never two filled buttons side by side. Every button shows the focus ring.
 
 ---
 
@@ -189,10 +130,10 @@ Use `--radius-md` or `--radius-lg` for cards and hero content; avoid sharp corne
 
 ### 7.1 Contrast
 
-- **Normal text:** ≥4.5:1 on background. **Valid pairs:** `#2e2e2e` on `#ffffff`, `#f6f5ef`; `#564298` on `#ffffff` or `#f6f5ef` for large text or UI components only.
+- **Normal text:** ≥4.5:1 on background. **Checked:** ink on white 14.6:1, soft ink on the tint 6.5:1, accent on white 5.48:1 and on the tint 4.81:1.
 - **Large text (18px+ or 14px bold+):** ≥3:1.
 - **UI components:** ≥3:1 against adjacent background.
-- **Avoid:** Body-sized text in `#a8ddd4` (secondary/mint) on cream or white — it is a background and accent colour, not a text colour. Accent `#6f6291` **is** safe for body-sized text (5.02:1 on cream); it was darkened from `#9b8fb5` on 2026-08-23 precisely so the eyebrow-label and subheading patterns the homepage relies on could pass AA.
+- **Avoid:** Body-sized text in `#a8ddd4` (mint) on white or the tint: it is a background and accent colour, not a text colour.
 
 ### 7.2 Focus
 
@@ -204,13 +145,11 @@ Use `--radius-md` or `--radius-lg` for cards and hero content; avoid sharp corne
 
 ### 7.4 Text
 
-- Body font size ≥16px; line-height ≥1.5 (prefer 1.6). Support zoom to 200% without loss of content or functionality.
+- Body text is 15px on small phones, rising to 16px; line-height ≥1.5 (prefer 1.6). Support zoom to 200% without loss of content or functionality.
 
 ---
 
-## 7a. Breakpoints, transitions & z-index
-
-*Implemented in `assets/css/design-system.css`; not in earlier drafts of this doc, added here so it's documented in one place.*
+## 7a. Breakpoints, transitions and z-index
 
 | Token | Value | Use |
 |-------|--------|-----|
@@ -244,11 +183,9 @@ All durations collapse to `0ms` under `prefers-reduced-motion: reduce`.
 - **Design tokens and utilities:** `assets/css/design-system.css`
 - **This document:** `design-system/MASTER.md`
 
-Implement the revised tokens in `design-system.css` (colour roles, typography scale with line-height/letter-spacing, spacing scale including `space-2xs`, shadow system, radius, and component tokens). Fonts are Lora and Open Sans, self-hosted (see Fonts above).
-
 ---
 
 ## 9. WordPress theme integration
 
-- **theme.json** (theme root) and **assets/css/editor-style.css** expose the same design tokens (palette, typography, spacing) so the block/classic editor and front end stay aligned. Both are driven by this design system and `assets/css/design-system.css`.
+- **theme.json** and **assets/css/editor-style.css** give the editor its colours, type and spacing. They still use the older fixed sizes and warm background, so the editor is close to the site but not identical.
 - **Block patterns** (CCS Patterns category in the block inserter) are defined in `inc/block-patterns.php` and use theme.json presets for colours and spacing.

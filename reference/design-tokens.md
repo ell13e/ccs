@@ -1,11 +1,7 @@
 # Continuity — Design Tokens
 
-> **Rebuild target, not the live site.** This is the token spec for the "Mint Purple" rebuild
-> direction laid out in `reference/strategy.md` (the newest, most thorough planning doc) —
-> paired with the rationale in `reference/design-language.md`. The theme running today uses a
-> different palette and token names; that's documented in `design-system/MASTER.md`, which
-> matches `theme.json` and `assets/css/design-system.css` exactly. Use *this* file when building
-> toward the rebuild; use `MASTER.md` for anything touching the current live theme.
+> **Not built. Kept for history.** This was the proposed "Mint Purple" look for the rebuild. The site went a
+> different way in November 2026. The design in use is in `design-system/MASTER.md` and `CLAUDE.md`.
 
 The single source of truth for values **once the rebuild lands**. style.css `:root` and theme.json
 must match this file exactly at that point. Colours not listed here do not exist.

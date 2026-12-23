@@ -1,10 +1,7 @@
 # Continuity Design Language
 
-> **Rebuild target, not the live site.** This describes the aesthetic direction for the CCS
-> website rebuild planned in `reference/strategy.md` (the newest, most thorough planning doc),
-> paired with the token values in `reference/design-tokens.md`. It is not what's currently
-> implemented — the live theme's design system is `design-system/MASTER.md`, which matches
-> `theme.json` and `assets/css/design-system.css`.
+> **Not built. Kept for history.** This was the proposed "Mint Purple" look for the rebuild. The site went a
+> different way in November 2026. The design in use is in `design-system/MASTER.md` and `CLAUDE.md`.
 
 <aside>
 🪞

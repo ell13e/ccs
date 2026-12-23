@@ -14,12 +14,8 @@
 	   the agreed prototype uses throughout. */
 	--btn-radius: 999px;
 	--card-radius: var(--radius-lg);
-	/* Warm plum shadow, not the neutral-grey --shadow-subtle these aliased to
-	   before. Every card sitewide — team bios, service pages, resource
-	   modals — was casting a cold charcoal shadow under a warm purple/cream
-	   palette, which is exactly the mismatch design-system.css's "Bands"
-	   section calls out for the old --color-border grey. Same fix, applied to
-	   elevation instead of hairlines. */
+	/* Plum-tinted shadow, not the neutral grey --shadow-subtle, so a card's
+	   shadow matches the palette it sits on. */
 	--card-shadow: var(--shadow-card);
 	--card-shadow-hover: var(--shadow-card-hover);
 	--card-lift: -3px;
@@ -368,15 +364,13 @@ a.card {
 /* -------------------------------------------------------------------------
    PAGE HERO — inner-page header band (template-parts/page-header.php)
 
-   Inner pages used to open with a bare <h1> on white and no visual anchor.
+   So every inner page opens with a visual anchor, not a bare <h1> on white.
    ------------------------------------------------------------------------- */
 
 /* Plain variant (no featured image): the plum tint band, the section system's
    type scale, and the brand's infinity loop as one faint mark on the right.
-   It used to be a cream strip with a grey rule and a 44px purple title: next
-   to the photo variant on the page beside it, it read as unfinished, so the
-   site had two unrelated headers. Same title scale and spacing as the photo
-   variant now; only the ground differs. */
+   Same title scale and spacing as the photo variant; only the ground
+   differs. */
 .page-hero {
 	position: relative;
 	isolation: isolate;
@@ -438,17 +432,11 @@ a.card {
    ccs_page_uses_photo_hero() in inc/theme-setup.php.
 
    Full-bleed photo with overlaid text at EVERY width, matching the homepage
-   hero (assets/css/homepage.css). It used to be full-bleed below 900px only,
-   switching to a light warm panel with a small rounded photo card above that —
-   two different languages for the same element, and the desktop half didn't
-   look like the rest of the site.
+   hero (assets/css/homepage.css).
 
-   That breakpoint split was also load-bearing for the header: because the
-   desktop treatment was light, header.css had to scope its white logo/nav to
-   inner pages under 899px, or white text landed on a cream panel. With the
-   photo now dark at all widths, that scoping collapses into one rule — see the
-   transparent-state block in assets/css/header.css. The two files have to move
-   together; changing this without changing that reintroduces the bug. */
+   header.css relies on this: its white logo and nav assume the photo is dark
+   at every width (see the transparent-state block there). Change the two files
+   together, or white text lands on a light panel. */
 .page-hero--photo {
 	position: relative;
 	z-index: 5;
@@ -1089,10 +1077,8 @@ a.card {
 	color: var(--color-text-light);
 }
 
-/* Related articles: the end of a piece is the one moment a reader has already
-   decided they are interested, so it gets a full band rather than a footnote.
-   Cream, to separate it from the white article body above without introducing
-   another colour. */
+/* Older related articles band. No template uses these classes now: single.php
+   uses .article-more. */
 .related-posts {
 	padding-block: var(--section-space-y-compact);
 	margin-top: var(--space-3xl);
@@ -1109,8 +1095,7 @@ a.card {
 	color: var(--color-primary-dark);
 }
 
-/* Cards sit on cream here, so the near-white card face needs its own ground to
-   stay distinct from the band behind it. */
+/* White cards, distinct from the band behind them. */
 .related-posts .post-card {
 	background: var(--color-background);
 }

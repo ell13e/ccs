@@ -1,6 +1,6 @@
 # CCS WordPress Theme — Complete Build Brief
 
-This file is the single source of truth for building the Continuity of Care Services WordPress theme from scratch. Read this entire file before writing any code.
+> **History, not current instructions.** This is the original brief. The site has since been built and changed: use `CLAUDE.md`, `docs/BUILD-STANDARD.md` and `docs/CODEBASE-PARSE.md`.
 
 ---
 

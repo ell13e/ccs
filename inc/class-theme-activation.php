@@ -619,7 +619,7 @@ class CCS_Theme_Activation {
 	}
 
 	/**
-	 * Default page content by slug (from docs/CCS-THEME-AND-CONTENT-GUIDE.md). Empty for home, contact-us, news-and-updates.
+	 * Default page content by slug, used when the pages are first created. Empty for home, contact-us, news-and-updates.
 	 *
 	 * @param string $slug Page slug.
 	 * @return string Post content (may be empty).

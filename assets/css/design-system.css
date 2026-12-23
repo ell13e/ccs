@@ -81,7 +81,7 @@
 	--color-secondary-light: #C5EAE4;
 	--color-secondary-dark: #85C4B8;
 
-	/* ----- Neutrals (MASTER: background-warm = page tint) ----- */
+	/* ----- Neutrals (background-warm is a leftover of the retired cream) ----- */
 	--color-text: #2e2e2e;
 	--color-text-light: #666666;
 	--color-background: #FFFFFF;
@@ -209,22 +209,13 @@
 	--shadow-soft-lg: var(--shadow-elevated);
 
 	/* ----- Bands: tonal steps of one hue -----------------------------------
-	   The homepage sectioned itself with only two grounds — #ffffff and cream
-	   #f6f5ef — which differ by 1.5% luminance. At that distance the "band
-	   alternation" the CSS comments describe is not perceptible, so ten
-	   sections read as one continuous scroll and the two dark bands land as
-	   unrelated interruptions rather than as the loudest steps in a scale.
+	   Section grounds, all derived from brand purple #564298, so the page reads
+	   as steps of a single hue (reference/inspo-teardowns.md, plum NDIS):
 
-	   reference/inspo-teardowns.md identifies the fix in the strongest
-	   reference in the set (plum NDIS): "the band tints are tonal steps of a
-	   single hue — monochromatic harmony — which is why the page feels
-	   coherent rather than stripy". These five values are that scale, lightest
-	   to darkest, all derived from brand purple #564298:
+	     white -> tint -> deep -> deepest
 
-	     white -> cream -> tint -> deep -> deepest
-
-	   --color-band-tint is the missing middle: pale plum, 8% primary on white,
-	   distinct enough from both neutrals to read as a deliberate band. Checked
+	   --color-band-tint is pale plum, 8% primary on white, distinct enough from
+	   white to read as a deliberate band. Checked
 	   against every text colour the theme puts on it — accent #6f6291 is the
 	   tightest at 4.81:1, still clear of the 4.5:1 AA floor.
 
