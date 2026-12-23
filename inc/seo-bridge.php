@@ -109,6 +109,11 @@ function ccs_seo_bridge_setting_default( $default, $key ) {
 		case 'llms_summary':
 			// The site's own wording (homepage description and hero), nothing new.
 			return 'Home care for children and adults in Maidstone and across Kent, from a small, matched team of carers. Continuity of Care Services is regulated by the Care Quality Commission (CQC).';
+		case 'category_pages':
+			// Hidden until there are more articles (client's yes, 23 Dec 2026): "From
+			// the team" repeats 6 of the News page's 7, and "News" has one. The
+			// switch in SEO > Settings turns them back on.
+			return 'off';
 		case 'separator':
 			return '|';
 		case 'phone':
@@ -802,6 +807,34 @@ function ccs_seo_bridge_person_schema( $graphs ) {
 	return $graphs;
 }
 add_filter( 'ccs_seo_schema_graph', 'ccs_seo_bridge_person_schema' );
+
+/**
+ * The story video, on the three pages that show it. The player only loads on
+ * a click, so search engines can't find the video without being told.
+ *
+ * @param array $videos Videos on this page.
+ * @return array
+ */
+function ccs_seo_bridge_videos( $videos ) {
+	$video  = ccs_story_video();
+	$about  = is_page_template( 'page-templates/template-about.php' );
+	$member = ccs_seo_bridge_team_member();
+	$home   = is_front_page() && apply_filters( 'ccs_story_video_id', $video['id'] ) === $video['id'];
+	if ( ! $home && ! $about && ( ! $member || empty( $member['video'] ) || $member['video'] !== $video['id'] ) ) {
+		return $videos;
+	}
+	$videos[] = array(
+		'name'        => $video['title'],
+		// Only the About page describes the video, in its own editable words.
+		'description' => $about ? ccs_copy( 'about_story_text' ) : '',
+		'thumbnail'   => 'https://i.ytimg.com/vi/' . rawurlencode( $video['id'] ) . '/maxresdefault.jpg',
+		'uploaded'    => $video['uploaded'],
+		'duration'    => $video['length'],
+		'embed'       => 'https://www.youtube-nocookie.com/embed/' . rawurlencode( $video['id'] ),
+	);
+	return $videos;
+}
+add_filter( 'ccs_seo_videos', 'ccs_seo_bridge_videos' );
 
 // -----------------------------------------------------------------------------
 // Redirects from the old website.

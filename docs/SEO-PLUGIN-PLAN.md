@@ -187,6 +187,11 @@ Stage 2 progress:
   - **Can't tell:** kent.gov.uk and reportfraud.police.uk answer 403 to anything automatic, even for the Kent page that had gone. These are listed under "Links to check yourself" and never counted as working.
   - **When:** with the SEO check, and weekly on the live domain in one-minute turns. WordPress's timer only runs when the site has visitors.
   - **Code:** `includes/outside-links.php`; the page reading is shared with the orphan check (`scan_batch`).
+- **Listing and category pages (23 Dec 2026, unreleased):** came from comparing the site with Moz's beginner's guide. Google's "Build and submit a sitemap" (read 23 Dec 2026): include the addresses you want in search results.
+  - **Listing pages:** WordPress's sitemap leaves out pages that list a post type, so `/areas/` was missing. They now have their own part, `/wp-sitemap-listings-1.xml`, and the SEO check's page reading and the image sitemap include them. No lastmod: a listing has no accurate date.
+  - **Category pages:** a switch in SEO > Settings, on by default, off for CCS through `ccs_seo_bridge_setting_default` (client's yes). "From the team" repeats 6 of the News page's 7 articles and "News" has one. Hidden pages carry noindex and leave the sitemap; visitors still use them. Switch it back on when there are more articles.
+- **Videos (23 Dec 2026, unreleased):** came from working through learningseo.io. Google's "Video SEO best practices" and VideoObject docs (read 23 Dec 2026): it won't find a video that loads on a click, and needs a name, thumbnail and upload date. The plugin adds a VideoObject for videos supplied through `ccs_seo_videos`; the theme supplies the story video (homepage, About, Victoria's profile) from `ccs_story_video()`. Small gain: Google's main video results want a page that is mainly about the video, and none of these is.
+  - **Also from that guide:** comments switched off in the theme (`class-security.php`), and two launch checks added. Google's AI guide (read 23 Dec 2026) says llms.txt, splitting text up and special wording for AI aren't needed.
 - **Stage 2 is complete.**
 
 **Stage 3: nice to have**

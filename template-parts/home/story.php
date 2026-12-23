@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ccs_story_video = apply_filters( 'ccs_story_video_id', '7RJ-pdNh65o' );
+$ccs_story_video = apply_filters( 'ccs_story_video_id', ccs_story_video()['id'] );
 if ( ! $ccs_story_video ) {
 	return;
 }
@@ -37,7 +37,7 @@ if ( ! $ccs_story_video ) {
 				null,
 				array(
 					'video_id' => $ccs_story_video,
-					'title'    => __( 'Our story, told by Victoria Walker, Registered Manager and Company Director', 'ccs-wp-theme' ),
+					'title'    => ccs_story_video()['title'],
 				)
 			);
 			?>

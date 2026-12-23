@@ -170,13 +170,13 @@ get_header();
 							'template-parts/video-embed',
 							null,
 							array(
-								'video_id' => '7RJ-pdNh65o',
+								'video_id' => ccs_story_video()['id'],
 								/*
 								 * Was 'Our Story Starts Here — Victoria Walker, …' in single
 								 * quotes, where PHP does not expand \u escapes: the accessible name
 								 * of the play button literally read "backslash u 2014".
 								 */
-								'title'    => __( 'Our story, told by Victoria Walker, Registered Manager and Company Director', 'ccs-wp-theme' ),
+								'title'    => ccs_story_video()['title'],
 							)
 						);
 						?>

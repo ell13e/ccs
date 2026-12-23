@@ -26,6 +26,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * The company's story video, shown on the homepage, the About page and
+ * Victoria's profile. One place, so a new video changes all three and what
+ * search engines are told. 'uploaded' and 'length' are YouTube's own figures
+ * (read 23 Dec 2026): change them with the ID.
+ *
+ * @return array{id: string, title: string, uploaded: string, length: string}
+ */
+function ccs_story_video() {
+	return array(
+		'id'       => '7RJ-pdNh65o',
+		'title'    => __( 'Our story, told by Victoria Walker, Registered Manager and Company Director', 'ccs-wp-theme' ),
+		'uploaded' => '2025-07-02T09:01:52-07:00',
+		'length'   => 'PT5M1S',
+	);
+}
+
+/**
  * Team members shown on the public team page, in display order.
  *
  * `photo` is a filename in assets/images/team/ — square-cropped (512×512)
@@ -56,7 +73,7 @@ function ccs_team_members() {
 			'photo' => 'victoria-walker.jpg',
 			'intro' => __( 'Victoria is our Registered Manager and Company Director. In the video below she tells the story of how Continuity of Care started here in Kent, and what it set out to do differently.', 'ccs-wp-theme' ),
 			'intro_link' => array( __( 'how Continuity of Care started here in Kent', 'ccs-wp-theme' ), 'about-home-care-maidstone' ),
-			'video' => '7RJ-pdNh65o',
+			'video' => ccs_story_video()['id'],
 			'bio'   => '<p>My name is Victoria Walker, I am the Registered Manager and Company Director of Continuity of Care Services. I fell into care in 2008 and have never looked back.</p><p>I have previous experience as a Registered Manager and Director working for another company, but set up Continuity in April 2016, taking with me my ethos and the need to drive forward a change in the care industry.</p>',
 		),
 		array(

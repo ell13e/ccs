@@ -35,6 +35,31 @@ class CCS_Security {
 		remove_action( 'wp_head', 'wp_generator' );
 		add_filter( 'rest_endpoints', array( $this, 'hide_users_endpoints' ) );
 		add_action( 'template_redirect', array( $this, 'redirect_author_archives' ), 1 );
+
+		/*
+		 * Comments are off (client, Dec 2026). No page shows a comment form, but
+		 * WordPress still accepted comments sent straight to it, which is how
+		 * spam arrives. Applies to every post, old and new, whatever its own
+		 * setting; the editor's Discussion box goes too, as it would do nothing.
+		 */
+		add_filter( 'comments_open', '__return_false', 20 );
+		add_filter( 'pings_open', '__return_false', 20 );
+		add_filter( 'feed_links_show_comments_feed', '__return_false' );
+		add_action( 'init', array( $this, 'remove_comment_support' ), 100 );
+	}
+
+	/**
+	 * Take the Discussion box out of the editor for every post type.
+	 *
+	 * @return void
+	 */
+	public function remove_comment_support() {
+		foreach ( get_post_types_by_support( 'comments' ) as $type ) {
+			remove_post_type_support( $type, 'comments' );
+		}
+		foreach ( get_post_types_by_support( 'trackbacks' ) as $type ) {
+			remove_post_type_support( $type, 'trackbacks' );
+		}
 	}
 
 	/**
