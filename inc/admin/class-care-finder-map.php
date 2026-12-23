@@ -4,16 +4,15 @@
  * you can read from top to bottom (client, 7 Dec 2026: "so we can visually
  * understand the map").
  *
- * Two views (the client asked for branches back after the lanes alone):
- * "The routes", a tree that never repeats a branch, and under it every
- * question with what each answer does.
+ * One straight line down the page (23 Dec 2026, client: "overhaul and
+ * rework", "it's so ugly"). Each question appears once, in the order it is
+ * asked, with its answers folded inside it; answers that stop the questions
+ * early sit in one column on the right. The line splits once, where the
+ * questions depend on who the care is for.
  *
- * The first layout drew every route as a full tree, in the manner
- * of an opportunity solution tree; it repeated whole branches (a child's
- * route is nearly the adult's) and the client called it "huge and really
- * tricky to comprehend". Here each question appears once, in the lane of
- * its stage, in the order it is asked. Each answer says what it does:
- * the service it suggests, any other effect, or where it ends early.
+ * Earlier layouts drew the route as a tree, then as lanes of cards, then as
+ * a route with every question listed again under it. All said the same thing
+ * more than once.
  *
  * Nothing is typed in by hand: it is all read from
  * ccs_care_finder_questions() and ccs_care_finder_exit(), so it shows the
@@ -66,20 +65,26 @@ class CCS_Care_Finder_Map {
 			array(),
 			file_exists( $file ) ? (string) filemtime( $file ) : '1'
 		);
+		$script = get_template_directory() . '/assets/js/admin-care-finder-map.js';
+		wp_enqueue_script(
+			'ccs-care-finder-map',
+			get_template_directory_uri() . '/assets/js/admin-care-finder-map.js',
+			array(),
+			file_exists( $script ) ? (string) filemtime( $script ) : '1',
+			true
+		);
 	}
 
 	/**
-	 * What an early ending shows, in a few words.
+	 * What an early ending shows besides where it leads, where that isn't
+	 * plain from its title.
 	 *
 	 * @return array<string, string>
 	 */
 	private function endings() {
 		return array(
-			'pro'      => __( 'Link to Referral information', 'ccs-wp-theme' ),
-			'switch'   => __( 'Link to Switch to us', 'ccs-wp-theme' ),
-			'urgent'   => __( '999 and NHS 111, no services', 'ccs-wp-theme' ),
-			'end'      => __( 'GP, district nurse and hospice, then Palliative Care', 'ccs-wp-theme' ),
-			'out'      => __( 'Links to Areas, the CQC and the council finder', 'ccs-wp-theme' ),
+			'end' => __( 'Then our Palliative Care page', 'ccs-wp-theme' ),
+			'out' => __( 'Links to Areas, the CQC and the council finder', 'ccs-wp-theme' ),
 		);
 	}
 
@@ -96,6 +101,7 @@ class CCS_Care_Finder_Map {
 			),
 			'why'    => array(
 				'hospital' => __( 'Adds the free recovery care note', 'ccs-wp-theme' ),
+				'planning' => __( 'Carries on, without asking how soon', 'ccs-wp-theme' ),
 				'urgent'   => __( 'Shows 999 and 111 at once', 'ccs-wp-theme' ),
 			),
 			'soon'   => array(
@@ -109,7 +115,9 @@ class CCS_Care_Finder_Map {
 				'wake'  => __( 'Adds the overnight note', 'ccs-wp-theme' ),
 			),
 			'extra'  => array(
-				'end' => __( 'Phone number first', 'ccs-wp-theme' ),
+				'equip' => __( 'No cost shown', 'ccs-wp-theme' ),
+				'nurse' => __( 'No cost shown', 'ccs-wp-theme' ),
+				'end'   => __( 'Phone number first, no cost shown', 'ccs-wp-theme' ),
 			),
 		);
 	}
@@ -147,32 +155,76 @@ class CCS_Care_Finder_Map {
 	}
 
 	/**
-	 * In words, when a question is asked, leaving out the rule every later
-	 * question shares (that the route carries on at all): the answers to
-	 * "What is happening" already say which of them end early.
+	 * What a whole question is for, when its answers name no service.
+	 *
+	 * @return array<string, string>
+	 */
+	private function purposes() {
+		$cost = __( 'Used for the rough weekly cost.', 'ccs-wp-theme' );
+		return array(
+			'nights'     => $cost,
+			'visits'     => $cost,
+			'hours'      => $cost,
+			'nightsweek' => $cost,
+			'brk'        => $cost,
+		);
+	}
+
+	/**
+	 * In words, when a question is asked, said whichever way is shorter: the
+	 * answers it follows, or the answers that skip it. Leaves out the rules
+	 * the map already shows: answers that stop the questions, and who the
+	 * care is for, which is the fork.
 	 *
 	 * @param string $name Question name.
-	 * @return string '' when it is always asked on a route that carries on.
+	 * @return string '' when it is always asked on its part of the route.
 	 */
-	private function only_if( $name ) {
+	private function when_note( $name ) {
 		$questions = ccs_care_finder_questions();
 		$when      = isset( $questions[ $name ]['when'] ) ? $questions[ $name ]['when'] : array();
 		$shared    = isset( $questions['extra']['when'] ) ? $questions['extra']['when'] : array();
-		$parts     = array();
+		$notes     = array();
 		foreach ( $when as $other => $values ) {
-			if ( isset( $shared[ $other ] ) && $shared[ $other ] === $values ) {
+			if ( 'who' === $other ) {
 				continue;
 			}
-			if ( count( $values ) === count( $questions[ $other ]['options'] ) - 1 && 'who' === $other ) {
-				continue; // Everyone but a professional, who ends at once.
+			$options = $questions[ $other ]['options'];
+			$base    = isset( $shared[ $other ] ) ? $shared[ $other ] : array_map( 'strval', array_keys( $options ) );
+			$skips   = array_values( array_diff( $base, $values ) );
+			if ( ! $skips ) {
+				continue;
+			}
+			$asked = count( $values ) <= count( $skips );
+			if ( $asked ) {
+				/* translators: %s: the answers that lead to this question. */
+				$text = __( 'Asked after %s.', 'ccs-wp-theme' );
+			} elseif ( ! empty( $questions[ $other ]['multi'] ) ) {
+				/* translators: %s: the answers that skip this question when nothing else is ticked. */
+				$text = __( 'Not asked if they only tick %s.', 'ccs-wp-theme' );
+			} else {
+				/* translators: %s: the answers that skip this question. */
+				$text = __( 'Not asked after %s.', 'ccs-wp-theme' );
 			}
 			$labels = array();
-			foreach ( $values as $value ) {
-				$labels[] = '“' . $questions[ $other ]['options'][ $value ][0] . '”';
+			foreach ( $asked ? $values : $skips as $value ) {
+				$labels[] = '“' . $options[ $value ][0] . '”';
 			}
-			$parts[] = implode( ' ' . __( 'or', 'ccs-wp-theme' ) . ' ', $labels );
+			$last    = array_pop( $labels );
+			$notes[] = sprintf( $text, $labels ? implode( ', ', $labels ) . ' ' . __( 'or', 'ccs-wp-theme' ) . ' ' . $last : $last );
 		}
-		return $parts ? implode( ', ' . __( 'and', 'ccs-wp-theme' ) . ' ', $parts ) : '';
+		return implode( ' ', $notes );
+	}
+
+	/**
+	 * How one answer ends the questions early, or ''.
+	 *
+	 * @param string $name  Question name.
+	 * @param string $value Answer.
+	 * @return string
+	 */
+	private function exit_of( $name, $value ) {
+		$questions = ccs_care_finder_questions();
+		return ccs_care_finder_exit( array( $name => empty( $questions[ $name ]['multi'] ) ? $value : array( $value ) ) + $this->lead_in( $name ) );
 	}
 
 	/**
@@ -214,255 +266,246 @@ class CCS_Care_Finder_Map {
 	}
 
 	/**
-	 * The map as one line down the page (the client's mock-up, 9 Dec 2026):
-	 * each question once, in order; answers that end early as boxes to its
-	 * right; one fork where the questions depend on who the care is for,
-	 * joining again below. Worked out from the questions themselves.
+	 * The map's steps, in order: each a question everyone is asked, or a fork
+	 * holding the questions for each kind of person. Worked out from the
+	 * questions themselves.
 	 *
-	 * @return array<int, array<string, mixed>> Rows: a question, or a fork of columns.
+	 * @return array<int, array<string, mixed>> Steps: stage, and name or columns.
 	 */
-	private function spine() {
-		$questions = ccs_care_finder_questions();
-		$titles    = $this->ending_titles();
-		$shared    = isset( $questions['extra']['when'] ) ? $questions['extra']['when'] : array();
-		$rows      = array();
-		$number    = 0;
-		$letter    = 0;
-		foreach ( $questions as $name => $question ) {
-			$outs = array();
-			foreach ( $question['options'] as $value => $option ) {
-				$exit = ccs_care_finder_exit( $this->lead_in( $name ) + array( $name => empty( $question['multi'] ) ? $value : array( $value ) ) );
-				if ( '' !== $exit ) {
-					$outs[] = array( $option[0], isset( $titles[ $exit ] ) ? $titles[ $exit ] : $exit );
-				}
-			}
-			// Answers that carry on but are not asked this question.
-			$missed = array();
-			foreach ( isset( $question['when'] ) ? $question['when'] : array() as $other => $values ) {
-				foreach ( isset( $shared[ $other ] ) ? array_diff( $shared[ $other ], $values ) : array() as $value ) {
-					$missed[] = '“' . $questions[ $other ]['options'][ $value ][0] . '”';
-				}
-			}
+	private function steps() {
+		$steps = array();
+		foreach ( ccs_care_finder_questions() as $name => $question ) {
+			$stage  = isset( $question['stage'] ) ? $question['stage'] : '';
 			$column = $this->column( $name );
-			$node   = array(
-				'legend' => $question['legend'],
-				'outs'   => $outs,
-				'missed' => implode( ', ', $missed ),
-				'only'   => '' !== $column && ! isset( $question['when']['who'] ) ? $this->only_if( $name ) : '',
-			);
-			$last = count( $rows ) - 1;
 			if ( '' === $column ) {
-				$letter       = 0;
-				$node['id']   = 'Q' . ( ++$number );
-				$rows[]       = array( 'type' => 'question' ) + $node;
+				$steps[] = array(
+					'stage' => $stage,
+					'name'  => $name,
+				);
 				continue;
 			}
-			if ( $last < 0 || 'fork' !== $rows[ $last ]['type'] ) {
-				++$number;
-				$rows[] = array(
-					'type'    => 'fork',
+			$last = count( $steps ) - 1;
+			if ( $last < 0 || ! isset( $steps[ $last ]['columns'] ) ) {
+				$steps[] = array(
+					'stage'   => $stage,
 					'columns' => array(),
 				);
-				$last   = count( $rows ) - 1;
+				++$last;
 			}
-			$node['id']                             = 'Q' . $number . chr( 97 + $letter++ );
-			$rows[ $last ]['columns'][ $column ][] = $node;
+			$steps[ $last ]['columns'][ $column ][] = $name;
+		}
+		return $steps;
+	}
+
+	/**
+	 * One question, with its answers folded inside.
+	 *
+	 * @param string $name Question name.
+	 */
+	private function draw_question( $name ) {
+		$questions = ccs_care_finder_questions();
+		$question  = $questions[ $name ];
+		$effects   = $this->effects();
+		$endings   = $this->ending_titles();
+		$purposes  = $this->purposes();
+		$rows      = array();
+		foreach ( $question['options'] as $value => $option ) {
+			$services = array();
+			foreach ( array_filter( (array) $option[1] ) as $slug ) {
+				$services[] = $this->service_title( $slug );
+			}
+			$exit   = $this->exit_of( $name, (string) $value );
+			$rows[] = array(
+				'label'    => $option[0],
+				'services' => $services,
+				'effect'   => isset( $effects[ $name ][ $value ] ) ? $effects[ $name ][ $value ] : '',
+				'stops'    => '' !== $exit && isset( $endings[ $exit ] ) ? $endings[ $exit ] : $exit,
+			);
+		}
+		$note = trim( $this->when_note( $name ) . ' ' . ( isset( $purposes[ $name ] ) ? $purposes[ $name ] : '' ) );
+		if ( 'child' === $name ) {
+			$note = trim( $note . ' ' . __( 'No cost is shown for a child’s care.', 'ccs-wp-theme' ) );
+		}
+		$this->draw_box( $question['legend'], ! empty( $question['multi'] ) ? __( 'Tick any', 'ccs-wp-theme' ) : __( 'Choose one', 'ccs-wp-theme' ), $note, $rows );
+	}
+
+	/**
+	 * A question's box.
+	 *
+	 * @param string                           $title The question.
+	 * @param string                           $kind  How it is answered.
+	 * @param string                           $note  When it is asked, or ''.
+	 * @param array<int, array<string, mixed>> $rows  Answers: label, services, effect, stops.
+	 */
+	private function draw_box( $title, $kind, $note, array $rows ) {
+		?>
+		<details class="cfm-q">
+			<summary>
+				<span class="cfm-q__title"><?php echo esc_html( $title ); ?></span>
+				<span class="cfm-q__kind"><?php echo esc_html( $kind ); ?></span>
+				<?php if ( '' !== $note ) : ?>
+					<span class="cfm-q__note"><?php echo esc_html( $note ); ?></span>
+				<?php endif; ?>
+			</summary>
+			<ul class="cfm-answers">
+				<?php foreach ( $rows as $row ) : ?>
+					<li>
+						<span class="cfm-answers__label"><?php echo esc_html( $row['label'] ); ?></span>
+						<span class="cfm-answers__does">
+							<?php foreach ( $row['services'] as $service ) : ?>
+								<span class="cfm-service"><?php echo esc_html( $service ); ?></span>
+							<?php endforeach; ?>
+							<?php if ( '' !== $row['effect'] ) : ?>
+								<span><?php echo esc_html( $row['effect'] ); ?></span>
+							<?php endif; ?>
+							<?php if ( '' !== $row['stops'] ) : ?>
+								<?php /* translators: %s: where the answer leads. */ ?>
+								<strong><?php echo esc_html( sprintf( __( 'Stops here: %s', 'ccs-wp-theme' ), $row['stops'] ) ); ?></strong>
+							<?php endif; ?>
+						</span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</details>
+		<?php
+	}
+
+	/**
+	 * The answers that stop the questions at this step, with where they lead.
+	 *
+	 * @param string $name Question name.
+	 */
+	private function draw_stops( $name ) {
+		$questions = ccs_care_finder_questions();
+		$titles    = $this->ending_titles();
+		$details   = $this->endings();
+		$stops     = array();
+		foreach ( $questions[ $name ]['options'] as $value => $option ) {
+			$exit = $this->exit_of( $name, (string) $value );
+			if ( '' !== $exit ) {
+				$stops[ $exit ] = $option[0];
+			}
+		}
+		if ( ! $stops ) {
+			return;
+		}
+		echo '<div class="cfm-stops"><p class="cfm-stops__head">' . esc_html__( 'Stops here', 'ccs-wp-theme' ) . '</p><dl>';
+		foreach ( $stops as $exit => $label ) {
+			echo '<div><dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( isset( $titles[ $exit ] ) ? $titles[ $exit ] : $exit );
+			if ( isset( $details[ $exit ] ) ) {
+				echo '<small>' . esc_html( $details[ $exit ] ) . '</small>';
+			}
+			echo '</dd></div>';
+		}
+		echo '</dl></div>';
+	}
+
+	/**
+	 * The condition search, as the last question: conditions by the service
+	 * they suggest.
+	 */
+	private function draw_conditions() {
+		$by_service = array();
+		foreach ( ccs_care_finder_conditions() as $label => $row ) {
+			$by_service[ $row[0] ][] = $label;
+		}
+		$rows = array();
+		foreach ( $by_service as $slug => $labels ) {
+			$rows[] = array(
+				'label'    => implode( ', ', $labels ),
+				'services' => array( $this->service_title( $slug ) ),
+				'effect'   => '',
+				'stops'    => '',
+			);
 		}
 		$rows[] = array(
-			'type'   => 'question',
-			'id'     => 'Q' . ( ++$number ),
-			'legend' => __( 'Has a condition been diagnosed?', 'ccs-wp-theme' ),
-			'outs'   => array(),
-			'missed' => '',
-			'only'   => '',
+			'label'    => __( 'Any other condition', 'ccs-wp-theme' ),
+			'services' => array(),
+			'effect'   => __( 'Invites a conversation', 'ccs-wp-theme' ),
+			'stops'    => '',
 		);
-		return $rows;
+		$this->draw_box( __( 'Has a condition been diagnosed?', 'ccs-wp-theme' ), __( 'Search, optional', 'ccs-wp-theme' ), '', $rows );
 	}
 
 	/**
-	 * One question box.
+	 * The fork: a panel for each kind of person.
 	 *
-	 * @param array<string, mixed> $node From spine().
+	 * @param array<string, string[]> $columns The who values => question names.
 	 */
-	private function draw_question( array $node ) {
-		echo '<div class="cfm-q"><span>' . esc_html( $node['id'] ) . '</span>' . esc_html( $node['legend'] ) . '</div>';
-	}
-
-	/**
-	 * The spine, as rows.
-	 *
-	 * @param array<int, array<string, mixed>> $rows From spine().
-	 */
-	private function draw_spine( array $rows ) {
+	private function draw_fork( array $columns ) {
 		$questions = ccs_care_finder_questions();
-		$before    = '';
-		foreach ( $rows as $at => $row ) {
-			if ( 'fork' === $row['type'] ) {
-				$next = isset( $rows[ $at + 1 ]['id'] ) ? $rows[ $at + 1 ]['id'] : '';
-				echo '<div class="cfm-fork">';
-				foreach ( $row['columns'] as $who => $nodes ) {
-					$names = array();
-					foreach ( explode( ',', (string) $who ) as $value ) {
-						$names[] = $questions['who']['options'][ $value ][0];
-					}
-					echo '<div class="cfm-col"><p class="cfm-col__who">' . esc_html( count( $names ) > 1 ? __( 'Everyone else', 'ccs-wp-theme' ) : $names[0] ) . '</p>';
-					foreach ( $nodes as $node ) {
-						if ( '' !== $node['only'] ) {
-							/* translators: 1: the answers that lead to this question, 2: the next question's number. */
-							echo '<p class="cfm-col__if">' . esc_html( sprintf( __( 'Only after %1$s. Other answers go straight to %2$s.', 'ccs-wp-theme' ), $node['only'], $next ) ) . '</p>';
-						}
-						$this->draw_question( $node );
-					}
-					echo '</div>';
-				}
-				echo '</div>';
-				$before = 'fork';
-				continue;
+		echo '<div class="cfm-fork">';
+		foreach ( $columns as $who => $names ) {
+			$labels = array();
+			foreach ( explode( ',', (string) $who ) as $value ) {
+				$labels[] = $questions['who']['options'][ $value ][0];
 			}
-			$side = $row['outs'] ? 'left' : 'mid';
-			echo '<div class="cfm-row cfm-row--' . esc_attr( $side ) . ( '' !== $before ? ' cfm-row--from-' . esc_attr( $before ) : '' ) . '">';
-			$this->draw_question( $row );
-			if ( $row['outs'] ) {
-				echo '<ul class="cfm-outs">';
-				foreach ( $row['outs'] as $out ) {
-					echo '<li><small>' . esc_html( $out[0] ) . '</small><strong>' . esc_html( $out[1] ) . '</strong></li>';
-				}
-				echo '</ul>';
+			echo '<section class="cfm-panel"><h3>' . esc_html( implode( ' / ', $labels ) ) . '</h3>';
+			foreach ( $names as $name ) {
+				$this->draw_question( $name );
 			}
-			if ( '' !== $row['missed'] ) {
-				/* translators: %s: the answer, or answers, that skip this question. */
-				echo '<p class="cfm-note">' . esc_html( sprintf( __( 'Not asked after %s.', 'ccs-wp-theme' ), $row['missed'] ) ) . '</p>';
-			}
-			echo '</div>';
-			$before = $side;
+			echo '</section>';
 		}
-		echo '<div class="cfm-row cfm-row--mid cfm-row--from-' . esc_attr( $before ) . '"><div class="cfm-q cfm-q--result"><span>' . esc_html__( 'Result', 'ccs-wp-theme' ) . '</span>' . esc_html__( 'Care that may fit', 'ccs-wp-theme' ) . '</div></div>';
+		echo '</div>';
 	}
 
 	public function render_page() {
 		if ( ! current_user_can( 'edit_pages' ) || ! function_exists( 'ccs_care_finder_questions' ) ) {
 			return;
 		}
-		$questions = ccs_care_finder_questions();
-		$endings   = $this->endings();
-		$effects   = $this->effects();
-		$url       = function_exists( 'ccs_care_finder_url' ) ? ccs_care_finder_url() : '';
-
-		// The lanes: stage => the questions in it, in the order asked.
-		$lanes = array();
-		foreach ( $questions as $name => $question ) {
-			$lanes[ isset( $question['stage'] ) ? $question['stage'] : '' ][ $name ] = $question;
-		}
+		$url    = function_exists( 'ccs_care_finder_url' ) ? ccs_care_finder_url() : '';
+		$stage  = '';
+		$number = 0;
 		?>
 		<div class="wrap cfm">
 			<h1><?php esc_html_e( 'Care finder map', 'ccs-wp-theme' ); ?></h1>
 			<p class="cfm-intro">
-				<?php esc_html_e( 'How “Finding what fits” works, read from top to bottom. Each question appears once, in the order it is asked. Next to each answer is what it does: the service it suggests, anything else it changes, or where it ends early.', 'ccs-wp-theme' ); ?>
+				<?php esc_html_e( 'The questions in “Finding what fits”, in the order people are asked them. Click a question to see its answers and what each one does.', 'ccs-wp-theme' ); ?>
+			</p>
+			<p class="cfm-tools">
+				<button type="button" class="button" data-cfm-toggle data-show="<?php esc_attr_e( 'Show all answers', 'ccs-wp-theme' ); ?>" data-hide="<?php esc_attr_e( 'Hide all answers', 'ccs-wp-theme' ); ?>" hidden><?php esc_html_e( 'Show all answers', 'ccs-wp-theme' ); ?></button>
 				<?php if ( '' !== $url ) : ?>
 					<a href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Open the care finder', 'ccs-wp-theme' ); ?></a>
 				<?php endif; ?>
 			</p>
-			<ul class="cfm-legend">
-				<li><span class="cfm-tag cfm-tag--service"><?php esc_html_e( 'Suggests this service', 'ccs-wp-theme' ); ?></span></li>
-				<li><span class="cfm-tag"><?php esc_html_e( 'Changes something else', 'ccs-wp-theme' ); ?></span></li>
-				<li><span class="cfm-tag cfm-tag--exit"><?php esc_html_e( 'Ends early', 'ccs-wp-theme' ); ?></span></li>
-			</ul>
 
-			<h2 class="cfm-h"><?php esc_html_e( 'The route', 'ccs-wp-theme' ); ?></h2>
-			<p class="cfm-sub"><?php esc_html_e( 'Every question in the order it is asked. Answers that end the questions early are the green boxes to the right, with where they lead.', 'ccs-wp-theme' ); ?></p>
-			<div class="cfm-spine">
-				<?php $this->draw_spine( $this->spine() ); ?>
-			</div>
-
-			<h2 class="cfm-h"><?php esc_html_e( 'Every question and answer', 'ccs-wp-theme' ); ?></h2>
-			<p class="cfm-sub"><?php esc_html_e( 'Each question once, in the order it is asked, with what every answer does.', 'ccs-wp-theme' ); ?></p>
-			<div class="cfm-flow">
-				<?php $ccs_step = 0; ?>
-				<?php foreach ( $lanes as $stage => $lane ) : ?>
-					<?php ++$ccs_step; ?>
-					<section class="cfm-lane">
-						<h2 class="cfm-lane__name"><span><?php echo (int) $ccs_step; ?></span><?php echo esc_html( $stage ); ?></h2>
-						<div class="cfm-lane__cards">
-							<?php foreach ( $lane as $name => $question ) : ?>
-								<?php $only = $this->only_if( $name ); ?>
-								<div class="cfm-card">
-									<p class="cfm-card__kind"><?php echo esc_html( ! empty( $question['multi'] ) ? __( 'Tick all that apply', 'ccs-wp-theme' ) : __( 'Choose one', 'ccs-wp-theme' ) ); ?></p>
-									<h3 class="cfm-card__q"><?php echo esc_html( $question['legend'] ); ?></h3>
-									<?php if ( '' !== $only ) : ?>
-										<p class="cfm-card__only"><?php echo esc_html( __( 'Only asked after', 'ccs-wp-theme' ) . ' ' . $only ); ?></p>
-									<?php endif; ?>
-									<ul class="cfm-answers">
-										<?php foreach ( $question['options'] as $value => $option ) : ?>
-											<?php
-											$exit = ccs_care_finder_exit( $this->lead_in( $name ) + array( $name => empty( $question['multi'] ) ? $value : array( $value ) ) );
-											?>
-											<li>
-												<span class="cfm-answers__label"><?php echo esc_html( $option[0] ); ?></span>
-												<span class="cfm-answers__tags">
-													<?php foreach ( array_filter( (array) $option[1] ) as $slug ) : ?>
-														<span class="cfm-tag cfm-tag--service"><?php echo esc_html( $this->service_title( $slug ) ); ?></span>
-													<?php endforeach; ?>
-													<?php if ( isset( $effects[ $name ][ $value ] ) ) : ?>
-														<span class="cfm-tag"><?php echo esc_html( $effects[ $name ][ $value ] ); ?></span>
-													<?php endif; ?>
-													<?php if ( '' !== $exit && isset( $endings[ $exit ] ) ) : ?>
-														<span class="cfm-tag cfm-tag--exit"><?php echo esc_html( __( 'Ends:', 'ccs-wp-theme' ) . ' ' . $endings[ $exit ] ); ?></span>
-													<?php endif; ?>
-												</span>
-											</li>
-										<?php endforeach; ?>
-									</ul>
-								</div>
-							<?php endforeach; ?>
-							<?php if ( isset( $lane['extra'] ) ) : ?>
-								<div class="cfm-card">
-									<p class="cfm-card__kind"><?php esc_html_e( 'Search, optional', 'ccs-wp-theme' ); ?></p>
-									<h3 class="cfm-card__q"><?php esc_html_e( 'Has a condition been diagnosed?', 'ccs-wp-theme' ); ?></h3>
-									<ul class="cfm-answers">
-										<?php
-										$ccs_by_service = array();
-										foreach ( ccs_care_finder_conditions() as $label => $row ) {
-											$ccs_by_service[ $row[0] ][] = $label;
-										}
-										?>
-										<?php foreach ( $ccs_by_service as $slug => $labels ) : ?>
-											<li>
-												<span class="cfm-answers__label"><?php echo esc_html( implode( ', ', $labels ) ); ?></span>
-												<span class="cfm-answers__tags"><span class="cfm-tag cfm-tag--service"><?php echo esc_html( $this->service_title( $slug ) ); ?></span></span>
-											</li>
-										<?php endforeach; ?>
-										<li>
-											<span class="cfm-answers__label"><?php esc_html_e( 'Any other condition', 'ccs-wp-theme' ); ?></span>
-											<span class="cfm-answers__tags"><span class="cfm-tag"><?php esc_html_e( 'Invites a conversation', 'ccs-wp-theme' ); ?></span></span>
-										</li>
-									</ul>
-								</div>
-							<?php endif; ?>
-						</div>
-					</section>
-				<?php endforeach; ?>
-
-				<section class="cfm-lane cfm-lane--end">
-					<h2 class="cfm-lane__name"><span><?php echo (int) ( $ccs_step + 1 ); ?></span><?php esc_html_e( 'How it ends', 'ccs-wp-theme' ); ?></h2>
-					<div class="cfm-lane__cards">
-						<div class="cfm-card cfm-card--result">
-							<p class="cfm-card__kind"><?php esc_html_e( 'The usual result', 'ccs-wp-theme' ); ?></p>
-							<h3 class="cfm-card__q"><?php esc_html_e( 'Care that may fit', 'ccs-wp-theme' ); ?></h3>
-							<p><?php esc_html_e( 'Every service the answers suggested, the “Worth knowing” notes, Print or save, a link to Costs and funding, and Start again. Shown inside the questionnaire card.', 'ccs-wp-theme' ); ?></p>
-						</div>
-						<div class="cfm-card cfm-card--exit">
-							<p class="cfm-card__kind"><?php esc_html_e( 'Ends early', 'ccs-wp-theme' ); ?></p>
-							<h3 class="cfm-card__q"><?php esc_html_e( 'Answers that stop the questions', 'ccs-wp-theme' ); ?></h3>
-							<ul class="cfm-ends">
-								<?php foreach ( $endings as $ending ) : ?>
-									<li><?php echo esc_html( $ending ); ?></li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
+			<div class="cfm-line">
+				<?php foreach ( $this->steps() as $step ) : ?>
+					<?php if ( $step['stage'] !== $stage ) : ?>
+						<?php $stage = $step['stage']; ?>
+						<h2 class="cfm-stage"><?php echo esc_html( $stage ); ?></h2>
+					<?php endif; ?>
+					<div class="cfm-step<?php echo isset( $step['columns'] ) ? ' cfm-step--fork' : ''; ?>">
+						<span class="cfm-step__n"><?php echo (int) ++$number; ?></span>
+						<?php
+						if ( isset( $step['columns'] ) ) {
+							$this->draw_fork( $step['columns'] );
+						} else {
+							$this->draw_question( $step['name'] );
+							$this->draw_stops( $step['name'] );
+						}
+						?>
 					</div>
-				</section>
+				<?php endforeach; ?>
+				<div class="cfm-step">
+					<span class="cfm-step__n"><?php echo (int) ++$number; ?></span>
+					<?php $this->draw_conditions(); ?>
+				</div>
+				<h2 class="cfm-stage"><?php esc_html_e( 'The result', 'ccs-wp-theme' ); ?></h2>
+				<div class="cfm-step">
+					<span class="cfm-step__n cfm-step__n--end" aria-hidden="true"></span>
+					<div class="cfm-result">
+						<h3><?php esc_html_e( 'Care that may fit', 'ccs-wp-theme' ); ?></h3>
+						<ul>
+							<li><?php esc_html_e( 'The services their answers point to', 'ccs-wp-theme' ); ?></li>
+							<li><?php esc_html_e( 'A rough weekly cost, where we can give one', 'ccs-wp-theme' ); ?></li>
+							<li><?php esc_html_e( '“Worth knowing” notes', 'ccs-wp-theme' ); ?></li>
+							<li><?php esc_html_e( 'Print or save, Costs and funding, and Start again', 'ccs-wp-theme' ); ?></li>
+						</ul>
+					</div>
+				</div>
 			</div>
-			<p class="description"><?php esc_html_e( 'This page is read-only. The questions live in the theme (inc/care-finder.php); when they change, this map changes with them.', 'ccs-wp-theme' ); ?></p>
+			<p class="description"><?php esc_html_e( 'This page is for reading only. If the care finder’s questions change, the map changes with them.', 'ccs-wp-theme' ); ?></p>
 		</div>
 		<?php
 	}

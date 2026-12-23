@@ -407,6 +407,16 @@ function ccs_breadcrumb_items() {
 				if ( $areas ) {
 					$items[] = array( 'label' => __( 'Areas we cover', 'ccs-wp-theme' ), 'url' => $areas );
 				}
+			} elseif ( 'post' === $post->post_type ) {
+				// An article sits inside the news page, as a topic does below.
+				$news_id = (int) get_option( 'page_for_posts' );
+				if ( $news_id ) {
+					$news_label = get_post_meta( $news_id, 'ccs_page_heading', true );
+					$items[]    = array(
+						'label' => ( is_string( $news_label ) && trim( $news_label ) !== '' ) ? trim( $news_label ) : get_the_title( $news_id ),
+						'url'   => get_permalink( $news_id ),
+					);
+				}
 			}
 		}
 
