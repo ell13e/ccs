@@ -9,7 +9,7 @@
 <p>It also means we cannot promise infinite flexibility. Continuity works both ways: people rely on seeing you, so we build rotas together rather than issuing them, and we need reasonable notice for changes.</p>
 
 <h2>What we ask</h2>
-<p>Kindness and reliability first — we can teach the rest. You will need the right to work in the UK, an enhanced DBS check (we refund the cost once you pass your probation) and the other documents the law requires. A driving licence and access to a car help considerably given the area we cover, though not every round requires one.</p>
+<p>Kindness and reliability first — we can teach the rest. You will need the right to work in the UK, an enhanced DBS check (we refund the cost once you pass your probation) and the other documents the law requires. We can’t offer visa sponsorship. A driving licence and access to a car help considerably given the area we cover, though not every round requires one.</p>
 <p>No previous care experience is needed. Several of our team came from retail, hospitality and warehouse work, and some of the best carers we have started with no qualifications at all.</p>
 <p>We make onboarding as accessible as we can. Most of the paperwork is on an online platform, so you can go through it in your own time, and it can be provided in accessible formats. If something would make it easier for you, please tell us. Our recruitment team is here to support you throughout, and you can contact them at any point.</p>
 

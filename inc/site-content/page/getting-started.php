@@ -6,7 +6,7 @@
 <p>If we are not the right fit — if you need a nursing home, or live outside the area we cover — we will say so and point you somewhere better. It happens, and it is a more useful answer than a sales call.</p>
 
 <h2>2. The assessment visit</h2>
-<p>A senior member of our team comes to you, usually within a few days. This is a conversation in your front room, not a clipboard exercise. We look at the practical things — stairs, bathroom, medication, mealtimes, who else is involved — and the things that matter just as much: what time you actually like to get up, which programmes you would rather not miss, whether you want company or would prefer someone to get on quietly.</p>
+<p>A senior member of our team comes to you. This is a conversation in your front room, not a clipboard exercise. We look at the practical things — stairs, bathroom, medication, mealtimes, who else is involved — and the things that matter just as much: what time you actually like to get up, which programmes you would rather not miss, whether you want company or would prefer someone to get on quietly.</p>
 <p>Family are welcome to be there. So is a social worker, district nurse or case manager if one is already involved. If care is being arranged after a hospital stay, tell us the discharge date as early as you can, because finding the right carers takes time.</p>
 
 <h2>3. Your care plan</h2>

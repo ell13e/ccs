@@ -228,14 +228,14 @@ those services only, such as "Complex and continuous care in Canterbury".
 | Which care is right for us? | which type of home care do I need | | |
 | Switching your home care | switching home care providers | change care provider | ✏️ No description at all |
 | FAQs | home care questions | care needs assessment free, will I have to sell my home | Many questions families search are already answered here |
-| Resources | home care guides | | Hub page; fine |
+| Resources | (none) | | Points to other pages; it has no guides, so no phrase (23 Dec 2026) |
 | Referral information | home care referrals Kent | for GPs, social workers, discharge teams | Professionals, not families |
 
 ### Our team and standards
 
 | Page | Main phrase | Notes |
 | --- | --- | --- |
-| CQC and our care | CQC rated home care Maidstone | ✏️ Description cut mid-sentence. Name the rating and date in the first lines (from the CQC listing) |
+| CQC and our care | Continuity of Care Services CQC | ✏️ Description cut mid-sentence. Name the rating and date in the first lines (from the CQC listing) |
 | Who you'll meet | Continuity of Care Services team | Real people help trust (Google's "experience" in its helpful content guidance) |
 | Each profile | the person's name | No phrase needed. Waiting on Amanda, Shayna-Rae and Jacqueline's bios |
 
@@ -244,9 +244,9 @@ those services only, such as "Complex and continuous care in Canterbury".
 | Page | Main phrase | Also covers |
 | --- | --- | --- |
 | Careers | care jobs Maidstone | carer jobs Maidstone, care worker jobs Kent (care jobs Maidstone is 100–1k) |
-| Current vacancies | carer vacancies Maidstone | domiciliary care worker Maidstone, complex care jobs Kent |
+| Current vacancies | care assistant jobs Kent | domiciliary care worker Maidstone, complex care jobs Kent |
 | Professional development | paid carer training Kent | |
-| Working with us | working as a carer in Kent | what carers do, flexible care work |
+| Working with us | working as a carer | what carers do, flexible care work |
 
 ### Articles
 
@@ -258,7 +258,7 @@ box shows where):
 | My first experience of end of life care | end of life care experience | Palliative care |
 | Why I am proud to be a nurse | nurse in home care | Nursing care, Careers |
 | Why care? Keelie's story | why work in care | Careers |
-| The right person makes the difference | loneliness in older people | Companionship care |
+| The right person makes the difference | (none: a personal story, 23 Dec 2026) | Companionship care |
 | Stay safe while shopping online | online scams older people | (none; fine as general news) |
 
 Legal pages (privacy, cookies, terms, accessibility) need no phrase.

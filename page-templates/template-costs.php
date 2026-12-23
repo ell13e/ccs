@@ -42,7 +42,9 @@ $ccs_pay_ways = array(
 	array(
 		'icon'  => 'people',
 		'title' => __( 'Care arranged by the council', 'ccs-wp-theme' ),
-		'text'  => __( 'If your local council arranges your care, we may be able to provide it. Ask the council how it chooses care companies.', 'ccs-wp-theme' ),
+		'text'  => __( 'If your local council arranges your care, we may be able to provide it. It usually starts with a care needs assessment, which you can ask the council for. Ask the council how it chooses care companies.', 'ccs-wp-theme' ),
+		// These words in the text become a link.
+		'inline' => array( __( 'care needs assessment', 'ccs-wp-theme' ), 'https://www.kent.gov.uk/social-care-and-health/adult-social-care/care-and-support/how-to-get-adult-social-care-support/care-needs-assessments' ),
 	),
 	array(
 		'icon'  => 'pulse',
@@ -265,6 +267,10 @@ $ccs_pay_ways = array(
 					$ccs_pay_items = array();
 					foreach ( $ccs_pay_ways as $ccs_way ) {
 						$ccs_pay_body = '<p>' . esc_html( $ccs_way['text'] ) . '</p>';
+						if ( ! empty( $ccs_way['inline'] ) ) {
+							$ccs_pay_words = esc_html( $ccs_way['inline'][0] );
+							$ccs_pay_body  = str_replace( $ccs_pay_words, '<a href="' . esc_url( $ccs_way['inline'][1] ) . '">' . $ccs_pay_words . '</a>', $ccs_pay_body );
+						}
 						if ( ! empty( $ccs_way['link'] ) ) {
 							$ccs_pay_body .= '<p><a href="' . esc_url( $ccs_way['link'][0] ) . '">' . esc_html( $ccs_way['link'][1] ) . '</a></p>';
 						}

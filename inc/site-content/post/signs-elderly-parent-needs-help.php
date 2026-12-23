@@ -1,6 +1,6 @@
 <?php exit; ?>
 <p>For many families, Christmas is the longest stretch of time spent together all year. A few days under the same roof can show things a short visit or a phone call doesn’t: a fridge that’s emptier than it should be, a story told twice, a parent who seems more tired, or quieter, than last year.</p>
-<p>Noticing a change doesn’t mean something is wrong, or that anyone needs care straight away. But if something has stayed with you since, it’s worth looking at calmly, and earlier rather than later. Here are the signs worth paying attention to, and what you can do next.</p>
+<p>Noticing a change doesn’t mean something is wrong, or that anyone needs care straight away. But if something has stayed with you since, it’s worth looking at calmly, and earlier rather than later. Here are the signs an elderly parent may need help, and what you can do next.</p>
 <h2>Everyday routines</h2>
 <p>The NHS suggests thinking about help at home when someone is finding it difficult to cope with daily routines. You might notice that your parent:</p>
 <ul>
@@ -43,7 +43,7 @@
 <p><strong>3. Talk to a home care provider.</strong> Help at home can be a visit a few times a week or more regular support, and it can change as needs change. If you’re not sure what kind of care would fit, our <a href="{home}/resources/which-care/">Finding what fits</a> questions take a couple of minutes.</p>
 <h2>How we can help</h2>
 <p>If your parent lives in Maidstone or elsewhere in Kent, you can call our Maidstone office for a free first conversation. There’s nothing to sign, and no visit is booked unless you want one. You don’t need to have all the answers; tell us what you’ve noticed and we’ll work it out with you.</p>
-<p>If it would help, a senior member of our team will visit at home, usually within a few days, also free. Family are welcome to be there. You can read more about <a href="{home}/getting-started/">how getting started works</a> and <a href="{home}/costs-and-funding/">what care costs</a>.</p>
+<p>If it would help, a senior member of our team will visit at home, also free. Family are welcome to be there. You can read more about <a href="{home}/getting-started/">how getting started works</a> and <a href="{home}/costs-and-funding/">what care costs</a>.</p>
 <p>If you live further away, you don’t have to be there for every visit to know how things are going. Every visit is logged, and family members your parent agrees to can see the notes.</p>
 <p><a href="{home}/contact-us/">Book a free consultation</a> or call <a href="tel:01622809881">01622 809 881</a>.</p>
 <h2>Other places to get advice</h2>

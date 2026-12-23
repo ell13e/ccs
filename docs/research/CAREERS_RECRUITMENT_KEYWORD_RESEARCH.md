@@ -87,7 +87,7 @@ near it, one way or the other.
 2. A visible "no experience or qualifications needed to start — we train you" line, since
    the qualifications-research audience is real but currently has to infer this rather than
    read it directly.
-3. Ask Ellie directly: does CCS hold a Home Office sponsor licence for the Health and Care
+3. **Answered 23 Dec 2026: CCS does not sponsor visas**, and Working with us now says so. Original question: does CCS hold a Home Office sponsor licence for the Health and Care
    Worker visa route? Only build visa-related content after that's confirmed either way.
 
 ## Raw data
