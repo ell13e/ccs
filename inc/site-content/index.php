@@ -762,7 +762,7 @@ Walderslade',
 			'meta' => array(
 				'_ccs_seo_phrase' => 'care jobs Maidstone',
 				'_wp_page_template' => 'page-templates/template-careers.php',
-				'ccs_meta_description' => 'Care jobs in Maidstone and Kent with paid training, paid travel time and a small group of regular people. No experience needed. See our current vacancies.',
+				'ccs_meta_description' => 'Care jobs in Maidstone and Kent with paid training, paid travel time and the same people each week. No experience needed. See our current vacancies.',
 				'ccs_page_heading' => 'Care jobs in Maidstone and Kent',
 				'ccs_page_intro' => 'Flexible hours, proper training, and enough time to do the job well.',
 				'ccs_seo_title' => 'Care jobs in Maidstone and Kent',

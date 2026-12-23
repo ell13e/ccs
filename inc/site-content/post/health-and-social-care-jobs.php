@@ -41,7 +41,7 @@
 <li><strong>Your training is paid.</strong> You complete the Care Certificate before you work alone, and shadow an experienced carer for as long as it takes, not a fixed number of shifts.</li>
 <li><strong>You can work towards qualifications.</strong> There are opportunities to take health and social care qualifications while you work with us. Tell us where you want to get to and we’ll talk through which one fits.</li>
 <li><strong>We pay for your travel time</strong> between visits and your mileage, and refund your DBS check after successful probation.</li>
-<li><strong>You keep a small group of regular people</strong>, so you get to know the people you care for.</li>
+<li><strong>You see the same people each week</strong>, so you get to know the people you care for.</li>
 <li><strong>You can progress.</strong> Carer, senior carer, field supervisor, care coordinator, deputy manager, registered manager. Almost everyone in our office started on the rounds, and we recruit from our own team first.</li>
 <li><strong>If you want to move into nursing</strong>, we’ll support an access route and work around your study.</li>
 <li><strong>Students are welcome.</strong> We’re happy to recruit and train students looking for part-time work or flexible hours. Nursing students on our team already balance shifts around university and placements.</li>

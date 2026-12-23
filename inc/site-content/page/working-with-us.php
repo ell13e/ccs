@@ -1,5 +1,5 @@
 <?php exit; ?>
-<p class="lead">We are a small, family-run provider in Maidstone, not a national franchise. That shapes the job more than anything else on this page: you work with a handful of regular people rather than a different address every hour, and you are known by name in the office.</p>
+<p class="lead">We are a small, family-run provider in Maidstone, not a national franchise. That shapes the job more than anything else on this page: you work with the same people each week rather than a different address every hour, and you are known by name in the office.</p>
 
 <h2>What we pay for</h2>
 <p>We pay for travel time between calls and mileage, as well as your time with the people you support. Your rota is built around the visits you actually have, so you are not unpaid for gaps you cannot use. Enhanced rates apply to weekends and bank holidays, and we tell you the rate before you accept a shift, not after.</p>
